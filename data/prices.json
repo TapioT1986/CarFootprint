@@ -1,14 +1,14 @@
 {
  "petrol": {
-  "value": 2.28,
+  "value": 2.19,
   "unit": "EUR/l",
-  "period": "2026M10",
+  "period": "2026M11",
   "url": "https://pxdata.stat.fi/PxWeb/pxweb/fi/StatFin/StatFin__khi/11xx.px/"
  },
  "diesel": {
-  "value": 2.49,
+  "value": 2.5,
   "unit": "EUR/l",
-  "period": "2026M10",
+  "period": "2026M11",
   "url": "https://pxdata.stat.fi/PxWeb/pxweb/fi/StatFin/StatFin__khi/11xx.px/"
  },
  "electricity": {
@@ -23,16 +23,16 @@
    "hi": 2.397,
    "lo_end": "2021M01",
    "hi_end": "2022M11",
-   "from": "2011M11",
-   "to": "2026M10"
+   "from": "2011M12",
+   "to": "2026M11"
   },
   "diesel": {
    "lo": 1.502,
    "hi": 2.422,
    "lo_end": "2016M10",
    "hi_end": "2023M02",
-   "from": "2011M11",
-   "to": "2026M10"
+   "from": "2011M12",
+   "to": "2026M11"
   },
   "electricity": {
    "lo": 0.166,
@@ -47,7 +47,7 @@
   "years": 15,
   "method": "Lowest and highest 12-month average price over the period, in the money of cpi_month (price x CPI[cpi_month] / CPI[month], CPI 2005=100)."
  },
- "checked": "2026-11-17",
+ "checked": "2026-12-05",
  "source": {
   "name": "Tilastokeskus / Statistics Finland, StatFin",
   "tables": [
