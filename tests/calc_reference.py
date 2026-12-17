@@ -104,10 +104,11 @@ def compute(case, vtax, cur_year):
     el = 1.0 if pt == "E" else min(1, max(0, c["share"] / 100)) if pt == "P" else 0.0
     rate = dep_rate(c["age"], n, c.get("dep", ""))
     km_adj = max(0, 1 - KM_ADJ * max(0, km - 15000) / 1000 * n)
-    resid = max(0, c["price"] * (1 - rate) ** n * km_adj * G.get("residK", 1))
-    # left out of the comparison by the user: "s" servicing, "t" tyres, "o" other, "d" depreciation, "c" home charger
+    # driven until scrapped (toEnd): no sale, residual value 0
+    resid = 0 if G.get("toEnd") else max(0, c["price"] * (1 - rate) ** n * km_adj * G.get("residK", 1))
+    # left out of the comparison by the user: "s" servicing, "t" tyres, "o" other, "c" home charger
     ex = G.get("excl", "")
-    dep = 0 if "d" in ex else (c["price"] - resid) / n
+    dep = (c["price"] - resid) / n
     # home charger: one-off investment with the purchase (default 1200 EUR for E and P, none for the current car),
     # financed like the car, value wearing out evenly over 10 years
     chg_i = 0 if c.get("mine") or "c" in ex else max(0, c.get("chg", 1200 if pt in "EP" else 0))

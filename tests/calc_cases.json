@@ -1059,7 +1059,7 @@
    }
   },
   {
-   "name": "19 Electric car with depreciation and home charger left out (driven until scrapped, charger already owned)",
+   "name": "19 Electric car driven until scrapped (residual value 0), home charger left out (already owned)",
    "g": {
     "km": 15000,
     "years": 5,
@@ -1076,7 +1076,8 @@
     "eB": 2.78,
     "eD": 3.32,
     "city": 0.39,
-    "excl": "dc"
+    "excl": "c",
+    "toEnd": true
    },
    "car": {
     "pt": "E",
@@ -1099,15 +1100,15 @@
     "life": 18
    },
    "expected": {
-    "dep": 0,
-    "resid": 14762.25,
-    "cap": 835.16,
+    "dep": 5000.0,
+    "resid": 0,
+    "cap": 652.11,
     "energy": 602.85,
     "tax": 323.75,
     "serv": 536.81,
     "tyres": 415.49,
     "other": 2566.06,
-    "total": 4004.07,
+    "total": 8821.02,
     "drive": 141.37,
     "make": 659.33,
     "em": 800.71,

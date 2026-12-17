@@ -359,10 +359,12 @@ are from the 30.6.2026 extract with an undocumented method and were left as they
   serves the next car; none for the current car. Up-front texts say "incl. home charger". EX_VERSION 12 and links before y12
   multiply the 0.91 EUR/yr value by 10. calc_reference mirrors it.
 - Leaving costs out (global `excl`, last in GIDS, share letter t; a hidden text input, because type=hidden keeps no
-  defaultValue): "s" servicing, "t" tyres, "o" other costs, "d" depreciation, "c" home charger (1.06, user feedback: car driven
-  until scrapped / charger already owned); buttons `[data-excl]` in the cost table, `#exclNote` under the results (excl_dep warns
-  that the purchase price is then left out), calc() zeroes serv / tyre (r.tyre) / dep (resid still counts for tied-up money) /
-  chgI. With "d" the depreciation tipping point and the resale range are skipped. Applies to all cars. Test cases 14, 19.
+  defaultValue): "s" servicing, "t" tyres, "o" other costs, "c" home charger (1.06, user feedback: charger already owned);
+  buttons `[data-excl]` in the cost table, `#exclNote` under the results, calc() zeroes serv / tyre (r.tyre) / chgI. Applies to all
+  cars. Test cases 14, 19. (1.06 also had "d" = leave depreciation out; 1.07 replaced it with toEnd, a stray "d" is ignored.)
+- Driven until scrapped (global `toEnd`, hidden text input '' / '1', last in GIDS, checkbox #toEndChk in More settings > Ownership;
+  1.07, user feedback 17.12.2026): calc() resid = 0, so dep = price / years (like company depreciation; no scrap value subtracted);
+  the cost-table row reads ct.dep_end; the depreciation tipping point and the resale range are skipped. Notes m-dep. Test case 19.
 - Phone touch targets >= 44 px and small text >= 13 px (CSS block at the end of <style>; smoke check 11).
 - Readability (owner 2026-11-20, Samsung dark/night mode): notes text in --ink at 15 px (16 px on phones), hints 13.5 px
   (15 px on phones), dark --muted #aeb9c3. Rotation keeps the reading place: the block at the top of the screen and the
