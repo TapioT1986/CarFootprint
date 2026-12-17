@@ -359,8 +359,10 @@ are from the 30.6.2026 extract with an undocumented method and were left as they
   serves the next car; none for the current car. Up-front texts say "incl. home charger". EX_VERSION 12 and links before y12
   multiply the 0.91 EUR/yr value by 10. calc_reference mirrors it.
 - Leaving costs out (global `excl`, last in GIDS, share letter t; a hidden text input, because type=hidden keeps no
-  defaultValue): "s" servicing, "t" tyres, "o" other costs; buttons `[data-excl]` in the cost table, `#exclNote` under the results,
-  calc() zeroes serv / tyre (r.tyre). Applies to all cars. Test case 14.
+  defaultValue): "s" servicing, "t" tyres, "o" other costs, "d" depreciation, "c" home charger (1.06, user feedback: car driven
+  until scrapped / charger already owned); buttons `[data-excl]` in the cost table, `#exclNote` under the results (excl_dep warns
+  that the purchase price is then left out), calc() zeroes serv / tyre (r.tyre) / dep (resid still counts for tied-up money) /
+  chgI. With "d" the depreciation tipping point and the resale range are skipped. Applies to all cars. Test cases 14, 19.
 - Phone touch targets >= 44 px and small text >= 13 px (CSS block at the end of <style>; smoke check 11).
 - Readability (owner 2026-11-20, Samsung dark/night mode): notes text in --ink at 15 px (16 px on phones), hints 13.5 px
   (15 px on phones), dark --muted #aeb9c3. Rotation keeps the reading place: the block at the top of the screen and the

@@ -105,10 +105,12 @@ def compute(case, vtax, cur_year):
     rate = dep_rate(c["age"], n, c.get("dep", ""))
     km_adj = max(0, 1 - KM_ADJ * max(0, km - 15000) / 1000 * n)
     resid = max(0, c["price"] * (1 - rate) ** n * km_adj * G.get("residK", 1))
-    dep = (c["price"] - resid) / n
+    # left out of the comparison by the user: "s" servicing, "t" tyres, "o" other, "d" depreciation, "c" home charger
+    ex = G.get("excl", "")
+    dep = 0 if "d" in ex else (c["price"] - resid) / n
     # home charger: one-off investment with the purchase (default 1200 EUR for E and P, none for the current car),
     # financed like the car, value wearing out evenly over 10 years
-    chg_i = 0 if c.get("mine") else max(0, c.get("chg", 1200 if pt in "EP" else 0))
+    chg_i = 0 if c.get("mine") or "c" in ex else max(0, c.get("chg", 1200 if pt in "EP" else 0))
     chg_resid = chg_i * max(0, 1 - n / 10)
     chg = (chg_i - chg_resid) / n
     buy = c["price"] + chg_i
@@ -125,8 +127,6 @@ def compute(case, vtax, cur_year):
     kwh = km / 100 * c["kwh"] * c["real"] * el * (1 + G["loss"]) * city_mix(G["city"], CITY_R["E"])
     energy = litres * (G["pD"] if pt == "D" else G["pB"]) + kwh * G["pE"]
     tax = vehicle_tax(c, vtax, cur_year) if c["tax"] in ("", None) else float(c["tax"])
-    # left out of the comparison by the user: "s" = servicing, "o" = tyres and other
-    ex = G.get("excl", "")
     # price levels from the "Other costs" settings (share of the default; 1 = default)
     serv = 0 if "s" in ex else c["serv"] * serv_factor(pt, c["odo"], c["odo"] + km * n) * G.get("servL", 1)
     tyres = 0 if "t" in ex else tyre_cost(c, km) * G.get("tyreL", 1)
