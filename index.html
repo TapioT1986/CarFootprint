@@ -349,6 +349,23 @@ details.more[open]>summary::before{transform:rotate(45deg)}
 .chk{display:flex;gap:8px;align-items:center;font-size:15px;cursor:pointer;min-height:44px}
 .chk input{width:20px;height:20px;margin:0;flex:none;accent-color:var(--accent)}
 .finder .chk{margin:4px 0 6px}
+.rngin{display:flex;align-items:center;gap:6px}
+.rngin input{width:7.5em;flex:none}
+.rngin .unit{flex:1}
+.dual{position:relative;height:36px;margin:2px 11px 0}
+.dual .trk{position:absolute;left:0;right:0;top:15px;height:6px;border-radius:3px;background:var(--line)}
+.dual .fill{position:absolute;top:0;bottom:0;border-radius:3px;background:var(--accent)}
+.dual input[type=range]{position:absolute;left:-11px;width:calc(100% + 22px);top:6px;height:24px;min-height:0;margin:0;padding:0;
+  background:none;pointer-events:none;-webkit-appearance:none;appearance:none}
+.dual input[type=range]::-webkit-slider-runnable-track{background:none;border:0}
+.dual input[type=range]::-moz-range-track{background:none;border:0}
+.dual input[type=range]::-webkit-slider-thumb{pointer-events:auto;-webkit-appearance:none;appearance:none;width:22px;height:22px;
+  border-radius:50%;background:var(--accent);border:2px solid var(--surface);box-shadow:0 0 0 1px var(--accent);cursor:pointer}
+.dual input[type=range]::-moz-range-thumb{pointer-events:auto;width:18px;height:18px;border-radius:50%;background:var(--accent);
+  border:2px solid var(--surface);box-shadow:0 0 0 1px var(--accent);cursor:pointer}
+.dual input[type=range]:disabled::-webkit-slider-thumb{background:var(--muted);box-shadow:0 0 0 1px var(--muted);cursor:default}
+.rng.off .fill{background:var(--muted)}
+.finder .rng{max-width:360px}
 .fbhp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 #fbMsg:empty,#bugMsg:empty{display:none}
 .bugrow{margin-top:12px}
@@ -490,8 +507,9 @@ details.info a{color:var(--accent)}
           <div class="field full"><label class="chk"><input type="checkbox" data-newonly> <span data-i="new_only"></span></label>
             <input type="text" id="newOnly" value="" hidden aria-hidden="true" tabindex="-1"></div>
           <!-- Käytettyjen ikäraja: tyhjä = ei rajaa; hakupaneelin #maxAge2 on sama asetus -->
-          <div class="field full"><label class="label" for="maxAge" data-i="max_age_l"></label><input type="number" id="maxAge" min="0" max="30" step="1" value="" placeholder="–" data-maxage><span class="unit" data-i="max_age_u"></span></div>
-          <div class="field full"><label class="label" for="maxOdo" data-i="max_odo_l"></label><input type="number" id="maxOdo" min="0" max="1000000" step="10000" value="" placeholder="–" data-maxage><span class="unit" data-i="max_odo_u"></span></div>
+          <!-- Käytettyjen ikä- ja kilometrihaarukka: kirjoitettavat ala- ja yläraja + kaksipäinen liukusäädin; hakupaneelissa kopio (id + 2) -->
+          <div class="field full rng" data-rngbox="age"><span class="label" data-i="rng_age_l"></span><div class="rngin"><input type="number" id="minAge" data-rng="age" data-end="lo" min="0" max="30" step="1" value="" placeholder="0" data-i-label="rng_age_lo"><span aria-hidden="true">–</span><input type="number" id="maxAge" data-rng="age" data-end="hi" min="0" max="30" step="1" value="" placeholder="∞" data-i-label="rng_age_hi"><span class="unit" data-i="rng_age_u"></span></div><div class="dual"><div class="trk"><div class="fill"></div></div><input type="range" data-rng="age" data-end="lo" min="0" max="30" step="1" value="0" data-i-label="rng_age_lo"><input type="range" data-rng="age" data-end="hi" min="0" max="30" step="1" value="30" data-i-label="rng_age_hi"></div><span class="unit rngout"></span></div>
+          <div class="field full rng" data-rngbox="odo"><span class="label" data-i="rng_odo_l"></span><div class="rngin"><input type="number" id="minOdo" data-rng="odo" data-end="lo" min="0" max="1000000" step="10000" value="" placeholder="0" data-i-label="rng_odo_lo"><span aria-hidden="true">–</span><input type="number" id="maxOdo" data-rng="odo" data-end="hi" min="0" max="1000000" step="10000" value="" placeholder="∞" data-i-label="rng_odo_hi"><span class="unit" data-i="rng_odo_u"></span></div><div class="dual"><div class="trk"><div class="fill"></div></div><input type="range" data-rng="odo" data-end="lo" min="0" max="300000" step="10000" value="0" data-i-label="rng_odo_lo"><input type="range" data-rng="odo" data-end="hi" min="0" max="300000" step="10000" value="300000" data-i-label="rng_odo_hi"></div><span class="unit rngout"></span></div>
           <div class="field full"><label class="label" for="minPrice" data-i="min_price_l"></label><input type="number" id="minPrice" min="0" max="1000000" step="1000" value="" placeholder="–" data-maxage><span class="unit" data-i="min_price_u"></span></div>
           <div class="field full"><span class="label" id="payLabel" data-i="pay_l"></span>
             <div class="seg" role="radiogroup" aria-labelledby="payLabel"><button type="button" role="radio" data-pay="cash" data-i="pay_cash"></button><button type="button" role="radio" data-pay="part" data-i="pay_part"></button><button type="button" role="radio" data-pay="loan" data-i="pay_loan"></button></div>
@@ -596,8 +614,8 @@ details.info a{color:var(--accent)}
         <div class="field"><label class="label" for="findPt" data-i="find_pt"></label>
           <select id="findPt"><option value=""></option><option value="B"></option><option value="D"></option><option value="H"></option><option value="P"></option><option value="E"></option></select></div>
         <label class="chk"><input type="checkbox" data-newonly> <span data-i="new_only"></span></label>
-        <div class="field"><label class="label" for="maxAge2" data-i="max_age_l"></label><input type="number" id="maxAge2" min="0" max="30" step="1" value="" placeholder="–" data-maxage><span class="unit" data-i="max_age_u"></span></div>
-        <div class="field"><label class="label" for="maxOdo2" data-i="max_odo_l"></label><input type="number" id="maxOdo2" min="0" max="1000000" step="10000" value="" placeholder="–" data-maxage><span class="unit" data-i="max_odo_u"></span></div>
+        <div class="field rng" data-rngbox="age"><span class="label" data-i="rng_age_l"></span><div class="rngin"><input type="number" id="minAge2" data-rng="age" data-end="lo" min="0" max="30" step="1" value="" placeholder="0" data-i-label="rng_age_lo"><span aria-hidden="true">–</span><input type="number" id="maxAge2" data-rng="age" data-end="hi" min="0" max="30" step="1" value="" placeholder="∞" data-i-label="rng_age_hi"><span class="unit" data-i="rng_age_u"></span></div><div class="dual"><div class="trk"><div class="fill"></div></div><input type="range" data-rng="age" data-end="lo" min="0" max="30" step="1" value="0" data-i-label="rng_age_lo"><input type="range" data-rng="age" data-end="hi" min="0" max="30" step="1" value="30" data-i-label="rng_age_hi"></div><span class="unit rngout"></span></div>
+        <div class="field rng" data-rngbox="odo"><span class="label" data-i="rng_odo_l"></span><div class="rngin"><input type="number" id="minOdo2" data-rng="odo" data-end="lo" min="0" max="1000000" step="10000" value="" placeholder="0" data-i-label="rng_odo_lo"><span aria-hidden="true">–</span><input type="number" id="maxOdo2" data-rng="odo" data-end="hi" min="0" max="1000000" step="10000" value="" placeholder="∞" data-i-label="rng_odo_hi"><span class="unit" data-i="rng_odo_u"></span></div><div class="dual"><div class="trk"><div class="fill"></div></div><input type="range" data-rng="odo" data-end="lo" min="0" max="300000" step="10000" value="0" data-i-label="rng_odo_lo"><input type="range" data-rng="odo" data-end="hi" min="0" max="300000" step="10000" value="300000" data-i-label="rng_odo_hi"></div><span class="unit rngout"></span></div>
         <div class="field"><label class="label" for="minPrice2" data-i="min_price_l"></label><input type="number" id="minPrice2" min="0" max="1000000" step="1000" value="" placeholder="–" data-maxage><span class="unit" data-i="min_price_u"></span></div>
         <div id="findRes" aria-live="polite"></div>
       </details>
@@ -706,11 +724,11 @@ details.info a{color:var(--accent)}
 </div>
 
 <script>
-const BUILD = 'd9ec258808a2'; // sivun versio (build.py), uuden version tunnistamiseen
+const BUILD = '2b7b4839f507'; // sivun versio (build.py), uuden version tunnistamiseen
 // --- automaattinen virheilmoitus ---
 // FEEDBACK_URL tyhjä = palaute ja virheilmoitukset pois. Vastaanottaja tools/feedback-worker/worker.js.
 const FEEDBACK_URL = 'https://carfootprint-palaute.carfootprint.workers.dev/';
-const PAGE_VER = '0.98';
+const PAGE_VER = '0.99';
 // Selain ja käyttöjärjestelmä karkeasti (nimi + pääversio) sekä ikkunan leveys, ei koko user agent -tekstiä
 function envInfo(){
   const u = navigator.userAgent, m = re => (re.exec(u) || [])[1];
@@ -805,7 +823,7 @@ fi: {
   bug_open:'Ilmoita virheestä tai oudosta luvusta', bug_kind_l:'Aihe', bug_k_bug:'Jokin ei toimi', bug_k_num:'Luku näyttää väärältä', bug_k_idea:'Idea tai toive',
   bug_text_l:'Mitä teit ja mitä tapahtui? Mitä odotit?', bug_tech:'Mukaan liitetään: ', bug_sent:'Kiitos! Ilmoitus on perillä, ja tekijä katsoo sen.', bug_empty:'Kirjoita muutama sana siitä, mitä tapahtui.',
   feedback:'Palaute ja virheilmoitukset: <a href="https://github.com/TapioT1986/CarFootprint/issues/new" target="_blank" rel="noopener">kirjoita GitHubiin</a> (vaatii ilmaisen GitHub-tunnuksen).',
-  meta:'Beta 0.98 – päivitetty 17.12.2026. Laskee arvonaleneman, rahoituksen, energian, renkaat ja huollot sekä elinkaaren päästöt omalla ajomäärälläsi. <b>Esimerkkiautot ovat vain alku: vaihda tilalle autot, joita itse harkitset.</b>',
+  meta:'Beta 0.99 – päivitetty 17.12.2026. Laskee arvonaleneman, rahoituksen, energian, renkaat ja huollot sekä elinkaaren päästöt omalla ajomäärälläsi. <b>Esimerkkiautot ovat vain alku: vaihda tilalle autot, joita itse harkitset.</b>',
   req_hint:'Riittää, että täytät <b>sinisellä</b> merkityt: ajomäärän ja automallin. Kaikki muu on valmiina.¦¦<span class="estb" style="display:inline-block">arvio</span> ja katkoviiva tarkoittavat laskurin arviota automallin mukaan, ja muut ovat oletuksia. Voit muuttaa mitä tahansa, kun tiedät oikean arvon. <a class="why" href="#m-pick">perustelut</a>', est:'arvio',
   step_cars:'Vertailtavat autot', step_res:'Tulos', car_more:'Tarkenna: käyttövoima, kulutus, kulut ja päästöt',
   drive_h:'Oma ajosi', km_label:'Vuotuinen ajomäärä', km_unit:'km / vuosi',
@@ -842,8 +860,13 @@ fi: {
   find_repl_q:n=>`Korvataanko vertailun muut autot ${n} edullisimmalla? Nykyiseksi merkitty auto jää vertailuun, muut poistuvat.`,
   find_pt:'Käyttövoima', find_all:'Kaikki käyttövoimat', find_my:y=>`vuosimalli ${y}`, find_price:p=>`noin ${p} €`, find_thin:'kulutus merkin keskiarvosta',
   find_n:(n,km,y,b)=>`${n} mallia mahtuu ${b} euroon; edullisimmat ${km} km:n vuosiajolla ${y} vuoden omistuksessa:`, find_add:'+ Lisää vertailuun',
-  new_only:'Vain uudet autot <a class="why" href="#m-new">perustelut</a>', max_age_l:'Käytetyt enintään', max_age_u:'vuotta vanhoja; tyhjä = ei rajaa <a class="why" href="#m-new">perustelut</a>',
-  max_odo_l:'Käytetyt enintään', max_odo_u:'km ajettuja; tyhjä = ei rajaa <a class="why" href="#m-new">perustelut</a>',
+  new_only:'Vain uudet autot <a class="why" href="#m-new">perustelut</a>', rng_age_l:'Käytetyt iältään', rng_age_u:'vuotta <a class="why" href="#m-new">perustelut</a>',
+  rng_age_lo:'Ikä vähintään (vuotta, tyhjä = ei rajaa)', rng_age_hi:'Ikä enintään (vuotta, tyhjä = ei rajaa)',
+  rng_age_out:(lo,hi) => hi==null ? (lo ? `vähintään ${lo} vuotta vanhat` : 'kaikki iät') : lo ? `${lo}–${hi} vuotta vanhat` : `enintään ${hi} vuotta vanhat`,
+  rng_odo_l:'Käytetyt ajettu', rng_odo_u:'km <a class="why" href="#m-new">perustelut</a>',
+  rng_odo_lo:'Ajettu vähintään (km, tyhjä = ei rajaa)', rng_odo_hi:'Ajettu enintään (km, tyhjä = ei rajaa)',
+  rng_odo_out:(lo,hi) => { const f = x => x.toLocaleString('fi-FI'); return hi==null ? (lo ? `vähintään ${f(lo)} km` : 'kaikki ajomäärät') : lo ? `${f(lo)}–${f(hi)} km` : `enintään ${f(hi)} km`; },
+  rng_new:'ei käytössä: vain uudet autot valittuna',
   min_price_l:'Hinta vähintään', min_price_u:'€; tyhjä = ei alarajaa <a class="why" href="#m-new">perustelut</a>',
   find_none_lim:'Yksikään auto ei mahdu asettamiisi rajoihin (hintahaarukka, ikä ja kilometrit). Väljennä rajoja.', find_none_new: p => `Yksikään uusi auto ei mahdu enimmäishintaan. Halvin uusi on noin ${p} €: nosta enimmäishintaa.`,
   find_full:'Vertailussa on jo neljä autoa: poista ensin yksi.', find_none:'Yksikään malli ei mahdu enimmäishintaan. Nosta enimmäishintaa tai vaihda käyttövoimaa.',
@@ -896,7 +919,7 @@ fi: {
 <li id="m-loss"><b>Lataushäviö:</b> WLTP-testissä sähkönkulutus mitataan pistorasiasta, joten latauksen tavanomaiset häviöt ovat jo virallisissa luvuissa. Oletuksena lisätään silti 10 %, koska moni lataa kotona tavallisesta pistorasiasta, jossa häviö on suurempi: <a href="https://www.adac.de/rund-ums-fahrzeug/elektromobilitaet/laden/ladeverluste-elektroauto-studie/" target="_blank" rel="noopener">ADAC:n mittauksessa</a> (8/2026, viisi autoa) häviöt olivat pistorasiasta (2,3 kW) noin 15 % ja yhdellä autolla 24 %, latausasemalla (11–22 kW) alle 7 %. Jos lataat latausasemalla, aseta lisähäviöksi 0. <b>Kotilaturi</b> lisätään sähköautoille ja lataushybrideille oletuksena 1 200 €:n alkuinvestointina: se maksetaan auton hankinnan yhteydessä ja rahoitetaan kuten auto (oma raha tai laina, korko ja oman rahan menetetty tuotto Rahoitus-rivillä), ja sen arvo kuluu tasaisesti 10 vuodessa (käyttöikä on oletus), eli 120 € vuodessa. Omistusajan lopussa jäljelle jäävä arvo palvelee seuraavaa autoa. Nykyiseksi merkitylle autolle laturi on jo hankittu. Laturi maksaa esimerkiksi <a href="https://elisa.fi/kotiakku/sahkoauton-latausasema/asennus/" target="_blank" rel="noopener">Elisalla</a> 699 € ja asennus alkaen 499 € (yhteensä noin 1 200 €, kuten Ilmastopaneelin Autokalkulaattorissa), ja <a href="https://nettiauto.com/artikkeli/mita_sahkoauton_latausaseman_asennus_maksaa_katso_hintaesimerkit" target="_blank" rel="noopener">Nettiauton esimerkeissä</a> omakotitalon asennus laitteineen maksoi 1 037–1 395 €; työn osuudesta saa kotitalousvähennyksen. Laturi palvelee yleensä useampaa autoa: aseta auton kohdassa Tarkenna 0, jos sinulla on jo laturi tai lataat muualla. Laturilla latauksen lisähäviö on pienempi (ks. yllä).</li>
 <li id="m-nocar"><b>Ilman omaa autoa</b> -vertailu kuvaa vuoden matkat matkatyyppeinä (määrä, pituus ja kulkutapa). Oletuksena on yksi matkatyyppi: ajomääräsi 19,5 km:n matkoina, mikä on henkilöauton kuljettajana tehdyn matkan keskipituus (<a href="https://www.traficom.fi/files/media/publication/HLT_2021_p%C3%A4%C3%A4raportti.pdf" target="_blank" rel="noopener">Henkilöliikennetutkimus 2021</a>, Traficom; vuoden 2021 tuloksiin vaikutti korona, ja keskipituus oli sama kuin 2016). Auton ja matkustajan matkat jakautuvat tutkimuksen mukaan melko tasaisesti 1–50 km:n välille, joten lyhyet ja pitkät matkat kannattaa lisätä omina rivinään. <b>Taksi:</b> sovelluksella tilattu 10 km:n kyyti maksoi kesäkuussa 2024 13–20 € (<a href="https://traficom.fi/en/news/regional-variation-taxi-service-prices-and-availability-continues" target="_blank" rel="noopener">Traficom 12.11.2024</a>); oletuksena on haarukan yläpää 20 €, koska halvempi vaihtoehto on autolle epäedullisempi valinta. Puhelimella tai tolpalta tilatun 10 km:n ja 15 minuutin esimerkkimatkan mediaani oli Taksiliiton 30 suurimmalla välitysyhtiöllä (noin 70 % takseista) 30,77 € ilman arvonlisäveroa (<a href="https://www.traficom.fi/files/media/regulation/taksihinnasto%202024%20Perustelumuistio.pdf" target="_blank" rel="noopener">Traficomin perustelumuistio 19.12.2024</a>), arvonlisäveron 13,5 % kanssa 34,92 €. Muiden pituuksien hinta lasketaan suhteessa matkan pituuteen; tämä on oletus: lyhyillä matkoilla todellinen hinta on aloitusmaksun vuoksi suhteessa suurempi ja pitkillä pienempi. Sovellushinnat ovat lähinnä suurista kaupungeista, ja taksin saatavuus vaihtelee alueittain. <b>Vuokra-auton, yhteiskäyttöauton ja joukkoliikenteen</b> hinnoille ei löytynyt koko maata kuvaavaa lähdettä, joten ne kirjoitetaan itse oman alueen mukaan (tyhjä = ei käytössä). Vuokra-autolle lasketaan yksi vuorokausi matkaa kohden; kausilippu lasketaan kerran, jos jokin matkatyyppi käyttää joukkoliikennettä. Kävely ja pyöräily ovat 0 €; pyörän hankintaa ei lasketa. Aikaa ja vaivaa ei lasketa rahaksi. Oman auton viiva on sama vuosikulu kuin vertailussa, ja autoton vuosikulu kasvaa suoraan ajomäärän mukaan. Asetukset tallentuvat tähän selaimeen, mutta eivät kulje jakolinkissä.</li>
 <li id="m-find"><b>Hae edullisin</b> käy läpi kaikki mallit, joille on hinta-arvio ja joita on rekisterissä vähintään 200 (harvinaisista malleista hinta- ja kulutustieto on epävarmaa). Kustakin valitaan nuorin vuosimalli, jonka arvioitu hinta mahtuu enimmäishintaan, kuten mallin valinnassa, ja vuosikulu lasketaan samoilla asetuksilla kuin vertailun autoille (ajomäärä, omistusaika, rahoitus, vakuutus, renkaat ja huolto sekä pois jätetyt kulut). Saman mallin versioista näytetään halvin. Järjestys perustuu mallien keskiarvoihin: yksittäisen auton kunto, varustelu ja huoltohistoria voivat muuttaa hintaa paljon, ja todellinen kulutus on mallin oma mitattu luku vain, kun EEA:n aineistossa on sille tarpeeksi autoja (muuten merkin keskiarvo, ja tulos on merkitty). Rekisterissä ei ole korimallia eikä kokoa, joten haku ei tiedä, sopiiko auto tarpeisiisi: vertaa itse tiloja ja kokoa. Jos olet merkinnyt nykyisen autosi, haku näyttää sen vuosikulun vertailukohtana ja jokaisen tuloksen eron siihen; nykyisen auton arvo (vaihtohyvitys) on silloin mukana muiden autojen omassa rahassa. Napilla voit korvata vertailun muut autot edullisimmilla, jolloin nykyinen auto jää vertailuun.</li>
-<li id="m-new"><b>Vain uudet autot, ikä- ja kilometriraja, hintahaarukka.</b> Ikäraja (käytetyt enintään N vuotta vanhoja) rajaa esimerkkiautot, mallihaun ja edullisimman haun samalla tavalla: kustakin mallista valitaan nuorin vuosimalli, joka mahtuu enimmäishintaan, mutta enintään N vuotta vanha. Jos mikään rajan sisällä ei mahdu hintaan, mallihaku antaa N vuotta vanhan auton (hinta ylittää enimmäishinnan), ja haku jättää mallin pois; jos malli on kokonaan rajaa vanhempi, se pysyy omassa iässään. <b>Kilometriraja</b> (enintään N km ajettuja) muutetaan mallikohtaiseksi ikärajaksi, koska laskuri arvioi mittarilukeman iästä: ikä × mallin mediaaniajomäärä vuodessa (Traficomin rekisteri), kuten mallin valinnassa. Esimerkiksi 100 000 km:n raja ja 17 000 km/v ajettu malli antavat enintään 5 vuotta vanhan auton (85 000 km). Vähän ajettuja vanhempia autoja on myynnissä, mutta niiden hinta on yleensä keskimääräistä korkeampi, eikä laskuri tunne sitä; kirjoita silloin hinta ja mittarilukema itse. <b>Hinta vähintään</b> tekee enimmäishinnasta hintahaarukan: edullisimman haku jättää pois autot, joiden arvioitu hinta jää alarajan alle, ja esimerkkipaikalle valitaan ehdokas, joka osuu haarukkaan, jos sellainen on. Itse valitun mallin hinta ei muutu, koska laskuri valitsee siitä jo nuorimman enimmäishintaan mahtuvan vuosimallin. <b>Vain uudet autot</b> rajaa esimerkkiautot, mallihaun ja edullisimman haun malleihin, joita on rekisteröity vielä viime vuonna (Traficomin rekisterin vuosimallit), ja käyttää niistä tämän vuoden autoa: ikä 0, mittarilukema 0 ja hinta arvona uutena. Arvo uutena on sama Verohallinnon verotusarvoista johdettu arvio kuin muissakin hinnoissa (tools/budget_values.py), ei maahantuojan listahinta; uuden auton todellinen hinta varusteineen voi olla korkeampi tai alennuksin matalampi, joten kirjoita tarjouksen hinta itse kenttään. Jos esimerkkipaikalle ei ole uutta mallia, siihen jää käytetty auto. Nykyiseksi autoksi merkitty auto ja itse kirjoitetut iät ja hinnat pysyvät ennallaan.</li>
+<li id="m-new"><b>Vain uudet autot, ikä- ja kilometrihaarukka, hintahaarukka.</b> Ikähaarukalle ja ajetuille kilometreille voi antaa ala- ja ylärajan kirjoittamalla tai kaksipäisellä liukusäätimellä (säätimen ääripää = ei rajaa). Alaraja toimii kuten yläraja mutta toiseen suuntaan: kustakin mallista valitaan nuorin vuosimalli, joka on vähintään alarajan ikäinen ja mahtuu enimmäishintaan. Yläraja (käytetyt enintään N vuotta vanhoja) rajaa esimerkkiautot, mallihaun ja edullisimman haun samalla tavalla: kustakin mallista valitaan nuorin vuosimalli, joka mahtuu enimmäishintaan, mutta enintään N vuotta vanha. Jos mikään rajan sisällä ei mahdu hintaan, mallihaku antaa N vuotta vanhan auton (hinta ylittää enimmäishinnan), ja haku jättää mallin pois; jos malli on kokonaan rajaa vanhempi, se pysyy omassa iässään. <b>Kilometriraja</b> (enintään N km ajettuja) muutetaan mallikohtaiseksi ikärajaksi, koska laskuri arvioi mittarilukeman iästä: ikä × mallin mediaaniajomäärä vuodessa (Traficomin rekisteri), kuten mallin valinnassa. Esimerkiksi 100 000 km:n raja ja 17 000 km/v ajettu malli antavat enintään 5 vuotta vanhan auton (85 000 km). Vähän ajettuja vanhempia autoja on myynnissä, mutta niiden hinta on yleensä keskimääräistä korkeampi, eikä laskuri tunne sitä; kirjoita silloin hinta ja mittarilukema itse. <b>Hinta vähintään</b> tekee enimmäishinnasta hintahaarukan: edullisimman haku jättää pois autot, joiden arvioitu hinta jää alarajan alle, ja esimerkkipaikalle valitaan ehdokas, joka osuu haarukkaan, jos sellainen on. Itse valitun mallin hinta ei muutu, koska laskuri valitsee siitä jo nuorimman enimmäishintaan mahtuvan vuosimallin. <b>Vain uudet autot</b> rajaa esimerkkiautot, mallihaun ja edullisimman haun malleihin, joita on rekisteröity vielä viime vuonna (Traficomin rekisterin vuosimallit), ja käyttää niistä tämän vuoden autoa: ikä 0, mittarilukema 0 ja hinta arvona uutena. Arvo uutena on sama Verohallinnon verotusarvoista johdettu arvio kuin muissakin hinnoissa (tools/budget_values.py), ei maahantuojan listahinta; uuden auton todellinen hinta varusteineen voi olla korkeampi tai alennuksin matalampi, joten kirjoita tarjouksen hinta itse kenttään. Jos esimerkkipaikalle ei ole uutta mallia, siihen jää käytetty auto. Nykyiseksi autoksi merkitty auto ja itse kirjoitetut iät ja hinnat pysyvät ennallaan.</li>
 <li id="m-pick"><b>Mallin valinta</b> täyttää ostohinnan, iän ja mittarilukeman, ellet ole kirjoittanut niitä itse: ikä on nuorin mallivuosi, jonka arvioitu hinta mahtuu enimmäishintaan, hinta on mallin arvo uutena (Verohallinnon verotusarvoista, sama menetelmä kuin esimerkkiautoissa, vähintään 5 päätöstä) kerrottuna arvonaleneman kertoimella, ja mittarilukema on ikä kertaa mallin mediaaniajomäärä Traficomin rekisterissä. Arvio on suuntaa-antava: vaihda oikea hinta, kun tiedät sen. Noin 80 %:lle malleista on arvio.</li>
 <li id="m-var"><b>Vaihteluväli</b> tuloskorteissa näyttää vuosikulun 15 vuoden halvimmilla ja kalleimmilla energian hinnoilla (12 kuukauden keskihinnat nykyrahassa, Tilastokeskus). Lähteet ja oletukset ovat tulosten alla kohdassa Lisätietoja vaihteluväleistä.</li>
 <li id="m-tip"><b>Kuinka varma järjestys on?</b> Sivu muuttaa yhtä asiaa kerrallaan ja etsii lähimmän arvon, jolla halvin auto vaihtuu, ja näyttää kaksi lähintä. Haun rajat: ajomäärä 2 000–50 000 km, polttoaineen ja sähkön hinta puolesta kaksinkertaiseen, omistusaika 1–20 vuotta ja arvonalenema puolesta kaksinkertaiseen (sama kerroin kaikille autoille). Rajat eivät ole ennusteita tai vaihteluvälejä, vaan sitä, kuinka kaukaa kääntöpistettä haetaan; kaukana olevaa kääntöpistettä ei näytetä.</li>
@@ -1019,7 +1042,7 @@ en: {
   bug_open:'Report a bug or an odd number', bug_kind_l:'Topic', bug_k_bug:'Something does not work', bug_k_num:'A number looks wrong', bug_k_idea:'Idea or wish',
   bug_text_l:'What did you do and what happened? What did you expect?', bug_tech:'Attached: ', bug_sent:'Thank you! The report has arrived and the author will look at it.', bug_empty:'Write a few words about what happened.',
   feedback:'Feedback and bug reports: <a href="https://github.com/TapioT1986/CarFootprint/issues/new" target="_blank" rel="noopener">write on GitHub</a> (needs a free GitHub account).',
-  meta:'Beta 0.98 – updated 17 December 2026. Calculates depreciation, financing, energy, tyres and servicing plus lifecycle emissions at your own annual mileage. Prices, taxes and the model list are for Finland. <b>The example cars are only a starting point: swap in the cars you are considering.</b>',
+  meta:'Beta 0.99 – updated 17 December 2026. Calculates depreciation, financing, energy, tyres and servicing plus lifecycle emissions at your own annual mileage. Prices, taxes and the model list are for Finland. <b>The example cars are only a starting point: swap in the cars you are considering.</b>',
   req_hint:'You only need to fill in the fields marked in <b>blue</b>: annual mileage and the car model. Everything else is ready.¦¦<span class="estb" style="display:inline-block">estimate</span> and a dashed border mark the calculator\'s estimate from the car model, and the rest are defaults. Change anything when you know the real value. <a class="why" href="#m-pick">reasoning</a>', est:'estimate',
   step_cars:'Cars to compare', step_res:'Result', car_more:'Fine-tune: powertrain, consumption, costs and emissions',
   drive_h:'Your driving', km_label:'Annual mileage', km_unit:'km / year',
@@ -1056,8 +1079,13 @@ en: {
   find_repl_q:n=>`Replace the other cars in the comparison with the ${n} cheapest? The car marked as current stays, the others are removed.`,
   find_pt:'Powertrain', find_all:'All powertrains', find_my:y=>`model year ${y}`, find_price:p=>`about €${p}`, find_thin:'consumption from the brand average',
   find_n:(n,km,y,b)=>`${n} models fit €${b}; cheapest at ${km} km a year over ${y} years:`, find_add:'+ Add to comparison',
-  new_only:'New cars only <a class="why" href="#m-new">reasoning</a>', max_age_l:'Used cars at most', max_age_u:'years old; empty = no limit <a class="why" href="#m-new">reasoning</a>',
-  max_odo_l:'Used cars at most', max_odo_u:'km driven; empty = no limit <a class="why" href="#m-new">reasoning</a>',
+  new_only:'New cars only <a class="why" href="#m-new">reasoning</a>', rng_age_l:'Used cars by age', rng_age_u:'years <a class="why" href="#m-new">reasoning</a>',
+  rng_age_lo:'Age at least (years, empty = no limit)', rng_age_hi:'Age at most (years, empty = no limit)',
+  rng_age_out:(lo,hi) => hi==null ? (lo ? `at least ${lo} years old` : 'all ages') : lo ? `${lo}–${hi} years old` : `at most ${hi} years old`,
+  rng_odo_l:'Used cars by mileage', rng_odo_u:'km <a class="why" href="#m-new">reasoning</a>',
+  rng_odo_lo:'Driven at least (km, empty = no limit)', rng_odo_hi:'Driven at most (km, empty = no limit)',
+  rng_odo_out:(lo,hi) => { const f = x => x.toLocaleString('en-GB'); return hi==null ? (lo ? `at least ${f(lo)} km` : 'any mileage') : lo ? `${f(lo)}–${f(hi)} km` : `at most ${f(hi)} km`; },
+  rng_new:'not in use: new cars only is ticked',
   min_price_l:'Price at least', min_price_u:'€; empty = no lower limit <a class="why" href="#m-new">reasoning</a>',
   find_none_lim:'No car fits your limits (price range, age and mileage). Loosen the limits.', find_none_new: p => `No new car fits the maximum price. The cheapest new one is about ${p} €: raise the maximum price.`,
   find_full:'There are already four cars in the comparison: remove one first.', find_none:'No model fits the maximum price. Raise it or choose another powertrain.',
@@ -1111,7 +1139,7 @@ en: {
 <li id="m-loss"><b>Charging losses:</b> in the WLTP test, electricity consumption is measured at the socket, so normal charging losses are already in the official figures. The default still adds 10%, because many people charge at home from an ordinary socket, where losses are higher: in <a href="https://www.adac.de/rund-ums-fahrzeug/elektromobilitaet/laden/ladeverluste-elektroauto-studie/" target="_blank" rel="noopener">ADAC's measurements</a> (8/2026, five cars) losses from a household socket (2.3 kW) were about 15%, and 24% for one car, and below 7% from a wallbox (11–22 kW). If you charge from a wallbox, set the extra loss to 0. <b>A home charger</b> is added by default for electric cars and plug-in hybrids as a €1,200 up-front investment: it is paid when the car is bought and financed like the car (own money or loan; interest and the lost return on own money are in the Financing row), and its value wears out evenly over 10 years (the lifetime is an assumption), i.e. €120 a year. The value left at the end of ownership serves the next car. For a car marked as your current car the charger is already bought. At <a href="https://elisa.fi/kotiakku/sahkoauton-latausasema/asennus/" target="_blank" rel="noopener">Elisa</a>, for example, it costs €699 plus installation from €499 (about €1,200 in total, as in the Climate Panel's Autokalkulaattori), and in <a href="https://nettiauto.com/artikkeli/mita_sahkoauton_latausaseman_asennus_maksaa_katso_hintaesimerkit" target="_blank" rel="noopener">Nettiauto's examples</a> a detached-house installation with the device cost €1,037–1,395; the labour qualifies for the household tax credit. A charger usually serves more than one car: set it to 0 under Fine-tune if you already have one or charge elsewhere. With a charger the extra charging loss is smaller (see above).</li>
 <li id="m-nocar"><b>No car of your own</b> describes the year's trips as trip types (number, length and way). The default is one trip type: your mileage as 19.5 km trips, the average length of a trip as a car driver (<a href="https://www.traficom.fi/files/media/publication/HLT_2021_p%C3%A4%C3%A4raportti.pdf" target="_blank" rel="noopener">Finnish National Travel Survey 2021</a>, Traficom, in Finnish; the pandemic affected the 2021 results, and the average length was the same as in 2016). The survey finds car trips spread fairly evenly between 1 and 50 km, so add short and long trips as rows of their own. <b>Taxi:</b> a 10 km ride booked with an app cost €13–20 in June 2024 (<a href="https://traficom.fi/en/news/regional-variation-taxi-service-prices-and-availability-continues" target="_blank" rel="noopener">Traficom, 12 Nov 2024</a>); the default is the top of the range, €20, because the cheaper option is the less favourable choice for the car. The median price of the 10 km, 15 minute example trip booked by phone or at a rank was €30.77 before VAT at the 30 largest dispatch companies of the Finnish Taxi Association (about 70% of taxis) (<a href="https://www.traficom.fi/files/media/regulation/taksihinnasto%202024%20Perustelumuistio.pdf" target="_blank" rel="noopener">Traficom memorandum, 19 Dec 2024</a>, in Finnish), €34.92 with 13.5% VAT. Other lengths are priced in proportion to the distance; this is an assumption: short trips really cost relatively more because of the start fee, long ones less. App prices come mainly from large cities, and taxi availability varies by area. <b>Rental car, car-sharing and public transport</b> prices have no nationwide source, so you enter them for your own area (empty = not used). A rental car counts one day per trip; a season ticket is counted once if any trip type uses public transport. Walking and cycling cost €0; buying a bike is not counted. Time and effort are not turned into money. The own-car lines are the same yearly costs as in the comparison, and the car-free cost grows in direct proportion to mileage. The settings are kept in this browser but are not carried by share links.</li>
 <li id="m-find"><b>Find the cheapest</b> goes through every model with a price estimate and at least 200 cars in the register (price and consumption data for rare models are uncertain). For each it takes the youngest model year whose estimated price fits the maximum price, as when picking a model, and computes the yearly cost with the same settings as the cars in the comparison (mileage, ownership period, financing, insurance, tyres and servicing, and any costs left out). Of a model's versions the cheapest is shown. The ranking rests on model averages: the condition, equipment and service history of an individual car can change its price a lot, and real-world consumption is the model's own measured figure only when the EEA data hold enough of its cars (otherwise the brand average, and the result is marked). The register has no body type or size, so the search cannot tell whether a car suits your needs: compare space and size yourself. If you have marked your current car, the search shows its yearly cost as a reference and each result's difference from it; the current car's value (trade-in) is then included in the other cars' own money. A button replaces the other cars in the comparison with the cheapest ones, keeping your current car.</li>
-<li id="m-new"><b>New cars only, age and mileage limits, price range.</b> The age limit (used cars at most N years old) limits the example cars, the model search and the cheapest search the same way: for each model the youngest model year that fits the maximum price is taken, but at most N years old. If nothing within the limit fits the price, a model pick gets an N-year-old car (over the maximum price) and the search leaves the model out; a model entirely older than the limit keeps its own age. The <b>mileage limit</b> (at most N km driven) becomes an age limit per model, because the calculator estimates the odometer from age: age × the model's median yearly mileage (Traficom register), as when picking a model. For example, a 100,000 km limit and a model driven 17,000 km/yr give a car at most 5 years old (85,000 km). Older cars with low mileage are for sale, but they usually cost more than average and the calculator does not know their price; type the price and odometer yourself then. <b>Price at least</b> turns the maximum price into a price range: the cheapest search leaves out cars whose estimated price is below the lower limit, and an example slot takes a candidate within the range if there is one. A model you pick keeps its price, because the calculator already takes its youngest model year that fits the maximum price. <b>New cars only</b> limits the example cars, the model search and the cheapest search to models still registered last year (model years in the Traficom register) and uses this year's car: age 0, odometer 0 and price = value when new. The value when new is the same estimate derived from the Finnish Tax Administration's taxation values as the other prices (tools/budget_values.py), not the importer's list price; a real new car with options can cost more, or less with discounts, so type the quoted price into the field. If an example slot has no new model, it keeps a used car. A car marked as your current car and ages and prices you typed stay as they are.</li>
+<li id="m-new"><b>New cars only, age and mileage ranges, price range.</b> Age and mileage take a lower and an upper limit, typed or with a two-ended slider (a slider end = no limit). The lower limit works like the upper one in the other direction: for each model the youngest model year that is at least that old and fits the maximum price is taken. The upper limit (used cars at most N years old) limits the example cars, the model search and the cheapest search the same way: for each model the youngest model year that fits the maximum price is taken, but at most N years old. If nothing within the limit fits the price, a model pick gets an N-year-old car (over the maximum price) and the search leaves the model out; a model entirely older than the limit keeps its own age. The <b>mileage limit</b> (at most N km driven) becomes an age limit per model, because the calculator estimates the odometer from age: age × the model's median yearly mileage (Traficom register), as when picking a model. For example, a 100,000 km limit and a model driven 17,000 km/yr give a car at most 5 years old (85,000 km). Older cars with low mileage are for sale, but they usually cost more than average and the calculator does not know their price; type the price and odometer yourself then. <b>Price at least</b> turns the maximum price into a price range: the cheapest search leaves out cars whose estimated price is below the lower limit, and an example slot takes a candidate within the range if there is one. A model you pick keeps its price, because the calculator already takes its youngest model year that fits the maximum price. <b>New cars only</b> limits the example cars, the model search and the cheapest search to models still registered last year (model years in the Traficom register) and uses this year's car: age 0, odometer 0 and price = value when new. The value when new is the same estimate derived from the Finnish Tax Administration's taxation values as the other prices (tools/budget_values.py), not the importer's list price; a real new car with options can cost more, or less with discounts, so type the quoted price into the field. If an example slot has no new model, it keeps a used car. A car marked as your current car and ages and prices you typed stay as they are.</li>
 <li id="m-pick"><b>Picking a model</b> fills in the purchase price, age and odometer unless you typed them yourself: the age is the youngest model year whose estimated price fits the maximum price, the price is the model's value when new (from Tax Administration taxation values, the same method as for the example cars, at least 5 decisions) times the depreciation factor, and the odometer is age times the model's median annual mileage in Traficom's register. The estimate is indicative: change it to the real price when you know it. About 80% of models have an estimate.</li>
 <li id="m-var"><b>The range</b> on the result cards shows the yearly cost at the cheapest and dearest energy prices of the last 15 years (12-month averages in today's money, Statistics Finland). Sources and assumptions are under the results in More about the ranges.</li>
 <li id="m-tip"><b>How firm is the ranking?</b> The page changes one thing at a time, finds the nearest value at which the cheapest car changes, and shows the two nearest. Search limits: mileage 2,000–50,000 km, fuel and electricity prices from half to double, ownership 1–20 years and depreciation from half to double (the same factor for every car). The limits are not forecasts or ranges, only how far the page looks for a tipping point; one further away is not shown.</li>
@@ -1316,19 +1344,26 @@ function capFor(r){
 // Hintahaarukan alaraja (€, tyhjä = 0): rajaa esimerkkiautot ja edullisimman haun; mallin valinta ei muutu
 function minPrice(){ const el = document.getElementById('minPrice'), t = String(el.value).trim();
   return (t === '' || !fieldOk(el)) ? 0 : num(t, 0); }
-const limitsOn = () => isFinite(ageCap()) || isFinite(odoLimit()) || minPrice() > 0;
+// Alarajat: ikä vähintään (vuotta) ja ajettu vähintään (km, mallikohtaiseksi iäksi kuten yläraja); vain uudet = ei alarajaa
+const optNum = id => { const el = document.getElementById(id), t = String(el.value).trim(); return (t === '' || !fieldOk(el)) ? 0 : num(t, 0); };
+function loFor(r){
+  if (newOnly()) return 0;
+  let lo = Math.round(optNum('minAge')); const o = optNum('minOdo');
+  if (o > 0){ const k = r[6] || 14000; let a = 0; while (a < 60 && Math.round(a*k/1000)*1000 < o) a++; lo = Math.max(lo, a); }
+  return lo; }
+const limitsOn = () => isFinite(ageCap()) || isFinite(odoLimit()) || minPrice() > 0 || (!newOnly() && (optNum('minAge') > 0 || optNum('minOdo') > 0));
 // Nuorin vuosimalli, jonka arvioitu hinta mahtuu budjettiin, tai null.
 function fitBudget(c, budget, onlyNew, limited){
   const r = findRow([c[1],c[2],c[6]||c[0]]); if (!r) return null;
-  const cap = limited ? capFor(r) : Infinity;
+  const cap = limited ? capFor(r) : Infinity, lo = limited ? loFor(r) : 0;
   if (onlyNew){ // uusi auto: hinta uutena, budjetin ylitys merkitään
     if (!stillSold(r) || (c[5] && c[5] < CUR_YEAR - 1)) return null;
     const v = Math.floor(c[4]/100)*100; return {c, r, age:0, price:v, over: v > budget};
   }
   let [y0,y1] = String(r[5]).split('–').map(Number);
   if (c[5]) y1 = Math.min(y1, c[5]); // mallin valmistus päättyi (rekisterissä myöhempiä tuonteja)
-  const minAge = Math.max(0, CUR_YEAR-y1);
-  if (cap < minAge) return null; // malli liian vanha ikärajalle
+  const minAge = Math.max(0, CUR_YEAR-y1, Math.min(lo, cap)); // alaraja (ristiriidassa yläraja voittaa)
+  if (cap < minAge || minAge > CUR_YEAR-y0) return null; // malli ei osu ikähaarukkaan
   const maxAge = Math.min(CUR_YEAR-y0, cap);
   for (let a=minAge; a<=maxAge; a++){ const v = c[4]*depFactor(a); if (v <= budget) return {c, r, age:a, price:Math.floor(v/100)*100}; }
   return {c, r, age:maxAge, price:Math.floor(c[4]*depFactor(maxAge)/100)*100, over:true};
@@ -1363,8 +1398,8 @@ const LIM = {chg:[0,5000], price:[0,1e6], age:[0,60], odo:[0,2e6], dep:[0,100], 
   traf:[0,5000], kasko:[0,10000], other:[0,20000], serv:[0,20000], tax:[0,10000], real:[0.5,3], make:[0,100],
   batt:[0,300], rim:[0,22], soh:[30,100], debt:[0,1e6], debtYears:[0,15], life:[1,60], mass:[500,5000],
   km:[1000,300000], city:[0,100], tyreLvl:[30,150], servLvl:[30,200], years:[1,20], budget:[0,1e6], monthly:[0,1e5], own:[0,1e6], loanRate:[0,40], loanFee:[0,100],
-  loanYears:[1,10], ownRate:[0,20], maxAge:[0,30], maxAge2:[0,30], maxOdo:[0,1e6], maxOdo2:[0,1e6], minPrice:[0,1e6], minPrice2:[0,1e6], pBens:[0,10], pDies:[0,10], pEl:[0,2], loss:[0,100], eBens:[0,10], eDies:[0,10]};
-const LIM_OPT = new Set(['dep','tax','soh','debtYears','monthly','maxAge','maxAge2','maxOdo','maxOdo2','minPrice','minPrice2']); // tyhjä = automaattinen tai ei käytössä
+  loanYears:[1,10], ownRate:[0,20], maxAge:[0,30], maxAge2:[0,30], maxOdo:[0,1e6], maxOdo2:[0,1e6], minPrice:[0,1e6], minPrice2:[0,1e6], minAge:[0,30], minAge2:[0,30], minOdo:[0,1e6], minOdo2:[0,1e6], pBens:[0,10], pDies:[0,10], pEl:[0,2], loss:[0,100], eBens:[0,10], eDies:[0,10]};
+const LIM_OPT = new Set(['dep','tax','soh','debtYears','monthly','maxAge','maxAge2','maxOdo','maxOdo2','minPrice','minPrice2','minAge','minAge2','minOdo','minOdo2']); // tyhjä = automaattinen tai ei käytössä
 function fieldOk(el){
   const key = el.dataset.k || el.id, lim = LIM[key], t = String(el.value).trim();
   if (t==='') return LIM_OPT.has(key) || !lim;
@@ -1438,10 +1473,11 @@ function autoPriceAge(c, r){
   if (!own.age && newOnly() && stillSold(r)) c.age = 0;
   else if (!own.age){
     const hi = Math.max(minAge, Math.min(maxAge, capFor(r))); // ikä- ja km-raja, ellei malli ole jo sitä vanhempi
-    let a = Math.min(hi, Math.max(minAge, Math.round(c.age||0)));
+    const lo = Math.min(hi, Math.max(minAge, loFor(r)));      // alaraja mallin vuosien ja ylärajan sisällä
+    let a = Math.min(hi, Math.max(lo, Math.round(c.age||0)));
     if (MV0[CATALOG.indexOf(r)] && budget > 0){
       a = hi;
-      for (let x = minAge; x <= hi; x++) if (estPrice(r, x) <= budget){ a = x; break; }
+      for (let x = lo; x <= hi; x++) if (estPrice(r, x) <= budget){ a = x; break; }
     }
     c.age = a;
   }
@@ -1530,7 +1566,7 @@ function findCheapest(G, pt){
   const best = new Map();
   CATALOG.forEach((r, k) => {
     if (!MV0[k] || (r[4]||0) < FIND_MIN || (pt && r[2]!==pt) || (newOnly() && !stillSold(r))) return;
-    const c = carFromRow(r); if ((G.budget > 0 && c.price > G.budget) || c.age > capFor(r) || c.price < minPrice()) return;
+    const c = carFromRow(r); if ((G.budget > 0 && c.price > G.budget) || c.age > capFor(r) || c.age < loFor(r) || c.price < minPrice()) return;
     const t = calc(c, G), key = `${r[0]} ${String(r[1]).split(' ')[0]} ${r[2]}`, o = best.get(key);
     if (!o || t.total < o.t.total) best.set(key, {r, c, t});
   });
@@ -1691,7 +1727,7 @@ function load(){ try{ return JSON.parse(localStorage.getItem('carfootprint.v1')|
 const NC_KM = 19.5; // henkilöauton kuljettajan matkan keskipituus, HLT 2021
 const ncDefault = () => ({book:'app', rent:'', rentKm:'', share:'', shareKm:'', pt:'', rows:[{name:'', n:'', km:NC_KM, m:'taxi'}]});
 var NC = (() => { const s = load(); return (s && s.nc && Array.isArray(s.nc.rows) && s.nc.rows.length) ? {...ncDefault(), ...s.nc} : ncDefault(); })();
-const GIDS = ['km','years','budget','monthly','own','loanRate','loanFee','loanYears','ownRate','pBens','pDies','pEl','loss','elSrc','eBens','eDies','insKind','city','tradeIn','excl','tyreLvl','servLvl','newOnly','maxAge','maxOdo','minPrice'];
+const GIDS = ['km','years','budget','monthly','own','loanRate','loanFee','loanYears','ownRate','pBens','pDies','pEl','loss','elSrc','eBens','eDies','insKind','city','tradeIn','excl','tyreLvl','servLvl','newOnly','maxAge','maxOdo','minPrice','minAge','minOdo','findPt'];
 function readGlobalsRaw(){ const o={}; GIDS.forEach(id=>o[id]=$(id).type==='select-one'?$(id).selectedIndex:gRaw($(id))); return o; }
 function g(){
   const mc = cars.find(c => c.mine), trade = (mc && $('tradeIn').value==='yes') ? num(mc.price,0) - num(mc.debt,0) : 0;
@@ -2202,8 +2238,8 @@ function renderLvl(G){
 function update(){
   GIDS.forEach(id => { const el = $(id); if (el.type==='number') markField(el); });
   document.querySelectorAll('[data-newonly]').forEach(b => b.checked = newOnly());
-  ['maxAge','maxOdo','minPrice'].forEach(id => { if (document.activeElement !== $(id+'2')) $(id+'2').value = $(id).value; });
-  document.querySelectorAll('[data-maxage]').forEach(el => el.disabled = newOnly() && !/minPrice/.test(el.id)); // vain uudet = ikä 0
+  if (document.activeElement !== $('minPrice2')) $('minPrice2').value = $('minPrice').value;
+  syncRng(); // ikä- ja kilometrihaarukka: kopiot, liukusäätimet ja teksti; vain uudet = ikä 0
   const G = g(), yr = T('yr');
   $('kmSlider').value = G.km;
   $('cityOut').textContent = T('city_out')(Math.round(G.city*100));
@@ -2451,13 +2487,47 @@ function reapplyAge(all){
 document.querySelectorAll('[data-newonly]').forEach(b => b.addEventListener('change', () => {
   $('newOnly').value = b.checked ? '1' : ''; reapplyAge(false);
 }));
-// Ikäraja: hakupaneelin kenttä kopioidaan varsinaiseen asetukseen (#maxAge); kelvoton arvo näytetään virheenä
+// Hinnan alaraja: hakupaneelin kenttä kopioidaan varsinaiseen asetukseen (#minPrice); kelvoton arvo näytetään virheenä
 let ageT = null;
 document.querySelectorAll('[data-maxage]').forEach(el => el.addEventListener('input', () => {
   if (el.id.endsWith('2')) $(el.id.slice(0,-1)).value = el.value; // hakupaneelin kopio -> varsinainen asetus
   if (!markField(el)) return;
   clearTimeout(ageT); ageT = setTimeout(() => reapplyAge(true), 300); // kirjoittaessa ei vaihdeta autoja joka napautuksella
 }));
+// Ikä- ja kilometrihaarukka: varsinaiset asetukset ovat sivupalkin kentät minAge/maxAge ja minOdo/maxOdo ('' = ei rajaa).
+// Liukusäätimen ääripää tarkoittaa "ei rajaa"; säätimillä ala- ja yläraja eivät ohita toisiaan.
+const RNG = {age:{lo:'minAge', hi:'maxAge', max:30}, odo:{lo:'minOdo', hi:'maxOdo', max:300000}};
+function syncRng(){
+  for (const [k, cf] of Object.entries(RNG)){
+    const lo = $(cf.lo).value, hi = $(cf.hi).value, off = newOnly();
+    document.querySelectorAll(`[data-rngbox="${k}"]`).forEach(box => {
+      box.classList.toggle('off', off);
+      box.querySelectorAll('input[type=number]').forEach(el => { el.disabled = off;
+        if (el.id !== cf.lo && el.id !== cf.hi && document.activeElement !== el) el.value = el.dataset.end==='lo' ? lo : hi; });
+      const [rl, rh] = box.querySelectorAll('input[type=range]'), l = Math.min(num(lo,0), cf.max), h = hi==='' ? cf.max : Math.min(num(hi,cf.max), cf.max);
+      rl.disabled = rh.disabled = off;
+      if (document.activeElement !== rl) rl.value = l; if (document.activeElement !== rh) rh.value = h;
+      const f = box.querySelector('.fill'); f.style.left = (Math.min(l,h)/cf.max*100)+'%'; f.style.right = (100 - Math.max(l,h)/cf.max*100)+'%';
+      box.querySelector('.rngout').textContent = off ? T('rng_new') : T('rng_'+k+'_out')(lo==='' ? 0 : num(lo,0), hi==='' ? null : num(hi,0));
+    });
+  }
+}
+document.addEventListener('input', e => {
+  const el = e.target; if (!el.dataset || !el.dataset.rng) return;
+  const cf = RNG[el.dataset.rng], lo = el.dataset.end === 'lo', canon = $(lo ? cf.lo : cf.hi), other = $(lo ? cf.hi : cf.lo);
+  let v = el.value;
+  if (el.type === 'range'){
+    v = +v; const o = other.value === '' ? (lo ? cf.max : 0) : num(other.value, 0);
+    if (lo && v > o) v = o; if (!lo && v < o) v = o;          // säätimet eivät ohita toisiaan
+    el.value = v; v = (lo && v <= 0) || (!lo && v >= cf.max) ? '' : String(v);
+    canon.value = v; markField(canon);
+  } else {
+    if (!markField(el)) return;
+    if (el !== canon){ canon.value = v; markField(canon); }
+  }
+  syncRng();
+  clearTimeout(ageT); ageT = setTimeout(() => reapplyAge(true), 300);
+});
 
 // Kirjoita oletushinnat kenttiin aina itse: selain voi muuten palauttaa
 // päivitettäessä edellisen käynnin arvot lomakkeeseen.
@@ -2581,8 +2651,11 @@ function shareState(){
 const b64u = bytes => { let t=''; bytes.forEach(b => t += String.fromCharCode(b)); return btoa(t).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''); };
 const unb64u = t => Uint8Array.from(atob(t.replace(/-/g,'+').replace(/_/g,'/')), ch => ch.charCodeAt(0));
 async function pipe(bytes, stream){ return new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(stream)).arrayBuffer()); }
+// Yleisasetuksen kirjain jakolinkissä: a–z = GIDS 0–25, sen jälkeen A–Z (26–51), jotta linkissä ei ole erikoismerkkejä
+const gKey = i => String.fromCharCode(i < 26 ? 97 + i : 65 + i - 26);
+const gIdx = x => { const c = x.charCodeAt(0); return c >= 97 ? c - 97 : c >= 65 && c <= 90 ? c - 65 + 26 : -1; };
 async function encodeShare(obj){
-  if (obj.y) return 'y' + obj.v + '~' + Object.entries(obj.g).map(([id,v]) => String.fromCharCode(97+GIDS.indexOf(id)) + escS(String(v))).join('_') + '~' + obj.y.join('~');
+  if (obj.y) return 'y' + obj.v + '~' + Object.entries(obj.g).map(([id,v]) => gKey(GIDS.indexOf(id)) + escS(String(v))).join('_') + '~' + obj.y.join('~');
   const raw = new TextEncoder().encode(JSON.stringify(obj));
   try { if (window.CompressionStream) return 'z' + b64u(await pipe(raw, new CompressionStream('deflate-raw'))); } catch(e){}
   return 'j' + b64u(raw);
@@ -2590,7 +2663,7 @@ async function encodeShare(obj){
 async function decodeShare(code){
   if (code[0]==='y'){
     const [v, g, ...y] = code.slice(1).split('~'), g0 = {};
-    if (g) g.split('_').forEach(x => { const id = GIDS[x.charCodeAt(0)-97]; if (id) g0[id] = decS(x.slice(1)); });
+    if (g) g.split('_').forEach(x => { const id = GIDS[gIdx(x)]; if (id) g0[id] = decS(x.slice(1)); });
     return {v:+v, g:g0, y};
   }
   let bytes = unb64u(code.slice(1));

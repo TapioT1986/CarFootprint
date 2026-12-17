@@ -315,6 +315,12 @@ Build: `python tools/build.py` (rebuilds index.html from data/). With the large 
   whose odometer estimate round(age x r[6] km/yr) fits the limit), used by fitBudget(..., limited), autoPriceAge and the finder.
   Price range (global `minPrice`, €, '' = 0, last in GIDS, 0.98; mirror `#minPrice2`, stays enabled with newOnly): the finder
   drops cars below it (count text shows min–max), pickExample prefers candidates within the range; model picks are unchanged.
+  Age and mileage ranges (0.99): labels "Käytetyt iältään" / "Käytetyt ajettu"; each `[data-rngbox]` has typed lo/hi fields and
+  a two-ended slider (two overlapping range inputs, pointer-events only on thumbs; slider end = no limit, thumbs cannot cross).
+  Settings = sidebar fields minAge/maxAge, minOdo/maxOdo (GIDS; finder copies id+'2'); syncRng() in update() keeps copies,
+  sliders, fill and the summary text in step. loFor(r) = lower age (minOdo -> per-model age like capFor). findPt is in GIDS
+  too (saved and shared; it only affects the finder, the example cars compare powertrains on purpose).
+  Share-link global keys: a–z = GIDS 0–25, then A–Z (gKey/gIdx), so links carry no special characters.
 - No car of your own (`#nocar` <details> after the charts, ROADMAP 6.2, 0.89): global NC {book, rent, rentKm, share, shareKm,
   pt, rows[{name, n, km, m}]} saved in localStorage (save() field nc; var NC is set right after load() so an early save never
   drops it), not in share links; reset restores ncDefault(). ncCost(G, k): rows with n = '' take the rest of the mileage at
