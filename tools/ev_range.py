@@ -8,10 +8,11 @@ sources/eea_fi_<year><F|P>*range*.csv (F = final, P = provisional; 11-21 MB each
 2025 provisional, and 2020-2024 final for models no longer sold new.
 
 Each row is one registered car. For electric and plug-in hybrid cars this writes the
-median "Electric range (km)" and the number of cars per make, commercial name and
-powertrain into data/eea_ev_range_fi.csv, in two periods: "2025" (the latest year) and
-"2020-2024" (older years). build.py uses the 2025 figure when the model is there and the
-older one otherwise, matching the model list the same way as the electricity consumption.
+median "Electric range (km)", the median WLTP consumption (z, Wh/km -> kWh/100 km) and the
+number of cars per make, commercial name and powertrain into data/eea_ev_range_fi.csv, in two
+periods: "2025" (the latest year) and "2020-2024" (older years). build.py uses the 2025 figure
+when the model is there with enough cars, and the older one otherwise (see ev_range_for_page),
+matching the model list the same way as the electricity consumption.
 
 Plain Python (no pandas), so it runs on the owner's PC:
     py tools/ev_range.py
@@ -49,7 +50,14 @@ def read(src, groups, period):
             model = norm(r["Cn"])
             if model.startswith(brand + " "):  # "VOLVO EX40" -> "EX40"
                 model = model[len(brand) + 1:]
-            groups.setdefault((period, brand, model, pt), []).append(km)
+            try:
+                wh = float(r.get("z (Wh/km)") or "nan")
+            except ValueError:
+                wh = float("nan")
+            g = groups.setdefault((period, brand, model, pt), ([], []))
+            g[0].append(km)
+            if 80 <= wh <= 400:  # Wh/km; outside = reporting error (same limits as build.add_electricity)
+                g[1].append(wh)
     return rows
 
 
@@ -74,14 +82,16 @@ def main():
     out = root / "data" / "eea_ev_range_fi.csv"
     lines = [
         "# Official WLTP electric range (km) of electric and plug-in hybrid cars registered in Finland,",
-        "# median per period, make, commercial name and powertrain (E = electric, P = plug-in hybrid), n = cars.",
+        "# median per period, make, commercial name and powertrain (E = electric, P = plug-in hybrid), n = cars,",
+        "# kwh = median WLTP electric energy consumption (kWh/100 km, EEA column z) of the same cars (blank if none).",
         "# Source: EEA, Monitoring of CO2 emissions from passenger cars (Regulation (EU) 2019/631), CC BY 4.0,",
         "# data viewer co2cars.apps.eea.europa.eu, Country FI: " + "; ".join(used) + ".",
         "# Made by tools/ev_range.py.",
-        "period|make|model|pt|range_km|n",
+        "period|make|model|pt|range_km|n|kwh",
     ]
-    for (per, b, m, p), v in sorted(groups.items()):
-        lines.append(f"{per}|{b}|{m}|{p}|{round(statistics.median(v))}|{len(v)}")
+    for (per, b, m, p), (v, wh) in sorted(groups.items()):
+        kwh = f"{statistics.median(wh) / 10:.1f}" if wh else ""
+        lines.append(f"{per}|{b}|{m}|{p}|{round(statistics.median(v))}|{len(v)}|{kwh}")
     out.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
     print(f"{len(groups)} model groups from {len(used)} files -> {out.relative_to(root)}", file=sys.stderr)
     return 0

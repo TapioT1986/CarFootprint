@@ -147,7 +147,9 @@ are from the 30.6.2026 extract with an undocumented method and were left as they
   (tools/ev_range.py, stdlib, from the EEA data viewer CSVs for FI saved in sources/: 2025 provisional and 2020-2024
   final, `eea_fi_<year><F|P>*range*.csv`, 17-21 MB each; filter Status + year + Country FI and use "Download search
   results (CSV)"). build.py ev_range_for_page() matches like add_electricity and takes the 2025 figure, or 2020-2024
-  first for rows whose register years end before 2025 (Golf PHEV 65 km, not the 2025 eHybrid's 128). 214/223 rows (30.9.2026 catalogue). Winter = NAF El Prix averages: mild −18 % (2025, −6…+8 °C), hard frost −38 % (2026,
+  first for rows whose register years end before 2025 (Golf PHEV 65 km, not the 2025 eHybrid's 128). 1.16 (user report, Enyaq 60): a 2025
+  group under EV_MIN_2025 = 50 cars gives way to a larger 2020-2024 group, and then the page catalogue's kWh (r[7], r[8]) comes from the
+  same older cars (eea_ev_range_fi.csv now has a kwh column; data/catalog.json keeps the 2025 figure); 51 rows. 214/223 rows (30.9.2026 catalogue). Winter = NAF El Prix averages: mild −18 % (2025, −6…+8 °C), hard frost −38 % (2026,
   −7…−32 °C). Discodata's firewall blocks filtered SQL; use the data viewer's CSV download instead.
   build_catalog() checks for the Traficom file before importing pandas, so a sources/ folder with only small
   extracts keeps the plain build working.

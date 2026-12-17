@@ -503,14 +503,25 @@ def inspection_for_page(catalog, root):
 
 # --- electric range -----------------------------------------------------------
 
+EV_MIN_2025 = 50  # cars; a smaller 2025 group gives way to a larger 2020-2024 one
+
+
 def ev_range_for_page(catalog, root):
     """Official WLTP electric range (km) per catalogue row, 0 when unknown.
 
     data/eea_ev_range_fi.csv comes from tools/ev_range.py (EEA register, Finland): the
     2025 figure, or the 2020-2024 one for models no longer sold new (register years ending
-    before 2025, or missing from 2025). Matching follows add_electricity(): same make and powertrain, model
+    before 2025, or missing from 2025). A 2025 group of fewer than EV_MIN_2025 cars that the
+    2020-2024 register beats in numbers gives way to the older figure (user report 17.12.2026:
+    Enyaq 60 had 15 cars in 2025 with 311 km and 21.0 kWh/100 km, 927 cars in 2020-2024 with
+    372 km and 17.6). Matching follows add_electricity(): same make and powertrain, model
     equal to or starting with the catalogue name, else the model family ("ID.4 PRO" ->
-    "ID.4") when at least 5 cars match. Several matches give the car-weighted median."""
+    "ID.4") when at least 5 cars match. Several matches give the car-weighted median.
+
+    Returns (ranges, kwh): kwh maps a row index to the older period's WLTP kWh/100 km and its
+    car count when the small-2025 rule chose that period, so the page's consumption follows
+    the same cars as the range (applied to the page's catalogue only; data/catalog.json keeps
+    the 2025 register figure)."""
     path = root / "data" / "eea_ev_range_fi.csv"
     if not path.exists():
         return [0] * len(catalog)
@@ -518,17 +529,27 @@ def ev_range_for_page(catalog, root):
     for line in path.read_text(encoding="utf-8").splitlines():
         if line.startswith("#") or line.startswith("period|") or not line.strip():
             continue
-        per, b, m, p, km, n = line.split("|")
-        tables.setdefault(per, {}).setdefault((b, p), []).append((m, int(km), int(n)))
+        per, b, m, p, km, n, *rest = line.split("|")
+        kwh = float(rest[0]) if rest and rest[0] else None
+        tables.setdefault(per, {}).setdefault((b, p), []).append((m, int(km), int(n), kwh))
 
     def wmedian(hits):
         vals = sorted(hits, key=lambda h: h[1])
         half, acc = sum(h[2] for h in vals) / 2, 0
-        for _, km, n in vals:
-            acc += n
+        for h in vals:
+            acc += h[2]
             if acc >= half:
-                return km
+                return h[1]
         return 0
+
+    def wmedian_kwh(hits):
+        vals = sorted((h for h in hits if h[3]), key=lambda h: h[3])
+        half, acc = sum(h[2] for h in vals) / 2, 0
+        for h in vals:
+            acc += h[2]
+            if acc >= half:
+                return h[3]
+        return None
 
     def match(table, brand, model, pt):
         same = table.get((brand, pt), [])
@@ -537,9 +558,9 @@ def ev_range_for_page(catalog, root):
             family = model.split(" ")[0]
             wider = [h for h in same if len(family) >= 2 and (h[0] == family or h[0].startswith(family + " "))]
             hits = wider if sum(h[2] for h in wider) >= 5 else []
-        return wmedian(hits) if hits else 0
+        return (wmedian(hits), sum(h[2] for h in hits), wmedian_kwh(hits)) if hits else (0, 0, None)
 
-    out, older = [], 0
+    out, older, small, kwh_over = [], 0, 0, {}
     for r in catalog:
         if r[2] not in "EP":
             out.append(0)
@@ -551,16 +572,21 @@ def ev_range_for_page(catalog, root):
             ended = int(str(r[5]).split("–")[-1]) < 2025
         except ValueError:
             ended = False
-        order = ["2020-2024", "2025"] if ended else ["2025", "2020-2024"]
-        km = 0
-        for per in order:
-            km = match(tables.get(per, {}), brand, model, r[2])
-            if km:
-                older += per != "2025"
-                break
-        out.append(km)
-    print(f"   of which {older} from the 2020-2024 register", file=sys.stderr)
-    return out
+        new = match(tables.get("2025", {}), brand, model, r[2])
+        old = match(tables.get("2020-2024", {}), brand, model, r[2])
+        if ended:
+            pick = old if old[0] else new
+        elif new[0] and new[1] < EV_MIN_2025 and old[0] and old[1] > new[1]:
+            pick = old
+            small += 1
+            if old[2]:
+                kwh_over[len(out)] = (old[2], old[1])
+        else:
+            pick = new if new[0] else old
+        older += bool(pick[0]) and pick is old
+        out.append(pick[0])
+    print(f"   of which {older} from the 2020-2024 register ({small} because the 2025 group was small)", file=sys.stderr)
+    return out, kwh_over
 
 
 # --- page version -------------------------------------------------------------
@@ -650,7 +676,11 @@ def main():
     version = page_version(root, args.release, args.patch)
     page = apply_version(page, version)
     print(f"   version {version_text(version)} ({version['date']})", file=sys.stderr)
-    page = page.replace("__CATALOG__", json.dumps(catalog, ensure_ascii=False, separators=(",", ":")))
+    evr, kwh_over = ev_range_for_page(catalog, root)
+    page_cat = [list(r) for r in catalog]
+    for i, (kwh, n) in kwh_over.items():  # consumption from the same register cars as the range (see ev_range_for_page)
+        page_cat[i][7], page_cat[i][8] = kwh, n
+    page = page.replace("__CATALOG__", json.dumps(page_cat, ensure_ascii=False, separators=(",", ":")))
     page = page.replace("__RW__", json.dumps(realworld, ensure_ascii=False, separators=(",", ":")))
     # Vehicle tax tables, fetched by tools/vehicle_tax.py from Finlex
     vtax = json.loads((root / "data" / "vehicle_tax.json").read_text(encoding="utf-8"))
@@ -691,7 +721,6 @@ def main():
     if len(mv0) != len(catalog):
         mv0 = [0] * len(catalog)  # catalogue changed: rerun tools/budget_values.py --write
     page = page.replace("__MODEL_V0__", json.dumps(mv0, separators=(",", ":")))
-    evr = ev_range_for_page(catalog, root)
     print(f"   WLTP electric range for {sum(1 for x in evr if x)} of "
           f"{sum(1 for r in catalog if r[2] in 'EP')} electric and plug-in models", file=sys.stderr)
     page = page.replace("__EVRANGE__", json.dumps(evr, separators=(",", ":")))
