@@ -272,6 +272,8 @@ are from the 30.6.2026 extract with an undocumented method and were left as they
   (FEEDBACK_URL and PAGE_VER live there), only on ERR_HOSTS (the live host), own-code errors only, page URL and share
   hash stripped from the stack, max 3 per visit; the worker keeps one open issue per fingerprint [hash of message + place].
   autonkulut.fi is in ERR_HOSTS, the worker's ORIGINS and LINK_PREFIXES (old github.io address kept in all three).
+  Labels (12/2026): newIssue() gives each new issue a kind label (LABELS: peukku ylös / peukku alas / palaute / vika / outo luku /
+  idea / automaattinen virhe); ensureLabels() creates missing ones once per instance (422 = exists); labelling failures never block.
 - Anonymous usage count (ROADMAP 4.5, 1.14, owner 2026-12-17): useEv(k) for k in USE_EVENTS (open, km, pick, find, share, mine) marks
   an event once per visit in sessionStorage `carfootprint.use`; useSend() on visibilitychange hidden / pagehide posts only the new
   names + lang as text/plain (no preflight) to FEEDBACK_URL. Only on USE_HOSTS (live host); off with the notes checkbox #noCount

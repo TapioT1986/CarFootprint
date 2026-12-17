@@ -21,6 +21,10 @@
 //   {count:["open","pick",...], lang}                 -> {ok:true}   anonymous usage count (below)
 //   website (honeypot field, hidden from people): if filled in, the request is accepted and silently dropped.
 //
+// Labels (12/2026): every new issue gets a label by its kind (LABELS below: thumbs up / down, text feedback, bug, odd number,
+// idea, automatic error), so the owner can filter them in GitHub. Missing labels are created on first use (same token,
+// Issues: read and write). If labelling fails, the issue is still created.
+//
 // Anonymous usage count (ROADMAP 4.5, 12/2026): the page sends, at most once per event and visit, only the names of the
 // calculator features used and the page language. The worker adds them to daily totals in a D1 database:
 // table usage(day, ev, n), e.g. ("2026-12-18", "pick", 42). No IP address, identifier, cookie or device data is stored;
@@ -32,6 +36,17 @@
 
 const KINDS = {bug: ['🐞 Virhe', 'Jokin ei toimi'], num: ['🔢 Outo luku', 'Luku näyttää väärältä'], idea: ['💡 Idea', 'Idea tai toive']};
 const ERR_TAG = '⚠️ Automaattinen virhe';
+// GitHub labels by kind: name, colour, description
+const LABELS = {
+  up: ['peukku ylös', '2da44e', 'Palaute: laskurista oli apua (👍)'],
+  down: ['peukku alas', 'cf222e', 'Palaute: laskurista ei ollut apua (👎)'],
+  text: ['palaute', '0969da', 'Vapaa palauteteksti ilman peukkua'],
+  bug: ['vika', 'd1242f', 'Vikailmoitus: jokin ei toimi'],
+  num: ['outo luku', 'bf8700', 'Vikailmoitus: luku näyttää väärältä'],
+  idea: ['idea', '8250df', 'Idea tai toive'],
+  error: ['automaattinen virhe', '6e7781', 'Sivun itse lähettämä virheilmoitus'],
+};
+let labelsReady = false;
 const ORIGINS = ['https://autonkulut.fi', 'https://www.autonkulut.fi', 'https://tapiot1986.github.io',
   'http://127.0.0.1:8765', 'http://localhost:8765'];
 // Share links in feedback: the own domain (autonkulut.fi, from 12/2026) and the old GitHub Pages address
@@ -116,7 +131,7 @@ function quote(text) {
   return text.split('\n').map(l => '> ' + l.replace(/@/g, '@​')).join('\n');
 }
 
-async function github(env, path, body) {
+async function github(env, path, body, okStatus = []) {
   const r = await fetch(`https://api.github.com/repos/${env.REPO}${path}`, {
     method: body ? 'POST' : 'GET',
     headers: {
@@ -128,8 +143,30 @@ async function github(env, path, body) {
     },
     body: body ? JSON.stringify(body) : undefined,
   });
+  if (okStatus.includes(r.status)) return null;
   if (!r.ok) throw new Error(`GitHub ${r.status}`);
   return r.json();
+}
+
+// Create the labels once per worker instance; 422 = already exists. Failures are ignored (the issue still gets created).
+async function ensureLabels(env) {
+  if (labelsReady) return;
+  try {
+    for (const [name, color, description] of Object.values(LABELS))
+      await github(env, '/labels', {name, color, description}, [422]);
+    labelsReady = true;
+  } catch { /* try again on the next request */ }
+}
+
+// New issue with its kind label
+async function newIssue(env, kind, data) {
+  await ensureLabels(env);
+  const label = LABELS[kind][0];
+  const issue = await github(env, '/issues', labelsReady ? {...data, labels: [label]} : data);
+  // GitHub drops labels silently when the token may not set them; try once more on the created issue
+  if (labelsReady && !(issue.labels || []).length)
+    try { await github(env, `/issues/${issue.number}/labels`, {labels: [label]}); } catch { /* the issue exists anyway */ }
+  return issue;
 }
 
 // Short fingerprint of an automatic error, so the same error makes one issue
@@ -196,7 +233,7 @@ export default {
         if (open.some(i => i.title.includes(`[${fp}]`))) return reply(origin, 200, {ok: true});
         const body = ['```', `${msg}${at ? '  @ ' + at : ''}`, stack.replace(/```/g, "'''"), '```', '',
           details({env: envLine, lang, version})].join('\n');
-        await github(env, '/issues', {title: `${ERR_TAG} [${fp}] ${msg.slice(0, 60)}`, body});
+        await newIssue(env, 'error', {title: `${ERR_TAG} [${fp}] ${msg.slice(0, 60)}`, body});
         return reply(origin, 200, {ok: true});
       }
       // Details for an issue this browser just created
@@ -211,12 +248,12 @@ export default {
       const kind = KINDS[d.kind];
       if (kind) {
         if (!text) return reply(origin, 400, {ok: false});
-        const issue = await github(env, '/issues', {title: `${kind[0]}: ${text.split('\n')[0].slice(0, 60)}`,
+        const issue = await newIssue(env, d.kind, {title: `${kind[0]}: ${text.split('\n')[0].slice(0, 60)}`,
           body: details({kindText: kind[1], text, link, env: envLine, lang, version})});
         return reply(origin, 200, {ok: true, id: issue.number, key: await sign(env.GITHUB_TOKEN, issue.number)});
       }
       const title = [vote, text ? text.split('\n')[0].slice(0, 70) : (lang === 'en' ? 'Thumb only' : 'Pelkkä peukku')].filter(Boolean).join(' ');
-      const issue = await github(env, '/issues', {title, body: details({text, link, lang, version})});
+      const issue = await newIssue(env, d.vote === 'up' ? 'up' : d.vote === 'down' ? 'down' : 'text', {title, body: details({text, link, lang, version})});
       return reply(origin, 200, {ok: true, id: issue.number, key: await sign(env.GITHUB_TOKEN, issue.number)});
     } catch (e) {
       return reply(origin, 502, {ok: false, error: 'github'});
