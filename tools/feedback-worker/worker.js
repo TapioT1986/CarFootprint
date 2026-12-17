@@ -2,7 +2,9 @@
 // in the owner's private GitHub repository. Licence AGPL-3.0, like the page.
 //
 // What it stores: the thumb (up/down), the text the user wrote, the share link if the user ticked "attach my
-// comparison", the page version and language, and the time. Nothing else: no IP address, no cookies, no user agent.
+// comparison", the page version and language, and the time. Bug reports add the topic and a coarse browser line made
+// by the page (e.g. "Chrome 131 · Android · 390px"); automatic error reports carry the error text, place and stack
+// (the page strips its own address and share link from it). Nothing else: no IP address, no cookies, no full user agent.
 // The IP address is used only in memory for a short rate limit (below) and is never written anywhere.
 //
 // Setup (Cloudflare dashboard -> Workers & Pages -> this worker -> Settings -> Variables and Secrets):
@@ -13,8 +15,13 @@
 //   {vote:"up"|"down", lang, version}                 -> {ok:true, id, key}   creates an issue
 //   {id, key, text, link, lang, version}              -> {ok:true}            adds the optional details as a comment
 //   {text, link, lang, version} (no vote, no id)      -> {ok:true, id, key}   text-only feedback, creates an issue
+//   {kind:"bug"|"num"|"idea", text, link, env, lang, version}   -> {ok:true, id, key}   bug report, creates an issue
+//   {error:{msg, at, stack}, env, lang, version}      -> {ok:true}   automatic error report from the live page: one open
+//                                                       issue per error (same message + place); repeats add nothing
 //   website (honeypot field, hidden from people): if filled in, the request is accepted and silently dropped.
 
+const KINDS = {bug: ['🐞 Virhe', 'Jokin ei toimi'], num: ['🔢 Outo luku', 'Luku näyttää väärältä'], idea: ['💡 Idea', 'Idea tai toive']};
+const ERR_TAG = '⚠️ Automaattinen virhe';
 const ORIGINS = ['https://tapiot1986.github.io', 'http://127.0.0.1:8765', 'http://localhost:8765'];
 const LINK_PREFIX = 'https://tapiot1986.github.io/CarFootprint/#s=';
 const MAX_TEXT = 2000, MAX_LINK = 2000, MAX_BODY = 6000;
@@ -62,7 +69,7 @@ function quote(text) {
 
 async function github(env, path, body) {
   const r = await fetch(`https://api.github.com/repos/${env.REPO}${path}`, {
-    method: 'POST',
+    method: body ? 'POST' : 'GET',
     headers: {
       'Authorization': `Bearer ${env.GITHUB_TOKEN}`,
       'Accept': 'application/vnd.github+json',
@@ -70,16 +77,24 @@ async function github(env, path, body) {
       'User-Agent': 'carfootprint-feedback-worker',
       'Content-Type': 'application/json',
     },
-    body: JSON.stringify(body),
+    body: body ? JSON.stringify(body) : undefined,
   });
   if (!r.ok) throw new Error(`GitHub ${r.status}`);
   return r.json();
 }
 
+// Short fingerprint of an automatic error, so the same error makes one issue
+async function fingerprint(s) {
+  const h = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s));
+  return [...new Uint8Array(h)].slice(0, 4).map(b => b.toString(16).padStart(2, '0')).join('');
+}
+
 function details(d) {
   const lines = [];
+  if (d.kindText) lines.push(`Aihe / topic: ${d.kindText}`, '');
   if (d.text) lines.push(quote(d.text), '');
   if (d.link) lines.push(`Vertailu / comparison: ${d.link}`, '');
+  if (d.env) lines.push(`Selain / browser: ${d.env}`, '');
   lines.push(`Versio ${d.version || '?'} · kieli ${d.lang || '?'} · ${new Date().toISOString().slice(0, 16).replace('T', ' ')} UTC`);
   return lines.join('\n');
 }
@@ -105,8 +120,21 @@ export default {
     let link = clean(d.link, MAX_LINK);
     if (link && !link.startsWith(LINK_PREFIX)) link = '';
     const lang = d.lang === 'en' ? 'en' : 'fi', version = clean(String(d.version ?? ''), 20);
+    const envLine = clean(d.env, 80).replace(/[\n`<>]/g, ' ');
 
     try {
+      // Automatic error report: one open issue per fingerprint; repeats of an open issue add nothing
+      if (d.error && typeof d.error === 'object') {
+        const msg = clean(d.error.msg, 300).replace(/\n/g, ' '), at = clean(d.error.at, 20), stack = clean(d.error.stack, 1500);
+        if (!msg) return reply(origin, 400, {ok: false});
+        const fp = await fingerprint(msg + '|' + at);
+        const open = await github(env, '/issues?state=open&per_page=100');
+        if (open.some(i => i.title.includes(`[${fp}]`))) return reply(origin, 200, {ok: true});
+        const body = ['```', `${msg}${at ? '  @ ' + at : ''}`, stack.replace(/```/g, "'''"), '```', '',
+          details({env: envLine, lang, version})].join('\n');
+        await github(env, '/issues', {title: `${ERR_TAG} [${fp}] ${msg.slice(0, 60)}`, body});
+        return reply(origin, 200, {ok: true});
+      }
       // Details for an issue this browser just created
       if (d.id) {
         const id = parseInt(d.id, 10);
@@ -116,6 +144,13 @@ export default {
         return reply(origin, 200, {ok: true});
       }
       if (!vote && !text) return reply(origin, 400, {ok: false});
+      const kind = KINDS[d.kind];
+      if (kind) {
+        if (!text) return reply(origin, 400, {ok: false});
+        const issue = await github(env, '/issues', {title: `${kind[0]}: ${text.split('\n')[0].slice(0, 60)}`,
+          body: details({kindText: kind[1], text, link, env: envLine, lang, version})});
+        return reply(origin, 200, {ok: true, id: issue.number, key: await sign(env.GITHUB_TOKEN, issue.number)});
+      }
       const title = [vote, text ? text.split('\n')[0].slice(0, 70) : (lang === 'en' ? 'Thumb only' : 'Pelkkä peukku')].filter(Boolean).join(' ');
       const issue = await github(env, '/issues', {title, body: details({text, link, lang, version})});
       return reply(origin, 200, {ok: true, id: issue.number, key: await sign(env.GITHUB_TOKEN, issue.number)});

@@ -243,6 +243,11 @@ Build: `python tools/build.py` (rebuilds index.html from data/). With the large 
   GITHUB_TOKEN, Issues read/write on that repo only, expires 19.11.2027, reminder task carfootprint-palauteavain), text var
   REPO. Stores no IP/cookies/device data; Workers Logs turned off in the dashboard; spam: origin check, honeypot `website`,
   length limits, in-memory rate limit 6/10 min. Testing from the page creates real issues (127.0.0.1:8765 is an allowed origin).
+  Bug reports (0.93): `#bugOpen`/`#bugForm` (kind bug/num/idea, text, optional share link, envInfo() = browser + major
+  version, OS, window width) -> issue titled with the kind. Automatic error reports: listener at the top of the script
+  (FEEDBACK_URL and PAGE_VER live there), only on ERR_HOSTS (the live host), own-code errors only, page URL and share
+  hash stripped from the stack, max 3 per visit; the worker keeps one open issue per fingerprint [hash of message + place].
+  Add a custom domain to ERR_HOSTS, ORIGINS and LINK_PREFIX when one is taken into use.
 - Search engines: <head> has canonical and schema.org WebApplication JSON-LD; <body> starts with a <noscript> summary
   (FI + EN); sitemap.xml in the root. No analytics or verification tags.
 - Phone layout (≤ 900 px): `#dock` is a fixed summary bar filled in update(), hidden (class `off`) by an

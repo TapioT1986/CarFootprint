@@ -347,7 +347,9 @@ details.more[open]>summary::before{transform:rotate(45deg)}
 .fbchk{display:flex;gap:8px;align-items:flex-start;font-size:14px}
 .fbchk input{width:auto;margin-top:3px}
 .fbhp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-#fbMsg:empty{display:none}
+#fbMsg:empty,#bugMsg:empty{display:none}
+.bugrow{margin-top:12px}
+.fbmore select{width:auto;max-width:100%}
 details.fold{margin:4px 0 0}
 details.fold>summary{cursor:pointer;color:var(--accent);font-weight:600;font-size:13px;width:max-content;max-width:100%}
 details.fold[open]>summary{margin-bottom:4px}
@@ -655,6 +657,18 @@ details.info a{color:var(--accent)}
             <div class="fbhp" aria-hidden="true"><label for="fbWeb">Website</label><input id="fbWeb" name="website" tabindex="-1" autocomplete="off"></div>
             <div class="rowbtns"><button class="btn share" type="submit" id="fbSend" data-i="fb_send"></button></div>
           </form>
+          <!-- Virheilmoitus: aihe + teksti, mukaan versio, kieli, ikkunan leveys ja selain (versio, käyttöjärjestelmä) -->
+          <div class="rowbtns bugrow"><button class="btn" type="button" id="bugOpen" aria-expanded="false" aria-controls="bugForm"><span aria-hidden="true">🐞</span> <span data-i="bug_open"></span></button></div>
+          <form class="fbmore" id="bugForm" hidden>
+            <label class="label" for="bugKind" data-i="bug_kind_l"></label>
+            <select id="bugKind"><option value="bug" selected data-i="bug_k_bug"></option><option value="num" data-i="bug_k_num"></option><option value="idea" data-i="bug_k_idea"></option></select>
+            <label class="label" for="bugText" data-i="bug_text_l"></label>
+            <textarea id="bugText" rows="4" maxlength="2000"></textarea>
+            <label class="fbchk"><input type="checkbox" id="bugLink" checked> <span data-i="fb_link"></span></label>
+            <p class="hint" id="bugTech"></p>
+            <div class="rowbtns"><button class="btn share" type="submit" id="bugSend" data-i="fb_send"></button></div>
+          </form>
+          <p class="hint" id="bugMsg" role="status"></p>
           <details class="info"><summary data-i="fb_priv_s"></summary><p data-i="fb_priv"></p></details>
         </section>
       </section>
@@ -679,6 +693,39 @@ details.info a{color:var(--accent)}
 
 <script>
 const BUILD = '__BUILD__'; // sivun versio (build.py), uuden version tunnistamiseen
+// --- automaattinen virheilmoitus ---
+// FEEDBACK_URL tyhjä = palaute ja virheilmoitukset pois. Vastaanottaja tools/feedback-worker/worker.js.
+const FEEDBACK_URL = 'https://carfootprint-palaute.carfootprint.workers.dev/';
+const PAGE_VER = '__VERSION__';
+// Selain ja käyttöjärjestelmä karkeasti (nimi + pääversio) sekä ikkunan leveys, ei koko user agent -tekstiä
+function envInfo(){
+  const u = navigator.userAgent, m = re => (re.exec(u) || [])[1];
+  const b = m(/Edg\w*\/(\d+)/) ? 'Edge ' + m(/Edg\w*\/(\d+)/) : m(/SamsungBrowser\/(\d+)/) ? 'Samsung Internet ' + m(/SamsungBrowser\/(\d+)/)
+    : m(/OPR\/(\d+)/) ? 'Opera ' + m(/OPR\/(\d+)/) : m(/(?:Firefox|FxiOS)\/(\d+)/) ? 'Firefox ' + m(/(?:Firefox|FxiOS)\/(\d+)/)
+    : m(/(?:Chrome|CriOS)\/(\d+)/) ? 'Chrome ' + m(/(?:Chrome|CriOS)\/(\d+)/) : m(/Version\/(\d+)[\d.]* (?:Mobile\/\S+ )?Safari/) ? 'Safari ' + m(/Version\/(\d+)/) : '?';
+  const os = /Android/.test(u) ? 'Android' : /iPhone|iPad|iPod/.test(u) ? 'iOS' : /Windows/.test(u) ? 'Windows' : /Mac OS X/.test(u) ? 'macOS' : /Linux/.test(u) ? 'Linux' : '?';
+  return `${b} · ${os} · ${innerWidth}px`;
+}
+// Vain julkaistulta sivulta (ei paikallisista testeistä), vain sivun omasta koodista, sama virhe kerran,
+// enintään 3 per käynti. Sivun osoite ja jakolinkki (#s=...) poistetaan pinosta, joten autot eivät lähde mukaan.
+{ const ERR_HOSTS = ['tapiot1986.github.io'], seen = new Set();
+  const strip = s => String(s || '').replace(/(?:https?|file):\/\/[^\s()]*?(?=:\d+:\d+)/g, 'page').slice(0, 1500);
+  function report(msg, src, line, col, stack){
+    if (!FEEDBACK_URL || !ERR_HOSTS.includes(location.hostname)) return;
+    msg = String(msg || '').slice(0, 300);
+    if (!msg || /^Script error\.?$/i.test(msg)) return;
+    if (src && !String(src).startsWith(location.origin + location.pathname)) return;     // selainlaajennukset ym.
+    if (/(?:chrome|moz|safari)-extension:/.test(stack || '')) return;
+    const k = msg + '@' + line; if (seen.has(k)) return; seen.add(k);
+    let n = 0; try { n = +sessionStorage.getItem('carfootprint.errn') || 0; sessionStorage.setItem('carfootprint.errn', n + 1); } catch(e){}
+    if (n >= 3) return;
+    fetch(FEEDBACK_URL, {method:'POST', keepalive:true, headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({error:{msg, at: line ? `${line}:${col||0}` : '', stack: strip(stack)},
+        lang: document.documentElement.lang, version: PAGE_VER, env: envInfo()})}).catch(() => {});
+  }
+  addEventListener('error', e => { if (e.error || e.message) report(e.message, e.filename, e.lineno, e.colno, e.error && e.error.stack); });
+  addEventListener('unhandledrejection', e => { const r = e.reason; report(r && r.message || String(r), '', 0, 0, r && r.stack); });
+}
 const CATALOG = __CATALOG__;
 const PRANGE = __PRANGE__; // energian hintojen vaihteluvälit (tools/update_prices.py, data/prices.json)
 const MV0 = __MODEL_V0__; // arvio arvosta uutena malliluettelon riveittäin, 0 = ei arviota (tools/budget_values.py, Verohallinto)
@@ -740,7 +787,9 @@ fi: {
   fb_text_l:'Mitä jäi puuttumaan tai mikä oli vaikeaa? (vapaaehtoinen)', fb_link:'Liitä vertailuni (jakolinkki autoista ja asetuksista)', fb_send:'Lähetä',
   fb_sent:'Kiitos, palaute on perillä.', fb_sending:'Lähetetään…', fb_err:'Lähetys ei onnistunut. Kokeile hetken päästä uudelleen; kirjoittamasi teksti on tallessa.', fb_rate:'Liian monta lähetystä lyhyessä ajassa. Kokeile hetken päästä uudelleen.',
   fb_priv_s:'Mihin palaute menee?',
-  fb_priv:'Palaute tallentuu laskurin tekijän yksityiseen GitHub-repositorioon, jota vain hän lukee. Välittäjänä on Cloudflare Workers -palvelu, joka näkee yhteyden teknisesti, kuten verkkopalvelut aina. Tallentuvat vain peukku, kirjoittamasi teksti, jakolinkki jos valitsit sen, sivun versio, kieli ja aika. IP-osoitetta, evästeitä tai laitetietoja ei tallenneta; IP-osoitetta käytetään vain hetken muistissa liian tiheiden lähetysten estoon. Älä kirjoita tekstiin nimeä tai muita henkilötietoja. Lähdekoodi: tools/feedback-worker/worker.js GitHubissa.',
+  fb_priv:'Palaute tallentuu laskurin tekijän yksityiseen GitHub-repositorioon, jota vain hän lukee. Välittäjänä on Cloudflare Workers -palvelu, joka näkee yhteyden teknisesti, kuten verkkopalvelut aina. Palautteesta tallentuvat vain peukku, kirjoittamasi teksti, jakolinkki jos valitsit sen, sivun versio, kieli ja aika. IP-osoitetta, evästeitä tai laitetietoja ei tallenneta; IP-osoitetta käytetään vain hetken muistissa liian tiheiden lähetysten estoon. Virheilmoitukseen liitetään lisäksi aihe, ikkunan leveys sekä selaimen ja käyttöjärjestelmän nimi ja versio (esim. Chrome 131 · Android), jotta vika voidaan toistaa. Jos sivun koodi kaatuu, sivu lähettää itse automaattisen virheilmoituksen: virheen tekstin, kohdan koodissa, sivun version, kielen ja saman selaintiedon – ei autojasi, asetuksiasi eikä mitään kirjoittamaasi; enintään kolme ilmoitusta käyntiä kohden. Älä kirjoita tekstiin nimeä tai muita henkilötietoja. Lähdekoodi: tools/feedback-worker/worker.js GitHubissa.',
+  bug_open:'Ilmoita virheestä tai oudosta luvusta', bug_kind_l:'Aihe', bug_k_bug:'Jokin ei toimi', bug_k_num:'Luku näyttää väärältä', bug_k_idea:'Idea tai toive',
+  bug_text_l:'Mitä teit ja mitä tapahtui? Mitä odotit?', bug_tech:'Mukaan liitetään: ', bug_sent:'Kiitos! Ilmoitus on perillä, ja tekijä katsoo sen.', bug_empty:'Kirjoita muutama sana siitä, mitä tapahtui.',
   feedback:'Palaute ja virheilmoitukset: <a href="https://github.com/TapioT1986/CarFootprint/issues/new" target="_blank" rel="noopener">kirjoita GitHubiin</a> (vaatii ilmaisen GitHub-tunnuksen).',
   meta:'Beta __VERSION__ – päivitetty __UPDATED_FI__. Laskee arvonaleneman, rahoituksen, energian, renkaat ja huollot sekä elinkaaren päästöt omalla ajomäärälläsi. <b>Esimerkkiautot ovat vain alku: vaihda tilalle autot, joita itse harkitset.</b>',
   req_hint:'Riittää, että täytät <b>sinisellä</b> merkityt: ajomäärän ja automallin. Kaikki muu on valmiina.¦¦<span class="estb" style="display:inline-block">arvio</span> ja katkoviiva tarkoittavat laskurin arviota automallin mukaan, ja muut ovat oletuksia. Voit muuttaa mitä tahansa, kun tiedät oikean arvon. <a class="why" href="#m-pick">perustelut</a>', est:'arvio',
@@ -947,7 +996,9 @@ en: {
   fb_text_l:'What was missing or hard? (optional)', fb_link:'Attach my comparison (share link to the cars and settings)', fb_send:'Send',
   fb_sent:'Thank you, the feedback has arrived.', fb_sending:'Sending…', fb_err:'Sending failed. Try again in a moment; your text is kept.', fb_rate:'Too many sends in a short time. Try again in a moment.',
   fb_priv_s:'Where does the feedback go?',
-  fb_priv:'Feedback is stored in a private GitHub repository that only the author of the calculator reads. It passes through Cloudflare Workers, which sees the connection technically, as any web service does. Only the thumb, the text you write, the share link if you chose it, the page version, language and time are stored. No IP address, cookies or device data are stored; the IP address is kept briefly in memory only to stop too frequent sends. Please do not write names or other personal data. Source code: tools/feedback-worker/worker.js on GitHub.',
+  fb_priv:'Feedback is stored in a private GitHub repository that only the author of the calculator reads. It passes through Cloudflare Workers, which sees the connection technically, as any web service does. From feedback, only the thumb, the text you write, the share link if you chose it, the page version, language and time are stored. No IP address, cookies or device data are stored; the IP address is kept briefly in memory only to stop too frequent sends. A bug report also carries the topic, the window width and the browser and operating system name and version (e.g. Chrome 131 · Android), so the fault can be reproduced. If the page code crashes, the page itself sends an automatic error report: the error text, the place in the code, the page version, language and the same browser details – not your cars, settings or anything you typed; at most three reports per visit. Please do not write names or other personal data. Source code: tools/feedback-worker/worker.js on GitHub.',
+  bug_open:'Report a bug or an odd number', bug_kind_l:'Topic', bug_k_bug:'Something does not work', bug_k_num:'A number looks wrong', bug_k_idea:'Idea or wish',
+  bug_text_l:'What did you do and what happened? What did you expect?', bug_tech:'Attached: ', bug_sent:'Thank you! The report has arrived and the author will look at it.', bug_empty:'Write a few words about what happened.',
   feedback:'Feedback and bug reports: <a href="https://github.com/TapioT1986/CarFootprint/issues/new" target="_blank" rel="noopener">write on GitHub</a> (needs a free GitHub account).',
   meta:'Beta __VERSION__ – updated __UPDATED_EN__. Calculates depreciation, financing, energy, tyres and servicing plus lifecycle emissions at your own annual mileage. Prices, taxes and the model list are for Finland. <b>The example cars are only a starting point: swap in the cars you are considering.</b>',
   req_hint:'You only need to fill in the fields marked in <b>blue</b>: annual mileage and the car model. Everything else is ready.¦¦<span class="estb" style="display:inline-block">estimate</span> and a dashed border mark the calculator\'s estimate from the car model, and the rest are defaults. Change anything when you know the real value. <a class="why" href="#m-pick">reasoning</a>', est:'estimate',
@@ -2426,8 +2477,8 @@ function applyShared(st){
     return car; });
 }
 // --- palaute ---
-// FEEDBACK_URL tyhjä = osio piilossa. Lähetys vain napautuksesta; sivu ei lataa mitään muualta.
-const FEEDBACK_URL = 'https://carfootprint-palaute.carfootprint.workers.dev/';
+// FEEDBACK_URL (skriptin alussa) tyhjä = osio piilossa. Lähetys vain napautuksesta (paitsi automaattinen
+// virheilmoitus julkaistulla sivulla); sivu ei lataa mitään muualta.
 { const fb = { id:null, key:null, vote:null, busy:false };
   const ver = () => (document.querySelector('.top .meta')?.textContent.match(/\d+\.\d+/) || [''])[0];
   async function fbPost(body){
@@ -2462,6 +2513,26 @@ const FEEDBACK_URL = 'https://carfootprint-palaute.carfootprint.workers.dev/';
       $('fbMore').hidden = true; $('fbText').value = ''; say('fb_sent');
     } catch(e){ say(String(e.message)==='rate' ? 'fb_rate' : 'fb_err'); $('fbSend').disabled = false; }
     fb.busy = false;
+  };
+  // Virheilmoitus: aihe, teksti, vapaaehtoinen jakolinkki ja selaintieto (näytetään lomakkeessa ennen lähetystä)
+  const bugSay = k => { $('bugMsg').textContent = k ? T(k) : ''; };
+  $('bugOpen').onclick = () => {
+    const open = $('bugForm').hidden; $('bugForm').hidden = !open;
+    $('bugOpen').setAttribute('aria-expanded', String(open));
+    if (open){ $('bugTech').textContent = T('bug_tech') + `${envInfo()} · v${ver()} · ${document.documentElement.lang}`; bugSay(''); $('bugText').focus(); }
+  };
+  $('bugForm').onsubmit = async ev => {
+    ev.preventDefault();
+    const text = $('bugText').value.trim();
+    if (fb.busy) return;
+    if (!text){ bugSay('bug_empty'); return; }
+    fb.busy = true; $('bugSend').disabled = true; bugSay('fb_sending');
+    try {
+      const link = $('bugLink').checked ? 'https://tapiot1986.github.io/CarFootprint/#s=' + await encodeShare(shareState()) : '';
+      await fbPost({kind: $('bugKind').value, text, link, env: envInfo()});
+      $('bugForm').hidden = true; $('bugOpen').setAttribute('aria-expanded', 'false'); $('bugText').value = ''; bugSay('bug_sent');
+    } catch(e){ bugSay(String(e.message)==='rate' ? 'fb_rate' : 'fb_err'); }
+    $('bugSend').disabled = false; fb.busy = false;
   };
 }
 $('share').onclick = async () => {
