@@ -235,7 +235,7 @@ Tuloskorttien ja kulutaulukon yksikön vaihto välilehdillä (€/kk, €/v, €
 Vertailu: https://autokalkulaattori.fi/ (päivitetty 2023). Siellä ei ole lainaa, käytettyjä autoja eikä arvonalenemakäyrää;
 nämä kolme ideaa puuttuvat meiltä.
 
-### 8.1 Kulut ja päästöt omistusajan mukaan · koko M · ei vaadi uusia lähteitä · aloitettu 17.12.2026
+### 8.1 Kulut ja päästöt omistusajan mukaan · koko M · ✅ tehty 17.12.2026 (versiot 1.01 ja 1.03: vuosikulu, kertyneet päästöt, näkymävalinta)
 - Kuvaaja: keskimääräinen vuosikulu omistusvuosien mukaan (1–15 v) jokaiselle autolle, oma omistusaika merkittynä ja
   vuodet, joissa järjestys vaihtuu. Vastaa kysymykseen "kuinka kauan auto kannattaa pitää" ja tukee autonvaihtolaskuria.
 - Myöhemmin samaan: kertyneet päästöt vuosittain (valmistus heti alussa, ajo vuosittain).
