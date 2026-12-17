@@ -307,6 +307,10 @@ Build: `python tools/build.py` (rebuilds index.html from data/). With the large 
   CUR_YEAR - 1. On: example cars use fitBudget(..., true) (age 0, price = v0, over-budget flagged; slot falls back to used if
   no new candidate), autoPriceAge sets age 0 for still-sold models, findCheapest skips the rest (find_none_new names the
   cheapest new price). Toggling re-runs autoPriceAge only for still-sold picked cars that are not the current car. Notes m-new.
+  Age limit (global `maxAge`, number, '' = none, last in GIDS, 0.96): `#maxAge` in the sidebar, mirror `#maxAge2` in the
+  finder (not in GIDS, synced in update(); both disabled while newOnly). ageCap() = 0 with newOnly, else the limit or Infinity.
+  fitBudget/autoPriceAge search ages up to the cap (a model older than the cap keeps its own minimum age); findCheapest
+  drops cars over the cap (find_none_age). Edits re-run reapplyAge(true) after 300 ms for all picked non-current cars.
 - No car of your own (`#nocar` <details> after the charts, ROADMAP 6.2, 0.89): global NC {book, rent, rentKm, share, shareKm,
   pt, rows[{name, n, km, m}]} saved in localStorage (save() field nc; var NC is set right after load() so an early save never
   drops it), not in share links; reset restores ncDefault(). ncCost(G, k): rows with n = '' take the rest of the mileage at
