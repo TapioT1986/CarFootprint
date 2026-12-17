@@ -1,4 +1,4 @@
-# CarFootprint – käyttäjätestit
+# AutonKulut.fi – käyttäjätestit
 
 Lyhyt ohje, jolla voit testata laskuria muutamalla ihmisellä. Tavoite on nähdä, **missä ihmiset jumittuvat**, ei kysyä mielipiteitä.
 Yksi testi kestää 15–20 minuuttia.

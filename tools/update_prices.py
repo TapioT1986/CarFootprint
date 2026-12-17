@@ -65,14 +65,14 @@ def api(table, payload):
     req = urllib.request.Request(
         f"{API}/{table}",
         data=json.dumps(payload).encode(),
-        headers={"Content-Type": "application/json", "User-Agent": "CarFootprint/1.0"},
+        headers={"Content-Type": "application/json", "User-Agent": "AutonKulut.fi/1.0"},
     )
     with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
         return json.load(r)
 
 
 def metadata(table):
-    req = urllib.request.Request(f"{API}/{table}", headers={"User-Agent": "CarFootprint/1.0"})
+    req = urllib.request.Request(f"{API}/{table}", headers={"User-Agent": "AutonKulut.fi/1.0"})
     with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
         return json.load(r)
 

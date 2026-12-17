@@ -1,8 +1,10 @@
-# CarFootprint
+# AutonKulut.fi
+
+https://autonkulut.fi/ · formerly called CarFootprint (the repository keeps that name)
 
 Compare what cars really cost per year and how much CO₂ they emit, at your own annual mileage.
 
-CarFootprint is a single-page calculator for people choosing between cars: new or used, petrol, diesel, hybrid, plug-in hybrid or electric. It is a hobby and climate project with no ads and no sponsors. The interface is available in Finnish and English.
+AutonKulut.fi is a single-page calculator for people choosing between cars: new or used, petrol, diesel, hybrid, plug-in hybrid or electric. It is a hobby and climate project with no ads and no sponsors. The interface is available in Finnish and English.
 
 **Status:** first working version. Prices, taxes, grid emissions and the model list describe Finland. The method works for any EU country once those inputs are changed.
 
@@ -154,4 +156,4 @@ The aim is that improvements to the calculation stay open to everyone.
 
 ## Suomeksi
 
-CarFootprint vertaa, mitä autot oikeasti maksavat vuodessa ja paljonko ne päästävät omalla ajomäärälläsi. Mukana ovat uudet ja käytetyt autot, arvonalenema ja autojen omista mittareista mitattu todellinen kulutus. Avaa `index.html` selaimessa ja valitse kieleksi suomi.
+AutonKulut.fi vertaa, mitä autot oikeasti maksavat vuodessa ja paljonko ne päästävät omalla ajomäärälläsi. Mukana ovat uudet ja käytetyt autot, arvonalenema ja autojen omista mittareista mitattu todellinen kulutus. Avaa `index.html` selaimessa ja valitse kieleksi suomi.

@@ -1,6 +1,10 @@
-# CarFootprint – notes for Claude
+# AutonKulut.fi (repository CarFootprint) – notes for Claude
 
 ## What this is
+
+Name (owner 2026-12-17): the site is called **AutonKulut.fi** everywhere users see it (FI and EN). "CarFootprint" stays only
+as the working name in technical identifiers: the repository, localStorage/sessionStorage keys (`carfootprint.v1` etc., must
+not change or saves are lost), the feedback worker and its repo/subdomain, and the AGPL notice's "formerly".
 
 A single-page calculator (index.html) that compares what cars really cost per year and how much
 CO₂ they emit, at the user's own annual mileage. New and used cars; petrol, diesel, hybrid,

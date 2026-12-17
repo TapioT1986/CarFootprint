@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build CarFootprint's index.html from the open data sources.
+"""Build AutonKulut.fi's index.html (repository CarFootprint) from the open data sources.
 
 Steps
   1. realworld.json  from data/eea_obfcm_2024_aggregated.csv (committed, small)

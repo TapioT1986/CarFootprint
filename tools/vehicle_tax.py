@@ -58,7 +58,7 @@ def parse(xml_bytes):
 
 def main():
     root = pathlib.Path(__file__).resolve().parent.parent
-    req = urllib.request.Request(URL, headers={"User-Agent": "CarFootprint build script"})
+    req = urllib.request.Request(URL, headers={"User-Agent": "AutonKulut.fi build script"})
     with urllib.request.urlopen(req, timeout=60) as r:
         tables = parse(r.read())
     data = {

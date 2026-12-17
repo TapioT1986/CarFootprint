@@ -1,4 +1,4 @@
-# CarFootprint – kehityssuunnitelma
+# AutonKulut.fi – kehityssuunnitelma
 
 Laadittu 18.11.2026 (versio 0.63). Pohjana ulkoinen arvio (ChatGPT, 18.11.2026) ja Clauden oma arvio koodista.
 Suunnitelma elää: merkitse tehdyt kohdat ja päivitä järjestystä tarpeen mukaan.

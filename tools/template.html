@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="fi">
 <!--
-  CarFootprint - compare car costs and CO2 emissions per year
+  AutonKulut.fi (formerly CarFootprint) - compare car costs and CO2 emissions per year
   Copyright (C) 2026 Tapio T
 
   This program is free software: you can redistribute it and/or modify it
@@ -16,22 +16,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CarFootprint – auton todelliset vuosikulut ja päästöt</title>
+<title>AutonKulut.fi – auton todelliset vuosikulut ja päästöt</title>
 <meta name="description" id="metaDesc" content="Mitä auto oikeasti maksaa vuodessa ja paljonko se päästää. Suomen hinnoilla, veroilla ja rekisteritiedoilla. Uudet ja käytetyt autot, todellinen kulutus ja arvonalenema.">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="CarFootprint">
-<meta property="og:title" content="CarFootprint – autojen kustannukset ja päästöt">
+<meta property="og:site_name" content="AutonKulut.fi">
+<meta property="og:title" content="AutonKulut.fi – autojen kustannukset ja päästöt">
 <meta property="og:description" content="Mitä auto oikeasti maksaa vuodessa ja paljonko se päästää. Suomen hinnoilla, veroilla ja rekisteritiedoilla. Uudet ja käytetyt autot, todellinen kulutus ja arvonalenema.">
 <meta property="og:url" content="https://autonkulut.fi/">
 <meta property="og:image" content="https://autonkulut.fi/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="CarFootprint: kaavio auton vuosikustannuksesta ajomäärän mukaan.">
+<meta property="og:image:alt" content="AutonKulut.fi: kaavio auton vuosikustannuksesta ajomäärän mukaan.">
 <meta property="og:locale" content="fi_FI">
 <link rel="canonical" href="https://autonkulut.fi/">
 <!-- Hakukoneille: mikä sivu on (schema.org). Ei seurantaa eikä ulkoisia skriptejä. -->
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebApplication","name":"CarFootprint",
+{"@context":"https://schema.org","@type":"WebApplication","name":"AutonKulut.fi",
  "url":"https://autonkulut.fi/","applicationCategory":"FinanceApplication","operatingSystem":"Any",
  "inLanguage":["fi","en"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},
  "license":"https://www.gnu.org/licenses/agpl-3.0.html","codeRepository":"https://github.com/TapioT1986/CarFootprint",
@@ -431,9 +431,9 @@ details.info a{color:var(--accent)}
 </head>
 <body>
 <noscript><div style="max-width:70ch;margin:24px auto;padding:0 16px;font:16px/1.5 system-ui,sans-serif">
-<h1>CarFootprint – auton todelliset vuosikulut ja päästöt</h1>
+<h1>AutonKulut.fi – auton todelliset vuosikulut ja päästöt</h1>
 <p>Laskuri vertaa uusien ja käytettyjen autojen todellisia vuosikuluja ja päästöjä omalla ajomäärälläsi: arvonalenema Verohallinnon verotusarvoista, rahoitus, energia Tilastokeskuksen hinnoilla, ajoneuvovero, vakuutukset, huolto sekä valmistuksen ja ajon päästöt. Kulutus perustuu EEA:n mittaamaan todelliseen kulutukseen. Laskuri tarvitsee JavaScriptin.</p>
-<p>CarFootprint compares what new and used cars really cost per year and emit at your own mileage, with Finnish prices, taxes and register data. The calculator needs JavaScript. Method and sources: <a href="https://github.com/TapioT1986/CarFootprint#readme">README</a>.</p>
+<p>AutonKulut.fi compares what new and used cars really cost per year and emit at your own mileage, with Finnish prices, taxes and register data. The calculator needs JavaScript. Method and sources: <a href="https://github.com/TapioT1986/CarFootprint#readme">README</a>.</p>
 </div></noscript>
 
 <div class="wrap">
@@ -441,7 +441,7 @@ details.info a{color:var(--accent)}
     <div class="brand">
       <div class="sign" aria-hidden="true">€</div>
       <div>
-        <h1>CarFootprint</h1>
+        <h1>AutonKulut.fi</h1>
         <p data-i="tagline"></p>
       </div>
     </div>
@@ -740,7 +740,7 @@ fi: {
   locale:'fi-FI', yr:'v', mo:'kk', and:'ja',
   pt:{B:'Bensiini',D:'Diesel',H:'Hybridi',P:'Ladattava hybridi',E:'Sähkö'},
   tagline:'Mitä auto oikeasti maksaa vuodessa – ja paljonko se päästää',
-  title:'CarFootprint – auton todelliset vuosikulut ja päästöt', desc:'Mitä auto oikeasti maksaa vuodessa ja paljonko se päästää. Suomen hinnoilla, veroilla ja rekisteritiedoilla. Uudet ja käytetyt autot, todellinen kulutus ja arvonalenema.',
+  title:'AutonKulut.fi – auton todelliset vuosikulut ja päästöt', desc:'Mitä auto oikeasti maksaa vuodessa ja paljonko se päästää. Suomen hinnoilla, veroilla ja rekisteritiedoilla. Uudet ja käytetyt autot, todellinen kulutus ja arvonalenema.',
   rng:(a,b)=>`Energian hintojen vaihtelulla: ${a}–${b} € / v`, rs_rng:(a,b)=>`Jälleenmyyntiarvon vaihtelulla: ${a}–${b} € / v`, rng_sum:'Energian hinnan vaihtelu: perustelut ja lähteet',
   rng_intro:(y)=>`Tuloskorttien vaihteluväli kertoo, mitä vuosikulu olisi, jos energia maksaisi yhtä vähän tai yhtä paljon kuin halvimpana ja kalleimpana 12 kuukauden jaksona viimeisten ${y} vuoden aikana. Kaikki muu pysyy laskelmassa ennallaan.`,
   rng_head:['Energia','Halvin 12 kk','Kallein 12 kk','Laskelmassa nyt'], rng_names:{petrol:'Bensiini', diesel:'Diesel', electricity:'Sähkö kotona'},
@@ -942,14 +942,14 @@ fi: {
   be_one_t:'Kustannus ajomäärän mukaan', be_one_l:'Lisää toinen auto nähdäksesi, missä kohdassa toinen tulee halvemmaksi.',
   be_none_t:(b,lo,hi)=>`${b} on halvin koko välillä ${lo}–${hi} km`, be_none_l:'Käyrät eivät leikkaa tällä ajomäärävälillä.',
   be_x_t:(a,b,k)=>`${a} ja ${b} maksavat saman ${k} km:n vuosiajolla`, be_x_l:'Ympyrät näyttävät leikkauspisteet. Katkoviiva on oma ajomääräsi.',
-  foot:'CarFootprint on vapaata ohjelmistoa (AGPL-3.0). Lähdekoodi, data ja laskentamalli:',
+  foot:'AutonKulut.fi on vapaata ohjelmistoa (AGPL-3.0). Lähdekoodi, data ja laskentamalli:',
   prices_src:'__PRICES_NOTE_FI__'
 },
 en: {
   locale:'en-GB', yr:'yr', mo:'mo', and:'and',
   pt:{B:'Petrol',D:'Diesel',H:'Hybrid',P:'Plug-in hybrid',E:'Electric'},
   tagline:'What a car really costs per year, and how much it emits',
-  title:'CarFootprint – what a car really costs per year and emits', desc:'What a car really costs per year and how much it emits, with Finnish prices, taxes and register data. New and used cars, real-world consumption and depreciation.',
+  title:'AutonKulut.fi – what a car really costs per year and emits', desc:'What a car really costs per year and how much it emits, with Finnish prices, taxes and register data. New and used cars, real-world consumption and depreciation.',
   rng:(a,b)=>`With energy price swings: ${a}–${b} € / yr`, rs_rng:(a,b)=>`With resale value swings: ${a}–${b} € / yr`, rng_sum:'Energy price swings: reasoning and sources',
   rng_intro:(y)=>`The range on each result card shows the yearly cost if energy cost as little or as much as in the cheapest and dearest 12-month period of the last ${y} years. Everything else in the calculation stays the same.`,
   rng_head:['Energy','Cheapest 12 months','Dearest 12 months','Used now'], rng_names:{petrol:'Petrol', diesel:'Diesel', electricity:'Home electricity'},
@@ -1152,7 +1152,7 @@ en: {
   be_one_t:'Cost by annual mileage', be_one_l:'Add a second car to see where one becomes cheaper than the other.',
   be_none_t:(b,lo,hi)=>`${b} is cheapest across ${lo}–${hi} km`, be_none_l:'The lines do not cross in this mileage range.',
   be_x_t:(a,b,k)=>`${a} and ${b} cost the same at ${k} km per year`, be_x_l:'Circles mark the break-even points. The dashed line is your own mileage.',
-  foot:'CarFootprint is free software (AGPL-3.0). Source code, data and calculation model:',
+  foot:'AutonKulut.fi is free software (AGPL-3.0). Source code, data and calculation model:',
   prices_src:'__PRICES_NOTE_EN__'
 }};
 let LANG = 'fi';

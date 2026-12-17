@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Reference calculation for CarFootprint, written separately from the page's JavaScript.
+"""Reference calculation for AutonKulut.fi (CarFootprint), written separately from the page's JavaScript.
 
 The cases in tests/calc_cases.json describe cars and settings with every input given explicitly
 (no catalogue lookups). This script computes the expected yearly figures from the documented

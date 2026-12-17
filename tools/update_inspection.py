@@ -77,7 +77,7 @@ ALL_AREAS = "Kaikki pääkohteet ja kohteet"
 def get(table, query=None):
     data = json.dumps({"query": query, "response": {"format": "json-stat2"}}).encode() if query else None
     req = urllib.request.Request(API + table, data=data,
-                                 headers={"Content-Type": "application/json", "User-Agent": "CarFootprint/1.0"})
+                                 headers={"Content-Type": "application/json", "User-Agent": "AutonKulut.fi/1.0"})
     with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
         return json.load(r)
 
