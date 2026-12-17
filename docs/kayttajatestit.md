@@ -36,6 +36,12 @@ Lue tehtävä ääneen tai anna se paperilla. **Älä näytä tai neuvo.** Jos t
 5. **Luottamus:** "Mistä vuosikulun arvonalenema tai vakuutuksen hinta tulee? Luotatko lukuun?"
 6. **Jakaminen:** "Lähetä tämä vertailu puolisolle tai kaverille."
 
+**Jos aikaa jää** (5 minuuttia lisää):
+
+7. **Edullisin:** "Ajat 25 000 km vuodessa ja voit käyttää autoon enintään 15 000 €. Etsi, mikä auto tulisi sinulle halvimmaksi."
+8. **Palaute:** "Jokin luku näytti mielestäsi oudolta. Kerro siitä laskurin tekijälle sivun kautta." Pyydä testaajaa
+   aloittamaan teksti sanalla **TESTI**, koska ilmoitus menee oikeasti perille.
+
 ## Mitä kirjataan (jokaisesta tehtävästä)
 
 | Tehtävä | Onnistui itse / avulla / ei | Aika noin | Missä jumittui tai mitä etsi | Suora lainaus |
@@ -46,6 +52,8 @@ Lue tehtävä ääneen tai anna se paperilla. **Älä näytä tai neuvo.** Jos t
 | 4 | | | | |
 | 5 | | | | |
 | 6 | | | | |
+| 7 | | | | |
+| 8 | | | | |
 
 Kirjaa erityisesti:
 - kohdat, joissa testaaja **etsi jotain eikä löytänyt** (mitä hän etsi ja mistä)
@@ -59,6 +67,23 @@ Kirjaa erityisesti:
 2. "Puuttuiko jotain, mitä olisit halunnut tietää autosta?"
 3. "Käyttäisitkö tätä, jos ostaisit oikeasti auton? Miksi tai miksi et?"
 4. "Asteikolla 1–5, kuinka helppo laskuria oli käyttää?" (1 = hyvin vaikea, 5 = hyvin helppo)
+
+## Etätesti (jos et pääse paikalle)
+
+Etätesti ei näytä, missä ihminen jumittuu, joten paikan päällä tehty testi on parempi. Etätestikin kuitenkin auttaa.
+Kopioi tämä viesti ja lähetä se esimerkiksi WhatsAppissa:
+
+> Hei! Testaan tekemääni autolaskuria ja tarvitsen 15 minuuttia apuasi. Avaa https://autonkulut.fi puhelimella ja tee nämä:
+> 1. Katso sivua hetki. Mitä sillä voi tehdä?
+> 2. Ajat 15 000 km vuodessa. Paljonko käytetty Toyota Corolla -hybridi maksaisi sinulle vuodessa ja kuukaudessa?
+> 3. Vertaa sitä sähköautoon, esim. Tesla Model 3:een. Kumpi on halvempi ja miksi?
+> 4. Mistä arvonalenema tai vakuutuksen hinta tulee? Luotatko lukuihin?
+> 5. Lähetä vertailu minulle.
+>
+> Kerro jokaisesta kohdasta lyhyesti: onnistuiko, mikä oli vaikeaa, mitä etsit etkä löytänyt. Lopuksi: kuinka helppoa
+> se oli asteikolla 1–5? Kiitos!
+
+Tehtävän 5 jakolinkistä näet suoraan, mitä testaaja sai aikaan.
 
 ## Testin jälkeen
 
