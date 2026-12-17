@@ -234,7 +234,7 @@ Build: `python tools/build.py` (rebuilds index.html from data/). With the large 
   hash of the page into `const BUILD`; checkFresh() fetches the page with cache:'reload' on load and when the tab
   becomes visible, and reloads once (sessionStorage guard) if the BUILD differs. Keep the `const BUILD = '...'` form.
 - The header says "Beta 0.N – updated <date>" from data/version.json (from version 100 on it reads 1.00, 1.01 ...: version_text
-  in build.py; 2026-12-17, 'Beta' kept until the owner decides otherwise). Before each push that changes the page
+  in build.py; owner 2026-12-17: keep 'Beta' in the header at 1.00 and after). Before each push that changes the page
   (index.html), run `py tools/build.py --release` once for a change in what the page does (raises N by one, 0.83 -> 0.84),
   or `--patch` for a cosmetic fix such as wording, links or layout (third decimal, 0.83 -> 0.831; owner 2026-11-19); both set today's date and include version.json in the last
   commit. A plain build only reads the file, so CI's rebuild check stays deterministic; the monthly price workflow
