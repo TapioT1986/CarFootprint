@@ -136,6 +136,20 @@ Katselmus 19.11.2026, verrattu Erkan poista-ai-slop-taitoon. Fontit omalta palve
 - Muuta: Cloudflaren Worker-pyyntömäärä palautteen ja virheilmoitusten osalta on jo olemassa, mutta ei kerro käytöstä.
 - Päätettävä: mitkä tapahtumat lasketaan, miten omistaja näkee luvut ja lupauksen uusi sanamuoto.
 
+### 4.6 "Korjattu palautteen perusteella" -lista sivulle · koko S · suunniteltu (omistaja 17.12.2026)
+- Tarve: palaute ja vikailmoitukset ovat nimettömiä ja menevät yksityiseen varastoon (CarFootprint-palaute), joten
+  ilmoittaja ei näe vastausta eikä tiedä, johtiko ilmoitus korjaukseen. Ensimmäinen tapaus: Enyaq 60 -ilmoitus (#11,
+  korjattu versiossa 1.16), johon vastaus jäi vain yksityiseen varastoon.
+- Toteutus: julkinen lista sivulla, esim. versionumeron vieressä avautuva "Mitä uutta / korjattu palautteen perusteella"
+  (FI/EN), uusimmat ensin: päivä, versio, lyhyt kuvaus ("Škoda Enyaq 60:n toimintamatka ja kulutus korjattu – kiitos
+  ilmoittajalle"). Ei nimiä eikä ilmoitusten tekstiä sellaisenaan; vain mitä korjattiin.
+- Lähde: tiedosto esim. data/changelog.json (päivä, versio, fi, en, palaute kyllä/ei), build.py injektoi sen; Claude lisää
+  rivin aina, kun palautteen perusteella tehty muutos julkaistaan. Mahdollisesti myös sivun palautelomakkeen kiitosviestiin
+  maininta: "Korjaukset näkyvät listassa Mitä uutta".
+- Takautuvasti 17.12.2026 tehdyt palautteeseen perustuvat muutokset: Enyaq 60 (1.16), hintakentän kaatuminen tyhjänä
+  (1.15, automaattiset virheilmoitukset), ajan auton loppuun + kotilaturin pois jättäminen (1.06–1.08), arvonaleneman
+  porras (1.09), myyntitapa (1.11–1.12).
+
 ## Vaihe 5 – Tarkkuus (kun edelliset ovat valmiina)
 
 - Katsastuksiin perustuva käyttöikä `life`-oletukseksi (avoin idea).
