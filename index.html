@@ -308,7 +308,7 @@ a.why{color:var(--accent);white-space:nowrap}
 .seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--input)}
 .seg button{font:600 13.5px/1.25 var(--body);color:var(--ink);background:none;border:0;border-left:1px solid var(--line);padding:9px 6px;cursor:pointer;min-width:0}
 .seg button:first-child{border-left:0}
-.seg button[aria-checked="true"]{background:var(--accent);color:var(--accent-ink)}
+.seg button[aria-checked="true"],.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
 #payNote{margin-top:4px}
 details.more>summary{cursor:pointer;list-style:none;display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px;font:600 20px/1.2 var(--display)}
 details.more>summary::-webkit-details-marker{display:none}
@@ -641,6 +641,17 @@ details.info a{color:var(--accent)}
             <div class="svgbox" id="beChart"></div>
           </div>
         </div>
+        <!-- Omistusajan mukaan (ROADMAP 8.1): vuosikulu, kertyneet kulut ja kertyneet päästöt, jos auto pidetään 1–15 vuotta.
+             Heti ajomääräkuvaajan alla (omistaja 17.12.2026): kuvat kertovat enemmän kuin eritellyt luvut. Napit ovat päälle/pois-valintoja. -->
+        <div class="charts">
+          <div class="chart wide">
+            <h3 id="yrTitle"></h3>
+            <div class="seg yrseg" role="group" data-i-label="yr_view"><button type="button" data-yrv="c" data-i="yr_v_cost"></button><button type="button" data-yrv="k" data-i="yr_v_cum"></button><button type="button" data-yrv="e" data-i="yr_v_em"></button></div>
+            <input type="text" id="yrView" value="" hidden aria-hidden="true" tabindex="-1">
+            <p class="lead" id="yrLead"></p>
+            <div class="svgbox" id="yrChart"></div>
+          </div>
+        </div>
         <!-- Yksikkö (ROADMAP 7.3): tuloskortit ja kulutaulukko € / kk, € / v tai € / km; tallentuu (unitView) -->
         <div class="seg useg" role="radiogroup" data-i-label="unit_l"><button type="button" role="radio" data-uv="m" data-i="unit_m"></button><button type="button" role="radio" data-uv="" data-i="unit_y"></button><button type="button" role="radio" data-uv="k" data-i="unit_k"></button></div>
         <input type="text" id="unitView" value="" hidden aria-hidden="true" tabindex="-1">
@@ -665,14 +676,6 @@ details.info a{color:var(--accent)}
             <p class="lead" data-i="em_lead"></p>
             <div class="legend"><span><i style="background:var(--seg-drive)"></i><span data-i="lg_drive"></span></span><span><i style="background:var(--seg-make)"></i><span data-i="lg_make"></span></span></div>
             <div class="svgbox" id="emChart"></div>
-          </div>
-          <!-- Omistusajan mukaan (ROADMAP 8.1): keskimääräinen vuosikulu, jos auto pidetään 1–15 vuotta -->
-          <div class="chart wide">
-            <h3 id="yrTitle"></h3>
-            <div class="seg yrseg" role="radiogroup" data-i-label="yr_view"><button type="button" role="radio" data-yrv="" data-i="yr_v_cost"></button><button type="button" role="radio" data-yrv="e" data-i="yr_v_em"></button><button type="button" role="radio" data-yrv="b" data-i="yr_v_both"></button></div>
-            <input type="text" id="yrView" value="" hidden aria-hidden="true" tabindex="-1">
-            <p class="lead" id="yrLead"></p>
-            <div class="svgbox" id="yrChart"></div>
           </div>
         </div>
         <!-- Ilman omaa autoa (ROADMAP 6.2): matkaprofiili, jokaiselle matkatyypille autoton kulkutapa, vertailu omiin autoihin -->
@@ -744,11 +747,11 @@ details.info a{color:var(--accent)}
 </div>
 
 <script>
-const BUILD = '4df45ec7e8ac'; // sivun versio (build.py), uuden version tunnistamiseen
+const BUILD = 'd107ad4ad60f'; // sivun versio (build.py), uuden version tunnistamiseen
 // --- automaattinen virheilmoitus ---
 // FEEDBACK_URL tyhjä = palaute ja virheilmoitukset pois. Vastaanottaja tools/feedback-worker/worker.js.
 const FEEDBACK_URL = 'https://carfootprint-palaute.carfootprint.workers.dev/';
-const PAGE_VER = '1.09';
+const PAGE_VER = '1.10';
 // Selain ja käyttöjärjestelmä karkeasti (nimi + pääversio) sekä ikkunan leveys, ei koko user agent -tekstiä
 function envInfo(){
   const u = navigator.userAgent, m = re => (re.exec(u) || [])[1];
@@ -848,7 +851,7 @@ fi: {
   bug_open:'Ilmoita virheestä tai oudosta luvusta', bug_kind_l:'Aihe', bug_k_bug:'Jokin ei toimi', bug_k_num:'Luku näyttää väärältä', bug_k_idea:'Idea tai toive',
   bug_text_l:'Mitä teit ja mitä tapahtui? Mitä odotit?', bug_tech:'Mukaan liitetään: ', bug_sent:'Kiitos! Ilmoitus on perillä, ja tekijä katsoo sen.', bug_empty:'Kirjoita muutama sana siitä, mitä tapahtui.',
   feedback:'Palaute ja virheilmoitukset: <a href="https://github.com/TapioT1986/CarFootprint/issues/new" target="_blank" rel="noopener">kirjoita GitHubiin</a> (vaatii ilmaisen GitHub-tunnuksen).',
-  meta:'Beta 1.09 – päivitetty 17.12.2026. Laskee arvonaleneman, rahoituksen, energian, renkaat ja huollot sekä elinkaaren päästöt omalla ajomäärälläsi. <b>Esimerkkiautot ovat vain alku: vaihda tilalle autot, joita itse harkitset.</b>',
+  meta:'Beta 1.10 – päivitetty 17.12.2026. Laskee arvonaleneman, rahoituksen, energian, renkaat ja huollot sekä elinkaaren päästöt omalla ajomäärälläsi. <b>Esimerkkiautot ovat vain alku: vaihda tilalle autot, joita itse harkitset.</b>',
   req_hint:'Riittää, että täytät <b>sinisellä</b> merkityt: ajomäärän ja automallin. Kaikki muu on valmiina.¦¦<span class="estb" style="display:inline-block">arvio</span> ja katkoviiva tarkoittavat laskurin arviota automallin mukaan, ja muut ovat oletuksia. Voit muuttaa mitä tahansa, kun tiedät oikean arvon. <a class="why" href="#m-pick">perustelut</a>', est:'arvio',
   step_cars:'Vertailtavat autot', step_res:'Tulos', car_more:'Tarkenna: käyttövoima, kulutus, kulut ja päästöt',
   drive_h:'Oma ajosi', km_label:'Vuotuinen ajomäärä', km_unit:'km / vuosi',
@@ -1016,8 +1019,9 @@ fi: {
   work_card:(km,pay,c,mc)=>`Työajo ${km} km: korvaus ${pay} € / v (${c} snt/km), lisäkilometri maksaa noin ${mc} €/km`,
   work_over:(d)=>`korvaus kattaa työajon ja jää yli ${d} € / v`, work_short:(d)=>`korvaus ei kata työajoa, puuttuu ${d} € / v`,
   work_net:(v)=>`vuosikulu korvauksen jälkeen ${v} €`,
-  yr_view:'Näytä omistusaikakuvaajassa', yr_v_cost:'Vuosikulu', yr_v_em:'Päästöt', yr_v_both:'Molemmat',
-  yr_sub_cost:'Keskimääräinen vuosikulu, € / v', yr_sub_em:'Kertyneet päästöt, t CO₂e', yr_aria_em:'Kertyneet päästöt omistusajan mukaan',
+  yr_view:'Näytä omistusaikakuvaajat (valitse yksi tai useampi)', yr_v_cost:'Vuosikulu', yr_v_cum:'Kertyneet kulut', yr_v_em:'Päästöt',
+  yr_sub_cost:'Keskimääräinen vuosikulu, € / v', yr_sub_cum:'Kertyneet kulut, €',
+  yr_lead_cum:'Kertyneet kulut ovat kaikki siihen mennessä kertyneet kulut yhteensä (arvonalenema, rahoitus, energia ja muut kulut), jos auto myydään sinä vuonna. Kun auto ajetaan loppuun, arvonalenema on koko hinta.', yr_sub_em:'Kertyneet päästöt, t CO₂e', yr_aria_em:'Kertyneet päästöt omistusajan mukaan',
   yr_one_em:'Kertyneet päästöt omistusajan mukaan', yr_none_em:(b,n)=>`${b}: pienimmät kertyneet päästöt koko ajan 1–${n} vuotta`,
   yr_x_em:(a,b,y)=>`${a} ja ${b}: kertyneet päästöt ovat yhtä suuret noin ${y} vuoden kohdalla`,
   yr_lead_em:'Kertyneet päästöt omistusajan mukaan: uuden auton valmistuspäästö tulee heti ostohetkellä, käytetyn auton osuus omistusvuosien mukaan, nykyisen autosi valmistus on jo tapahtunut; ajon päästöt kertyvät vuosittain. Valkoinen ympyrä on kohta, jossa järjestys vaihtuu.',
@@ -1091,7 +1095,7 @@ en: {
   bug_open:'Report a bug or an odd number', bug_kind_l:'Topic', bug_k_bug:'Something does not work', bug_k_num:'A number looks wrong', bug_k_idea:'Idea or wish',
   bug_text_l:'What did you do and what happened? What did you expect?', bug_tech:'Attached: ', bug_sent:'Thank you! The report has arrived and the author will look at it.', bug_empty:'Write a few words about what happened.',
   feedback:'Feedback and bug reports: <a href="https://github.com/TapioT1986/CarFootprint/issues/new" target="_blank" rel="noopener">write on GitHub</a> (needs a free GitHub account).',
-  meta:'Beta 1.09 – updated 17 December 2026. Calculates depreciation, financing, energy, tyres and servicing plus lifecycle emissions at your own annual mileage. Prices, taxes and the model list are for Finland. <b>The example cars are only a starting point: swap in the cars you are considering.</b>',
+  meta:'Beta 1.10 – updated 17 December 2026. Calculates depreciation, financing, energy, tyres and servicing plus lifecycle emissions at your own annual mileage. Prices, taxes and the model list are for Finland. <b>The example cars are only a starting point: swap in the cars you are considering.</b>',
   req_hint:'You only need to fill in the fields marked in <b>blue</b>: annual mileage and the car model. Everything else is ready.¦¦<span class="estb" style="display:inline-block">estimate</span> and a dashed border mark the calculator\'s estimate from the car model, and the rest are defaults. Change anything when you know the real value. <a class="why" href="#m-pick">reasoning</a>', est:'estimate',
   step_cars:'Cars to compare', step_res:'Result', car_more:'Fine-tune: powertrain, consumption, costs and emissions',
   drive_h:'Your driving', km_label:'Annual mileage', km_unit:'km / year',
@@ -1260,8 +1264,9 @@ en: {
   work_card:(km,pay,c,mc)=>`Work driving ${km} km: allowance ${pay} € / yr (${c} c/km), an extra km costs about ${mc} €/km`,
   work_over:(d)=>`the allowance covers it with ${d} € / yr to spare`, work_short:(d)=>`the allowance falls short by ${d} € / yr`,
   work_net:(v)=>`yearly cost after the allowance ${v} €`,
-  yr_view:'Show in the ownership chart', yr_v_cost:'Yearly cost', yr_v_em:'Emissions', yr_v_both:'Both',
-  yr_sub_cost:'Average yearly cost, € / yr', yr_sub_em:'Cumulative emissions, t CO₂e', yr_aria_em:'Cumulative emissions by ownership period',
+  yr_view:'Show ownership charts (choose one or more)', yr_v_cost:'Yearly cost', yr_v_cum:'Cumulative cost', yr_v_em:'Emissions',
+  yr_sub_cost:'Average yearly cost, € / yr', yr_sub_cum:'Cumulative cost, €',
+  yr_lead_cum:'Cumulative cost is everything spent up to that year (depreciation, financing, energy and other costs), if the car is sold that year. When the car is driven until scrapped, depreciation is the whole price.', yr_sub_em:'Cumulative emissions, t CO₂e', yr_aria_em:'Cumulative emissions by ownership period',
   yr_one_em:'Cumulative emissions by ownership period', yr_none_em:(b,n)=>`${b}: lowest cumulative emissions throughout 1–${n} years`,
   yr_x_em:(a,b,y)=>`${a} and ${b}: cumulative emissions are equal at about ${y} years`,
   yr_lead_em:'Cumulative emissions by ownership period: a new car\'s manufacturing emissions come at purchase, a used car\'s share by years owned, and your current car was already built; driving emissions build up each year. A white circle marks where the order changes.',
@@ -2121,32 +2126,32 @@ function breakEven(el, G){
 
 // Keskimääräinen vuosikulu omistusajan mukaan: sama calc() kuin tuloksissa, vain omistusaika vaihtuu (1–15 v, tai pidempi,
 // jos oma omistusaika on pidempi). Pidempi omistus jakaa arvonaleneman useammalle vuodelle, mutta huollot kasvavat.
-function yrSvg(G, kind){ // kind 'cost' = €/v, 'em' = kertyneet päästöt t CO2e
-  const W = 900, H = kind==='em' ? 276 : 316, L = 64, R = 20, T0 = 30, B = 40, ymaxY = Math.max(15, G.years), em = kind==='em', ys = [];
-  for (let y = em ? 0 : 1; y <= ymaxY; y++) ys.push(y);
+function yrSvg(G, kind){ // kind 'cost' = €/v, 'cum' = kertyneet kulut €, 'em' = kertyneet päästöt t CO2e
+  const W = 900, H = kind==='em' ? 276 : 316, L = 64, R = 20, T0 = 30, B = 40, ymaxY = Math.max(15, G.years), em = kind==='em', cum = kind==='cum', ys = [];
+  for (let y = em || cum ? 0 : 1; y <= ymaxY; y++) ys.push(y);
   // päästöt: vaihtopäätöksen tapa (calc swEm): uuden auton valmistus heti ostohetkellä, käytetyn osuus omistusvuosista,
   // nykyisen auton valmistus 0; ajo vuosittain. y = 0: valmistuspäästö ennen ensimmäistä kilometriä.
   const val = (c, y) => em ? (y === 0 ? calc(c, {...G, years:1}).swMake*(num(c.age,0) < 1 && !c.mine ? 1 : 0) : calc(c, {...G, years:y}).swEm)/1000
-                           : calc(c, {...G, years:y}).total;
+                           : cum ? (y === 0 ? 0 : calc(c, {...G, years:y}).total*y) : calc(c, {...G, years:y}).total;
   const series = cars.map((c,i) => ({c, color:COLORS[i], pts:ys.map(y => val(c, y))}));
   const all = series.flatMap(s => s.pts);
-  const unit = em ? 1 : 1000, top = Math.max(...all)*1.05;
-  const ymax = em ? (top <= 10 ? Math.ceil(top) : Math.ceil(top/5)*5) : Math.ceil(top/1000)*1000;
-  const ymin = em ? 0 : Math.max(0, Math.floor(Math.min(...all)*0.9/1000)*1000);
+  const top = Math.max(...all)*1.05, cstep = [1000,2000,5000,10000,20000,50000,100000].find(x => top/x <= 8) || 200000;
+  const ymax = em ? (top <= 10 ? Math.ceil(top) : Math.ceil(top/5)*5) : cum ? Math.ceil(top/cstep)*cstep : Math.ceil(top/1000)*1000;
+  const ymin = em || cum ? 0 : Math.max(0, Math.floor(Math.min(...all)*0.9/1000)*1000);
   const X = y => L + y/ymaxY*(W-L-R), // sama vaaka-akseli (0…) molemmissa kuvaajissa, jotta vuodet ovat allekkain
         Y = v => T0 + (1-(v-ymin)/(ymax-ymin||1))*(H-T0-B);
-  let s = `<svg viewBox="0 0 ${W} ${H}" width="100%" style="min-width:520px" role="img" aria-label="${T(em ? 'yr_aria_em' : 'yr_aria')}">`;
-  const span = ymax-ymin, step = em ? [1,2,5,10,20,50].find(x => span/x <= 6) || 100 : (span/5 >= 4000 ? 4000 : span/5 >= 2000 ? 2000 : 1000);
+  let s = `<svg viewBox="0 0 ${W} ${H}" width="100%" style="min-width:520px" role="img" aria-label="${em ? T('yr_aria_em') : cum ? T('yr_sub_cum') : T('yr_aria')}">`;
+  const span = ymax-ymin, step = em ? [1,2,5,10,20,50].find(x => span/x <= 6) || 100 : cum ? cstep : (span/5 >= 4000 ? 4000 : span/5 >= 2000 ? 2000 : 1000);
   for (let v = Math.ceil(ymin/step)*step; v <= ymax + 1e-9; v += step)
     s += `<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${L-8}" y="${Y(v)+4}" font-size="12" text-anchor="end" fill="var(--muted)" font-family="var(--mono)">${fmt(v)}</text>`;
   ys.forEach(y => { if (y === 0 || y % (ymaxY > 20 ? 5 : 2) === 1 || y === ymaxY)
     s += `<text x="${X(y)}" y="${H-B+18}" font-size="12" text-anchor="middle" fill="var(--muted)" font-family="var(--mono)">${y}</text>`; });
   s += `<text x="${(L+W-R)/2}" y="${H-4}" font-size="12" text-anchor="middle" fill="var(--muted)">${T('yr_axis')}</text>`;
-  s += `<text x="12" y="14" font-size="12" fill="var(--muted)">${em ? 't CO₂e' : '€/'+T('yr')}</text>`;
+  s += `<text x="12" y="14" font-size="12" fill="var(--muted)">${em ? 't CO₂e' : cum ? '€' : '€/'+T('yr')}</text>`;
   s += `<line x1="${X(G.years)}" x2="${X(G.years)}" y1="${T0}" y2="${H-B}" stroke="var(--ink)" stroke-dasharray="4 4" opacity=".6"/><text x="${X(G.years)+6}" y="${T0-6}" font-size="12" fill="var(--ink)">${T('your_years')}</text>`;
   series.forEach(sr => {
     s += `<polyline fill="none" stroke="${sr.color}" stroke-width="2.5" points="${sr.pts.map((v,j) => X(ys[j])+','+Y(v)).join(' ')}"/>`;
-    if (!em){ // edullisin omistusaika, jos käyrä kääntyy nousuun välillä
+    if (!em && !cum){ // edullisin omistusaika, jos käyrä kääntyy nousuun välillä
       const m = sr.pts.indexOf(Math.min(...sr.pts));
       if (m > 0 && m < ys.length-1) s += `<circle cx="${X(ys[m])}" cy="${Y(sr.pts[m])}" r="5" fill="${sr.color}"><title>${esc(sr.c.name)}: ${T('yr_min')(ys[m], fmt(sr.pts[m]))}</title></circle>`;
     }
@@ -2162,12 +2167,15 @@ function yrSvg(G, kind){ // kind 'cost' = €/v, 'em' = kertyneet päästöt t C
     }
   return {svg: s + '</svg>', cross, series, max: ymaxY, ys};
 }
-// Näkymä (#yrView): '' = vuosikulu, 'e' = kertyneet päästöt, 'b' = molemmat allekkain. Otsikko kertoo ensimmäisen kuvaajan tuloksen.
+// Näkymä (#yrView): kirjaimet c = vuosikulu, k = kertyneet kulut, e = kertyneet päästöt ('' = c; vanha 'b' = c + e).
+// Kuvaajat allekkain tässä järjestyksessä. Otsikko kertoo ensimmäisen kuvaajan tuloksen.
+const YRK = {c:'cost', k:'cum', e:'em'};
+const yrSet = () => { const v = $('yrView').value; return v === '' ? 'c' : v === 'b' ? 'ce' : 'cke'.split('').filter(x => v.includes(x)).join('') || 'c'; };
 function yearsChart(el, G){
-  const v = $('yrView').value, kinds = v === 'e' ? ['em'] : v === 'b' ? ['cost','em'] : ['cost'];
+  const v = yrSet(), kinds = v.split('').map(x => YRK[x]);
   const out = kinds.map(k => ({k, ...yrSvg(G, k)}));
-  el.innerHTML = out.map(o => (kinds.length > 1 ? `<p class="yrsub">${T(o.k==='em' ? 'yr_sub_em' : 'yr_sub_cost')}</p>` : '') + o.svg).join('');
-  document.querySelectorAll('[data-yrv]').forEach(b => b.setAttribute('aria-checked', String(b.dataset.yrv === v)));
+  el.innerHTML = out.map(o => (kinds.length > 1 ? `<p class="yrsub">${T(o.k==='em' ? 'yr_sub_em' : o.k==='cum' ? 'yr_sub_cum' : 'yr_sub_cost')}</p>` : '') + o.svg).join('');
+  document.querySelectorAll('[data-yrv]').forEach(b => b.setAttribute('aria-pressed', String(v.includes(b.dataset.yrv))));
   return out;
 }
 
@@ -2473,8 +2481,8 @@ function update(){
     $('beTitle').textContent = T('be_x_t')(cars[c0.a].name, cars[c0.b].name, fmt(Math.round(c0.k/500)*500));
     $('beLead').textContent = T('be_x_l'); }
   { const out = yearsChart($('yrChart'), G), o = out[0], em = o.k === 'em';
-    const lead = out.map(x => T(x.k === 'em' ? 'yr_lead_em' : 'yr_lead')).join(' ') + why('yrs');
-    if (cars.length < 2) $('yrTitle').textContent = T(em ? 'yr_one_em' : 'yr_one_t');
+    const lead = out.map(x => T(x.k === 'em' ? 'yr_lead_em' : x.k === 'cum' ? 'yr_lead_cum' : 'yr_lead')).join(' ') + why('yrs');
+    if (cars.length < 2) $('yrTitle').textContent = T(em ? 'yr_one_em' : o.k === 'cum' ? 'yr_sub_cum' : 'yr_one_t');
     else if (!o.cross.length){ const at = o.series.map(s => s.pts[o.ys.indexOf(G.years)]), best = cars[at.indexOf(Math.min(...at))].name;
       $('yrTitle').textContent = T(em ? 'yr_none_em' : 'yr_none_t')(best, o.max); }
     else { const c0 = o.cross.sort((x,y) => Math.abs(x.y-G.years)-Math.abs(y.y-G.years))[0];
@@ -2677,7 +2685,10 @@ document.querySelectorAll('[data-maxage]').forEach(el => el.addEventListener('in
 // Tulosten yksikkö (€ / kk, € / v, € / km)
 document.querySelectorAll('[data-uv]').forEach(b => b.addEventListener('click', () => { $('unitView').value = b.dataset.uv; update(); }));
 // Omistusaikakuvaajan näkymä: vuosikulu / päästöt / molemmat (tallentuu ja kulkee jakolinkissä)
-document.querySelectorAll('[data-yrv]').forEach(b => b.addEventListener('click', () => { $('yrView').value = b.dataset.yrv; update(); }));
+// Päälle/pois: vähintään yksi kuvaaja jää näkyviin; pelkkä vuosikulu tallentuu oletuksena ''
+document.querySelectorAll('[data-yrv]').forEach(b => b.addEventListener('click', () => {
+  const k = b.dataset.yrv, cur = yrSet(), nxt = 'cke'.split('').filter(x => x === k ? !cur.includes(x) : cur.includes(x)).join('');
+  if (!nxt) return; $('yrView').value = nxt === 'c' ? '' : nxt; update(); }));
 // Sähkösopimus auton kortilla on sama yleinen asetus kuin Lisäasetusten "Sähkön alkuperä" (#elSrc); update() pitää kopiot samoina
 document.addEventListener('input', e => { if (!e.target.dataset || e.target.dataset.elsrc === undefined) return;
   $('elSrc').selectedIndex = e.target.selectedIndex; $('elSrc').dispatchEvent(new Event('input', {bubbles:true})); });

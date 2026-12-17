@@ -350,7 +350,9 @@ are from the 30.6.2026 extract with an undocumented method and were left as they
   contract source = market-based. update() syncs the copies; the #cars input handler ignores them.
 - Ownership-period chart (`#yrChart`, yearsChart(), ROADMAP 8.1, 1.01; 1.09: both charts share an x axis from 0 so the years line up): average yearly cost for 1–max(15, years) years from
   calc() with G.years changed; filled circle = interior minimum, white circles = order changes; notes m-yrs; smoke check 1.
-  View toggle (1.03): `[data-yrv]` buttons set the hidden global `yrView` ('' cost, 'e' cumulative emissions, 'b' both stacked).
+  View toggles (1.03, 1.10): `[data-yrv]` on/off buttons c / k / e set the hidden global `yrView` (letters in 'cke' order: yearly cost,
+  cumulative cost = calc total x years from 0, cumulative emissions; '' = c only, old 'b' = ce; yrSet() normalises; at least one stays on).
+  The block sits right below the break-even chart (owner 2026-12-17).
   yrSvg(G, kind): emissions use calc swEm (switching-decision method: new car's manufacturing at purchase, y = 0 point; used
   car's share by years owned; current car 0) in t CO2e. Title/heading follow the first chart shown.
 - The break-even line chart (`#beChart`, `.charts.befirst`) is the first thing in the results section (owner 2026-11-19).
