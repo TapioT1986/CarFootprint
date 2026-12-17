@@ -310,7 +310,9 @@ Build: `python tools/build.py` (rebuilds index.html from data/). With the large 
   Age limit (global `maxAge`, number, '' = none, last in GIDS, 0.96): `#maxAge` in the sidebar, mirror `#maxAge2` in the
   finder (not in GIDS, synced in update(); both disabled while newOnly). ageCap() = 0 with newOnly, else the limit or Infinity.
   fitBudget/autoPriceAge search ages up to the cap (a model older than the cap keeps its own minimum age); findCheapest
-  drops cars over the cap (find_none_age). Edits re-run reapplyAge(true) after 300 ms for all picked non-current cars.
+  drops cars over the cap (find_none_lim). Edits re-run reapplyAge(true) after 300 ms for all picked non-current cars.
+  Mileage limit (global `maxOdo`, km, '' = none, last in GIDS, 0.97; mirror `#maxOdo2`): capFor(r) = min(ageCap(), largest age
+  whose odometer estimate round(age x r[6] km/yr) fits the limit), used by fitBudget(..., limited), autoPriceAge and the finder.
 - No car of your own (`#nocar` <details> after the charts, ROADMAP 6.2, 0.89): global NC {book, rent, rentKm, share, shareKm,
   pt, rows[{name, n, km, m}]} saved in localStorage (save() field nc; var NC is set right after load() so an early save never
   drops it), not in share links; reset restores ncDefault(). ncCost(G, k): rows with n = '' take the rest of the mileage at
