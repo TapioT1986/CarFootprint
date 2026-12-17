@@ -113,6 +113,11 @@ header.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:spac
 .brand h1{font-size:34px;line-height:1}
 .brand p{margin:2px 0 0;color:var(--muted);font-size:14px}
 .top .meta{color:var(--muted);font-size:13px;max-width:46ch}
+.news{font-size:13px;color:var(--muted);max-width:46ch;align-self:stretch}
+.news summary{cursor:pointer;color:var(--accent);font-weight:600}
+.news ul{margin:6px 0 0;padding-left:18px;max-height:50vh;overflow:auto;color:var(--ink)}
+.news li{margin:0 0 6px}
+.news .fbtag{display:inline-block;font-size:12px;font-weight:600;color:var(--accent);margin-left:4px}
 
 .grid{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:24px;align-items:start}
 @media (max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
@@ -471,6 +476,8 @@ details.info a{color:var(--accent)}
     </div>
     <div class="topright">
       <div class="meta" data-i="meta"></div>
+      <!-- Mitä uutta (ROADMAP 4.6): julkinen lista muutoksista, palautteen perusteella tehdyt merkittyinä (data/changelog.json) -->
+      <details class="news" id="news"><summary data-i="news_h"></summary><ul id="newsList"></ul></details>
       <div class="langs" role="group" aria-label="Kieli / Language">
         <button class="btn lang" id="langFi" type="button" data-lang="fi">Suomi</button>
         <button class="btn lang" id="langEn" type="button" data-lang="en">English</button>
@@ -818,6 +825,7 @@ addEventListener('pagehide', useSend);
 document.addEventListener('change', e => { if (e.target.id !== 'noCount') return;
   try { if (e.target.checked){ localStorage.setItem('carfootprint.nocount', '1'); sessionStorage.removeItem('carfootprint.use'); }
         else localStorage.removeItem('carfootprint.nocount'); } catch(err){} });
+const CHANGELOG = __CHANGELOG__; // Mitä uutta -lista (data/changelog.json)
 const CATALOG = __CATALOG__;
 const PRANGE = __PRANGE__; // energian hintojen vaihteluvälit (tools/update_prices.py, data/prices.json)
 const MV0 = __MODEL_V0__; // arvio arvosta uutena malliluettelon riveittäin, 0 = ei arviota (tools/budget_values.py, Verohallinto)
@@ -881,7 +889,8 @@ fi: {
   sens_years:(d,v)=>`omistat auton ${d<0?'enintään':'vähintään'} ${v} ${v==1?'vuoden':'vuotta'}`,
   sens_dep:(d,v)=>`autot menettävät arvoaan yli ${v} % oletettua ${d<0?'hitaammin':'nopeammin'}`,
   disclaim:'Laskelma on arvio avoimen datan ja oletusten pohjalta, ei osto- tai rahoitusneuvo.',
-  fb_h:'Oliko laskurista apua?', fb_up:'Oli', fb_down:'Ei ollut', fb_thanks:'Kiitos! Kerro halutessasi lisää – yksi napautus riitti jo.',
+  news_h:'Mitä uutta? Korjattu palautteen perusteella', news_fb:'💬 palautteesta',
+  fb_h:'Oliko laskurista apua?', fb_up:'Oli', fb_down:'Ei ollut', fb_thanks:'Kiitos! Kerro halutessasi lisää – yksi napautus riitti jo. Palautteen perusteella tehdyt korjaukset näkyvät sivun yläosan Mitä uutta -listassa.',
   fb_text_l:'Mitä jäi puuttumaan tai mikä oli vaikeaa? (vapaaehtoinen)', fb_link:'Liitä vertailuni (jakolinkki autoista ja asetuksista)', fb_send:'Lähetä',
   fb_sent:'Kiitos, palaute on perillä.', fb_sending:'Lähetetään…', fb_err:'Lähetys ei onnistunut. Kokeile hetken päästä uudelleen; kirjoittamasi teksti on tallessa.', fb_rate:'Liian monta lähetystä lyhyessä ajassa. Kokeile hetken päästä uudelleen.',
   fb_priv_s:'Mihin palaute menee?',
@@ -1130,7 +1139,8 @@ en: {
   sens_years:(d,v)=>`you keep the car ${d<0?'at most':'at least'} ${v} ${v==1?'year':'years'}`,
   sens_dep:(d,v)=>`cars lose value over ${v}% ${d<0?'slower':'faster'} than assumed`,
   disclaim:'The calculation is an estimate based on open data and assumptions, not purchasing or financial advice.',
-  fb_h:'Was the calculator helpful?', fb_up:'Yes', fb_down:'No', fb_thanks:'Thank you! Tell us more if you like – the one tap already counted.',
+  news_h:'What\'s new? Fixed from feedback', news_fb:'💬 from feedback',
+  fb_h:'Was the calculator helpful?', fb_up:'Yes', fb_down:'No', fb_thanks:'Thank you! Tell us more if you like – the one tap already counted. Fixes made from feedback are listed under What\'s new at the top of the page.',
   fb_text_l:'What was missing or hard? (optional)', fb_link:'Attach my comparison (share link to the cars and settings)', fb_send:'Send',
   fb_sent:'Thank you, the feedback has arrived.', fb_sending:'Sending…', fb_err:'Sending failed. Try again in a moment; your text is kept.', fb_rate:'Too many sends in a short time. Try again in a moment.',
   fb_priv_s:'Where does the feedback go?',
@@ -2610,6 +2620,8 @@ function applyLang(lang){
   document.querySelectorAll('[data-i]').forEach(el => { const v = T(el.dataset.i); if (typeof v === 'string') el.innerHTML = fold(v); });
   document.querySelectorAll('[data-i-label]').forEach(el => el.setAttribute('aria-label', T(el.dataset.iLabel)));
   buildToc();
+  $('newsList').innerHTML = CHANGELOG.map(x => { const [y, m, d] = x.date.split('-').map(Number);
+    return `<li><b>${LANG==='en' ? `${d} ${['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][m-1]} ${y}` : `${d}.${m}.${y}`} · ${esc(x.ver)}</b> ${esc(x[LANG] || x.fi)}${x.fb ? ` <span class="fbtag">${T('news_fb')}</span>` : ''}</li>`; }).join('');
   if ($('noCount')) $('noCount').checked = noCount();
   if (typeof renderNc === 'function') renderNc();
   document.querySelectorAll('#findPt option').forEach(o => o.textContent = o.value ? T('pt')[o.value] : T('find_all'));

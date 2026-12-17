@@ -724,6 +724,10 @@ def main():
     print(f"   WLTP electric range for {sum(1 for x in evr if x)} of "
           f"{sum(1 for r in catalog if r[2] in 'EP')} electric and plug-in models", file=sys.stderr)
     page = page.replace("__EVRANGE__", json.dumps(evr, separators=(",", ":")))
+    # 'What's new' list (data/changelog.json): changes, marked when made from user feedback
+    clp = root / "data" / "changelog.json"
+    cl = json.loads(clp.read_text(encoding="utf-8"))["items"] if clp.exists() else []
+    page = page.replace("__CHANGELOG__", json.dumps(cl, ensure_ascii=False, separators=(",", ":")))
     # Version id = hash of the page; the page compares it with the server copy to escape stale caches
     page = page.replace("__BUILD__", hashlib.sha256(page.encode("utf-8")).hexdigest()[:12])
     (root / "index.html").write_text(page, encoding="utf-8", newline="\n")

@@ -136,7 +136,7 @@ Katselmus 19.11.2026, verrattu Erkan poista-ai-slop-taitoon. Fontit omalta palve
 - Muuta: Cloudflaren Worker-pyyntömäärä palautteen ja virheilmoitusten osalta on jo olemassa, mutta ei kerro käytöstä.
 - Päätettävä: mitkä tapahtumat lasketaan, miten omistaja näkee luvut ja lupauksen uusi sanamuoto.
 
-### 4.6 "Korjattu palautteen perusteella" -lista sivulle · koko S · suunniteltu (omistaja 17.12.2026)
+### 4.6 "Korjattu palautteen perusteella" -lista sivulle · koko S · ✅ tehty 17.12.2026 (versio 1.17: "Mitä uutta?" sivun yläosassa, data/changelog.json)
 - Tarve: palaute ja vikailmoitukset ovat nimettömiä ja menevät yksityiseen varastoon (CarFootprint-palaute), joten
   ilmoittaja ei näe vastausta eikä tiedä, johtiko ilmoitus korjaukseen. Ensimmäinen tapaus: Enyaq 60 -ilmoitus (#11,
   korjattu versiossa 1.16), johon vastaus jäi vain yksityiseen varastoon.
