@@ -331,6 +331,9 @@ Build: `python tools/build.py` (rebuilds index.html from data/). With the large 
   their trip length (default one row of 19.5 km = HLT 2021 car-driver trip), scaled by k / G.km; taxi = km/10 x NC_TAXI10
   (app 20 = top of Traficom 13-20 EUR, call 34.92 = Taksiliitto median 30.77 + VAT 13.5 %), rental/share user prices (empty =
   missing), season ticket 12 x pt once, walk 0. ncUpdate() draws #ncChart and the crossing km per car. Notes m-nocar. Smoke 16.
+- Electricity contract (1.02, owner 2026-12-17): E and P cards show `[data-elsrc]` (Fine-tune, below the powertrain), a copy
+  of the global #elSrc ("Sähkön alkuperä", More settings); default grid average (location-based, GHG Protocol Scope 2),
+  contract source = market-based. update() syncs the copies; the #cars input handler ignores them.
 - Ownership-period chart (`#yrChart`, yearsChart(), ROADMAP 8.1, 1.01): average yearly cost for 1–max(15, years) years from
   calc() with G.years changed; filled circle = interior minimum, white circles = order changes; notes m-yrs; smoke check 1.
 - The break-even line chart (`#beChart`, `.charts.befirst`) is the first thing in the results section (owner 2026-11-19).

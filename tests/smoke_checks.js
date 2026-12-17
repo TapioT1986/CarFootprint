@@ -29,7 +29,7 @@ async () => {
     if (document.documentElement.scrollWidth > vw + 1)
       problems.push(`${lang} ${when}: page is ${document.documentElement.scrollWidth}px wide on a ${vw}px screen`);
     const wide = [...document.querySelectorAll('body *')]
-      .filter(e => !e.closest('#beChart, #ncChart') && !e.closest('[hidden]')) // wide charts scroll inside their own box
+      .filter(e => !e.closest('#beChart, #ncChart, #yrChart') && !e.closest('[hidden]')) // wide charts scroll inside their own box
       .filter(e => { const r = e.getBoundingClientRect(); return r.width > 0 && r.right > vw + 1; })
       .slice(0, 3).map(e => e.tagName.toLowerCase() + (e.id ? '#' + e.id : '') + (e.className && typeof e.className === 'string' ? '.' + e.className.split(' ')[0] : ''));
     if (wide.length) problems.push(`${lang} ${when}: elements over the right edge: ${wide.join(', ')}`);
