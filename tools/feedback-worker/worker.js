@@ -22,8 +22,10 @@
 
 const KINDS = {bug: ['🐞 Virhe', 'Jokin ei toimi'], num: ['🔢 Outo luku', 'Luku näyttää väärältä'], idea: ['💡 Idea', 'Idea tai toive']};
 const ERR_TAG = '⚠️ Automaattinen virhe';
-const ORIGINS = ['https://tapiot1986.github.io', 'http://127.0.0.1:8765', 'http://localhost:8765'];
-const LINK_PREFIX = 'https://tapiot1986.github.io/CarFootprint/#s=';
+const ORIGINS = ['https://autonkulut.fi', 'https://www.autonkulut.fi', 'https://tapiot1986.github.io',
+  'http://127.0.0.1:8765', 'http://localhost:8765'];
+// Share links in feedback: the own domain (autonkulut.fi, from 12/2026) and the old GitHub Pages address
+const LINK_PREFIXES = ['https://autonkulut.fi/#s=', 'https://tapiot1986.github.io/CarFootprint/#s='];
 const MAX_TEXT = 2000, MAX_LINK = 2000, MAX_BODY = 6000;
 const RATE_N = 6, RATE_MS = 10 * 60 * 1000;   // at most 6 requests per 10 minutes from one address (in memory only)
 const recent = new Map();
@@ -118,7 +120,7 @@ export default {
     const vote = d.vote === 'up' ? '👍' : d.vote === 'down' ? '👎' : '';
     const text = clean(d.text, MAX_TEXT);
     let link = clean(d.link, MAX_LINK);
-    if (link && !link.startsWith(LINK_PREFIX)) link = '';
+    if (link && !LINK_PREFIXES.some(p => link.startsWith(p))) link = '';
     const lang = d.lang === 'en' ? 'en' : 'fi', version = clean(String(d.version ?? ''), 20);
     const envLine = clean(d.env, 80).replace(/[\n`<>]/g, ' ');
 
