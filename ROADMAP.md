@@ -106,6 +106,21 @@ Katselmus 19.11.2026, verrattu Erkan poista-ai-slop-taitoon. Fontit omalta palve
 - Periaate (omistaja 19.11.2026): tieto ja lähdeviitteet pysyvät sivulla tekstinä, vain piilotettuina avattavien kohtien taakse.
 - Muutokset tarkistetaan ennen ja jälkeen -kuvina puhelimella ennen pushausta.
 
+### 4.5 Käytetäänkö laskuria? Käyttömäärän seuranta ilman seurantaa · koko S–M · pohdinnassa (omistaja 17.12.2026: ei vielä)
+- Tarve: omistaja haluaisi tietää, käyttääkö laskuria kukaan, mutta sivun lupaus on "ei seurantaa" eikä sivu lataa mitään
+  muilta palvelimilta (smoke check 13). Nyt käytöstä kertovat vain palautteet ja automaattiset virheilmoitukset.
+- Vaihtoehdot (yksityisyyttä parhaiten suojaavasta alkaen):
+  1. **Google Search Console** – ei muutoksia sivuun (DNS-tietue Nordwebissä): näkyvyys ja klikkaukset Googlen hauissa ja
+     hakusanat. Ei kerro muualta (esim. Facebookista) tulevista.
+  2. **Nimetön käyntilaskuri omassa palautepalvelussa** (Cloudflare Worker + Workers KV): sivu lähettää latautuessaan yhden
+     kutsun (esim. kieli), palvelu tallentaa vain päiväkohtaisen määrän; ei IP-osoitteita, evästeitä eikä laitetietoja.
+     Omistaja liittää päivitetyn workerin Cloudflareen. Sivun "ei seurantaa" -tekstiä tarkennetaan ("vain nimetön käyntimäärä"),
+     ja laskuri kerrotaan perusteluissa.
+  3. Valmis palvelu (GoatCounter, Cloudflare Web Analytics): lataa koodia muualta → ristiriidassa periaatteen kanssa, ei suositella.
+- Muita ideoita pohdittavaksi: pelkkä "jaa linkki" / "hae edullisin" -painallusten nimetön laskenta (kertoo käytöstä enemmän kuin
+  sivulataukset), Cloudflaren Worker-pyyntömäärä palautteen ja virheilmoitusten osalta (on jo olemassa, ei kerro käynneistä).
+- Päätettävä: mitä halutaan tietää (käynnit, käyttö vai hakunäkyvyys) ja mikä ratkaisu sopii lupaukseen.
+
 ## Vaihe 5 – Tarkkuus (kun edelliset ovat valmiina)
 
 - Katsastuksiin perustuva käyttöikä `life`-oletukseksi (avoin idea).
