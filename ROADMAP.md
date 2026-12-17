@@ -250,6 +250,21 @@ nämä kolme ideaa puuttuvat meiltä.
   elinkaarikerroin noin 95 g CO₂e/kWh. Meillä nykyinen 42 g/kWh koko omistusajan. Lähde-ehdokkaat: Fingrid, Energiateollisuus,
   Tilastokeskus, Ilmastopaneeli. Pessimistinen oletus: "ei kehitystä", skenaariot näkyviin. Selitä ero 95 vs 42 perusteluissa.
 
+## Vaihe 9 – Takaisinkutsut (omistaja 17.12.2026)
+
+### 9.1 Mallin takaisinkutsut auton kortille · koko M · odottaa Traficomin käyttölupaa
+- Lähde: Traficomin takaisinkutsutietokanta https://takaisinkutsut.traficom.fi/ (taustalla rajapinta /api/recall, ei
+  dokumentoitu avoimeksi dataksi; käyttöehtoja tai lisenssiä ei löytynyt 17.12.2026). Omistaja kysyy luvan Traficomilta
+  (viestiluonnos kirjoitettu 17.12.2026); ei toteuteta ennen vastausta.
+- Aineisto 17.12.2026: 4 437 kutsua vuodesta 2002; kentät merkki, ajoneuvoluokka, mallit vapaana tekstinä, vian luokka ja
+  kuvaus, alkamis- ja päättymispäivä, kampanjakoodi, kutsun koskemien autojen määrä Suomessa. Ei vuosimalleja.
+  Huom: uusimman kutsun alkamispäivä oli vuodessa 2028 (todennäköisesti virhe lähteessä); tarkista päivämäärät.
+- Näytetään vain tietona (kuten katsastustiedot), ei kustannuksiin: kutsujen määrä, yleisimmät vian luokat, aktiiviset
+  kutsut ja kutsujen koskemat autot suhteessa mallin autokantaan. Muistutus käytetyn auton ostajalle tarkistaa avoimet kutsut.
+- Mallien yhdistäminen likimääräinen (vapaa teksti, kuten inspection_for_page). Kerro sivulla, että kutsujen määrä kertoo
+  myös valmistajan aktiivisuudesta, ei suoraan laadusta.
+- Henkilötietoja (maahantuojien yhteyshenkilöt) ei tallenneta; vain mallikohtaiset luvut. Päivitys korkeintaan kuukausittain.
+
 ## Muut laskurit ja vertailukohdat (kartoitus 20.11.2026)
 
 Hyödyllisiä oletusten tarkistamiseen ja ideoiksi. Mikään löydetty ei yhdistä käytettyjä autoja, mallikohtaista todellista
