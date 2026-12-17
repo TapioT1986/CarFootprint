@@ -23,7 +23,7 @@
 <meta property="og:title" content="AutonKulut.fi – autojen kustannukset ja päästöt">
 <meta property="og:description" content="Mitä auto oikeasti maksaa vuodessa ja paljonko se päästää. Suomen hinnoilla, veroilla ja rekisteritiedoilla. Uudet ja käytetyt autot, todellinen kulutus ja arvonalenema.">
 <meta property="og:url" content="https://autonkulut.fi/">
-<meta property="og:image" content="https://autonkulut.fi/og-image.png">
+<meta property="og:image" content="https://autonkulut.fi/og-image.png?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="AutonKulut.fi: kaavio auton vuosikustannuksesta ajomäärän mukaan.">
@@ -692,11 +692,11 @@ details.info a{color:var(--accent)}
 </div>
 
 <script>
-const BUILD = '5c9bee9ac931'; // sivun versio (build.py), uuden version tunnistamiseen
+const BUILD = '521ff1dea9da'; // sivun versio (build.py), uuden version tunnistamiseen
 // --- automaattinen virheilmoitus ---
 // FEEDBACK_URL tyhjä = palaute ja virheilmoitukset pois. Vastaanottaja tools/feedback-worker/worker.js.
 const FEEDBACK_URL = 'https://carfootprint-palaute.carfootprint.workers.dev/';
-const PAGE_VER = '0.94';
+const PAGE_VER = '0.941';
 // Selain ja käyttöjärjestelmä karkeasti (nimi + pääversio) sekä ikkunan leveys, ei koko user agent -tekstiä
 function envInfo(){
   const u = navigator.userAgent, m = re => (re.exec(u) || [])[1];
@@ -791,7 +791,7 @@ fi: {
   bug_open:'Ilmoita virheestä tai oudosta luvusta', bug_kind_l:'Aihe', bug_k_bug:'Jokin ei toimi', bug_k_num:'Luku näyttää väärältä', bug_k_idea:'Idea tai toive',
   bug_text_l:'Mitä teit ja mitä tapahtui? Mitä odotit?', bug_tech:'Mukaan liitetään: ', bug_sent:'Kiitos! Ilmoitus on perillä, ja tekijä katsoo sen.', bug_empty:'Kirjoita muutama sana siitä, mitä tapahtui.',
   feedback:'Palaute ja virheilmoitukset: <a href="https://github.com/TapioT1986/CarFootprint/issues/new" target="_blank" rel="noopener">kirjoita GitHubiin</a> (vaatii ilmaisen GitHub-tunnuksen).',
-  meta:'Beta 0.94 – päivitetty 17.12.2026. Laskee arvonaleneman, rahoituksen, energian, renkaat ja huollot sekä elinkaaren päästöt omalla ajomäärälläsi. <b>Esimerkkiautot ovat vain alku: vaihda tilalle autot, joita itse harkitset.</b>',
+  meta:'Beta 0.941 – päivitetty 17.12.2026. Laskee arvonaleneman, rahoituksen, energian, renkaat ja huollot sekä elinkaaren päästöt omalla ajomäärälläsi. <b>Esimerkkiautot ovat vain alku: vaihda tilalle autot, joita itse harkitset.</b>',
   req_hint:'Riittää, että täytät <b>sinisellä</b> merkityt: ajomäärän ja automallin. Kaikki muu on valmiina.¦¦<span class="estb" style="display:inline-block">arvio</span> ja katkoviiva tarkoittavat laskurin arviota automallin mukaan, ja muut ovat oletuksia. Voit muuttaa mitä tahansa, kun tiedät oikean arvon. <a class="why" href="#m-pick">perustelut</a>', est:'arvio',
   step_cars:'Vertailtavat autot', step_res:'Tulos', car_more:'Tarkenna: käyttövoima, kulutus, kulut ja päästöt',
   drive_h:'Oma ajosi', km_label:'Vuotuinen ajomäärä', km_unit:'km / vuosi',
@@ -1000,7 +1000,7 @@ en: {
   bug_open:'Report a bug or an odd number', bug_kind_l:'Topic', bug_k_bug:'Something does not work', bug_k_num:'A number looks wrong', bug_k_idea:'Idea or wish',
   bug_text_l:'What did you do and what happened? What did you expect?', bug_tech:'Attached: ', bug_sent:'Thank you! The report has arrived and the author will look at it.', bug_empty:'Write a few words about what happened.',
   feedback:'Feedback and bug reports: <a href="https://github.com/TapioT1986/CarFootprint/issues/new" target="_blank" rel="noopener">write on GitHub</a> (needs a free GitHub account).',
-  meta:'Beta 0.94 – updated 17 December 2026. Calculates depreciation, financing, energy, tyres and servicing plus lifecycle emissions at your own annual mileage. Prices, taxes and the model list are for Finland. <b>The example cars are only a starting point: swap in the cars you are considering.</b>',
+  meta:'Beta 0.941 – updated 17 December 2026. Calculates depreciation, financing, energy, tyres and servicing plus lifecycle emissions at your own annual mileage. Prices, taxes and the model list are for Finland. <b>The example cars are only a starting point: swap in the cars you are considering.</b>',
   req_hint:'You only need to fill in the fields marked in <b>blue</b>: annual mileage and the car model. Everything else is ready.¦¦<span class="estb" style="display:inline-block">estimate</span> and a dashed border mark the calculator\'s estimate from the car model, and the rest are defaults. Change anything when you know the real value. <a class="why" href="#m-pick">reasoning</a>', est:'estimate',
   step_cars:'Cars to compare', step_res:'Result', car_more:'Fine-tune: powertrain, consumption, costs and emissions',
   drive_h:'Your driving', km_label:'Annual mileage', km_unit:'km / year',
