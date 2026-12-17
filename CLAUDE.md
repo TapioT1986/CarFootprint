@@ -331,6 +331,8 @@ Build: `python tools/build.py` (rebuilds index.html from data/). With the large 
   their trip length (default one row of 19.5 km = HLT 2021 car-driver trip), scaled by k / G.km; taxi = km/10 x NC_TAXI10
   (app 20 = top of Traficom 13-20 EUR, call 34.92 = Taksiliitto median 30.77 + VAT 13.5 %), rental/share user prices (empty =
   missing), season ticket 12 x pt once, walk 0. ncUpdate() draws #ncChart and the crossing km per car. Notes m-nocar. Smoke 16.
+- Ownership-period chart (`#yrChart`, yearsChart(), ROADMAP 8.1, 1.01): average yearly cost for 1–max(15, years) years from
+  calc() with G.years changed; filled circle = interior minimum, white circles = order changes; notes m-yrs; smoke check 1.
 - The break-even line chart (`#beChart`, `.charts.befirst`) is the first thing in the results section (owner 2026-11-19).
 - Home charger (car field `chg` = one-off EUR, share letter I; owner 2026-11-20/21): default chgDef(pt) = 1200 for E and P
   (Elisa device 699 + installation from 499; Nettiauto 1 037-1 395). calc(): bought with the car (buy = price + chg, financed like

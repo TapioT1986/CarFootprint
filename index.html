@@ -654,6 +654,12 @@ details.info a{color:var(--accent)}
             <div class="legend"><span><i style="background:var(--seg-drive)"></i><span data-i="lg_drive"></span></span><span><i style="background:var(--seg-make)"></i><span data-i="lg_make"></span></span></div>
             <div class="svgbox" id="emChart"></div>
           </div>
+          <!-- Omistusajan mukaan (ROADMAP 8.1): keskimääräinen vuosikulu, jos auto pidetään 1–15 vuotta -->
+          <div class="chart wide">
+            <h3 id="yrTitle"></h3>
+            <p class="lead" id="yrLead"></p>
+            <div class="svgbox" id="yrChart"></div>
+          </div>
         </div>
         <!-- Ilman omaa autoa (ROADMAP 6.2): matkaprofiili, jokaiselle matkatyypille autoton kulkutapa, vertailu omiin autoihin -->
         <details class="panel nocar" id="nocar">
@@ -724,11 +730,11 @@ details.info a{color:var(--accent)}
 </div>
 
 <script>
-const BUILD = 'fd56596f9fbb'; // sivun versio (build.py), uuden version tunnistamiseen
+const BUILD = '500a4a3b6ada'; // sivun versio (build.py), uuden version tunnistamiseen
 // --- automaattinen virheilmoitus ---
 // FEEDBACK_URL tyhjä = palaute ja virheilmoitukset pois. Vastaanottaja tools/feedback-worker/worker.js.
 const FEEDBACK_URL = 'https://carfootprint-palaute.carfootprint.workers.dev/';
-const PAGE_VER = '1.00';
+const PAGE_VER = '1.01';
 // Selain ja käyttöjärjestelmä karkeasti (nimi + pääversio) sekä ikkunan leveys, ei koko user agent -tekstiä
 function envInfo(){
   const u = navigator.userAgent, m = re => (re.exec(u) || [])[1];
@@ -823,7 +829,7 @@ fi: {
   bug_open:'Ilmoita virheestä tai oudosta luvusta', bug_kind_l:'Aihe', bug_k_bug:'Jokin ei toimi', bug_k_num:'Luku näyttää väärältä', bug_k_idea:'Idea tai toive',
   bug_text_l:'Mitä teit ja mitä tapahtui? Mitä odotit?', bug_tech:'Mukaan liitetään: ', bug_sent:'Kiitos! Ilmoitus on perillä, ja tekijä katsoo sen.', bug_empty:'Kirjoita muutama sana siitä, mitä tapahtui.',
   feedback:'Palaute ja virheilmoitukset: <a href="https://github.com/TapioT1986/CarFootprint/issues/new" target="_blank" rel="noopener">kirjoita GitHubiin</a> (vaatii ilmaisen GitHub-tunnuksen).',
-  meta:'Beta 1.00 – päivitetty 17.12.2026. Laskee arvonaleneman, rahoituksen, energian, renkaat ja huollot sekä elinkaaren päästöt omalla ajomäärälläsi. <b>Esimerkkiautot ovat vain alku: vaihda tilalle autot, joita itse harkitset.</b>',
+  meta:'Beta 1.01 – päivitetty 17.12.2026. Laskee arvonaleneman, rahoituksen, energian, renkaat ja huollot sekä elinkaaren päästöt omalla ajomäärälläsi. <b>Esimerkkiautot ovat vain alku: vaihda tilalle autot, joita itse harkitset.</b>',
   req_hint:'Riittää, että täytät <b>sinisellä</b> merkityt: ajomäärän ja automallin. Kaikki muu on valmiina.¦¦<span class="estb" style="display:inline-block">arvio</span> ja katkoviiva tarkoittavat laskurin arviota automallin mukaan, ja muut ovat oletuksia. Voit muuttaa mitä tahansa, kun tiedät oikean arvon. <a class="why" href="#m-pick">perustelut</a>', est:'arvio',
   step_cars:'Vertailtavat autot', step_res:'Tulos', car_more:'Tarkenna: käyttövoima, kulutus, kulut ja päästöt',
   drive_h:'Oma ajosi', km_label:'Vuotuinen ajomäärä', km_unit:'km / vuosi',
@@ -925,6 +931,7 @@ fi: {
 <li id="m-pick"><b>Mallin valinta</b> täyttää ostohinnan, iän ja mittarilukeman, ellet ole kirjoittanut niitä itse: ikä on nuorin mallivuosi, jonka arvioitu hinta mahtuu enimmäishintaan, hinta on mallin arvo uutena (Verohallinnon verotusarvoista, sama menetelmä kuin esimerkkiautoissa, vähintään 5 päätöstä) kerrottuna arvonaleneman kertoimella, ja mittarilukema on ikä kertaa mallin mediaaniajomäärä Traficomin rekisterissä. Arvio on suuntaa-antava: vaihda oikea hinta, kun tiedät sen. Noin 80 %:lle malleista on arvio.</li>
 <li id="m-var"><b>Vaihteluväli</b> tuloskorteissa näyttää vuosikulun 15 vuoden halvimmilla ja kalleimmilla energian hinnoilla (12 kuukauden keskihinnat nykyrahassa, Tilastokeskus). Lähteet ja oletukset ovat tulosten alla kohdassa Lisätietoja vaihteluväleistä.</li>
 <li id="m-tip"><b>Kuinka varma järjestys on?</b> Sivu muuttaa yhtä asiaa kerrallaan ja etsii lähimmän arvon, jolla halvin auto vaihtuu, ja näyttää kaksi lähintä. Haun rajat: ajomäärä 2 000–50 000 km, polttoaineen ja sähkön hinta puolesta kaksinkertaiseen, omistusaika 1–20 vuotta ja arvonalenema puolesta kaksinkertaiseen (sama kerroin kaikille autoille). Rajat eivät ole ennusteita tai vaihteluvälejä, vaan sitä, kuinka kaukaa kääntöpistettä haetaan; kaukana olevaa kääntöpistettä ei näytetä.</li>
+<li id="m-yrs"><b>Vuosikulu omistusajan mukaan</b> laskee jokaiselle autolle saman vuosikulun kuin tulokset, mutta omistusajalla 1–15 vuotta (tai pidempään, jos oma omistusaikasi on pidempi); muut asetukset pysyvät. Arvonalenema hidastuu auton vanhetessa (Verohallinnon verotusarvoista johdettu käyrä), joten pidempi omistus pienentää arvonaleneman osuutta vuodessa, kun taas huolto- ja korjauskulut kasvavat ajokilometrien mukana (Consumer Reportsin kertoimet); ajoneuvovero, vakuutus ja energia pysyvät vuodesta toiseen samoina. Laina lasketaan samalla laina-ajalla: jos auto myydään ennen kuin laina on maksettu, loppu maksetaan myynnissä. Täytetty ympyrä merkitsee omistusaikaa, jolla vuosikulu on pienimmillään, jos käyrä kääntyy nousuun. Kuvaaja ei ota huomioon auton käyttöikää: hyvin pitkät omistusajat vanhalle autolle ovat epävarmoja (ks. katsastus- ja käyttöikätiedot).</li>
 <li id="m-ins"><b>Vakuutus</b> on jaettu pakolliseen liikennevakuutukseen ja vapaaehtoiseen kaskoon. Avointa tilastoa henkilöauton vakuutusmaksuista ei löytynyt (<a href="https://www.finanssivalvonta.fi/en/publications-and-press-releases/news-releases/2025/statistical-survey-of-motor-liability-insurance-profitability-20192023-result-recorded-for-2023-was-excellent-despite-slight-decline-in-underwriting-result/" target="_blank" rel="noopener">Finanssivalvonta</a> kertoo vain koko markkinan maksutulon), joten oletukset ovat Taloustaidon hintavertailujen keskiarvoja, kustakin suurempi: <a href="https://www.taloustaito.fi/vapaalla/2026/taloustaito-vertaili-huimat-erot-autovakuutusten-hinnoissa/" target="_blank" rel="noopener">vertailu 24.9.2026</a> (neljä yhtiötä, 12 kolme vuotta vanhaa autoa): liikennevakuutus bensiini- ja hybridiautoilla 167, lataushybrideillä 198 ja sähköautoilla 204 €/v, kasko 482, 701 ja 833 €/v; <a href="https://www.taloustaito.fi/vapaalla/sahkoautoilija-nain-paljon-autosi-kayttovoima-korottaa-vakuutusmaksuja/" target="_blank" rel="noopener">vertailu 20.10.2022</a> (Kia Niro 2021–2022, kolme yhtiötä): kevythybridi liikenne 198 ja kasko 520 €/v, täyssähkö 196 ja 771 €/v. Oletukset: liikennevakuutus 200 €/v (sähkö 205), kasko 520 €/v (bensiini, diesel, hybridi), 700 (lataushybridi) ja 835 (sähkö); dieselistä ei ollut omaa lukua. Vertailujen vakuutuksenottaja oli 59-vuotias täysillä bonuksilla pääkaupunkiseudun ympäristökunnassa: nuoremmalle tai bonuksettomalle hinta on usein selvästi suurempi. Kasko riippuu myös auton arvosta, ja vanhaa halpaa autoa ei usein kaskoteta. Kirjoita omat tarjouksesi kohtaan Tarkenna. Osakasko on 37 % täyskaskon hinnasta Taloustaidon <a href="https://www.taloustaito.fi/vapaalla/2025/autovakuutus--ala-maksa-turhasta/" target="_blank" rel="noopener">26.9.2025</a> vertailun mukaan (neljä yhtiötä, 14 v vanha Octavia: osakasko keskimäärin 86 €/v, laaja kasko 231 €/v). Osakasko ei korvaa omaa kolaria.</li>
 <li>Huollon lähtötaso on karkea oletus. Tämä on luonnos, ei tarkistettu vertailu.</li>`,
   ex_mild:' (kevythybridi)',
@@ -983,6 +990,10 @@ fi: {
   rw_nedc_hint:(y,p)=>` · Vuoden ${y} auton virallinen kulutus on NEDC-arvo, jota todellinen kulutus ylittää noin ${p} % (ICCT). Tarkista realismikerroin`,
   batt:' · Vanhan sähköauton akku on voinut heiketä: tarkista akun kunto (SOH) ennen ostoa',
   rw_ev_def:' · Sähkönkulutus on oletusarvo, mallia ei löytynyt EEA:n rekisteristä (2020–2025)',
+  yr_one_t:'Vuosikulu omistusajan mukaan', yr_axis:'omistusaika, vuotta', your_years:'oma omistusaikasi', yr_aria:'Keskimääräinen vuosikulu omistusajan mukaan', yrs:'vuotta',
+  yr_none_t:(b,n)=>`${b} on edullisin kaikilla omistusajoilla 1–${n} vuotta`, yr_x_t:(a,b,y)=>`${a} ja ${b} maksavat saman verran, kun auto pidetään noin ${y} vuotta`,
+  yr_min:(y,v)=>`edullisin, kun auto pidetään ${y} vuotta (${v} € / v)`,
+  yr_lead:'Keskimääräinen vuosikulu, jos auto pidetään 1–15 vuotta. Pidempi omistus jakaa arvonaleneman useammalle vuodelle, mutta huollot ja korjaukset kasvavat. Täytetty ympyrä on auton edullisin omistusaika, valkoinen ympyrä kohta, jossa järjestys vaihtuu, ja katkoviiva oma omistusaikasi.',
   be_one_t:'Kustannus ajomäärän mukaan', be_one_l:'Lisää toinen auto nähdäksesi, missä kohdassa toinen tulee halvemmaksi.',
   be_none_t:(b,lo,hi)=>`${b} on halvin koko välillä ${lo}–${hi} km`, be_none_l:'Käyrät eivät leikkaa tällä ajomäärävälillä.',
   be_x_t:(a,b,k)=>`${a} ja ${b} maksavat saman ${k} km:n vuosiajolla`, be_x_l:'Ympyrät näyttävät leikkauspisteet. Katkoviiva on oma ajomääräsi.',
@@ -1044,7 +1055,7 @@ en: {
   bug_open:'Report a bug or an odd number', bug_kind_l:'Topic', bug_k_bug:'Something does not work', bug_k_num:'A number looks wrong', bug_k_idea:'Idea or wish',
   bug_text_l:'What did you do and what happened? What did you expect?', bug_tech:'Attached: ', bug_sent:'Thank you! The report has arrived and the author will look at it.', bug_empty:'Write a few words about what happened.',
   feedback:'Feedback and bug reports: <a href="https://github.com/TapioT1986/CarFootprint/issues/new" target="_blank" rel="noopener">write on GitHub</a> (needs a free GitHub account).',
-  meta:'Beta 1.00 – updated 17 December 2026. Calculates depreciation, financing, energy, tyres and servicing plus lifecycle emissions at your own annual mileage. Prices, taxes and the model list are for Finland. <b>The example cars are only a starting point: swap in the cars you are considering.</b>',
+  meta:'Beta 1.01 – updated 17 December 2026. Calculates depreciation, financing, energy, tyres and servicing plus lifecycle emissions at your own annual mileage. Prices, taxes and the model list are for Finland. <b>The example cars are only a starting point: swap in the cars you are considering.</b>',
   req_hint:'You only need to fill in the fields marked in <b>blue</b>: annual mileage and the car model. Everything else is ready.¦¦<span class="estb" style="display:inline-block">estimate</span> and a dashed border mark the calculator\'s estimate from the car model, and the rest are defaults. Change anything when you know the real value. <a class="why" href="#m-pick">reasoning</a>', est:'estimate',
   step_cars:'Cars to compare', step_res:'Result', car_more:'Fine-tune: powertrain, consumption, costs and emissions',
   drive_h:'Your driving', km_label:'Annual mileage', km_unit:'km / year',
@@ -1147,6 +1158,7 @@ en: {
 <li id="m-pick"><b>Picking a model</b> fills in the purchase price, age and odometer unless you typed them yourself: the age is the youngest model year whose estimated price fits the maximum price, the price is the model's value when new (from Tax Administration taxation values, the same method as for the example cars, at least 5 decisions) times the depreciation factor, and the odometer is age times the model's median annual mileage in Traficom's register. The estimate is indicative: change it to the real price when you know it. About 80% of models have an estimate.</li>
 <li id="m-var"><b>The range</b> on the result cards shows the yearly cost at the cheapest and dearest energy prices of the last 15 years (12-month averages in today's money, Statistics Finland). Sources and assumptions are under the results in More about the ranges.</li>
 <li id="m-tip"><b>How firm is the ranking?</b> The page changes one thing at a time, finds the nearest value at which the cheapest car changes, and shows the two nearest. Search limits: mileage 2,000–50,000 km, fuel and electricity prices from half to double, ownership 1–20 years and depreciation from half to double (the same factor for every car). The limits are not forecasts or ranges, only how far the page looks for a tipping point; one further away is not shown.</li>
+<li id="m-yrs"><b>Yearly cost by ownership period</b> computes for each car the same yearly cost as the results, but for ownership periods of 1–15 years (or longer if your own period is longer); other settings stay. Depreciation slows as the car ages (curve derived from Tax Administration taxation values), so a longer ownership lowers depreciation per year, while servicing and repairs rise with mileage (Consumer Reports factors); vehicle tax, insurance and energy stay the same from year to year. The loan uses the same loan period: if the car is sold before the loan is paid, the rest is paid at the sale. A filled circle marks the ownership period with the lowest yearly cost when the line turns upward. The chart ignores the car's service life: very long periods for an old car are uncertain (see the inspection and lifetime data).</li>
 <li id="m-ins"><b>Insurance</b> is split into compulsory motor liability insurance and optional comprehensive cover. No open statistics give a premium per car (<a href="https://www.finanssivalvonta.fi/en/publications-and-press-releases/news-releases/2025/statistical-survey-of-motor-liability-insurance-profitability-20192023-result-recorded-for-2023-was-excellent-despite-slight-decline-in-underwriting-result/" target="_blank" rel="noopener">the Financial Supervisory Authority</a> reports only market totals), so the defaults are averages from Taloustaito's price comparisons, taking the higher one: <a href="https://www.taloustaito.fi/vapaalla/2026/taloustaito-vertaili-huimat-erot-autovakuutusten-hinnoissa/" target="_blank" rel="noopener">24 Sept 2026</a> (four insurers, 12 three-year-old cars): motor liability €167 for petrol and hybrid cars, €198 for plug-in hybrids and €204 for electric cars, comprehensive €482, €701 and €833; <a href="https://www.taloustaito.fi/vapaalla/sahkoautoilija-nain-paljon-autosi-kayttovoima-korottaa-vakuutusmaksuja/" target="_blank" rel="noopener">20 Oct 2022</a> (Kia Niro 2021–2022, three insurers): mild hybrid €198 and €520, full electric €196 and €771. Defaults: motor liability €200/yr (electric €205), comprehensive €520/yr (petrol, diesel, hybrid), €700 (plug-in hybrid) and €835 (electric); there was no diesel figure. The policyholder in the comparisons was 59 years old with full bonus, living near Helsinki: younger drivers or those without bonus usually pay clearly more. Comprehensive cover also depends on the car's value, and old cheap cars are often not covered. Enter your own quotes under Fine-tune. Partial comprehensive is 37% of the full price, from Taloustaito\'s <a href="https://www.taloustaito.fi/vapaalla/2025/autovakuutus--ala-maksa-turhasta/" target="_blank" rel="noopener">26 Sept 2025</a> comparison (four insurers, a 14-year-old Octavia: partial €86/yr on average, full €231/yr). Partial cover does not pay for your own collision.</li>
 <li>The starting level of servicing is a rough assumption. This is a draft, not a verified comparison.</li>`,
   ex_mild:' (mild hybrid)',
@@ -1205,6 +1217,10 @@ en: {
   rw_nedc_hint:(y,p)=>` · A ${y} car's official figure is an NEDC value, which real-world consumption exceeds by about ${p}% (ICCT). Check the real-world factor`,
   batt:' · An older electric car\'s battery may have degraded: check its state of health (SOH) before buying',
   rw_ev_def:' · Electricity consumption is a default, model not found in the EEA register (2020–2025)',
+  yr_one_t:'Yearly cost by ownership period', yr_axis:'ownership period, years', your_years:'your period', yr_aria:'Average yearly cost by ownership period', yrs:'years',
+  yr_none_t:(b,n)=>`${b} is cheapest for every ownership period of 1–${n} years`, yr_x_t:(a,b,y)=>`${a} and ${b} cost the same when kept about ${y} years`,
+  yr_min:(y,v)=>`cheapest when kept ${y} years (${v} € / yr)`,
+  yr_lead:'Average yearly cost if the car is kept 1–15 years. Keeping it longer spreads depreciation over more years, but servicing and repairs rise. A filled circle is the car\'s cheapest ownership period, a white circle where the order changes, and the dashed line your own ownership period.',
   be_one_t:'Cost by annual mileage', be_one_l:'Add a second car to see where one becomes cheaper than the other.',
   be_none_t:(b,lo,hi)=>`${b} is cheapest across ${lo}–${hi} km`, be_none_l:'The lines do not cross in this mileage range.',
   be_x_t:(a,b,k)=>`${a} and ${b} cost the same at ${k} km per year`, be_x_l:'Circles mark the break-even points. The dashed line is your own mileage.',
@@ -2045,6 +2061,44 @@ function breakEven(el, G){
   return cross;
 }
 
+// Keskimääräinen vuosikulu omistusajan mukaan: sama calc() kuin tuloksissa, vain omistusaika vaihtuu (1–15 v, tai pidempi,
+// jos oma omistusaika on pidempi). Pidempi omistus jakaa arvonaleneman useammalle vuodelle, mutta huollot kasvavat.
+function yearsChart(el, G){
+  const W = 900, H = 300, L = 64, R = 20, T0 = 14, B = 40, ymaxY = Math.max(15, G.years), ys = [];
+  for (let y = 1; y <= ymaxY; y++) ys.push(y);
+  const series = cars.map((c,i) => ({c, color:COLORS[i], pts:ys.map(y => calc(c, {...G, years:y}).total)}));
+  const all = series.flatMap(s => s.pts);
+  const ymax = Math.ceil(Math.max(...all)*1.05/1000)*1000, ymin = Math.max(0, Math.floor(Math.min(...all)*0.9/1000)*1000);
+  const X = y => L + (y-1)/(ymaxY-1)*(W-L-R), Y = v => T0 + (1-(v-ymin)/(ymax-ymin||1))*(H-T0-B);
+  let s = `<svg viewBox="0 0 ${W} ${H}" width="100%" style="min-width:520px" role="img" aria-label="${T('yr_aria')}">`;
+  const step = (ymax-ymin)/5 >= 4000 ? 4000 : (ymax-ymin)/5 >= 2000 ? 2000 : 1000;
+  for (let v = Math.ceil(ymin/step)*step; v <= ymax; v += step)
+    s += `<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${L-8}" y="${Y(v)+4}" font-size="12" text-anchor="end" fill="var(--muted)" font-family="var(--mono)">${fmt(v)}</text>`;
+  ys.forEach(y => { if (y === 1 || y % (ymaxY > 20 ? 5 : 2) === 1 || y === ymaxY)
+    s += `<text x="${X(y)}" y="${H-B+18}" font-size="12" text-anchor="middle" fill="var(--muted)" font-family="var(--mono)">${y}</text>`; });
+  s += `<text x="${(L+W-R)/2}" y="${H-4}" font-size="12" text-anchor="middle" fill="var(--muted)">${T('yr_axis')}</text>`;
+  s += `<text x="12" y="${T0+8}" font-size="12" fill="var(--muted)">€/${T('yr')}</text>`;
+  s += `<line x1="${X(G.years)}" x2="${X(G.years)}" y1="${T0}" y2="${H-B}" stroke="var(--ink)" stroke-dasharray="4 4" opacity=".6"/><text x="${X(G.years)+6}" y="${T0+12}" font-size="12" fill="var(--ink)">${T('your_years')}</text>`;
+  series.forEach(sr => {
+    s += `<polyline fill="none" stroke="${sr.color}" stroke-width="2.5" points="${sr.pts.map((v,j) => X(ys[j])+','+Y(v)).join(' ')}"/>`;
+    // edullisin omistusaika, jos käyrä kääntyy nousuun välillä
+    const m = sr.pts.indexOf(Math.min(...sr.pts));
+    if (m > 0 && m < ys.length-1) s += `<circle cx="${X(ys[m])}" cy="${Y(sr.pts[m])}" r="5" fill="${sr.color}"><title>${esc(sr.c.name)}: ${T('yr_min')(ys[m], fmt(sr.pts[m]))}</title></circle>`;
+  });
+  const cross = [];
+  for (let a = 0; a < series.length; a++) for (let b = a+1; b < series.length; b++)
+    for (let j = 1; j < ys.length; j++){
+      const d0 = series[a].pts[j-1]-series[b].pts[j-1], d1 = series[a].pts[j]-series[b].pts[j];
+      if (d0 === 0 || d0*d1 < 0){
+        const t = d0/(d0-d1), y = ys[j-1]+t, v = series[a].pts[j-1]+t*(series[a].pts[j]-series[a].pts[j-1]);
+        cross.push({a, b, y}); s += `<circle cx="${X(y)}" cy="${Y(v)}" r="5" fill="var(--surface)" stroke="var(--ink)" stroke-width="2"><title>${esc(cars[a].name)} ${T('and')} ${esc(cars[b].name)}: ${fmt(y,1)} ${T('yrs')}</title></circle>`;
+      }
+    }
+  el.innerHTML = s + '</svg>';
+  cross.max = ymaxY; cross.series = series;
+  return cross;
+}
+
 // Kulut eriteltyinä: käyttökulut omina riveinään, sitten arvonalenema ja rahoitus (€/v omistusaikana keskimäärin)
 function costTable(R, G){
   const L = T('ct'), col = (f, cls='') => R.map((r,i) => `<td class="n${cls}">${f(r, cars[i])}</td>`).join('');
@@ -2307,6 +2361,13 @@ function update(){
   else { const c0 = cross.sort((x,y)=>Math.abs(x.k-G.km)-Math.abs(y.k-G.km))[0];
     $('beTitle').textContent = T('be_x_t')(cars[c0.a].name, cars[c0.b].name, fmt(Math.round(c0.k/500)*500));
     $('beLead').textContent = T('be_x_l'); }
+  { const yc = yearsChart($('yrChart'), G);
+    if (cars.length < 2){ $('yrTitle').textContent = T('yr_one_t'); $('yrLead').innerHTML = T('yr_lead') + ' ' + why('yrs'); }
+    else if (!yc.length){ const last = yc.series.map(s => s.pts[G.years-1]), best = cars[last.indexOf(Math.min(...last))].name;
+      $('yrTitle').textContent = T('yr_none_t')(best, yc.max); $('yrLead').innerHTML = T('yr_lead') + ' ' + why('yrs'); }
+    else { const c0 = yc.sort((x,y) => Math.abs(x.y-G.years)-Math.abs(y.y-G.years))[0];
+      $('yrTitle').textContent = T('yr_x_t')(cars[c0.a].name, cars[c0.b].name, Math.round(c0.y));
+      $('yrLead').innerHTML = T('yr_lead') + ' ' + why('yrs'); } }
   insPrev = insKind();
   save();
 }

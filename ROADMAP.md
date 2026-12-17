@@ -230,6 +230,26 @@ Tuloskorttien ja kulutaulukon yksikön vaihto välilehdillä (€/kk, €/v, €
 - Taloustaidon vertailut käyttävät 57–59-vuotiasta täysillä bonuksilla (nykyinen oletus). Etsittävä vertailu, jossa
   sama auto eri ikäisille tai bonuksille, tai vakuutusyhtiöiden julkiset bonusasteikot.
 
+## Vaihe 8 – Ideoita Autokalkulaattorista (Ilmastopaneeli ja SYKE, versio 1.10; omistaja 17.12.2026)
+
+Vertailu: https://autokalkulaattori.fi/ (päivitetty 2023). Siellä ei ole lainaa, käytettyjä autoja eikä arvonalenemakäyrää;
+nämä kolme ideaa puuttuvat meiltä.
+
+### 8.1 Kulut ja päästöt omistusajan mukaan · koko M · ei vaadi uusia lähteitä · aloitettu 17.12.2026
+- Kuvaaja: keskimääräinen vuosikulu omistusvuosien mukaan (1–15 v) jokaiselle autolle, oma omistusaika merkittynä ja
+  vuodet, joissa järjestys vaihtuu. Vastaa kysymykseen "kuinka kauan auto kannattaa pitää" ja tukee autonvaihtolaskuria.
+- Myöhemmin samaan: kertyneet päästöt vuosittain (valmistus heti alussa, ajo vuosittain).
+
+### 8.2 Ajotapa ja asuinpaikan ilmasto kulutukseen · koko M · vaatii lähteen
+- Autokalkulaattorissa ajotapa ±10 % ja Suomen kartalta lämpötilakorjaus. Meillä talvi vaikuttaa vain toimintamatkaan
+  (NAF El Prix). Tarvitaan lähde vuositason kulutusvaikutukselle alueittain (esim. VTT, NAF, Geotab, Motiva) sekä
+  ajotavan vaikutukselle; ilman lähdettä ei toteuteta. Liittyy kohtaan 3.2.
+
+### 8.3 Sähkön päästöt tulevaisuudessa ja skenaariot · koko M · vaatii lähteen
+- Autokalkulaattorissa sähkön päästöt laskevat vuosittain valitun skenaarion mukaan (perus, vähähiilinen, ei kehitystä),
+  elinkaarikerroin noin 95 g CO₂e/kWh. Meillä nykyinen 42 g/kWh koko omistusajan. Lähde-ehdokkaat: Fingrid, Energiateollisuus,
+  Tilastokeskus, Ilmastopaneeli. Pessimistinen oletus: "ei kehitystä", skenaariot näkyviin. Selitä ero 95 vs 42 perusteluissa.
+
 ## Muut laskurit ja vertailukohdat (kartoitus 20.11.2026)
 
 Hyödyllisiä oletusten tarkistamiseen ja ideoiksi. Mikään löydetty ei yhdistä käytettyjä autoja, mallikohtaista todellista
