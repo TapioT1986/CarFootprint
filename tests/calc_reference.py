@@ -109,7 +109,7 @@ def compute(case, vtax, cur_year):
     keep = dep_keep(c["age"], n, c.get("dep", ""))
     km_adj = max(0, 1 - KM_ADJ * max(0, km - 15000) / 1000 * n)
     # driven until scrapped (toEnd): no sale, residual value 0
-    resid = 0 if G.get("toEnd") else max(0, c["price"] * keep * km_adj * G.get("residK", 1))
+    resid = 0 if G.get("toEnd") else max(0, c["price"] * keep * km_adj * G.get("residK", 1) * (1 - G.get("saleK", 0)))  # saleK: dealer trade-in margin (Kamux 2025: 10.5 %)
     # left out of the comparison by the user: "s" servicing, "t" tyres, "o" other, "c" home charger
     ex = G.get("excl", "")
     dep = (c["price"] - resid) / n
