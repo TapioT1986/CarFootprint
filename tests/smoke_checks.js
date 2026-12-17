@@ -16,7 +16,7 @@ async () => {
       problems.push(`${lang} ${when}: cards ${JSON.stringify(cards)} but results ${JSON.stringify(sums)}`);
     const bars = document.querySelectorAll('#costChart svg circle').length;
     if (bars !== cards.length) problems.push(`${lang} ${when}: cost chart has ${bars} cars, cards ${cards.length}`);
-    const yl = document.querySelectorAll('#yrChart svg polyline').length; // ownership-period chart: one line per car
+    const yl = document.querySelectorAll('#yrChart svg:first-of-type polyline').length; // ownership-period chart: one line per car
     if (yl !== cards.length) problems.push(`${lang} ${when}: ownership chart has ${yl} lines, cards ${cards.length}`);
     document.querySelectorAll('#sums .big').forEach((e, i) => {
       const v = parseFloat(e.textContent.replace(/[^\d,.-]/g, '').replace(',', '.'));

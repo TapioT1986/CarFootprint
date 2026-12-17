@@ -336,6 +336,9 @@ Build: `python tools/build.py` (rebuilds index.html from data/). With the large 
   contract source = market-based. update() syncs the copies; the #cars input handler ignores them.
 - Ownership-period chart (`#yrChart`, yearsChart(), ROADMAP 8.1, 1.01): average yearly cost for 1–max(15, years) years from
   calc() with G.years changed; filled circle = interior minimum, white circles = order changes; notes m-yrs; smoke check 1.
+  View toggle (1.03): `[data-yrv]` buttons set the hidden global `yrView` ('' cost, 'e' cumulative emissions, 'b' both stacked).
+  yrSvg(G, kind): emissions use calc swEm (switching-decision method: new car's manufacturing at purchase, y = 0 point; used
+  car's share by years owned; current car 0) in t CO2e. Title/heading follow the first chart shown.
 - The break-even line chart (`#beChart`, `.charts.befirst`) is the first thing in the results section (owner 2026-11-19).
 - Home charger (car field `chg` = one-off EUR, share letter I; owner 2026-11-20/21): default chgDef(pt) = 1200 for E and P
   (Elisa device 699 + installation from 499; Nettiauto 1 037-1 395). calc(): bought with the car (buy = price + chg, financed like
