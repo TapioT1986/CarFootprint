@@ -283,7 +283,7 @@ nämä kolme ideaa puuttuvat meiltä.
     VW Caddy 421, Mercedes-Benz B 345, VW Touran 325, Skoda Kamiq 297, Audi A4 292, Volvo V60 275, Volvo V90 253, Seat Arona 232.
   - Kaikkien kaasuautojen mediaaniajo noin 21 800 km/v (enemmän kuin bensiiniautoilla, lähellä dieseliä).
   - Eniten kunnissa Helsinki 1 860, Espoo 871, Jyväskylä 830, Tampere 808, Oulu 656 (tankkausasemat).
-  - Johtopäätös: toteutus kannattaa vain käytettyjen autojen vertailuun; 15 yleisintä mallia kattavat noin 85 %.
+  - Johtopäätös: toteutus kannattaa vain käytettyjen autojen vertailuun; 15 yleisintä mallia kattavat 88 % (14 407 autoa).
 - Tarvittavat tiedot, kullekin lähde: kaasun hinta €/kg ja sen historia (Tilastokeskuksen hintatilastossa ei ole; esim.
   Gasumin asemahinnat), kulutus kg/100 km ja bensiinin osuus kaksoispolttoaineautoissa (EEA / WLTP), käyttövoimaveron
   kaasuporras (ajoneuvoverolaki 1281/2003 tai tools/vehicle_tax.py:n lähde), päästöt erikseen biokaasulle ja maakaasulle
