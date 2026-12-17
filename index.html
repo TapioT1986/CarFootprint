@@ -266,6 +266,7 @@ details.carmore .tag,details.carmore .insp{display:block;margin-top:10px}
 .chart.wide{grid-column:1/-1}
 .charts.befirst{margin:0 0 16px}
 .yrseg{max-width:420px;margin:8px 0}
+.useg{max-width:360px;margin:0 0 10px}
 .yrsub{font-weight:600;font-size:14px;margin:10px 0 2px}
 .chart h3{font-size:19px}
 .chart p.lead{margin:2px 0 10px;color:var(--muted);font-size:13.5px;max-width:70ch}
@@ -526,6 +527,8 @@ details.info a{color:var(--accent)}
         <div class="fields">
           <div class="field full"><label class="label" for="years" data-i="years_l"></label><input type="number" id="years" min="1" max="20" step="1" value="5"><span class="unit" data-i="years_u"></span></div>
           <div class="field full"><label class="label" for="monthly" data-i="monthly_l"></label><input type="number" id="monthly" min="0" step="50" value="" placeholder="–"><span class="unit" data-i="monthly_u"></span></div>
+          <!-- Työajo kilometrikorvauksella (ROADMAP 7.1): osa vuotuisesta ajomäärästä; '' = ei työajoa -->
+          <div class="field full"><label class="label" for="workKm" data-i="work_l"></label><input type="number" id="workKm" min="0" step="500" value="" placeholder="–"><span class="unit" data-i="work_u"></span></div>
         </div>
         </div>
         <div class="morepart">
@@ -634,6 +637,9 @@ details.info a{color:var(--accent)}
             <div class="svgbox" id="beChart"></div>
           </div>
         </div>
+        <!-- Yksikkö (ROADMAP 7.3): tuloskortit ja kulutaulukko € / kk, € / v tai € / km; tallentuu (unitView) -->
+        <div class="seg useg" role="radiogroup" data-i-label="unit_l"><button type="button" role="radio" data-uv="m" data-i="unit_m"></button><button type="button" role="radio" data-uv="" data-i="unit_y"></button><button type="button" role="radio" data-uv="k" data-i="unit_k"></button></div>
+        <input type="text" id="unitView" value="" hidden aria-hidden="true" tabindex="-1">
         <div class="sumrow" id="sums"></div>
         <p class="sens" id="sens"></p>
         <p class="hint exclnote" id="exclNote" role="status"></p>
@@ -734,11 +740,11 @@ details.info a{color:var(--accent)}
 </div>
 
 <script>
-const BUILD = '82b680f2443e'; // sivun versio (build.py), uuden version tunnistamiseen
+const BUILD = 'c87caa7939ea'; // sivun versio (build.py), uuden version tunnistamiseen
 // --- automaattinen virheilmoitus ---
 // FEEDBACK_URL tyhjä = palaute ja virheilmoitukset pois. Vastaanottaja tools/feedback-worker/worker.js.
 const FEEDBACK_URL = 'https://carfootprint-palaute.carfootprint.workers.dev/';
-const PAGE_VER = '1.04';
+const PAGE_VER = '1.05';
 // Selain ja käyttöjärjestelmä karkeasti (nimi + pääversio) sekä ikkunan leveys, ei koko user agent -tekstiä
 function envInfo(){
   const u = navigator.userAgent, m = re => (re.exec(u) || [])[1];
@@ -808,7 +814,7 @@ fi: {
   parts:(d,c,e,o)=>`Vuodessa: arvonalenema ${d} €, rahoitus ${c} €, energia ${e} €, vero, vakuutus, huolto ja renkaat ${o} €.`,
   electricity:'sähkö', p_stat:'Tilastokeskus', p_own:'oma hinta',
   excl_note:p=>`Vertailusta jätetty pois: ${p}. Palauta kulutaulukosta tai Lisäasetusten kohdasta Muut kulut.`,
-  ct:{h:'Kulut eriteltyinä', lead:'€ vuodessa omistusaikana keskimäärin. Ensin käyttökulut, jotka maksat ajaessasi ja omistaessasi, sitten arvonalenema ja rahoitus. Huollon, renkaat ja muut kulut voi jättää pois vertailusta, jos esimerkiksi huollat itse tai ostat käytetyt renkaat.', out:'Jätä pois', back:'Ota mukaan', outv:'pois',
+  ct:{lead_u:{m:'€ kuukaudessa omistusaikana keskimäärin (vuosikulu / 12).', k:'€ ajettua kilometriä kohden (vuosikulu / ajomäärä; suurin osa kuluista ei riipu kilometreistä).'}, h:'Kulut eriteltyinä', lead:'€ vuodessa omistusaikana keskimäärin. Ensin käyttökulut, jotka maksat ajaessasi ja omistaessasi, sitten arvonalenema ja rahoitus. Huollon, renkaat ja muut kulut voi jättää pois vertailusta, jos esimerkiksi huollat itse tai ostat käytetyt renkaat.', out:'Jätä pois', back:'Ota mukaan', outv:'pois',
     e100:'Energia, € / 100 km', energy:'Energia', traf:'Liikennevakuutus (pakollinen)', kasko:'Kasko', tax:'Ajoneuvovero', serv:'Huolto ja korjaukset (arvio)',
     src:'lähde', src_price:'hinta', src_cons:'kulutus', src_serv:'kasvukertoimet', assumed:'oletus, ei lähdettä', k_full:'täyskasko', k_part:'osakasko', k_none:'ei kaskoa',
     tyre:'Muut (pesu ym.)', tyres:'Renkaat (kesä ja talvi)', src_life:'kesto', src_stat:'Tilastokeskus', run:'Käyttökulut yhteensä', dep:'Arvonalenema (arvio)', cap:'Rahoitus: korot, kulut, oman rahan tuotto', chg:'Kotilaturi (arvon lasku)', total:'Kaikki yhteensä', period:y=>`Omistusaikana yhteensä (${y} v)`,
@@ -833,7 +839,7 @@ fi: {
   bug_open:'Ilmoita virheestä tai oudosta luvusta', bug_kind_l:'Aihe', bug_k_bug:'Jokin ei toimi', bug_k_num:'Luku näyttää väärältä', bug_k_idea:'Idea tai toive',
   bug_text_l:'Mitä teit ja mitä tapahtui? Mitä odotit?', bug_tech:'Mukaan liitetään: ', bug_sent:'Kiitos! Ilmoitus on perillä, ja tekijä katsoo sen.', bug_empty:'Kirjoita muutama sana siitä, mitä tapahtui.',
   feedback:'Palaute ja virheilmoitukset: <a href="https://github.com/TapioT1986/CarFootprint/issues/new" target="_blank" rel="noopener">kirjoita GitHubiin</a> (vaatii ilmaisen GitHub-tunnuksen).',
-  meta:'Beta 1.04 – päivitetty 17.12.2026. Laskee arvonaleneman, rahoituksen, energian, renkaat ja huollot sekä elinkaaren päästöt omalla ajomäärälläsi. <b>Esimerkkiautot ovat vain alku: vaihda tilalle autot, joita itse harkitset.</b>',
+  meta:'Beta 1.05 – päivitetty 17.12.2026. Laskee arvonaleneman, rahoituksen, energian, renkaat ja huollot sekä elinkaaren päästöt omalla ajomäärälläsi. <b>Esimerkkiautot ovat vain alku: vaihda tilalle autot, joita itse harkitset.</b>',
   req_hint:'Riittää, että täytät <b>sinisellä</b> merkityt: ajomäärän ja automallin. Kaikki muu on valmiina.¦¦<span class="estb" style="display:inline-block">arvio</span> ja katkoviiva tarkoittavat laskurin arviota automallin mukaan, ja muut ovat oletuksia. Voit muuttaa mitä tahansa, kun tiedät oikean arvon. <a class="why" href="#m-pick">perustelut</a>', est:'arvio',
   step_cars:'Vertailtavat autot', step_res:'Tulos', car_more:'Tarkenna: käyttövoima, kulutus, kulut ja päästöt',
   drive_h:'Oma ajosi', km_label:'Vuotuinen ajomäärä', km_unit:'km / vuosi',
@@ -929,6 +935,7 @@ fi: {
 <li id="m-share"><b>Jaa vertailu</b> tekee lyhyen linkin, jossa on vain valitut mallit ja muutetut luvut; kaikki muu lasketaan avattaessa uudelleen. Tiedot ovat linkin #-merkin jälkeisessä osassa, jota selain ei lähetä palvelimelle, eikä sivu kerää mitään tietoa. Linkkiin tallentuvat vain muutetut asetukset, joten avaaja näkee ajantasaiset polttoaineen ja sähkön hinnat, ellet ole muuttanut niitä. Jaetun linkin avaaminen ei hävitä avaajan omia autoja: ne voi palauttaa.</li>
 <li id="m-range"><b>Toimintasäde sähköllä</b> näkyy rekisteristä valituille sähköautoille ja lataushybrideille: virallinen WLTP-toimintasäde on Suomessa 2025 rekisteröityjen saman mallin autojen mediaani, tai uutena enää myymättömille malleille vuosina 2020–2024 rekisteröityjen (lopulliset tiedot) (<a href="https://co2cars.apps.eea.europa.eu/" target="_blank" rel="noopener">EEA:n rekisteri</a>). Talven luvut ovat arvioita Norjan autoliiton El Prix -talvitesteistä: lauhassa talvessa (−6…+8 °C, 2025) autot jäivät keskimäärin 18 % ja kovassa pakkasessa (−7…−32 °C, 2026) 38 % alle WLTP-toimintasäteen (<a href="https://www.naf.no/elbil/elprix-nytt/elprix-vinter-2026-rekkeviddetest" target="_blank" rel="noopener">NAF</a>). Testit ajettiin sähköautoilla; lataushybridille sama suhde on oletus. Vanhemmissa mallivuosissa toimintasäde on usein lyhyempi kuin rekisterin luku. Yksittäinen auto voi poiketa paljonkin. <b>Akun kunto</b> (SOH) lyhentää sähköauton toimintasädettä samassa suhteessa. Jos et kirjoita sitä, se arvioidaan auton iästä: 2,3 % vuodessa, mikä on keskimääräinen kapasiteetin lasku 22 700 sähköauton aineistossa (<a href="https://www.geotab.com/blog/ev-battery-health/" target="_blank" rel="noopener">Geotab 28.4.2026</a>; aiemmassa tutkimuksessa 1,8 %/v, ja runsaasti pikalatatuilla autoilla 3,0 %/v). Oletus on näistä epäedullisempi keskiarvo. Yksittäisen auton akku voi olla selvästi paremmassa tai huonommassa kunnossa, joten pyydä kuntoraportti. <b>Akun koko</b> muuttaa toimintasädettä samassa suhteessa, kun mallin akku tiedetään mallin nimestä (esim. Nissan Leaf 40 kWh). Rekisterissä ei ole akun kokoa, joten muille malleille kenttä vaikuttaa vain valmistuksen päästöihin.</li>
 <li id="m-ekm"><b>€/km tuloskortissa on ajon energia:</b> polttoaine tai sähkö kilometriä kohden (kulutus × hinta), eli se, mitä ajaminen itse maksaa. Kaikki kulut kilometriä kohden (vuosikulu jaettuna ajomäärällä) löytyy kortin kohdasta Erittely ja vaihteluvälit. Huollon kasvun ja arvon kilometrikohtaisen laskun lisääminen ajon hintaan odottaa parempia lähteitä.</li>
+<li id="m-work"><b>Kilometrikorvaus työajosta:</b> jos osa vuotuisesta ajomäärästä on työajoa, josta työnantaja maksaa verovapaan kilometrikorvauksen, tuloskortti vertaa korvausta työajon kustannukseen. Korvaus on 58 senttiä kilometriltä vuonna 2027 (<a href="https://www.vero.fi/syventavat-vero-ohjeet/paatokset/47405/" target="_blank" rel="noopener">Verohallinnon päätös verovapaista matkakustannusten korvauksista vuonna 2027</a>, VH/5639/00.01.00/2026, 23.10.2026; vuonna 2026 55 senttiä; lisät esim. perävaunusta ja matkustajista eivät ole mukana). Työajon kustannus on <b>lisäkilometrin hinta</b>: paljonko laskurin vuosikulu kasvaa, kun ajomäärä kasvaa 1 000 km, jaettuna 1 000:lla. Siihen sisältyvät energia, renkaiden kuluminen, huoltojen kasvu ajokilometrien mukaan (Consumer Reportsin kertoimet) ja arvon lisälasku yli 15 000 km:n vuosiajossa (0,2 % 1 000 km:ä kohden; <b>oletus ilman lähdettä</b>). Kiinteät kulut, kuten vero, vakuutus ja suurin osa arvonalenemasta, eivät kasva ajosta, joten keskimääräinen kilometrihinta olisi väärä vertailukohta. Vuosikulu korvauksen jälkeen = vuosikulu − korvaus. Korvaus on verovapaata tuloa.</li>
 <li id="m-loss"><b>Lataushäviö:</b> WLTP-testissä sähkönkulutus mitataan pistorasiasta, joten latauksen tavanomaiset häviöt ovat jo virallisissa luvuissa. Oletuksena lisätään silti 10 %, koska moni lataa kotona tavallisesta pistorasiasta, jossa häviö on suurempi: <a href="https://www.adac.de/rund-ums-fahrzeug/elektromobilitaet/laden/ladeverluste-elektroauto-studie/" target="_blank" rel="noopener">ADAC:n mittauksessa</a> (8/2026, viisi autoa) häviöt olivat pistorasiasta (2,3 kW) noin 15 % ja yhdellä autolla 24 %, latausasemalla (11–22 kW) alle 7 %. Jos lataat latausasemalla, aseta lisähäviöksi 0. <b>Kotilaturi</b> lisätään sähköautoille ja lataushybrideille oletuksena 1 200 €:n alkuinvestointina: se maksetaan auton hankinnan yhteydessä ja rahoitetaan kuten auto (oma raha tai laina, korko ja oman rahan menetetty tuotto Rahoitus-rivillä), ja sen arvo kuluu tasaisesti 10 vuodessa (käyttöikä on oletus), eli 120 € vuodessa. Omistusajan lopussa jäljelle jäävä arvo palvelee seuraavaa autoa. Nykyiseksi merkitylle autolle laturi on jo hankittu. Laturi maksaa esimerkiksi <a href="https://elisa.fi/kotiakku/sahkoauton-latausasema/asennus/" target="_blank" rel="noopener">Elisalla</a> 699 € ja asennus alkaen 499 € (yhteensä noin 1 200 €, kuten Ilmastopaneelin Autokalkulaattorissa), ja <a href="https://nettiauto.com/artikkeli/mita_sahkoauton_latausaseman_asennus_maksaa_katso_hintaesimerkit" target="_blank" rel="noopener">Nettiauton esimerkeissä</a> omakotitalon asennus laitteineen maksoi 1 037–1 395 €; työn osuudesta saa kotitalousvähennyksen. Laturi palvelee yleensä useampaa autoa: aseta auton kohdassa Tarkenna 0, jos sinulla on jo laturi tai lataat muualla. Laturilla latauksen lisähäviö on pienempi (ks. yllä).</li>
 <li id="m-nocar"><b>Ilman omaa autoa</b> -vertailu kuvaa vuoden matkat matkatyyppeinä (määrä, pituus ja kulkutapa). Oletuksena on yksi matkatyyppi: ajomääräsi 19,5 km:n matkoina, mikä on henkilöauton kuljettajana tehdyn matkan keskipituus (<a href="https://www.traficom.fi/files/media/publication/HLT_2021_p%C3%A4%C3%A4raportti.pdf" target="_blank" rel="noopener">Henkilöliikennetutkimus 2021</a>, Traficom; vuoden 2021 tuloksiin vaikutti korona, ja keskipituus oli sama kuin 2016). Auton ja matkustajan matkat jakautuvat tutkimuksen mukaan melko tasaisesti 1–50 km:n välille, joten lyhyet ja pitkät matkat kannattaa lisätä omina rivinään. <b>Taksi:</b> sovelluksella tilattu 10 km:n kyyti maksoi kesäkuussa 2024 13–20 € (<a href="https://traficom.fi/en/news/regional-variation-taxi-service-prices-and-availability-continues" target="_blank" rel="noopener">Traficom 12.11.2024</a>); oletuksena on haarukan yläpää 20 €, koska halvempi vaihtoehto on autolle epäedullisempi valinta. Puhelimella tai tolpalta tilatun 10 km:n ja 15 minuutin esimerkkimatkan mediaani oli Taksiliiton 30 suurimmalla välitysyhtiöllä (noin 70 % takseista) 30,77 € ilman arvonlisäveroa (<a href="https://www.traficom.fi/files/media/regulation/taksihinnasto%202024%20Perustelumuistio.pdf" target="_blank" rel="noopener">Traficomin perustelumuistio 19.12.2024</a>), arvonlisäveron 13,5 % kanssa 34,92 €. Muiden pituuksien hinta lasketaan suhteessa matkan pituuteen; tämä on oletus: lyhyillä matkoilla todellinen hinta on aloitusmaksun vuoksi suhteessa suurempi ja pitkillä pienempi. Sovellushinnat ovat lähinnä suurista kaupungeista, ja taksin saatavuus vaihtelee alueittain. <b>Vuokra-auton, yhteiskäyttöauton ja joukkoliikenteen</b> hinnoille ei löytynyt koko maata kuvaavaa lähdettä, joten ne kirjoitetaan itse oman alueen mukaan (tyhjä = ei käytössä). Vuokra-autolle lasketaan yksi vuorokausi matkaa kohden; kausilippu lasketaan kerran, jos jokin matkatyyppi käyttää joukkoliikennettä. Kävely ja pyöräily ovat 0 €; pyörän hankintaa ei lasketa. Aikaa ja vaivaa ei lasketa rahaksi. Oman auton viiva on sama vuosikulu kuin vertailussa, ja autoton vuosikulu kasvaa suoraan ajomäärän mukaan. Asetukset tallentuvat tähän selaimeen, mutta eivät kulje jakolinkissä.</li>
 <li id="m-find"><b>Hae edullisin</b> käy läpi kaikki mallit, joille on hinta-arvio ja joita on rekisterissä vähintään 200 (harvinaisista malleista hinta- ja kulutustieto on epävarmaa). Kustakin valitaan nuorin vuosimalli, jonka arvioitu hinta mahtuu enimmäishintaan, kuten mallin valinnassa, ja vuosikulu lasketaan samoilla asetuksilla kuin vertailun autoille (ajomäärä, omistusaika, rahoitus, vakuutus, renkaat ja huolto sekä pois jätetyt kulut). Saman mallin versioista näytetään halvin. Järjestys perustuu mallien keskiarvoihin: yksittäisen auton kunto, varustelu ja huoltohistoria voivat muuttaa hintaa paljon, ja todellinen kulutus on mallin oma mitattu luku vain, kun EEA:n aineistossa on sille tarpeeksi autoja (muuten merkin keskiarvo, ja tulos on merkitty). Rekisterissä ei ole korimallia eikä kokoa, joten haku ei tiedä, sopiiko auto tarpeisiisi: vertaa itse tiloja ja kokoa. Jos olet merkinnyt nykyisen autosi, haku näyttää sen vuosikulun vertailukohtana ja jokaisen tuloksen eron siihen; nykyisen auton arvo (vaihtohyvitys) on silloin mukana muiden autojen omassa rahassa. Napilla voit korvata vertailun muut autot edullisimmilla, jolloin nykyinen auto jää vertailuun.</li>
@@ -995,6 +1002,11 @@ fi: {
   rw_nedc_hint:(y,p)=>` · Vuoden ${y} auton virallinen kulutus on NEDC-arvo, jota todellinen kulutus ylittää noin ${p} % (ICCT). Tarkista realismikerroin`,
   batt:' · Vanhan sähköauton akku on voinut heiketä: tarkista akun kunto (SOH) ennen ostoa',
   rw_ev_def:' · Sähkönkulutus on oletusarvo, mallia ei löytynyt EEA:n rekisteristä (2020–2025)',
+  unit_l:'Tulosten yksikkö', unit_m:'€ / kk', unit_y:'€ / vuosi', unit_k:'€ / km', unit_lbl:{y:'€ / v', m:'€ / kk', k:'€ / km'},
+  work_l:'Työajoa kilometrikorvauksella', work_u:'km / v; osa vuotuisesta ajomäärästä, tyhjä = ei työajoa. Korvaus 58 snt/km (Verohallinto 2027) <a class="why" href="#m-work">perustelut</a>',
+  work_card:(km,pay,c,mc)=>`Työajo ${km} km: korvaus ${pay} € / v (${c} snt/km), lisäkilometri maksaa noin ${mc} €/km`,
+  work_over:(d)=>`korvaus kattaa työajon ja jää yli ${d} € / v`, work_short:(d)=>`korvaus ei kata työajoa, puuttuu ${d} € / v`,
+  work_net:(v)=>`vuosikulu korvauksen jälkeen ${v} €`,
   yr_view:'Näytä omistusaikakuvaajassa', yr_v_cost:'Vuosikulu', yr_v_em:'Päästöt', yr_v_both:'Molemmat',
   yr_sub_cost:'Keskimääräinen vuosikulu, € / v', yr_sub_em:'Kertyneet päästöt, t CO₂e', yr_aria_em:'Kertyneet päästöt omistusajan mukaan',
   yr_one_em:'Kertyneet päästöt omistusajan mukaan', yr_none_em:(b,n)=>`${b}: pienimmät kertyneet päästöt koko ajan 1–${n} vuotta`,
@@ -1040,7 +1052,7 @@ en: {
   parts:(d,c,e,o)=>`Per year: depreciation €${d}, financing €${c}, energy €${e}, tax, insurance, servicing and tyres €${o}.`,
   electricity:'electricity', p_stat:'Statistics Finland', p_own:'your price',
   excl_note:p=>`Left out of the comparison: ${p}. Bring them back in the cost table or under More settings, Other costs.`,
-  ct:{h:'Costs itemised', lead:'Euros per year, averaged over the ownership period. Running costs you pay for driving and owning first, then depreciation and financing. Servicing, tyres and other costs can be left out of the comparison, for example if you service the car yourself or buy used tyres.', out:'Leave out', back:'Include', outv:'out',
+  ct:{lead_u:{m:'Euros per month, averaged over the ownership period (yearly cost / 12).', k:'Euros per kilometre driven (yearly cost / mileage; most costs do not depend on kilometres).'}, h:'Costs itemised', lead:'Euros per year, averaged over the ownership period. Running costs you pay for driving and owning first, then depreciation and financing. Servicing, tyres and other costs can be left out of the comparison, for example if you service the car yourself or buy used tyres.', out:'Leave out', back:'Include', outv:'out',
     e100:'Energy, € / 100 km', energy:'Energy', traf:'Motor liability (compulsory)', kasko:'Comprehensive', tax:'Vehicle tax', serv:'Servicing and repairs (estimate)',
     src:'source', src_price:'price', src_cons:'consumption', src_serv:'rise factors', assumed:'assumption, no source', k_full:'full', k_part:'partial', k_none:'none',
     tyre:'Other (washing etc.)', tyres:'Tyres (summer and winter)', src_life:'lifetime', src_stat:'Statistics Finland', run:'Running costs total', dep:'Depreciation (estimate)', cap:'Financing: interest, fees, return on own money', chg:'Home charger (wear)', total:'All costs total', period:y=>`Whole ownership period (${y} yrs)`,
@@ -1065,7 +1077,7 @@ en: {
   bug_open:'Report a bug or an odd number', bug_kind_l:'Topic', bug_k_bug:'Something does not work', bug_k_num:'A number looks wrong', bug_k_idea:'Idea or wish',
   bug_text_l:'What did you do and what happened? What did you expect?', bug_tech:'Attached: ', bug_sent:'Thank you! The report has arrived and the author will look at it.', bug_empty:'Write a few words about what happened.',
   feedback:'Feedback and bug reports: <a href="https://github.com/TapioT1986/CarFootprint/issues/new" target="_blank" rel="noopener">write on GitHub</a> (needs a free GitHub account).',
-  meta:'Beta 1.04 – updated 17 December 2026. Calculates depreciation, financing, energy, tyres and servicing plus lifecycle emissions at your own annual mileage. Prices, taxes and the model list are for Finland. <b>The example cars are only a starting point: swap in the cars you are considering.</b>',
+  meta:'Beta 1.05 – updated 17 December 2026. Calculates depreciation, financing, energy, tyres and servicing plus lifecycle emissions at your own annual mileage. Prices, taxes and the model list are for Finland. <b>The example cars are only a starting point: swap in the cars you are considering.</b>',
   req_hint:'You only need to fill in the fields marked in <b>blue</b>: annual mileage and the car model. Everything else is ready.¦¦<span class="estb" style="display:inline-block">estimate</span> and a dashed border mark the calculator\'s estimate from the car model, and the rest are defaults. Change anything when you know the real value. <a class="why" href="#m-pick">reasoning</a>', est:'estimate',
   step_cars:'Cars to compare', step_res:'Result', car_more:'Fine-tune: powertrain, consumption, costs and emissions',
   drive_h:'Your driving', km_label:'Annual mileage', km_unit:'km / year',
@@ -1162,6 +1174,7 @@ en: {
 <li id="m-share"><b>Share comparison</b> makes a short link holding only the chosen models and the numbers you changed; everything else is recalculated when it opens. The data sits after the # sign, which browsers never send to the server, and the page collects nothing. Only settings you changed go into the link, so whoever opens it sees current fuel and electricity prices unless you changed them. Opening a shared link does not lose the opener's own cars: they can be restored.</li>
 <li id="m-range"><b>Electric range</b> is shown for electric and plug-in hybrid cars picked from the register: the official WLTP range is the median of the same model registered in Finland in 2025, or for models no longer sold new, in 2020–2024 (final data) (<a href="https://co2cars.apps.eea.europa.eu/" target="_blank" rel="noopener">EEA register</a>). The winter figures are estimates from the Norwegian Automobile Federation's El Prix winter tests: in a mild winter (−6…+8 °C, 2025) cars fell on average 18% and in hard frost (−7…−32 °C, 2026) 38% short of their WLTP range (<a href="https://www.naf.no/elbil/elprix-nytt/elprix-vinter-2026-rekkeviddetest" target="_blank" rel="noopener">NAF</a>). The tests used electric cars; applying the same ratio to plug-in hybrids is an assumption. Older model years often have a shorter range than the register figure. Individual cars can differ a lot. <b>Battery health</b> (SOH) shortens an electric car's range in the same proportion. If you leave it empty, it is estimated from the car's age: 2.3% per year, the average capacity loss in data on 22,700 electric cars (<a href="https://www.geotab.com/blog/ev-battery-health/" target="_blank" rel="noopener">Geotab, 28 April 2026</a>; an earlier study found 1.8% per year, and heavily fast-charged cars 3.0% per year). The default is the less favourable average. A single car's battery can be clearly better or worse, so ask for a health report. <b>Battery size</b> changes the range in proportion when the model's battery is known from its name (e.g. Nissan Leaf 40 kWh). The register has no battery size, so for other models the field only affects production emissions.</li>
 <li id="m-ekm"><b>€/km on the result card is the driving energy:</b> fuel or electricity per kilometre (consumption × price), i.e. what driving itself costs. All costs per kilometre (yearly cost divided by mileage) are under Breakdown and ranges on the card. Adding the rise in servicing and the mileage-related loss of value to the driving cost waits for better sources.</li>
+<li id="m-work"><b>Mileage allowance for work driving:</b> if part of your annual mileage is work driving for which your employer pays the tax-free mileage allowance, the result card compares the allowance with the cost of that driving. The allowance is 58 cents per kilometre in 2027 (<a href="https://www.vero.fi/syventavat-vero-ohjeet/paatokset/47405/" target="_blank" rel="noopener">Finnish Tax Administration decision on tax-free travel allowances in 2027</a>, VH/5639/00.01.00/2026, 23 October 2026; 55 cents in 2026; supplements e.g. for a trailer or passengers are not included). The cost of work driving is the <b>price of an extra kilometre</b>: how much the calculator's yearly cost rises when the mileage grows by 1,000 km, divided by 1,000. It includes energy, tyre wear, servicing rising with kilometres (Consumer Reports factors) and the extra loss of value above 15,000 km a year (0.2% per 1,000 km; <b>an assumption without a source</b>). Fixed costs such as tax, insurance and most depreciation do not grow with driving, so the average cost per kilometre would be the wrong yardstick. Yearly cost after the allowance = yearly cost − allowance. The allowance is tax-free income.</li>
 <li id="m-loss"><b>Charging losses:</b> in the WLTP test, electricity consumption is measured at the socket, so normal charging losses are already in the official figures. The default still adds 10%, because many people charge at home from an ordinary socket, where losses are higher: in <a href="https://www.adac.de/rund-ums-fahrzeug/elektromobilitaet/laden/ladeverluste-elektroauto-studie/" target="_blank" rel="noopener">ADAC's measurements</a> (8/2026, five cars) losses from a household socket (2.3 kW) were about 15%, and 24% for one car, and below 7% from a wallbox (11–22 kW). If you charge from a wallbox, set the extra loss to 0. <b>A home charger</b> is added by default for electric cars and plug-in hybrids as a €1,200 up-front investment: it is paid when the car is bought and financed like the car (own money or loan; interest and the lost return on own money are in the Financing row), and its value wears out evenly over 10 years (the lifetime is an assumption), i.e. €120 a year. The value left at the end of ownership serves the next car. For a car marked as your current car the charger is already bought. At <a href="https://elisa.fi/kotiakku/sahkoauton-latausasema/asennus/" target="_blank" rel="noopener">Elisa</a>, for example, it costs €699 plus installation from €499 (about €1,200 in total, as in the Climate Panel's Autokalkulaattori), and in <a href="https://nettiauto.com/artikkeli/mita_sahkoauton_latausaseman_asennus_maksaa_katso_hintaesimerkit" target="_blank" rel="noopener">Nettiauto's examples</a> a detached-house installation with the device cost €1,037–1,395; the labour qualifies for the household tax credit. A charger usually serves more than one car: set it to 0 under Fine-tune if you already have one or charge elsewhere. With a charger the extra charging loss is smaller (see above).</li>
 <li id="m-nocar"><b>No car of your own</b> describes the year's trips as trip types (number, length and way). The default is one trip type: your mileage as 19.5 km trips, the average length of a trip as a car driver (<a href="https://www.traficom.fi/files/media/publication/HLT_2021_p%C3%A4%C3%A4raportti.pdf" target="_blank" rel="noopener">Finnish National Travel Survey 2021</a>, Traficom, in Finnish; the pandemic affected the 2021 results, and the average length was the same as in 2016). The survey finds car trips spread fairly evenly between 1 and 50 km, so add short and long trips as rows of their own. <b>Taxi:</b> a 10 km ride booked with an app cost €13–20 in June 2024 (<a href="https://traficom.fi/en/news/regional-variation-taxi-service-prices-and-availability-continues" target="_blank" rel="noopener">Traficom, 12 Nov 2024</a>); the default is the top of the range, €20, because the cheaper option is the less favourable choice for the car. The median price of the 10 km, 15 minute example trip booked by phone or at a rank was €30.77 before VAT at the 30 largest dispatch companies of the Finnish Taxi Association (about 70% of taxis) (<a href="https://www.traficom.fi/files/media/regulation/taksihinnasto%202024%20Perustelumuistio.pdf" target="_blank" rel="noopener">Traficom memorandum, 19 Dec 2024</a>, in Finnish), €34.92 with 13.5% VAT. Other lengths are priced in proportion to the distance; this is an assumption: short trips really cost relatively more because of the start fee, long ones less. App prices come mainly from large cities, and taxi availability varies by area. <b>Rental car, car-sharing and public transport</b> prices have no nationwide source, so you enter them for your own area (empty = not used). A rental car counts one day per trip; a season ticket is counted once if any trip type uses public transport. Walking and cycling cost €0; buying a bike is not counted. Time and effort are not turned into money. The own-car lines are the same yearly costs as in the comparison, and the car-free cost grows in direct proportion to mileage. The settings are kept in this browser but are not carried by share links.</li>
 <li id="m-find"><b>Find the cheapest</b> goes through every model with a price estimate and at least 200 cars in the register (price and consumption data for rare models are uncertain). For each it takes the youngest model year whose estimated price fits the maximum price, as when picking a model, and computes the yearly cost with the same settings as the cars in the comparison (mileage, ownership period, financing, insurance, tyres and servicing, and any costs left out). Of a model's versions the cheapest is shown. The ranking rests on model averages: the condition, equipment and service history of an individual car can change its price a lot, and real-world consumption is the model's own measured figure only when the EEA data hold enough of its cars (otherwise the brand average, and the result is marked). The register has no body type or size, so the search cannot tell whether a car suits your needs: compare space and size yourself. If you have marked your current car, the search shows its yearly cost as a reference and each result's difference from it; the current car's value (trade-in) is then included in the other cars' own money. A button replaces the other cars in the comparison with the cheapest ones, keeping your current car.</li>
@@ -1228,6 +1241,11 @@ en: {
   rw_nedc_hint:(y,p)=>` · A ${y} car's official figure is an NEDC value, which real-world consumption exceeds by about ${p}% (ICCT). Check the real-world factor`,
   batt:' · An older electric car\'s battery may have degraded: check its state of health (SOH) before buying',
   rw_ev_def:' · Electricity consumption is a default, model not found in the EEA register (2020–2025)',
+  unit_l:'Unit for the results', unit_m:'€ / month', unit_y:'€ / year', unit_k:'€ / km', unit_lbl:{y:'€ / yr', m:'€ / month', k:'€ / km'},
+  work_l:'Work driving with a mileage allowance', work_u:'km / yr; part of the annual mileage, empty = none. Allowance 58 c/km (Finnish Tax Administration 2027) <a class="why" href="#m-work">reasoning</a>',
+  work_card:(km,pay,c,mc)=>`Work driving ${km} km: allowance ${pay} € / yr (${c} c/km), an extra km costs about ${mc} €/km`,
+  work_over:(d)=>`the allowance covers it with ${d} € / yr to spare`, work_short:(d)=>`the allowance falls short by ${d} € / yr`,
+  work_net:(v)=>`yearly cost after the allowance ${v} €`,
   yr_view:'Show in the ownership chart', yr_v_cost:'Yearly cost', yr_v_em:'Emissions', yr_v_both:'Both',
   yr_sub_cost:'Average yearly cost, € / yr', yr_sub_em:'Cumulative emissions, t CO₂e', yr_aria_em:'Cumulative emissions by ownership period',
   yr_one_em:'Cumulative emissions by ownership period', yr_none_em:(b,n)=>`${b}: lowest cumulative emissions throughout 1–${n} years`,
@@ -1434,8 +1452,8 @@ const LIM = {chg:[0,5000], price:[0,1e6], age:[0,60], odo:[0,2e6], dep:[0,100], 
   traf:[0,5000], kasko:[0,10000], other:[0,20000], serv:[0,20000], tax:[0,10000], real:[0.5,3], make:[0,100],
   batt:[0,300], rim:[0,22], soh:[30,100], debt:[0,1e6], debtYears:[0,15], life:[1,60], mass:[500,5000],
   km:[1000,300000], city:[0,100], tyreLvl:[30,150], servLvl:[30,200], years:[1,20], budget:[0,1e6], monthly:[0,1e5], own:[0,1e6], loanRate:[0,40], loanFee:[0,100],
-  loanYears:[1,10], ownRate:[0,20], maxAge:[0,30], maxAge2:[0,30], maxOdo:[0,1e6], maxOdo2:[0,1e6], minPrice:[0,1e6], minPrice2:[0,1e6], budget2:[0,1e6], minAge:[0,30], minAge2:[0,30], minOdo:[0,1e6], minOdo2:[0,1e6], pBens:[0,10], pDies:[0,10], pEl:[0,2], loss:[0,100], eBens:[0,10], eDies:[0,10]};
-const LIM_OPT = new Set(['dep','tax','soh','debtYears','monthly','maxAge','maxAge2','maxOdo','maxOdo2','minPrice','minPrice2','minAge','minAge2','minOdo','minOdo2']); // tyhjä = automaattinen tai ei käytössä
+  loanYears:[1,10], ownRate:[0,20], maxAge:[0,30], maxAge2:[0,30], maxOdo:[0,1e6], maxOdo2:[0,1e6], minPrice:[0,1e6], minPrice2:[0,1e6], budget2:[0,1e6], minAge:[0,30], minAge2:[0,30], workKm:[0,300000], minOdo:[0,1e6], minOdo2:[0,1e6], pBens:[0,10], pDies:[0,10], pEl:[0,2], loss:[0,100], eBens:[0,10], eDies:[0,10]};
+const LIM_OPT = new Set(['dep','tax','soh','debtYears','monthly','maxAge','maxAge2','maxOdo','maxOdo2','minPrice','minPrice2','minAge','minAge2','minOdo','minOdo2','workKm']); // tyhjä = automaattinen tai ei käytössä
 function fieldOk(el){
   const key = el.dataset.k || el.id, lim = LIM[key], t = String(el.value).trim();
   if (t==='') return LIM_OPT.has(key) || !lim;
@@ -1763,7 +1781,7 @@ function load(){ try{ return JSON.parse(localStorage.getItem('carfootprint.v1')|
 const NC_KM = 19.5; // henkilöauton kuljettajan matkan keskipituus, HLT 2021
 const ncDefault = () => ({book:'app', rent:'', rentKm:'', share:'', shareKm:'', pt:'', rows:[{name:'', n:'', km:NC_KM, m:'taxi'}]});
 var NC = (() => { const s = load(); return (s && s.nc && Array.isArray(s.nc.rows) && s.nc.rows.length) ? {...ncDefault(), ...s.nc} : ncDefault(); })();
-const GIDS = ['km','years','budget','monthly','own','loanRate','loanFee','loanYears','ownRate','pBens','pDies','pEl','loss','elSrc','eBens','eDies','insKind','city','tradeIn','excl','tyreLvl','servLvl','newOnly','maxAge','maxOdo','minPrice','minAge','minOdo','findPt','yrView'];
+const GIDS = ['km','years','budget','monthly','own','loanRate','loanFee','loanYears','ownRate','pBens','pDies','pEl','loss','elSrc','eBens','eDies','insKind','city','tradeIn','excl','tyreLvl','servLvl','newOnly','maxAge','maxOdo','minPrice','minAge','minOdo','findPt','yrView','unitView','workKm'];
 function readGlobalsRaw(){ const o={}; GIDS.forEach(id=>o[id]=$(id).type==='select-one'?$(id).selectedIndex:gRaw($(id))); return o; }
 function g(){
   const mc = cars.find(c => c.mine), trade = (mc && $('tradeIn').value==='yes') ? num(mc.price,0) - num(mc.debt,0) : 0;
@@ -1771,7 +1789,7 @@ function g(){
     budget:gv('budget',0), monthly:Math.max(0,gv('monthly',0)), own:Math.max(0,gv('own',0)), loanRate:gv('loanRate',4.4)/100,
     loanFee:gv('loanFee',0), loanYears:Math.max(1,gv('loanYears',5)), rate:gv('ownRate',2.48)/100,
     pB:gv('pBens',2.19), pD:gv('pDies',2.5), pE:gv('pEl',0.1791), loss:gv('loss',10)/100,
-    eEl:num($('elSrc').value,42)/1000, eB:gv('eBens',2.78), eD:gv('eDies',3.32), city:gv('city',39)/100, excl:$('excl').value, tyreL:gv('tyreLvl',100)/100, servL:gv('servLvl',100)/100};
+    eEl:num($('elSrc').value,42)/1000, eB:gv('eBens',2.78), eD:gv('eDies',3.32), city:gv('city',39)/100, excl:$('excl').value, work:Math.min(gv('workKm',0)||0, gv('km',15000)), tyreL:gv('tyreLvl',100)/100, servL:gv('servLvl',100)/100};
 }
 
 // Tasaerälainan kustannus omistusaikana: korot ja kuukausimaksut vuotta kohden,
@@ -2129,6 +2147,19 @@ function yearsChart(el, G){
   return out;
 }
 
+// Näytettävä yksikkö (ROADMAP 7.3): '' = € / v, 'm' = € / kk (vuosi / 12), 'k' = € / km (vuosi / ajomäärä)
+const uView = () => document.getElementById('unitView').value;
+function uFmt(v, G){ const u = uView(); return u === 'm' ? fmt(v/12) : u === 'k' ? fmt(v/G.km, 3) : fmt(v); }
+const uLabel = () => T('unit_lbl')[uView() || 'y'];
+// Verovapaa kilometrikorvaus oma autolla (Verohallinnon päätös VH/5639/00.01.00/2026, 23.10.2026, voimassa 1.1.2027 alkaen;
+// vuonna 2026 55 snt/km). Lisäkilometrin hinta = laskurin vuosikulun muutos, kun ajomäärä kasvaa 1 000 km.
+const KM_ALLOW = 0.58;
+function workText(c, r, G){
+  const mc = extraKm(c, G), pay = G.work*KM_ALLOW, diff = G.work*(KM_ALLOW - mc);
+  return `<div class="sub work">${T('work_card')(fmt(G.work), fmt(pay), fmt(KM_ALLOW*100), fmt(mc,2))}<br>${diff >= 0 ? T('work_over')(fmt(diff)) : T('work_short')(fmt(-diff))} · ${T('work_net')(fmt(r.total - pay))}${why('work')}</div>`;
+}
+const extraKm = (c, G) => (calc(c, G, G.km + 1000).total - calc(c, G, G.km).total) / 1000;
+
 // Kulut eriteltyinä: käyttökulut omina riveinään, sitten arvonalenema ja rahoitus (€/v omistusaikana keskimäärin)
 function costTable(R, G){
   const L = T('ct'), col = (f, cls='') => R.map((r,i) => `<td class="n${cls}">${f(r, cars[i])}</td>`).join('');
@@ -2140,21 +2171,22 @@ function costTable(R, G){
   const exb = k => ` <button class="btn sm exb" type="button" data-excl="${k}" aria-pressed="${out(k)}">${out(k) ? L.back : L.out}</button>`;
   const P = PRICE_SRC.petrol || {}, kind = insKind();
   const run = r => r.energy + r.other;
-  return `<h3>${L.h}</h3><p class="lead">${L.lead}</p><div class="ctwrap"><table class="ctable" style="--n:${cars.length}">
+  const lead = uView() ? L.lead.replace(/^[^.]*\./, L.lead_u[uView()]) : L.lead;
+  return `<h3>${L.h} <span class="unit">(${uLabel()})</span></h3><p class="lead">${lead}</p><div class="ctwrap"><table class="ctable" style="--n:${cars.length}">
     <thead><tr><th></th>${cars.map((c,i) => `<th scope="col" style="--cc:${COLORS[i]}"><span class="dot"></span>${esc(trunc(c.name,18))}</th>`).join('')}</tr></thead><tbody>
     ${row(L.e100, r => fmt(r.energy/G.km*100,2), '', why('real') + (P.url ? src(P.url, L.src_price) + src('https://climate-energy.eea.europa.eu/topics/transport/real-world-emissions/additional_information', L.src_cons) : ''))}
-    ${row(L.energy, r => fmt(r.energy))}
-    ${row(L.traf, (r,c) => fmt(num(c.traf,0)), '', why('ins') + src('https://www.taloustaito.fi/vapaalla/2026/taloustaito-vertaili-huimat-erot-autovakuutusten-hinnoissa/'))}
-    ${row(L.kasko + ': ' + L['k_'+kind], (r,c) => fmt(num(c.kasko,0)), '', why('ins') + (kind==='part' ? src('https://www.taloustaito.fi/vapaalla/2025/autovakuutus--ala-maksa-turhasta/') : kind==='full' ? src('https://www.taloustaito.fi/vapaalla/2026/taloustaito-vertaili-huimat-erot-autovakuutusten-hinnoissa/') : ''))}
-    ${row(L.tax, r => fmt(r.tax), '', why('tax') + src('https://www.finlex.fi/fi/lainsaadanto/saadoskokoelma/2024/814'))}
-    ${row(L.serv, r => out('s') ? L.outv : fmt(r.serv), out('s') ? 'off' : '', why('serv') + src('https://advocacy.consumerreports.org/wp-content/uploads/2020/10/TCO-Fact-Sheet-Chapter-2-FINAL.pdf', L.src_serv) + src('https://pxdata.stat.fi/PXWeb/pxweb/fi/StatFin/StatFin__ktutk/14pg.px', L.src_stat) + exb('s'))}
-    ${row(L.tyres, (r,c) => out('t') ? L.outv : fmt(r.tyres) + (num(c.rim,TYRES.default_rim) ? ` <span class="src">${num(c.rim,TYRES.default_rim)}″</span>` : ''), out('t') ? 'off' : '', why('tyre') + src(TYRES.anchor.url, L.src_price) + src(TYRES.life_url, L.src_life) + src('https://pxdata.stat.fi/PXWeb/pxweb/fi/StatFin/StatFin__ktutk/14pg.px', L.src_stat) + exb('t'))}
-    ${R.some(r => r.chg > 0) ? row(L.chg, r => fmt(r.chg), '', why('loss') + src('https://elisa.fi/kotiakku/sahkoauton-latausasema/asennus/', L.src_price)) : ''}
-    ${row(L.tyre, r => out('o') ? L.outv : fmt(r.tyre), out('o') ? 'off' : '', why('tyre') + src(TYRES.misc_url, 'ADAC') + exb('o'))}
-    ${row(L.run, r => fmt(run(r)), 'sub1')}
-    ${row(L.dep, r => fmt(r.dep), '', why('dep') + src('https://www.vero.fi/contentassets/f3326d05d3954bed9c1686a17917754d/henkiloautojen-sovelletut-verotusarvot-2026.xls'))}
-    ${row(L.cap, r => fmt(r.cap), '', why('fin') + src('https://www.suomenpankki.fi/fi/tilastot/tilastotiedotteet/rahalaitosten-tase/2026/kotitalouslainojen-korot-nousivat-toukokuussa-2026/'))}
-    ${row(L.total, r => fmt(r.total), 'sub1')}
+    ${row(L.energy, r => uFmt(r.energy, G))}
+    ${row(L.traf, (r,c) => uFmt(num(c.traf,0), G), '', why('ins') + src('https://www.taloustaito.fi/vapaalla/2026/taloustaito-vertaili-huimat-erot-autovakuutusten-hinnoissa/'))}
+    ${row(L.kasko + ': ' + L['k_'+kind], (r,c) => uFmt(num(c.kasko,0), G), '', why('ins') + (kind==='part' ? src('https://www.taloustaito.fi/vapaalla/2025/autovakuutus--ala-maksa-turhasta/') : kind==='full' ? src('https://www.taloustaito.fi/vapaalla/2026/taloustaito-vertaili-huimat-erot-autovakuutusten-hinnoissa/') : ''))}
+    ${row(L.tax, r => uFmt(r.tax, G), '', why('tax') + src('https://www.finlex.fi/fi/lainsaadanto/saadoskokoelma/2024/814'))}
+    ${row(L.serv, r => out('s') ? L.outv : uFmt(r.serv, G), out('s') ? 'off' : '', why('serv') + src('https://advocacy.consumerreports.org/wp-content/uploads/2020/10/TCO-Fact-Sheet-Chapter-2-FINAL.pdf', L.src_serv) + src('https://pxdata.stat.fi/PXWeb/pxweb/fi/StatFin/StatFin__ktutk/14pg.px', L.src_stat) + exb('s'))}
+    ${row(L.tyres, (r,c) => out('t') ? L.outv : uFmt(r.tyres, G) + (num(c.rim,TYRES.default_rim) ? ` <span class="src">${num(c.rim,TYRES.default_rim)}″</span>` : ''), out('t') ? 'off' : '', why('tyre') + src(TYRES.anchor.url, L.src_price) + src(TYRES.life_url, L.src_life) + src('https://pxdata.stat.fi/PXWeb/pxweb/fi/StatFin/StatFin__ktutk/14pg.px', L.src_stat) + exb('t'))}
+    ${R.some(r => r.chg > 0) ? row(L.chg, r => uFmt(r.chg, G), '', why('loss') + src('https://elisa.fi/kotiakku/sahkoauton-latausasema/asennus/', L.src_price)) : ''}
+    ${row(L.tyre, r => out('o') ? L.outv : uFmt(r.tyre, G), out('o') ? 'off' : '', why('tyre') + src(TYRES.misc_url, 'ADAC') + exb('o'))}
+    ${row(L.run, r => uFmt(run(r), G), 'sub1')}
+    ${row(L.dep, r => uFmt(r.dep, G), '', why('dep') + src('https://www.vero.fi/contentassets/f3326d05d3954bed9c1686a17917754d/henkiloautojen-sovelletut-verotusarvot-2026.xls'))}
+    ${row(L.cap, r => uFmt(r.cap, G), '', why('fin') + src('https://www.suomenpankki.fi/fi/tilastot/tilastotiedotteet/rahalaitosten-tase/2026/kotitalouslainojen-korot-nousivat-toukokuussa-2026/'))}
+    ${row(L.total, r => uFmt(r.total, G), 'sub1')}
     ${row(L.period(G.years), r => fmt(r.total*G.years))}
     </tbody></table></div><div class="hint evb">${fold(L.dep_note)}</div><div class="hint">${fold(L.foot)}</div>`;
 }
@@ -2326,6 +2358,7 @@ function renderLvl(G){
 function update(){
   GIDS.forEach(id => { const el = $(id); if (el.type==='number') markField(el); });
   document.querySelectorAll('[data-newonly]').forEach(b => b.checked = newOnly());
+  document.querySelectorAll('[data-uv]').forEach(b => b.setAttribute('aria-checked', String(b.dataset.uv === uView())));
   syncRng(); // ikä- ja kilometrihaarukka: kopiot, liukusäätimet ja teksti; vain uudet = ikä 0
   document.querySelectorAll('[data-elsrc]').forEach(x => x.selectedIndex = $('elSrc').selectedIndex);
   const G = g(), yr = T('yr');
@@ -2347,7 +2380,8 @@ function update(){
   $('sums').innerHTML = cars.map((c,i)=>{ const r=R[i];
     return `<div class="sum" style="--cc:${COLORS[i]}">
       <div class="nm"><span class="dot"></span><span title="${esc(c.name)}">${esc(c.name)}</span></div>
-      <div><span class="big">${fmt(r.total)}</span> <span class="sub">€ / ${yr}</span></div>
+      <div><span class="big">${uFmt(r.total, G)}</span> <span class="sub">${uLabel()}</span></div>
+      ${G.work > 0 ? workText(c, r, G) : ''}
       <div class="mos"><div><span class="mv">${fmt(r.total/12)} <small>€/${T('mo')}</small></span><span class="ml">${T('mo_true')}</span></div>
         <div><span class="mv">${fmt(r.cash)} <small>€/${T('mo')}</small></span><span class="ml">${T('mo_cash')(r.pay>0)}${r.cashAfter!==null?T('cash_after')(fmt(r.cashAfter)):''}</span></div></div>
       ${c.mine?`<div class="sub">${T('mine_val')(fmt(c.price))}</div>`:mineR && !c.mine?`<div class="sub vsm">${T('vs_mine')(sgn(r.total-mineR.total), sgn((r.em-mineR.em)/1000,1))}<br>${T('vs_mine_n')(G.years, sgn((r.total-mineR.total)*G.years))}<br>${T('sw_vs')(G.years, fmt(r.swEm/1000,1), sgn((r.swEm-mineR.swEm)/1000,1))}</div>`:''}
@@ -2364,7 +2398,7 @@ function update(){
   dock.innerHTML = cars.map((c,i)=>{ const r=R[i], b=[];
     if (cars.length>1 && r.total===minCost) b.push(T('dock_cheap'));
     if (cars.length>1 && r.em===minEm) b.push(T('dock_clean'));
-    return `<span class="dc" style="--cc:${COLORS[i]}"><span class="dn">${esc(c.name)}</span><span class="dv">${fmt(r.total)} <small>€<span class="yr">/${yr}</span></small></span><span class="db">${b.join(' · ')}</span></span>`; }).join('');
+    return `<span class="dc" style="--cc:${COLORS[i]}"><span class="dn">${esc(c.name)}</span><span class="dv">${uFmt(r.total, G)} <small>${uView() ? uLabel() : `€<span class="yr">/${yr}</span>`}</small></span><span class="db">${b.join(' · ')}</span></span>`; }).join('');
   moreCount(); renderPay();
   rangeInfo(G);
   const tips = tipping(G);
@@ -2590,6 +2624,8 @@ document.querySelectorAll('[data-maxage]').forEach(el => el.addEventListener('in
   if (!markField(el)) return;
   clearTimeout(ageT); ageT = setTimeout(() => reapplyAge(true), 300); // kirjoittaessa ei vaihdeta autoja joka napautuksella
 }));
+// Tulosten yksikkö (€ / kk, € / v, € / km)
+document.querySelectorAll('[data-uv]').forEach(b => b.addEventListener('click', () => { $('unitView').value = b.dataset.uv; update(); }));
 // Omistusaikakuvaajan näkymä: vuosikulu / päästöt / molemmat (tallentuu ja kulkee jakolinkissä)
 document.querySelectorAll('[data-yrv]').forEach(b => b.addEventListener('click', () => { $('yrView').value = b.dataset.yrv; update(); }));
 // Sähkösopimus auton kortilla on sama yleinen asetus kuin Lisäasetusten "Sähkön alkuperä" (#elSrc); update() pitää kopiot samoina

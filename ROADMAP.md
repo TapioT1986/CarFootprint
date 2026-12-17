@@ -193,7 +193,7 @@ kuukausi/vuosi/km-välilehdet ja renkaanvaihdot 70 €/v. Arvonalenema, huolto j
 ilman avointa tilastoa (heidän oma maininta). Rekisterikilpihakua ei tehdä: Traficomin avoimessa datassa ei ole kilpiä,
 ja maksullinen rajapinta toisi kustannuksia ja yksityisyyskysymyksiä.
 
-### 7.1 Kilometrikorvausvertailu · koko S · lähde löydetty
+### 7.1 Kilometrikorvausvertailu · koko S · ✅ tehty 17.12.2026 (versio 1.05; 58 snt/km vuonna 2027, VH/5639/00.01.00/2026)
 Kattaako verovapaa kilometrikorvaus auton kulut per km (ja kuinka paljon jää yli tai puuttuu), kun osa ajosta on työajoa.
 - Lähde: Verohallinnon päätös verovapaista matkakustannusten korvauksista vuonna 2026, VH/6575/00.01.00/2025, 7.11.2025:
   oma auto 55 senttiä/km (korotukset: perävaunu +9, matkustaja +4 jne.; ei porrastusta 5 000 km:n jälkeen, se on
@@ -214,7 +214,7 @@ Sähköautoille ja lataushybrideille kotilatauksen lisäksi pikalatauksen osuus 
   julkisen latauksen kWh-määrää ei kerrota. Jos löytyy julkisen latauksen GWh, osuuden voi laskea. Muuten oletus, merkitty.
 - Pikalatauksessa ei lisätä kotilatauksen häviötä samalla tavalla (häviö maksetaan jo kWh-hinnassa? tarkista).
 
-### 7.3 Kuukausi-, vuosi- ja km-näkymä · koko S · ei vaadi lähteitä
+### 7.3 Kuukausi-, vuosi- ja km-näkymä · koko S · ✅ tehty 17.12.2026 (versio 1.05)
 Tuloskorttien ja kulutaulukon yksikön vaihto välilehdillä (€/kk, €/v, €/km). Kuukausiluvut ovat jo korteissa.
 
 ### 7.4 Renkaanvaihdot ja rengashotelli · koko S · lähde vanha

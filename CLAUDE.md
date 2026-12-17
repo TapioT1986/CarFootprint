@@ -165,6 +165,13 @@ are from the 30.6.2026 extract with an undocumented method and were left as they
 - €/km on the result card = driving energy (r.energy / km). Total cost per km and the yearly breakdown sit in the card's
   `details.sumd`. Owner's plan: switch to the cost of an extra km (energy + servicing rise + mileage depreciation) once
   those parts have good sources (the 0.2 % per 1 000 km depreciation adjustment has none yet).
+- Result unit (ROADMAP 7.3, 1.05): `[data-uv]` buttons above #sums set the hidden global `unitView` ('' € / yr, 'm' € / month =
+  yearly / 12, 'k' € / km = yearly / mileage); uFmt() formats the result-card total, dock and the yearly € rows of the cost
+  table (not energy per 100 km or the whole-period total); the table lead's first sentence follows the unit (ct.lead_u).
+- Mileage allowance (ROADMAP 7.1, 1.05): global `workKm` (Ownership section of More settings, '' = none, capped at km) -> g().work.
+  KM_ALLOW 0.58 €/km (Vero decision VH/5639/00.01.00/2026 for 2027; 55 c in 2026). extraKm(c, G) = calc total at km + 1000 minus
+  at km, / 1000 (energy, tyres, servicing rise, the unsourced 0.2 %/1000 km depreciation adjustment). workText() on the card:
+  allowance, extra-km price, surplus or shortfall, yearly cost after the allowance. Notes m-work.
 - Monthly figures on the result card (`.mos`): "true cost" = total/12 (incl. depreciation) and "paid out" = cash flow =
   loan payment incl. fees + (energy + other)/12 while the loan runs (r.cash; r.cashAfter after a shorter loan);
   depreciation and return on own money are not cash. Always shown; below them the cash-purchase sum (loan 0) or own money
