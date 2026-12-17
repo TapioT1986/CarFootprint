@@ -229,6 +229,23 @@ Hinnat ja oletukset näkyvät perusteluissa; puuttuvat lähteet merkitään olet
 **Päätettävää omistajan kanssa:** (1) mitkä vaihtoehdot ensimmäiseen versioon, (2) taksin hinta: sovellus vai muu tilaus
 oletukseksi, (3) näytetäänkö vaihtoehto vain pienillä ajomäärillä (esim. alle 10 000 km) vai aina.
 
+### 6.3 Kahden auton taloudet · koko L · idea (FB-palaute 17.12.2026, omistaja: kirjataan)
+- Lähtökohta: kommentoijalla "aina vähintään 2 autoa" (sähköauto + tilavampi bensa-auto, joka aikanaan vaihtuu sähköiseen
+  pakettiautoon). Laskuri vertaa nyt autoja toistensa vaihtoehtoina, ei kotitalouden autoja yhdessä.
+- Kysymykset, joihin vastattaisiin:
+  1. **Kaksi autoa vs. yksi auto kaikkeen:** esim. pieni sähköauto arkeen + bensa-/dieselauto pitkille matkoille ja
+     vetämiseen vs. yksi isompi auto (tai yksi auto + vuokra-auto pitkille matkoille, liittyy kohtaan 6.2).
+  2. **Ajon jako autojen kesken:** kotitalouden kokonaisajomäärä ja kunkin auton osuus (esim. 70 % sähköautolla); kumpaa
+     kannattaa ajaa enemmän ja mitä toinen auto maksaa seisoessaan (vero, vakuutus, arvonalenema ajosta riippumatta).
+  3. **Kumpi auto vaihdetaan ensin:** vaihtolaskuri (vaihe 2) kotitaloustasolla.
+- Toteutusluonnos: "Kotitalous"-näkymä, jossa 2–3 autoa omistetaan yhtä aikaa; kullekin oma vuotuinen ajomäärä (summa =
+  kotitalouden ajo) ja omat tiedot; tulos = autojen kulut ja päästöt yhteensä. Vertailu: kotitalousyhdistelmä A vs. B
+  (esim. "sähkö + bensa" vs. "yksi hybridi"). calc() toimii jo autokohtaisella ajomäärällä (km-parametri), joten laskenta
+  on valmiina; työ on käyttöliittymässä, tallennuksessa ja jakolinkeissä.
+- Lähteet tarvittaessa: Tilastokeskus / Traficom kotitalouksien autojen määrästä ja toisen auton ajomäärästä (taustaksi
+  perusteluihin; esim. kuinka suuri osa kotitalouksista omistaa kaksi autoa ja paljonko kakkosauto ajaa).
+- Päätettävää: oma näkymä vai lisävalinta nykyiseen vertailuun; montako yhdistelmää verrataan; tuleeko mukaan vuokra-auto.
+
 ## Vaihe 7 – Ideoita bilbil.fi:n laskurista (omistaja 20.11.2026)
 
 Vertailukohta: https://bilbil.fi/laskurit/auton-kustannukset (Actus Analytics Group Oy, käytettyjen autojen kauppapaikka).
