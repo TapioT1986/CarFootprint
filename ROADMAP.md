@@ -269,7 +269,21 @@ nämä kolme ideaa puuttuvat meiltä.
 
 ### 10.1 Kaasuautot (biokaasu / maakaasu) käyttövoimaksi · koko M–L · vaatii lähteet
 - Nyt build.py powertrain() ottaa rekisteristä vain B, D, H, P ja E; kaasuautot jäävät malliluettelosta pois.
-  Ensin: laske Traficomin rekisteristä kaasuautojen määrä ja yleisimmät mallit (tarvitaan iso lähdetiedosto sources/-kansioon).
+- ✅ Ensimmäinen askel tehty 17.12.2026: Traficomin ajoneuvojen avoin data 30.9.2026 (Ajoneuvorekisteri.zip, ladattu
+  14.10.2026 päivitetty versio, sources/traficom_2026-10-14/), henkilöautot (M1):
+  - Kaasuautoja 16 370 eli noin 0,6 % henkilöautoista (2,63 milj.). Käyttövoimakoodit 13 (8 264, esim. Octavia G-TEC,
+    Ibiza TGI, Kamiq) ja 38 (8 109, bensiini + kaasu, esim. Golf, Passat, V70 Bi-Fuel, A3 g-tron); koodit tunnistettu
+    mallien perusteella, Traficomin koodiston selitteet tarkistettava ennen toteutusta. Koodi 40 (4 404) on bensiini/etanoli
+    (Ford Flexifuel ym.), ei kaasua. Lisäksi muutamia kymmeniä vanhoja nestekaasuautoja (koodit 34, 37, 42 ym.).
+  - Ensirekisteröintivuodet: huippu 2019 (3 540 autoa, 2,6 % vuoden henkilöautoista), sitten lasku: 2022 1 482,
+    2023 916, 2024 473, 2025 203 (0,2 %), 2026 (1–9/2026) 140. Uusia kaasuautoja ei juuri enää myydä; laskurille
+    kiinnostavimpia ovat käytetyt 2017–2022 autot (noin 13 000).
+  - Yleisimmät mallit (autoja, mediaaniajo km/v mittarilukemasta): Skoda Octavia 5 158 (18 500), VW Golf 2 347 (25 000),
+    VW Passat 1 436 (32 300), Seat Leon 966 (17 700), Volvo V70 958 (37 100), Audi A3 676 (19 500), Seat Ibiza 426,
+    VW Caddy 421, Mercedes-Benz B 345, VW Touran 325, Skoda Kamiq 297, Audi A4 292, Volvo V60 275, Volvo V90 253, Seat Arona 232.
+  - Kaikkien kaasuautojen mediaaniajo noin 21 800 km/v (enemmän kuin bensiiniautoilla, lähellä dieseliä).
+  - Eniten kunnissa Helsinki 1 860, Espoo 871, Jyväskylä 830, Tampere 808, Oulu 656 (tankkausasemat).
+  - Johtopäätös: toteutus kannattaa vain käytettyjen autojen vertailuun; 15 yleisintä mallia kattavat noin 85 %.
 - Tarvittavat tiedot, kullekin lähde: kaasun hinta €/kg ja sen historia (Tilastokeskuksen hintatilastossa ei ole; esim.
   Gasumin asemahinnat), kulutus kg/100 km ja bensiinin osuus kaksoispolttoaineautoissa (EEA / WLTP), käyttövoimaveron
   kaasuporras (ajoneuvoverolaki 1281/2003 tai tools/vehicle_tax.py:n lähde), päästöt erikseen biokaasulle ja maakaasulle
