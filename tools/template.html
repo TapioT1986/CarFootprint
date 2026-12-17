@@ -789,6 +789,35 @@ function envInfo(){
   addEventListener('error', e => { if (e.error || e.message) report(e.message, e.filename, e.lineno, e.colno, e.error && e.error.stack); });
   addEventListener('unhandledrejection', e => { const r = e.reason; report(r && r.message || String(r), '', 0, 0, r && r.stack); });
 }
+// --- nimetön käyttölaskuri (ROADMAP 4.5, omistaja 17.12.2026) ---
+// Laskee vain, kuinka usein laskurin toimintoja käytetään: kukin tapahtuma enintään kerran käyntiä kohden. Lähetetään
+// vain tapahtumien nimet ja kieli omaan palautepalveluun, kun sivu jää taustalle; palvelu tallentaa päiväsummat.
+// Ei tunnistetta, evästettä, laitetietoja, automalleja eikä lukuja. Vain julkaistulla sivulla; ei, jos käyttäjä on
+// kieltänyt laskennan (perustelujen ruksi) tai selain pyytää olemaan seuraamatta (GPC / Do Not Track).
+const USE_EVENTS = ['open','km','pick','find','share','mine'];
+const USE_HOSTS = ['autonkulut.fi', 'www.autonkulut.fi', 'tapiot1986.github.io'];
+const noCount = () => { try { return localStorage.getItem('carfootprint.nocount') === '1'; } catch(e){ return false; } };
+const useOff = () => !FEEDBACK_URL || !USE_HOSTS.includes(location.hostname) || noCount() || navigator.globalPrivacyControl === true || navigator.doNotTrack === '1';
+const useSS = k => { try { return JSON.parse(sessionStorage.getItem(k) || '[]'); } catch(e){ return []; } };
+function useEv(k){ // merkitse tapahtuma (lähetetään myöhemmin yhdellä pyynnöllä)
+  if (!USE_EVENTS.includes(k) || useOff()) return;
+  const got = useSS('carfootprint.use');
+  if (!got.includes(k)) try { sessionStorage.setItem('carfootprint.use', JSON.stringify([...got, k])); } catch(e){}
+}
+function useSend(){
+  if (useOff()) return;
+  const got = useSS('carfootprint.use'), sent = useSS('carfootprint.used'), todo = got.filter(k => !sent.includes(k));
+  if (!todo.length) return;
+  try { sessionStorage.setItem('carfootprint.used', JSON.stringify([...sent, ...todo])); } catch(e){}
+  // text/plain: ei esikyselyä (preflight), joten pyyntöjä on yksi
+  fetch(FEEDBACK_URL, {method:'POST', keepalive:true, headers:{'Content-Type':'text/plain'},
+    body: JSON.stringify({count: todo, lang: document.documentElement.lang})}).catch(() => {});
+}
+addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') useSend(); });
+addEventListener('pagehide', useSend);
+document.addEventListener('change', e => { if (e.target.id !== 'noCount') return;
+  try { if (e.target.checked){ localStorage.setItem('carfootprint.nocount', '1'); sessionStorage.removeItem('carfootprint.use'); }
+        else localStorage.removeItem('carfootprint.nocount'); } catch(err){} });
 const CATALOG = __CATALOG__;
 const PRANGE = __PRANGE__; // energian hintojen vaihteluvälit (tools/update_prices.py, data/prices.json)
 const MV0 = __MODEL_V0__; // arvio arvosta uutena malliluettelon riveittäin, 0 = ei arviota (tools/budget_values.py, Verohallinto)
@@ -966,6 +995,7 @@ fi: {
 <li id="m-var"><b>Vaihteluväli</b> tuloskorteissa näyttää vuosikulun 15 vuoden halvimmilla ja kalleimmilla energian hinnoilla (12 kuukauden keskihinnat nykyrahassa, Tilastokeskus). Lähteet ja oletukset ovat tulosten alla kohdassa Lisätietoja vaihteluväleistä.</li>
 <li id="m-tip"><b>Kuinka varma järjestys on?</b> Sivu muuttaa yhtä asiaa kerrallaan ja etsii lähimmän arvon, jolla halvin auto vaihtuu, ja näyttää kaksi lähintä. Haun rajat: ajomäärä 2 000–50 000 km, polttoaineen ja sähkön hinta puolesta kaksinkertaiseen, omistusaika 1–20 vuotta ja arvonalenema puolesta kaksinkertaiseen (sama kerroin kaikille autoille). Rajat eivät ole ennusteita tai vaihteluvälejä, vaan sitä, kuinka kaukaa kääntöpistettä haetaan; kaukana olevaa kääntöpistettä ei näytetä.</li>
 <li id="m-yrs"><b>Vuosikulu omistusajan mukaan</b> laskee jokaiselle autolle saman vuosikulun kuin tulokset, mutta omistusajalla 1–15 vuotta (tai pidempään, jos oma omistusaikasi on pidempi); muut asetukset pysyvät. Arvonalenema hidastuu auton vanhetessa (Verohallinnon verotusarvoista johdettu käyrä), joten pidempi omistus pienentää arvonaleneman osuutta vuodessa, kun taas huolto- ja korjauskulut kasvavat ajokilometrien mukana (Consumer Reportsin kertoimet); ajoneuvovero, vakuutus ja energia pysyvät vuodesta toiseen samoina. Laina lasketaan samalla laina-ajalla: jos auto myydään ennen kuin laina on maksettu, loppu maksetaan myynnissä. Täytetty ympyrä merkitsee omistusaikaa, jolla vuosikulu on pienimmillään, jos käyrä kääntyy nousuun. Kuvaaja ei ota huomioon auton käyttöikää: hyvin pitkät omistusajat vanhalle autolle ovat epävarmoja (ks. katsastus- ja käyttöikätiedot). <b>Kertyneet päästöt</b> (valinta Päästöt tai Molemmat) lasketaan vaihtopäätöksen tavalla (ks. nykyinen autosi): uuden auton (ikä alle 1 v) koko valmistuspäästö kirjataan ostohetkeen, käytetyn auton osuus on omistusvuodet jaettuna jäljellä olevalla käyttöiällä, ja nykyiseksi merkityn auton valmistus on jo tapahtunut. Ajon päästöt kasvavat joka vuosi samalla määrällä. Siksi uusi sähköauto alkaa korkeammalta ja polttomoottoriauto ohittaa sen, kun ajon päästöjä on kertynyt tarpeeksi.</li>
+<li id="m-usage"><b>Nimetön käyttömäärä:</b> sivu ei seuraa kävijöitä, mutta se laskee nimettömästi, kuinka usein laskurin toimintoja käytetään, jotta tiedämme, onko laskurista hyötyä. Laskettavat tapahtumat ovat: sivu avattu, ajomäärää muutettu, automalli valittu, "Hae edullisin" avattu, jakolinkki tehty ja auto merkitty nykyiseksi. Kukin lasketaan enintään kerran käyntiä kohden. Kun sivu jää taustalle, se lähettää omaan palautepalveluumme vain tapahtumien nimet ja sivun kielen, ja palvelu kasvattaa päiväkohtaisia summia (esim. "18.12. automalli valittu 42 kertaa"). Mitään muuta ei lähetetä eikä tallenneta: ei tunnistetta, evästeitä, IP-osoitetta, laitetietoja, valitsemiasi autoja eikä lukujasi. Laskentaa ei tehdä, jos selaimesi pyytää olemaan seuraamatta (Global Privacy Control tai Do Not Track). Palvelun koodi on avoin: <a href="https://github.com/TapioT1986/CarFootprint/blob/main/tools/feedback-worker/worker.js" target="_blank" rel="noopener">worker.js GitHubissa</a>. <label class="chk"><input type="checkbox" id="noCount"> Älä laske minun käyttöäni (valinta tallentuu tähän selaimeen)</label></li>
 <li id="m-ins"><b>Vakuutus</b> on jaettu pakolliseen liikennevakuutukseen ja vapaaehtoiseen kaskoon. Avointa tilastoa henkilöauton vakuutusmaksuista ei löytynyt (<a href="https://www.finanssivalvonta.fi/en/publications-and-press-releases/news-releases/2025/statistical-survey-of-motor-liability-insurance-profitability-20192023-result-recorded-for-2023-was-excellent-despite-slight-decline-in-underwriting-result/" target="_blank" rel="noopener">Finanssivalvonta</a> kertoo vain koko markkinan maksutulon), joten oletukset ovat Taloustaidon hintavertailujen keskiarvoja, kustakin suurempi: <a href="https://www.taloustaito.fi/vapaalla/2026/taloustaito-vertaili-huimat-erot-autovakuutusten-hinnoissa/" target="_blank" rel="noopener">vertailu 24.9.2026</a> (neljä yhtiötä, 12 kolme vuotta vanhaa autoa): liikennevakuutus bensiini- ja hybridiautoilla 167, lataushybrideillä 198 ja sähköautoilla 204 €/v, kasko 482, 701 ja 833 €/v; <a href="https://www.taloustaito.fi/vapaalla/sahkoautoilija-nain-paljon-autosi-kayttovoima-korottaa-vakuutusmaksuja/" target="_blank" rel="noopener">vertailu 20.10.2022</a> (Kia Niro 2021–2022, kolme yhtiötä): kevythybridi liikenne 198 ja kasko 520 €/v, täyssähkö 196 ja 771 €/v. Oletukset: liikennevakuutus 200 €/v (sähkö 205), kasko 520 €/v (bensiini, diesel, hybridi), 700 (lataushybridi) ja 835 (sähkö); dieselistä ei ollut omaa lukua. Vertailujen vakuutuksenottaja oli 59-vuotias täysillä bonuksilla pääkaupunkiseudun ympäristökunnassa: nuoremmalle tai bonuksettomalle hinta on usein selvästi suurempi. Kasko riippuu myös auton arvosta, ja vanhaa halpaa autoa ei usein kaskoteta. Kirjoita omat tarjouksesi kohtaan Tarkenna. Osakasko on 37 % täyskaskon hinnasta Taloustaidon <a href="https://www.taloustaito.fi/vapaalla/2025/autovakuutus--ala-maksa-turhasta/" target="_blank" rel="noopener">26.9.2025</a> vertailun mukaan (neljä yhtiötä, 14 v vanha Octavia: osakasko keskimäärin 86 €/v, laaja kasko 231 €/v). Osakasko ei korvaa omaa kolaria.</li>
 <li>Huollon lähtötaso on karkea oletus. Tämä on luonnos, ei tarkistettu vertailu.</li>`,
   ex_mild:' (kevythybridi)',
@@ -1215,6 +1245,7 @@ en: {
 <li id="m-var"><b>The range</b> on the result cards shows the yearly cost at the cheapest and dearest energy prices of the last 15 years (12-month averages in today's money, Statistics Finland). Sources and assumptions are under the results in More about the ranges.</li>
 <li id="m-tip"><b>How firm is the ranking?</b> The page changes one thing at a time, finds the nearest value at which the cheapest car changes, and shows the two nearest. Search limits: mileage 2,000–50,000 km, fuel and electricity prices from half to double, ownership 1–20 years and depreciation from half to double (the same factor for every car). The limits are not forecasts or ranges, only how far the page looks for a tipping point; one further away is not shown.</li>
 <li id="m-yrs"><b>Yearly cost by ownership period</b> computes for each car the same yearly cost as the results, but for ownership periods of 1–15 years (or longer if your own period is longer); other settings stay. Depreciation slows as the car ages (curve derived from Tax Administration taxation values), so a longer ownership lowers depreciation per year, while servicing and repairs rise with mileage (Consumer Reports factors); vehicle tax, insurance and energy stay the same from year to year. The loan uses the same loan period: if the car is sold before the loan is paid, the rest is paid at the sale. A filled circle marks the ownership period with the lowest yearly cost when the line turns upward. The chart ignores the car's service life: very long periods for an old car are uncertain (see the inspection and lifetime data). <b>Cumulative emissions</b> (Emissions or Both) follow the switching-decision method (see your current car): a new car's (under 1 year old) full manufacturing emissions are booked at purchase, a used car's share is the years owned divided by its remaining service life, and a car marked as your current car was already built. Driving emissions grow by the same amount each year. So a new electric car starts higher and a combustion car overtakes it once enough driving emissions have built up.</li>
+<li id="m-usage"><b>Anonymous usage count:</b> the page does not track visitors, but it counts anonymously how often the calculator's features are used, so we know whether it is useful. The events counted are: page opened, annual mileage changed, car model picked, "Find the cheapest" opened, share link made and a car marked as your current car. Each is counted at most once per visit. When the page goes to the background, it sends only the event names and the page language to our own feedback service, which adds them to daily totals (e.g. "18 Dec: model picked 42 times"). Nothing else is sent or stored: no identifier, cookies, IP address, device data, the cars you chose or your figures. Nothing is counted if your browser asks not to be tracked (Global Privacy Control or Do Not Track). The service code is open: <a href="https://github.com/TapioT1986/CarFootprint/blob/main/tools/feedback-worker/worker.js" target="_blank" rel="noopener">worker.js on GitHub</a>. <label class="chk"><input type="checkbox" id="noCount"> Do not count my use (saved in this browser)</label></li>
 <li id="m-ins"><b>Insurance</b> is split into compulsory motor liability insurance and optional comprehensive cover. No open statistics give a premium per car (<a href="https://www.finanssivalvonta.fi/en/publications-and-press-releases/news-releases/2025/statistical-survey-of-motor-liability-insurance-profitability-20192023-result-recorded-for-2023-was-excellent-despite-slight-decline-in-underwriting-result/" target="_blank" rel="noopener">the Financial Supervisory Authority</a> reports only market totals), so the defaults are averages from Taloustaito's price comparisons, taking the higher one: <a href="https://www.taloustaito.fi/vapaalla/2026/taloustaito-vertaili-huimat-erot-autovakuutusten-hinnoissa/" target="_blank" rel="noopener">24 Sept 2026</a> (four insurers, 12 three-year-old cars): motor liability €167 for petrol and hybrid cars, €198 for plug-in hybrids and €204 for electric cars, comprehensive €482, €701 and €833; <a href="https://www.taloustaito.fi/vapaalla/sahkoautoilija-nain-paljon-autosi-kayttovoima-korottaa-vakuutusmaksuja/" target="_blank" rel="noopener">20 Oct 2022</a> (Kia Niro 2021–2022, three insurers): mild hybrid €198 and €520, full electric €196 and €771. Defaults: motor liability €200/yr (electric €205), comprehensive €520/yr (petrol, diesel, hybrid), €700 (plug-in hybrid) and €835 (electric); there was no diesel figure. The policyholder in the comparisons was 59 years old with full bonus, living near Helsinki: younger drivers or those without bonus usually pay clearly more. Comprehensive cover also depends on the car's value, and old cheap cars are often not covered. Enter your own quotes under Fine-tune. Partial comprehensive is 37% of the full price, from Taloustaito\'s <a href="https://www.taloustaito.fi/vapaalla/2025/autovakuutus--ala-maksa-turhasta/" target="_blank" rel="noopener">26 Sept 2025</a> comparison (four insurers, a 14-year-old Octavia: partial €86/yr on average, full €231/yr). Partial cover does not pay for your own collision.</li>
 <li>The starting level of servicing is a rough assumption. This is a draft, not a verified comparison.</li>`,
   ex_mild:' (mild hybrid)',
@@ -1686,7 +1717,7 @@ function renderFinder(){
     + `</ol>${full ? `<p class="hint">${T('find_full')}</p>` : ''}`
     + `<button class="btn repl" type="button" id="findRepl">${T(mc ? 'find_repl_mine' : 'find_repl')(Math.min(keep, all.length))}</button>`;
 }
-$('finder').addEventListener('toggle', renderFinder);
+$('finder').addEventListener('toggle', () => { if ($('finder').open) useEv('find'); renderFinder(); });
 $('findPt').addEventListener('input', renderFinder);
 // Korvaa vertailun muut autot edullisimmilla; nykyiseksi merkitty auto jää vertailukohdaksi
 function replaceWithCheapest(){
@@ -1948,7 +1979,7 @@ $('cars').addEventListener('input', e => {
     const d = PT_DEF[r[2]];
     Object.assign(c, {name:c.ownName ? c.name : `${r[0]} ${r[1]}`, exKey:null, pt:r[2], kwh:d.kwh, share:d.share,
       other:TYRES.misc_eur, chg:chgDef(r[2]), traf:d.traf, kasko:kaskoDef(r[2]), serv:d.serv, tax:'', mass:d.mass, make:d.make, batt:d.batt, life:d.life});
-    c.picked = r; autoPriceAge(c, r); fromRow(c, r); c.batt = battDef(r, r[2]);
+    c.picked = r; autoPriceAge(c, r); fromRow(c, r); c.batt = battDef(r, r[2]); useEv('pick');
     renderCars(); update(); return;
   }
   const k = el.dataset.k; if (!k) return;
@@ -2017,7 +2048,7 @@ function endRename(save){
 $('cars').addEventListener('click', e => {
   const m = e.target.closest('[data-mine]'); if (!m) return;
   const k = +m.dataset.mine, on = !cars[k].mine;
-  cars.forEach((c, j) => { c.mine = on && j === k; });
+  cars.forEach((c, j) => { c.mine = on && j === k; }); if (on) useEv('mine');
   if (on){ cars[k].exAuto = false; cars[k].exKey = null; }
   renderCars(); update(); const b = $('cars').querySelector(`[data-mine="${k}"]`); if (b) b.focus();
 });
@@ -2387,6 +2418,7 @@ function update(){
   GIDS.forEach(id => { const el = $(id); if (el.type==='number') markField(el); });
   document.querySelectorAll('[data-newonly]').forEach(b => b.checked = newOnly());
   $('toEndChk').checked = $('toEnd').value === '1'; toEndInfo(g());
+  if (kmLoad != null && g().km !== kmLoad) useEv('km');
   document.querySelectorAll('[data-uv]').forEach(b => b.setAttribute('aria-checked', String(b.dataset.uv === uView())));
   syncRng(); // ikä- ja kilometrihaarukka: kopiot, liukusäätimet ja teksti; vain uudet = ikä 0
   document.querySelectorAll('[data-elsrc]').forEach(x => x.selectedIndex = $('elSrc').selectedIndex);
@@ -2569,6 +2601,7 @@ const why = k => ` <a class="why" href="#m-${k}">${T('why')}</a>`;
 const fold = v => { if (typeof v!=='string' || !v.includes('¦')) return v;
   const i = v.includes('¦¦'), [a, ...b] = v.split(i ? '¦¦' : '¦');
   return `${a}<details class="fold"><summary>${T(i ? 'fold_i' : 'fold_s')}</summary>${b.join('')}</details>`; };
+let kmLoad = null;
 function applyLang(lang){
   const prev = LANG; LANG = I18N[lang] ? lang : 'fi';
   try { localStorage.setItem('carfootprint.lang', LANG); } catch(e){}
@@ -2577,6 +2610,7 @@ function applyLang(lang){
   document.querySelectorAll('[data-i]').forEach(el => { const v = T(el.dataset.i); if (typeof v === 'string') el.innerHTML = fold(v); });
   document.querySelectorAll('[data-i-label]').forEach(el => el.setAttribute('aria-label', T(el.dataset.iLabel)));
   buildToc();
+  if ($('noCount')) $('noCount').checked = noCount();
   if (typeof renderNc === 'function') renderNc();
   document.querySelectorAll('#findPt option').forEach(o => o.textContent = o.value ? T('pt')[o.value] : T('find_all'));
   document.querySelectorAll('.lang').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang===LANG)));
@@ -2923,6 +2957,7 @@ function applyShared(st){
   };
 }
 $('share').onclick = async () => {
+  useEv('share');
   const url = location.origin + location.pathname + '#s=' + await encodeShare(shareState());
   const msg = $('shareMsg'); msg.textContent = '';
   if (navigator.share && matchMedia('(pointer:coarse)').matches){
@@ -2950,6 +2985,7 @@ $('share').onclick = async () => {
     msg.append(b); }
 })();
 applyLang(LANG);
+useEv('open'); kmLoad = g().km; // ajomäärän muutos lasketaan käytöksi vasta sivun avaamisen jälkeen (myös jakolinkin arvo on lähtökohta)
 // Puhelimet näyttävät usein välimuistissa olevaa vanhaa sivua (esim. palautettu välilehti).
 // Haetaan sivu palvelimelta ohi välimuistin; jos versio on uudempi, ladataan sivu uudelleen.
 // Autot ja asetukset säilyvät, koska ne ovat localStoragessa.

@@ -269,6 +269,12 @@ are from the 30.6.2026 extract with an undocumented method and were left as they
   (FEEDBACK_URL and PAGE_VER live there), only on ERR_HOSTS (the live host), own-code errors only, page URL and share
   hash stripped from the stack, max 3 per visit; the worker keeps one open issue per fingerprint [hash of message + place].
   autonkulut.fi is in ERR_HOSTS, the worker's ORIGINS and LINK_PREFIXES (old github.io address kept in all three).
+- Anonymous usage count (ROADMAP 4.5, 1.14, owner 2026-12-17): useEv(k) for k in USE_EVENTS (open, km, pick, find, share, mine) marks
+  an event once per visit in sessionStorage `carfootprint.use`; useSend() on visibilitychange hidden / pagehide posts only the new
+  names + lang as text/plain (no preflight) to FEEDBACK_URL. Only on USE_HOSTS (live host); off with the notes checkbox #noCount
+  (localStorage `carfootprint.nocount`), GPC or DNT. km = g().km differs from kmLoad (set after the first applyLang). Worker:
+  {count:[...]} before the GitHub checks, own spam limit 20/10 min, D1 binding DB, table usage(day Helsinki, ev, n) upsert,
+  'lang:fi/en' too; GET /?stats=<STATS_KEY secret> shows a 90-day table. Without DB the counts are dropped. Notes m-usage.
 - Search engines: <head> has canonical and schema.org WebApplication JSON-LD; <body> starts with a <noscript> summary
   (FI + EN); sitemap.xml in the root. No analytics or verification tags.
 - Phone layout (≤ 900 px): `#dock` is a fixed summary bar filled in update(), hidden (class `off`) by an

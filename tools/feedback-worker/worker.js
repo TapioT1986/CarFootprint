@@ -18,7 +18,17 @@
 //   {kind:"bug"|"num"|"idea", text, link, env, lang, version}   -> {ok:true, id, key}   bug report, creates an issue
 //   {error:{msg, at, stack}, env, lang, version}      -> {ok:true}   automatic error report from the live page: one open
 //                                                       issue per error (same message + place); repeats add nothing
+//   {count:["open","pick",...], lang}                 -> {ok:true}   anonymous usage count (below)
 //   website (honeypot field, hidden from people): if filled in, the request is accepted and silently dropped.
+//
+// Anonymous usage count (ROADMAP 4.5, 12/2026): the page sends, at most once per event and visit, only the names of the
+// calculator features used and the page language. The worker adds them to daily totals in a D1 database:
+// table usage(day, ev, n), e.g. ("2026-12-18", "pick", 42). No IP address, identifier, cookie or device data is stored;
+// the IP address is used only in memory for a short spam limit. Without the DB binding the counts are dropped silently.
+// Setup: Workers & Pages -> D1 -> Create database (e.g. autonkulut-kaytto); this worker -> Settings -> Bindings ->
+//   Add binding -> D1 database, variable name DB. The table is created automatically.
+// Viewing: Settings -> Variables and Secrets -> add secret STATS_KEY (any long password), then open
+//   https://<worker address>/?stats=<STATS_KEY>  -> a table of daily totals for the last 90 days.
 
 const KINDS = {bug: ['🐞 Virhe', 'Jokin ei toimi'], num: ['🔢 Outo luku', 'Luku näyttää väärältä'], idea: ['💡 Idea', 'Idea tai toive']};
 const ERR_TAG = '⚠️ Automaattinen virhe';
@@ -29,6 +39,9 @@ const LINK_PREFIXES = ['https://autonkulut.fi/#s=', 'https://tapiot1986.github.i
 const MAX_TEXT = 2000, MAX_LINK = 2000, MAX_BODY = 6000;
 const RATE_N = 6, RATE_MS = 10 * 60 * 1000;   // at most 6 requests per 10 minutes from one address (in memory only)
 const recent = new Map();
+const USE_EVENTS = ['open', 'km', 'pick', 'find', 'share', 'mine'];
+const USE_N = 20, useRecent = new Map();   // usage counts: at most 20 requests per 10 minutes from one address (in memory)
+let tableReady = false;
 
 function cors(origin) {
   return {
@@ -44,13 +57,47 @@ function reply(origin, status, obj) {
   return new Response(JSON.stringify(obj), {status, headers: {'Content-Type': 'application/json', ...cors(origin)}});
 }
 
-function limited(ip) {
+function limited(ip, map = recent, n = RATE_N) {
   const now = Date.now();
-  for (const [k, t] of recent) if (now - t[t.length - 1] > RATE_MS) recent.delete(k);
-  const t = (recent.get(ip) || []).filter(x => now - x < RATE_MS);
+  for (const [k, t] of map) if (now - t[t.length - 1] > RATE_MS) map.delete(k);
+  const t = (map.get(ip) || []).filter(x => now - x < RATE_MS);
   t.push(now);
-  recent.set(ip, t);
-  return t.length > RATE_N;
+  map.set(ip, t);
+  return t.length > n;
+}
+
+// Finnish calendar day, e.g. "2026-12-18"
+const today = () => new Date().toLocaleDateString('sv-SE', {timeZone: 'Europe/Helsinki'});
+
+async function addUsage(db, events, lang) {
+  if (!tableReady) {
+    await db.prepare('CREATE TABLE IF NOT EXISTS usage (day TEXT NOT NULL, ev TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (day, ev))').run();
+    tableReady = true;
+  }
+  const day = today(), keys = [...events, 'lang:' + lang];
+  await db.batch(keys.map(ev => db.prepare('INSERT INTO usage (day, ev, n) VALUES (?1, ?2, 1) ON CONFLICT (day, ev) DO UPDATE SET n = n + 1').bind(day, ev)));
+}
+
+// Daily totals as a plain HTML table (owner only: needs the STATS_KEY secret in the address)
+async function stats(env) {
+  const esc = t => String(t).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+  let rows = [];
+  try {
+    const since = new Date(Date.now() - 90 * 864e5).toLocaleDateString('sv-SE', {timeZone: 'Europe/Helsinki'});
+    rows = (await env.DB.prepare('SELECT day, ev, n FROM usage WHERE day >= ?1 ORDER BY day DESC').bind(since).all()).results || [];
+  } catch { rows = []; }
+  const cols = [...USE_EVENTS, 'lang:fi', 'lang:en'];
+  const names = {open: 'sivu avattu', km: 'ajomäärä muutettu', pick: 'malli valittu', find: 'Hae edullisin', share: 'jakolinkki',
+    mine: 'nykyinen auto', 'lang:fi': 'suomi', 'lang:en': 'englanti'};
+  const days = [...new Set(rows.map(r => r.day))], at = (d, e) => (rows.find(r => r.day === d && r.ev === e) || {n: 0}).n;
+  const sum = e => rows.filter(r => r.ev === e).reduce((s, r) => s + r.n, 0);
+  const html = `<!DOCTYPE html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AutonKulut.fi – käyttö</title>
+<style>body{font:15px/1.4 system-ui,sans-serif;margin:16px}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:4px 8px;text-align:right}th:first-child,td:first-child{text-align:left}</style>
+<h1>AutonKulut.fi – nimetön käyttömäärä</h1><p>Käyntejä, joissa toimintoa käytettiin, päivittäin (Suomen aikaa), 90 päivää. Suuntaa antava.</p>
+<table><tr><th>päivä</th>${cols.map(c => `<th>${esc(names[c])}</th>`).join('')}</tr>
+<tr><th>yhteensä</th>${cols.map(c => `<th>${sum(c)}</th>`).join('')}</tr>
+${days.map(d => `<tr><td>${esc(d)}</td>${cols.map(c => `<td>${at(d, c)}</td>`).join('')}</tr>`).join('\n')}</table>`;
+  return new Response(html, {headers: {'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex'}});
 }
 
 // A key that lets the same browser add details to the issue it just created, and nobody else
@@ -103,17 +150,32 @@ function details(d) {
 
 export default {
   async fetch(request, env) {
+    // Owner's usage table: GET /?stats=<STATS_KEY>
+    if (request.method === 'GET') {
+      const key = new URL(request.url).searchParams.get('stats');
+      if (env.STATS_KEY && env.DB && key === env.STATS_KEY) return stats(env);
+      return new Response('Not found', {status: 404});
+    }
     const origin = request.headers.get('Origin') || '';
     if (!ORIGINS.includes(origin)) return new Response('Forbidden', {status: 403});
     if (request.method === 'OPTIONS') return new Response(null, {status: 204, headers: cors(origin)});
     if (request.method !== 'POST') return reply(origin, 405, {ok: false});
-    if (!env.GITHUB_TOKEN || !env.REPO) return reply(origin, 500, {ok: false, error: 'not configured'});
-
     const raw = await request.text();
     if (raw.length > MAX_BODY) return reply(origin, 413, {ok: false});
     let d;
     try { d = JSON.parse(raw); } catch { return reply(origin, 400, {ok: false}); }
     if (d.website) return reply(origin, 200, {ok: true});   // honeypot: a bot filled in the hidden field
+
+    // Anonymous usage count: own spam limit, so it never uses up the feedback limit
+    if (Array.isArray(d.count)) {
+      const events = [...new Set(d.count.filter(e => USE_EVENTS.includes(e)))];
+      if (!events.length || !env.DB) return reply(origin, 200, {ok: true});
+      if (limited(request.headers.get('CF-Connecting-IP') || '', useRecent, USE_N)) return reply(origin, 429, {ok: false});
+      try { await addUsage(env.DB, events, d.lang === 'en' ? 'en' : 'fi'); } catch { return reply(origin, 502, {ok: false}); }
+      return reply(origin, 200, {ok: true});
+    }
+
+    if (!env.GITHUB_TOKEN || !env.REPO) return reply(origin, 500, {ok: false, error: 'not configured'});
 
     if (limited(request.headers.get('CF-Connecting-IP') || '')) return reply(origin, 429, {ok: false, error: 'rate'});
 

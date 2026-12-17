@@ -106,7 +106,7 @@ Katselmus 19.11.2026, verrattu Erkan poista-ai-slop-taitoon. Fontit omalta palve
 - Periaate (omistaja 19.11.2026): tieto ja lähdeviitteet pysyvät sivulla tekstinä, vain piilotettuina avattavien kohtien taakse.
 - Muutokset tarkistetaan ennen ja jälkeen -kuvina puhelimella ennen pushausta.
 
-### 4.5 Käytetäänkö laskuria? Käyttömäärän seuranta ilman seurantaa · koko S–M · pohdinnassa (omistaja 17.12.2026: ei vielä)
+### 4.5 Käytetäänkö laskuria? Käyttömäärän seuranta ilman seurantaa · koko S–M · ✅ sivu tehty 17.12.2026 (versio 1.14: nimetön käyttötapahtumien laskenta); odottaa workerin päivitystä Cloudflareen ja D1-tietokantaa
 - Tarve: omistaja haluaisi tietää, käyttääkö laskuria kukaan, mutta sivun lupaus on "ei seurantaa" eikä sivu lataa mitään
   muilta palvelimilta (smoke check 13). Nyt käytöstä kertovat vain palautteet ja automaattiset virheilmoitukset.
 - Vaihtoehdot (yksityisyyttä parhaiten suojaavasta alkaen):
