@@ -233,7 +233,8 @@ Build: `python tools/build.py` (rebuilds index.html from data/). With the large 
 - Phones show stale cached pages (restored tabs), while GitHub Pages only sends max-age=600. build.py puts a
   hash of the page into `const BUILD`; checkFresh() fetches the page with cache:'reload' on load and when the tab
   becomes visible, and reloads once (sessionStorage guard) if the BUILD differs. Keep the `const BUILD = '...'` form.
-- The header says "Beta 0.N – updated <date>" from data/version.json. Before each push that changes the page
+- The header says "Beta 0.N – updated <date>" from data/version.json (from version 100 on it reads 1.00, 1.01 ...: version_text
+  in build.py; 2026-12-17, 'Beta' kept until the owner decides otherwise). Before each push that changes the page
   (index.html), run `py tools/build.py --release` once for a change in what the page does (raises N by one, 0.83 -> 0.84),
   or `--patch` for a cosmetic fix such as wording, links or layout (third decimal, 0.83 -> 0.831; owner 2026-11-19); both set today's date and include version.json in the last
   commit. A plain build only reads the file, so CI's rebuild check stays deterministic; the monthly price workflow
@@ -321,6 +322,9 @@ Build: `python tools/build.py` (rebuilds index.html from data/). With the large 
   sliders, fill and the summary text in step. loFor(r) = lower age (minOdo -> per-model age like capFor). findPt is in GIDS
   too (saved and shared; it only affects the finder, the example cars compare powertrains on purpose).
   Share-link global keys: a–z = GIDS 0–25, then A–Z (gKey/gIdx), so links carry no special characters.
+  Price range (1.00): the same two-ended control, lo = minPrice, hi = budget (the maximum price; never empty, keepHi; slider
+  0–100 000, typed values beyond). A slider or the finder copy (#budget2) dispatches 'input' on #budget so its own listeners
+  (example cars, cash payment) run; price changes do not re-run model picks (lower end: reapplyAge(false)).
 - No car of your own (`#nocar` <details> after the charts, ROADMAP 6.2, 0.89): global NC {book, rent, rentKm, share, shareKm,
   pt, rows[{name, n, km, m}]} saved in localStorage (save() field nc; var NC is set right after load() so an early save never
   drops it), not in share links; reset restores ncDefault(). ncCost(G, k): rows with n = '' take the rest of the mileage at

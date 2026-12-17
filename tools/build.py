@@ -583,9 +583,9 @@ def page_version(root, release=False, patch=False):
 
 
 def version_text(v):
-    """0.83, or 0.831 with cosmetic patch 1."""
-    pat = int(v.get("patch", 0))
-    return f"0.{v.get('version', 0)}{pat if pat else ''}"
+    """0.83, or 0.831 with cosmetic patch 1; from version 100 on 1.00, 1.01 ... (1.001 with a patch)."""
+    pat, n = int(v.get("patch", 0)), int(v.get("version", 0))
+    return f"{n // 100}.{n % 100:02d}{pat if pat else ''}"
 
 
 def apply_version(page, v):
