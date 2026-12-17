@@ -365,6 +365,9 @@ are from the 30.6.2026 extract with an undocumented method and were left as they
 - Driven until scrapped (global `toEnd`, hidden text input '' / '1', last in GIDS, checkbox #toEndChk in More settings > Ownership;
   1.07, user feedback 17.12.2026): calc() resid = 0, so dep = price / years (like company depreciation; no scrap value subtracted);
   the cost-table row reads ct.dep_end; the depreciation tipping point and the resale range are skipped. Notes m-dep. Test case 19.
+  1.08: `#toEndInfo` (toEndInfo() in update()) lists each car's lifeLeft(c) = inspection median lifetime of its model series (medx
+  above 25 -> 25; imports or no series -> INSP.all.med, starred) minus age, clamped 1-20 (the years LIM); chips [data-life] set
+  #years; a warning when the spread is >= 5 years. Per-car ownership periods = ROADMAP 8.4 (later).
 - Phone touch targets >= 44 px and small text >= 13 px (CSS block at the end of <style>; smoke check 11).
 - Readability (owner 2026-11-20, Samsung dark/night mode): notes text in --ink at 15 px (16 px on phones), hints 13.5 px
   (15 px on phones), dark --muted #aeb9c3. Rotation keeps the reading place: the block at the top of the screen and the

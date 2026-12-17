@@ -250,6 +250,16 @@ nämä kolme ideaa puuttuvat meiltä.
   elinkaarikerroin noin 95 g CO₂e/kWh. Meillä nykyinen 42 g/kWh koko omistusajan. Lähde-ehdokkaat: Fingrid, Energiateollisuus,
   Tilastokeskus, Ilmastopaneeli. Pessimistinen oletus: "ei kehitystä", skenaariot näkyviin. Selitä ero 95 vs 42 perusteluissa.
 
+### 8.4 Jokaiselle autolle oma omistusaika ("ajan loppuun") · koko L · omistaja 17.12.2026: myöhemmin
+- Lähtökohta (käyttäjäpalaute 17.12.2026): auto ajetaan loppuun ja romutetaan. Versio 1.07 toi valinnan "Ajan auton loppuun"
+  (jäännösarvo 0) ja 1.08 sen alle jokaisen auton arvioidun jäljellä olevan käyttöiän (katsastustiedot) napeiksi, mutta
+  omistusaika on yhä yhteinen. Jos autojen jäljellä olevat käyttöiät eroavat paljon (esim. 12 v vanha vs uusi), yhteinen
+  aika on jollekin liian lyhyt (näyttää kalliimmalta) tai liian pitkä.
+- Toteutus: Ajan loppuun -tilassa jokaisella autolla oma omistusaika (oletus = arvioitu jäljellä oleva käyttöikä, muokattava
+  kortilla), vertailu vuosikuluna. Vaikuttaa lainalaskentaan, omistusajan kuvaajaan, kääntöpisteisiin, kokonaissummaan
+  (eri pituiset jaksot: näytä vain vuosikulu tai kerro jaksot), jakolinkkeihin (uusi SHARE_F-kirjain) ja testitapauksiin.
+- Avoin: jäljellä olevan käyttöiän arvio ehdollisena jo saavutettuun ikään (nyt mediaani miinus ikä, varovainen).
+
 ## Vaihe 9 – Takaisinkutsut (omistaja 17.12.2026)
 
 ### 9.1 Mallin takaisinkutsut auton kortille · koko M · odottaa Traficomin käyttölupaa
