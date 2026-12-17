@@ -365,7 +365,8 @@ are from the 30.6.2026 extract with an undocumented method and were left as they
   defaultValue): "s" servicing, "t" tyres, "o" other costs, "c" home charger (1.06, user feedback: charger already owned);
   buttons `[data-excl]` in the cost table, `#exclNote` under the results, calc() zeroes serv / tyre (r.tyre) / chgI. Applies to all
   cars. Test cases 14, 19. (1.06 also had "d" = leave depreciation out; 1.07 replaced it with toEnd, a stray "d" is ignored.)
-- Sale method (global `saleWay` select, '' = private sale (default), 'd' = dealer trade-in, last in GIDS; 1.11, owner 2026-12-17):
+- Sale method (global `saleWay` select, option 0 '' = private sale, option 1 'd' = dealer trade-in = default since 1.12 (pessimistic,
+  owner 2026-12-17; EX_VERSION 13: saves before 13 holding index 0 and links before y13 without the key -> private), last in GIDS; 1.11):
   g().saleK = SALE_DEALER 0.105 (Kamux financial statements bulletin 2025, Finland gross profit 68.8 / revenue 654.2 MEUR; real gap
   probably larger: reconditioning, VAT on the margin; dealer guides 10-20 %) -> calc() resid x (1 - saleK). Taxation values are
   retail values, so private sale = no discount. Cumulative cost chart y = 0 = price x saleK (not for the current car or toEnd).
