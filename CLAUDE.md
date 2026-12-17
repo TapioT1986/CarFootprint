@@ -302,6 +302,11 @@ Build: `python tools/build.py` (rebuilds index.html from data/). With the large 
   renderFinder() only when open (also from update()); [data-find] adds the car (max 4). Notes item m-find. Smoke check 15.
   With a current car (c.mine) it shows its yearly cost as a reference and each result's difference; #findRepl
   (replaceWithCheapest, confirm) keeps the current car and fills the rest of the four slots with the cheapest results.
+- New cars only (global `newOnly`, hidden text input '' / '1', last in GIDS; owner 2026-12-17, 0.95): checkboxes
+  `[data-newonly]` under the maximum price and in the finder, synced in update(). stillSold(r) = register years reach
+  CUR_YEAR - 1. On: example cars use fitBudget(..., true) (age 0, price = v0, over-budget flagged; slot falls back to used if
+  no new candidate), autoPriceAge sets age 0 for still-sold models, findCheapest skips the rest (find_none_new names the
+  cheapest new price). Toggling re-runs autoPriceAge only for still-sold picked cars that are not the current car. Notes m-new.
 - No car of your own (`#nocar` <details> after the charts, ROADMAP 6.2, 0.89): global NC {book, rent, rentKm, share, shareKm,
   pt, rows[{name, n, km, m}]} saved in localStorage (save() field nc; var NC is set right after load() so an early save never
   drops it), not in share links; reset restores ncDefault(). ncCost(G, k): rows with n = '' take the rest of the mileage at
