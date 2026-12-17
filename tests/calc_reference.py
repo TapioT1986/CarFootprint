@@ -22,7 +22,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 CASES = ROOT / "tests" / "calc_cases.json"
 
 # Method constants (README; tools/template.html has the same values with their sources)
-AGE_DEP = [(0, .17), (3, .10), (6, .11), (10, .12), (20, .10)]   # depreciation by average age, Tax Administration
+AGE_DEP = [(0, .17), (3, .10), (6, .11), (10, .12), (20, .10)]   # depreciation by age band (applied year by year), Tax Administration
 KM_ADJ = 0.002              # residual value -0.2 % per 1 000 km/yr above 15 000 km, per year (assumption)
 SERV_KM = [80467, 160934]   # Consumer Reports bands, 50 000 and 100 000 miles
 SERV_F = {"ice": [1, .060 / .028, .079 / .028], "ev": [1, .028 / .012, .043 / .012]}
@@ -35,14 +35,18 @@ LAST_NEDC = 2017
 TOL = 0.5                   # euros or kg: rounding noise allowed between the two implementations
 
 
-def dep_rate(age, years, dep):
+def dep_keep(age, years, dep):
+    """Share of the value left after the ownership period: an own rate, or the age curve applied year by year
+    (each age band's rate for the part of the period that falls in it, fractions included)."""
     if dep not in ("", None):
-        return float(dep) / 100
-    mid, rate = age + years / 2, AGE_DEP[0][1]
-    for a, r in AGE_DEP:
-        if mid >= a:
-            rate = r
-    return rate
+        return (1 - float(dep) / 100) ** years
+    a0, a1, keep = max(0, age), max(0, age) + years, 1.0
+    for k, (x, q) in enumerate(AGE_DEP):
+        nx = AGE_DEP[k + 1][0] if k + 1 < len(AGE_DEP) else float("inf")
+        o = min(a1, nx) - max(a0, x)
+        if o > 0:
+            keep *= (1 - q) ** o
+    return keep
 
 
 def loan_cost(principal, rate, fee, loan_years, own_years):
@@ -102,10 +106,10 @@ def compute(case, vtax, cur_year):
     G, c = case["g"], case["car"]
     km, n, pt = G["km"], G["years"], c["pt"]
     el = 1.0 if pt == "E" else min(1, max(0, c["share"] / 100)) if pt == "P" else 0.0
-    rate = dep_rate(c["age"], n, c.get("dep", ""))
+    keep = dep_keep(c["age"], n, c.get("dep", ""))
     km_adj = max(0, 1 - KM_ADJ * max(0, km - 15000) / 1000 * n)
     # driven until scrapped (toEnd): no sale, residual value 0
-    resid = 0 if G.get("toEnd") else max(0, c["price"] * (1 - rate) ** n * km_adj * G.get("residK", 1))
+    resid = 0 if G.get("toEnd") else max(0, c["price"] * keep * km_adj * G.get("residK", 1))
     # left out of the comparison by the user: "s" servicing, "t" tyres, "o" other, "c" home charger
     ex = G.get("excl", "")
     dep = (c["price"] - resid) / n
@@ -148,11 +152,11 @@ def compute(case, vtax, cur_year):
 def explain(case, vtax, cur_year):
     G, c = case["g"], case["car"]
     n = G["years"]
-    rate = dep_rate(c["age"], n, c.get("dep", ""))
+    keep = dep_keep(c["age"], n, c.get("dep", ""))
     print(f"Case: {case['name']}")
-    print(f"Depreciation rate at average age {c['age'] + n / 2} = {rate:.0%}")
-    resid = c["price"] * (1 - rate) ** n
-    print(f"Residual value {c['price']} x (1 - {rate}) ^ {n} = {resid:.2f}; depreciation ({c['price']} - {resid:.2f}) / {n} = {(c['price'] - resid) / n:.2f} /yr")
+    print(f"Value kept from age {c['age']} to {c['age'] + n} (age curve year by year) = {keep:.4f}")
+    resid = c["price"] * keep
+    print(f"Residual value {c['price']} x {keep:.4f} = {resid:.2f}; depreciation ({c['price']} - {resid:.2f}) / {n} = {(c['price'] - resid) / n:.2f} /yr")
     print(f"No loan (own money {G['own']} >= price): own money tied up on average ({c['price']} + {resid:.2f}) / 2 = {(c['price'] + resid) / 2:.2f},"
           f" lost return x {G['rate']} = {(c['price'] + resid) / 2 * G['rate']:.2f} /yr")
     litres = G["km"] / 100 * c["fuel"] * c["real"]

@@ -86,7 +86,8 @@ are from the 30.6.2026 extract with an undocumented method and were left as they
 
 ## How the calculation works (keep README and the page notes in sync when changing it)
 
-- Depreciation: AGE_DEP by average age during ownership, from Tax Administration values
+- Depreciation: AGE_DEP applied year by year from the car's age to age + years (depSpan(), fractions included; 1.09 - before
+  that one rate by average age, which put a step in the ownership-period chart), from Tax Administration values
   (within-model comparison, data/depreciation.json); extra mileage over 15 000 km/yr lowers value.
 - Financing: loan = price − own money (incl. trade-in); annuity loan, interest + monthly fees
   over the ownership period; own money tied up earns the "return on own money" rate.
@@ -347,7 +348,7 @@ are from the 30.6.2026 extract with an undocumented method and were left as they
 - Electricity contract (1.02, owner 2026-12-17): E and P cards show `[data-elsrc]` (Fine-tune, below the powertrain), a copy
   of the global #elSrc ("Sähkön alkuperä", More settings); default grid average (location-based, GHG Protocol Scope 2),
   contract source = market-based. update() syncs the copies; the #cars input handler ignores them.
-- Ownership-period chart (`#yrChart`, yearsChart(), ROADMAP 8.1, 1.01): average yearly cost for 1–max(15, years) years from
+- Ownership-period chart (`#yrChart`, yearsChart(), ROADMAP 8.1, 1.01; 1.09: both charts share an x axis from 0 so the years line up): average yearly cost for 1–max(15, years) years from
   calc() with G.years changed; filled circle = interior minimum, white circles = order changes; notes m-yrs; smoke check 1.
   View toggle (1.03): `[data-yrv]` buttons set the hidden global `yrView` ('' cost, 'e' cumulative emissions, 'b' both stacked).
   yrSvg(G, kind): emissions use calc swEm (switching-decision method: new car's manufacturing at purchase, y = 0 point; used
