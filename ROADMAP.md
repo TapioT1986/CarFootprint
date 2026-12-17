@@ -117,9 +117,24 @@ Katselmus 19.11.2026, verrattu Erkan poista-ai-slop-taitoon. Fontit omalta palve
      Omistaja liittää päivitetyn workerin Cloudflareen. Sivun "ei seurantaa" -tekstiä tarkennetaan ("vain nimetön käyntimäärä"),
      ja laskuri kerrotaan perusteluissa.
   3. Valmis palvelu (GoatCounter, Cloudflare Web Analytics): lataa koodia muualta → ristiriidassa periaatteen kanssa, ei suositella.
-- Muita ideoita pohdittavaksi: pelkkä "jaa linkki" / "hae edullisin" -painallusten nimetön laskenta (kertoo käytöstä enemmän kuin
-  sivulataukset), Cloudflaren Worker-pyyntömäärä palautteen ja virheilmoitusten osalta (on jo olemassa, ei kerro käynneistä).
-- Päätettävä: mitä halutaan tietää (käynnit, käyttö vai hakunäkyvyys) ja mikä ratkaisu sopii lupaukseen.
+- **Omistajan kiinnostus (17.12.2026): nimenomaan laskurin käyttö, ei sivukäynnit.** Ensisijainen idea, jos anonyymisti onnistuu:
+  **nimetön käyttötapahtumien laskenta.** Luonnos:
+  - Lasketaan vain muutama tapahtuma, jotka kertovat että laskuria oikeasti käytetään: automalli valittu, ajomäärää muutettu,
+    "Hae edullisin" avattu / auto lisätty sieltä, jakolinkki tehty, nykyinen auto merkitty. Kukin tapahtuma enintään kerran
+    käyntiä kohden (sessionStorage-merkki, kuten virheilmoituksissa), joten yksi innokas käyttäjä ei paisuta lukuja.
+  - Lähetetään vain tapahtuman nimi ja kieli (fi/en) omaan palautepalveluun (Cloudflare Worker, sama kuin palaute).
+    Ei käyttäjätunnistetta, evästettä, laitetietoja, valittua mallia eikä lukuja (ajomäärä, hinta) – vain "tapahtui".
+  - Worker kasvattaa päiväkohtaista laskuria (Workers KV tai D1: päivä + tapahtuma → määrä) eikä tallenna IP-osoitetta;
+    Workers Logs pysyy pois päältä. (Cloudflare näkee verkkotasolla IP:n kuten minkä tahansa pyynnön, mutta sitä ei tallenneta.)
+  - Tulokset omistajalle: esim. viikoittainen yhteenveto issueksi yksityiseen palautevarastoon tai yksinkertainen salattu
+    tilastosivu workerissa (vain päiväsummat).
+  - Avoimuus: perusteluihin oma kohta ("Mitä sivu laskee käytöstä"), sivun "ei seurantaa" -lupaus tarkennetaan muotoon
+    "ei seurantaa – vain nimetön päiväkohtainen määrä siitä, kuinka usein laskurin toimintoja käytetään". Koodi on avointa
+    (AGPL), joten kuka tahansa voi tarkistaa, mitä lähetetään. Mahdollisesti valinta "älä laske minun käyttöäni".
+  - Arvio: anonyymisti toteutettavissa; koska mitään yksittäiseen ihmiseen liitettävää ei tallenneta, evästebanneria ei tarvita.
+    Omistajan työ: liittää päivitetty worker Cloudflareen ja luoda KV-tila (Claude opastaa).
+- Muuta: Cloudflaren Worker-pyyntömäärä palautteen ja virheilmoitusten osalta on jo olemassa, mutta ei kerro käytöstä.
+- Päätettävä: mitkä tapahtumat lasketaan, miten omistaja näkee luvut ja lupauksen uusi sanamuoto.
 
 ## Vaihe 5 – Tarkkuus (kun edelliset ovat valmiina)
 
