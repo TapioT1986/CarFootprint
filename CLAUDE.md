@@ -353,6 +353,8 @@ are from the 30.6.2026 extract with an undocumented method and were left as they
   View toggles (1.03, 1.10): `[data-yrv]` on/off buttons c / k / e set the hidden global `yrView` (letters in 'cke' order: yearly cost,
   cumulative cost = calc total x years from 0, cumulative emissions; '' = c only, old 'b' = ce; yrSet() normalises; at least one stays on).
   The block sits right below the break-even chart (owner 2026-12-17).
+  Emissions x axis (1.13, owner): hidden global `emAxis` ('' = km driven, default; 'y' = years), `[data-emx]` seg rendered above the
+  emissions svg; same x positions (km = years x annual km), round km ticks, title yr_x_em_km.
   yrSvg(G, kind): emissions use calc swEm (switching-decision method: new car's manufacturing at purchase, y = 0 point; used
   car's share by years owned; current car 0) in t CO2e. Title/heading follow the first chart shown.
 - The break-even line chart (`#beChart`, `.charts.befirst`) is the first thing in the results section (owner 2026-11-19).
