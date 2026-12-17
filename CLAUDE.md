@@ -60,7 +60,7 @@ tools/city_ratio.py   city/highway consumption ratios from UK VCA WLTP phase dat
 tools/update_prices.py  fuel and electricity prices from StatFin (khi/11xx, ehi/13rb) + 15-year ranges (CPI khi/11xs)
 .github/workflows/update-prices.yml  runs update_prices + build on the 5th of each month
 .github/workflows/update-inspection.yml  runs update_inspection + build on 20 May/June/July (Traficom's spring release)
-data/catalog.json     588 models: [brand, model, pt, WLTP l/100km, count, "years", km/yr,
+data/catalog.json     598 models (register 30.9.2026): [brand, model, pt, WLTP l/100km, count, "years", km/yr,
                       kWh/100km, kWh n, model real-world factor, its n, [[year, NEDC l/100km]...]]
 data/realworld.json   brand/fleet real-world factors (EEA OBFCM)
 data/prices.json      default prices; the page shows their month
@@ -75,7 +75,13 @@ data/inspection.json  Traficom periodic inspections per model series: failure % 
 data/eea_*.csv        source tables with provenance headers
 ```
 
-Build: `python tools/build.py` (rebuilds index.html from data/). With the large source CSVs in
+Build: `python tools/build.py` (rebuilds index.html from data/). Catalogue refresh (done 2026-12-17 with the 30.9.2026 extract): download
+Ajoneuvorekisteri.zip (opendata.traficom.fi/Content/Ajoneuvorekisteri.zip, ~206 MB), extract the CSV as
+TieliikenneAvoinData_<date>.csv into a folder with only it and eea_fi_2025*range*.csv (add_electricity takes the first
+eea_fi_* file, so the 2020-2024 range files must not sit beside it), set REGISTER_DATE in build.py to the extract date,
+run `py tools/build.py --sources <folder>`, then `py tools/budget_values.py --write`, `py tools/city_ratio.py --write` and a
+plain build; update register counts and dates in the notes (m-ex, m-src). The mileage shortcut chips (11 800 / 14 500 / 20 800)
+are from the 30.6.2026 extract with an undocumented method and were left as they are. With the large source CSVs in
 `sources/` (not committed): `python tools/build.py --sources sources`.
 
 ## How the calculation works (keep README and the page notes in sync when changing it)
@@ -140,7 +146,7 @@ Build: `python tools/build.py` (rebuilds index.html from data/). With the large 
   (tools/ev_range.py, stdlib, from the EEA data viewer CSVs for FI saved in sources/: 2025 provisional and 2020-2024
   final, `eea_fi_<year><F|P>*range*.csv`, 17-21 MB each; filter Status + year + Country FI and use "Download search
   results (CSV)"). build.py ev_range_for_page() matches like add_electricity and takes the 2025 figure, or 2020-2024
-  first for rows whose register years end before 2025 (Golf PHEV 65 km, not the 2025 eHybrid's 128). 209/216 rows. Winter = NAF El Prix averages: mild −18 % (2025, −6…+8 °C), hard frost −38 % (2026,
+  first for rows whose register years end before 2025 (Golf PHEV 65 km, not the 2025 eHybrid's 128). 214/223 rows (30.9.2026 catalogue). Winter = NAF El Prix averages: mild −18 % (2025, −6…+8 °C), hard frost −38 % (2026,
   −7…−32 °C). Discodata's firewall blocks filtered SQL; use the data viewer's CSV download instead.
   build_catalog() checks for the Traficom file before importing pandas, so a sources/ folder with only small
   extracts keeps the plain build working.

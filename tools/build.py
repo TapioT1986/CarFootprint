@@ -41,6 +41,9 @@ MIN_CARS_PER_BRAND_FUEL = 1000  # drop brand averages built on too few cars
 MIN_CARS_PER_NEDC_YEAR = 30   # a model's NEDC figure for one year needs this many cars
 LAST_NEDC_YEAR = 2017         # WLTP applied to all new registrations from September 2018
 FIRST_YEAR, LAST_YEAR = 2008, 2026
+# Date of the Traficom register extract as a year fraction (30.9.2026 = 2026.75). Odometer / age gives km per year,
+# so this must follow the extract: a later extract with the old date would inflate the mileages.
+REGISTER_DATE = 2026.75
 # WLTP CO2 (g/km) per litre of fuel burnt, used to turn the register's CO2
 # figure into a consumption figure.
 CO2_PER_LITRE = {"B": 23.3, "H": 23.3, "D": 26.4}
@@ -192,7 +195,7 @@ def build_catalog(sources):
     df = df[df.pt.notna() & df.year.between(FIRST_YEAR, LAST_YEAR)]
 
     # Odometer / age gives the mileage these cars are actually driven.
-    df["age"] = LAST_YEAR + 0.5 - df.year
+    df["age"] = REGISTER_DATE - df.year   # was LAST_YEAR + 0.5 for the 30.6.2026 extract
     km = df.matkamittarilukema
     df["km_per_year"] = np.where((df.age >= 1) & km.between(1000, 1_500_000), km / df.age, np.nan)
 

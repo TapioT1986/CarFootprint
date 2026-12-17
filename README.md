@@ -24,7 +24,7 @@ Every assumption is visible and editable.
 ## How it works
 
 - **Depreciation:** residual value = price × (1 − rate)^years. If no rate is given, it is chosen by the car's average age during ownership: 17% a year under 3 years, 10–12% from 3 to 19 years, 10% after that. The rates are estimated from the Finnish Tax Administration's taxation values of 114,000 used cars imported in 2024–2026, comparing cars of the same model at different ages (method in `data/depreciation.json`). Above-average mileage lowers the residual value further.
-- **Real-world consumption:** the WLTP figure is multiplied by a factor measured from cars' on-board fuel consumption meters (EEA data, cars registered in the EU 2021–2024). The factor is model-specific for 367 of the 588 models; the rest fall back to a brand or powertrain average, and the page says which one it used. On average petrol cars use 20% and diesels 18% more than WLTP, but individual models range from about 5% to over 40%.
+- **Real-world consumption:** the WLTP figure is multiplied by a factor measured from cars' on-board fuel consumption meters (EEA data, cars registered in the EU 2021–2024). The factor is model-specific for 369 of the 598 models; the rest fall back to a brand or powertrain average, and the page says which one it used. On average petrol cars use 20% and diesels 18% more than WLTP, but individual models range from about 5% to over 40%.
 - **Financing:** the part of the price not covered by your own money and trade-in is an annuity loan. Its cost is the interest and monthly fees paid during ownership; a loan still running when the car is sold is repaid from the sale. Own money tied up in the car is charged the return it would earn elsewhere. Defaults, taking the figure less favourable to the car where there is a choice: 4.40% loan interest (average on the stock of vehicle loans, end of May 2026; new loans 4.08%) and 2.48% return on own money (new term deposits, May 2026; all deposits 0.82%), both from the [Bank of Finland release of 30 June 2026](https://www.suomenpankki.fi/fi/tilastot/tilastotiedotteet/rahalaitosten-tase/2026/kotitalouslainojen-korot-nousivat-toukokuussa-2026/); €12.50/month in fees ([Nordea's car loan example](https://www.nordea.fi/henkiloasiakkaat/palvelumme/lainat/kulutusluotot/autolaina.html)). Cars above your maximum price are flagged.
 - **Vehicle tax:** the 2026 tables of the Vehicle Tax Act (amendment 814/2024, fetched from Finlex open data by `tools/vehicle_tax.py`). The base tax follows the official CO₂ figure, worked out from the model's official consumption: NEDC table 1 for model years up to 2017, WLTP table 1 A after that. Electric cars from model year 2022 on are treated as first registered after 1 October 2021 and pay the higher EV base tax; plug-in hybrids pay the lowest band. Diesel, electric and plug-in hybrid cars also pay the propulsion tax per started 100 kg of total mass. Total mass is not in the model list yet, so it is an editable assumption by powertrain (diesel 2,000 kg, electric 2,200 kg, plug-in hybrid 2,300 kg).
 - **Servicing and repairs rise with mileage:** the car's value is the level below 80,000 km (a rough assumption). Per kilometre it is multiplied by 2.1 between 80,000 and 160,000 km and 2.8 beyond for combustion cars and hybrids, and by 2.3 and 3.6 for electric cars (from a lower starting level), averaged over the distance driven during ownership. The factors come from Consumer Reports owner surveys (US, 2020); only the rise is taken from them, not the dollar amounts.
@@ -70,7 +70,7 @@ Feedback and bug reports: [GitHub issues](https://github.com/TapioT1986/CarFootp
 
 | Data | Source | Licence |
 | --- | --- | --- |
-| Model list, CO₂ values, actual mileages | [Traficom open vehicle data](https://avoindata.suomi.fi/data/fi/dataset/ajoneuvojen-avoin-data), 30 June 2026 | CC BY 4.0 |
+| Model list, CO₂ values, actual mileages | [Traficom open vehicle data](https://avoindata.suomi.fi/data/fi/dataset/ajoneuvojen-avoin-data), 30 September 2026 (mileage shortcuts: 30 June 2026) | CC BY 4.0 |
 | Measured real-world fuel consumption, per brand and per model | [EEA, Real-world CO₂ emissions from new cars and vans](https://climate-energy.eea.europa.eu/topics/transport/real-world-emissions/additional_information), reporting year 2024 | CC BY 4.0 |
 | Electricity consumption of EVs and plug-in hybrids | [EEA, CO₂ emissions from new passenger cars](https://co2cars.apps.eea.europa.eu/), Finland 2025, and 2020–2022 via [Discodata](https://discodata.eea.europa.eu/) | CC BY 4.0 |
 | Vehicle tax tables (2026) | [Vehicle Tax Act 1281/2003, amendment 814/2024 (Finlex)](https://www.finlex.fi/fi/lainsaadanto/saadoskokoelma/2024/814) |
@@ -104,7 +104,7 @@ tools/update_inspection.py           fetches Traficom inspection statistics (Git
 tools/og-image.html                  source for the preview image
 tools/render_og.py                   renders og-image.png (needs playwright)
 .github/workflows/update-prices.yml  monthly price refresh
-data/catalog.json                    588 car models
+data/catalog.json                    598 car models
 data/prices.json                     latest fuel and electricity prices
 data/version.json                    page version number and release date
 data/eea_obfcm_2024_models.csv       measured consumption per model
