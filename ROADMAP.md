@@ -265,6 +265,17 @@ nämä kolme ideaa puuttuvat meiltä.
   myös valmistajan aktiivisuudesta, ei suoraan laadusta.
 - Henkilötietoja (maahantuojien yhteyshenkilöt) ei tallenneta; vain mallikohtaiset luvut. Päivitys korkeintaan kuukausittain.
 
+## Vaihe 10 – Kaasuautot (omistaja 17.12.2026: myöhemmin)
+
+### 10.1 Kaasuautot (biokaasu / maakaasu) käyttövoimaksi · koko M–L · vaatii lähteet
+- Nyt build.py powertrain() ottaa rekisteristä vain B, D, H, P ja E; kaasuautot jäävät malliluettelosta pois.
+  Ensin: laske Traficomin rekisteristä kaasuautojen määrä ja yleisimmät mallit (tarvitaan iso lähdetiedosto sources/-kansioon).
+- Tarvittavat tiedot, kullekin lähde: kaasun hinta €/kg ja sen historia (Tilastokeskuksen hintatilastossa ei ole; esim.
+  Gasumin asemahinnat), kulutus kg/100 km ja bensiinin osuus kaksoispolttoaineautoissa (EEA / WLTP), käyttövoimaveron
+  kaasuporras (ajoneuvoverolaki 1281/2003 tai tools/vehicle_tax.py:n lähde), päästöt erikseen biokaasulle ja maakaasulle
+  (valinta kuten sähkösopimus; pessimistinen oletus maakaasu, ellei lähde kerro jakelun biokaasuosuutta).
+- Arvonalenema, huolto ja renkaat kuten bensiiniautolla, ellei parempaa lähdettä löydy.
+
 ## Muut laskurit ja vertailukohdat (kartoitus 20.11.2026)
 
 Hyödyllisiä oletusten tarkistamiseen ja ideoiksi. Mikään löydetty ei yhdistä käytettyjä autoja, mallikohtaista todellista
