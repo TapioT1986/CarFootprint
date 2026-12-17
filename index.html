@@ -22,17 +22,17 @@
 <meta property="og:site_name" content="CarFootprint">
 <meta property="og:title" content="CarFootprint – autojen kustannukset ja päästöt">
 <meta property="og:description" content="Mitä auto oikeasti maksaa vuodessa ja paljonko se päästää. Suomen hinnoilla, veroilla ja rekisteritiedoilla. Uudet ja käytetyt autot, todellinen kulutus ja arvonalenema.">
-<meta property="og:url" content="https://tapiot1986.github.io/CarFootprint/">
-<meta property="og:image" content="https://tapiot1986.github.io/CarFootprint/og-image.png">
+<meta property="og:url" content="https://autonkulut.fi/">
+<meta property="og:image" content="https://autonkulut.fi/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="CarFootprint: kaavio auton vuosikustannuksesta ajomäärän mukaan.">
 <meta property="og:locale" content="fi_FI">
-<link rel="canonical" href="https://tapiot1986.github.io/CarFootprint/">
+<link rel="canonical" href="https://autonkulut.fi/">
 <!-- Hakukoneille: mikä sivu on (schema.org). Ei seurantaa eikä ulkoisia skriptejä. -->
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebApplication","name":"CarFootprint",
- "url":"https://tapiot1986.github.io/CarFootprint/","applicationCategory":"FinanceApplication","operatingSystem":"Any",
+ "url":"https://autonkulut.fi/","applicationCategory":"FinanceApplication","operatingSystem":"Any",
  "inLanguage":["fi","en"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},
  "license":"https://www.gnu.org/licenses/agpl-3.0.html","codeRepository":"https://github.com/TapioT1986/CarFootprint",
  "description":"Vertaa autojen todellisia vuosikuluja ja päästöjä omalla ajomäärälläsi: arvonalenema, rahoitus, energia, vero, vakuutukset, huolto sekä valmistuksen ja ajon päästöt. Suomen hinnoilla, veroilla ja rekisteritiedoilla. / Compare what cars really cost per year and emit at your own mileage, with Finnish prices, taxes and register data."}
@@ -692,11 +692,11 @@ details.info a{color:var(--accent)}
 </div>
 
 <script>
-const BUILD = 'c29b780924c4'; // sivun versio (build.py), uuden version tunnistamiseen
+const BUILD = '8a944e71324c'; // sivun versio (build.py), uuden version tunnistamiseen
 // --- automaattinen virheilmoitus ---
 // FEEDBACK_URL tyhjä = palaute ja virheilmoitukset pois. Vastaanottaja tools/feedback-worker/worker.js.
 const FEEDBACK_URL = 'https://carfootprint-palaute.carfootprint.workers.dev/';
-const PAGE_VER = '0.93';
+const PAGE_VER = '0.931';
 // Selain ja käyttöjärjestelmä karkeasti (nimi + pääversio) sekä ikkunan leveys, ei koko user agent -tekstiä
 function envInfo(){
   const u = navigator.userAgent, m = re => (re.exec(u) || [])[1];
@@ -708,7 +708,7 @@ function envInfo(){
 }
 // Vain julkaistulta sivulta (ei paikallisista testeistä), vain sivun omasta koodista, sama virhe kerran,
 // enintään 3 per käynti. Sivun osoite ja jakolinkki (#s=...) poistetaan pinosta, joten autot eivät lähde mukaan.
-{ const ERR_HOSTS = ['tapiot1986.github.io'], seen = new Set();
+{ const ERR_HOSTS = ['autonkulut.fi', 'www.autonkulut.fi', 'tapiot1986.github.io'], seen = new Set();
   const strip = s => String(s || '').replace(/(?:https?|file):\/\/[^\s()]*?(?=:\d+:\d+)/g, 'page').slice(0, 1500);
   function report(msg, src, line, col, stack){
     if (!FEEDBACK_URL || !ERR_HOSTS.includes(location.hostname)) return;
@@ -791,7 +791,7 @@ fi: {
   bug_open:'Ilmoita virheestä tai oudosta luvusta', bug_kind_l:'Aihe', bug_k_bug:'Jokin ei toimi', bug_k_num:'Luku näyttää väärältä', bug_k_idea:'Idea tai toive',
   bug_text_l:'Mitä teit ja mitä tapahtui? Mitä odotit?', bug_tech:'Mukaan liitetään: ', bug_sent:'Kiitos! Ilmoitus on perillä, ja tekijä katsoo sen.', bug_empty:'Kirjoita muutama sana siitä, mitä tapahtui.',
   feedback:'Palaute ja virheilmoitukset: <a href="https://github.com/TapioT1986/CarFootprint/issues/new" target="_blank" rel="noopener">kirjoita GitHubiin</a> (vaatii ilmaisen GitHub-tunnuksen).',
-  meta:'Beta 0.93 – päivitetty 17.12.2026. Laskee arvonaleneman, rahoituksen, energian, renkaat ja huollot sekä elinkaaren päästöt omalla ajomäärälläsi. <b>Esimerkkiautot ovat vain alku: vaihda tilalle autot, joita itse harkitset.</b>',
+  meta:'Beta 0.931 – päivitetty 17.12.2026. Laskee arvonaleneman, rahoituksen, energian, renkaat ja huollot sekä elinkaaren päästöt omalla ajomäärälläsi. <b>Esimerkkiautot ovat vain alku: vaihda tilalle autot, joita itse harkitset.</b>',
   req_hint:'Riittää, että täytät <b>sinisellä</b> merkityt: ajomäärän ja automallin. Kaikki muu on valmiina.¦¦<span class="estb" style="display:inline-block">arvio</span> ja katkoviiva tarkoittavat laskurin arviota automallin mukaan, ja muut ovat oletuksia. Voit muuttaa mitä tahansa, kun tiedät oikean arvon. <a class="why" href="#m-pick">perustelut</a>', est:'arvio',
   step_cars:'Vertailtavat autot', step_res:'Tulos', car_more:'Tarkenna: käyttövoima, kulutus, kulut ja päästöt',
   drive_h:'Oma ajosi', km_label:'Vuotuinen ajomäärä', km_unit:'km / vuosi',
@@ -1000,7 +1000,7 @@ en: {
   bug_open:'Report a bug or an odd number', bug_kind_l:'Topic', bug_k_bug:'Something does not work', bug_k_num:'A number looks wrong', bug_k_idea:'Idea or wish',
   bug_text_l:'What did you do and what happened? What did you expect?', bug_tech:'Attached: ', bug_sent:'Thank you! The report has arrived and the author will look at it.', bug_empty:'Write a few words about what happened.',
   feedback:'Feedback and bug reports: <a href="https://github.com/TapioT1986/CarFootprint/issues/new" target="_blank" rel="noopener">write on GitHub</a> (needs a free GitHub account).',
-  meta:'Beta 0.93 – updated 17 December 2026. Calculates depreciation, financing, energy, tyres and servicing plus lifecycle emissions at your own annual mileage. Prices, taxes and the model list are for Finland. <b>The example cars are only a starting point: swap in the cars you are considering.</b>',
+  meta:'Beta 0.931 – updated 17 December 2026. Calculates depreciation, financing, energy, tyres and servicing plus lifecycle emissions at your own annual mileage. Prices, taxes and the model list are for Finland. <b>The example cars are only a starting point: swap in the cars you are considering.</b>',
   req_hint:'You only need to fill in the fields marked in <b>blue</b>: annual mileage and the car model. Everything else is ready.¦¦<span class="estb" style="display:inline-block">estimate</span> and a dashed border mark the calculator\'s estimate from the car model, and the rest are defaults. Change anything when you know the real value. <a class="why" href="#m-pick">reasoning</a>', est:'estimate',
   step_cars:'Cars to compare', step_res:'Result', car_more:'Fine-tune: powertrain, consumption, costs and emissions',
   drive_h:'Your driving', km_label:'Annual mileage', km_unit:'km / year',
@@ -2559,7 +2559,7 @@ function applyShared(st){
     if (fb.busy || (!text && !wantLink)) return;
     fb.busy = true; $('fbSend').disabled = true; say('fb_sending');
     try {
-      const link = wantLink ? 'https://tapiot1986.github.io/CarFootprint/#s=' + await encodeShare(shareState()) : '';
+      const link = wantLink ? 'https://autonkulut.fi/#s=' + await encodeShare(shareState()) : '';
       await fbPost(fb.id ? {id:fb.id, key:fb.key, text, link} : {text, link});
       $('fbMore').hidden = true; $('fbText').value = ''; say('fb_sent');
     } catch(e){ say(String(e.message)==='rate' ? 'fb_rate' : 'fb_err'); $('fbSend').disabled = false; }
@@ -2579,7 +2579,7 @@ function applyShared(st){
     if (!text){ bugSay('bug_empty'); return; }
     fb.busy = true; $('bugSend').disabled = true; bugSay('fb_sending');
     try {
-      const link = $('bugLink').checked ? 'https://tapiot1986.github.io/CarFootprint/#s=' + await encodeShare(shareState()) : '';
+      const link = $('bugLink').checked ? 'https://autonkulut.fi/#s=' + await encodeShare(shareState()) : '';
       await fbPost({kind: $('bugKind').value, text, link, env: envInfo()});
       $('bugForm').hidden = true; $('bugOpen').setAttribute('aria-expanded', 'false'); $('bugText').value = ''; bugSay('bug_sent');
     } catch(e){ bugSay(String(e.message)==='rate' ? 'fb_rate' : 'fb_err'); }

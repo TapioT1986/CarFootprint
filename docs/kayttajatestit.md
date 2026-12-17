@@ -14,7 +14,7 @@ Yksi testi kestää 15–20 minuuttia.
 
 ## Valmistelu
 
-1. Avaa https://tapiot1986.github.io/CarFootprint/ testaajan laitteella **yksityisessä ikkunassa** (incognito), jotta aiemmat
+1. Avaa https://autonkulut.fi/ testaajan laitteella **yksityisessä ikkunassa** (incognito), jotta aiemmat
    tallennukset eivät näy.
 2. Pidä paperi tai puhelimen muistio valmiina. **Älä kirjoita muistiin testaajan nimeä.** Kysy lupa muistiinpanoihin.
 3. Sano testaajalle suunnilleen näin:

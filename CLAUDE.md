@@ -6,7 +6,9 @@ A single-page calculator (index.html) that compares what cars really cost per ye
 CO₂ they emit, at the user's own annual mileage. New and used cars; petrol, diesel, hybrid,
 plug-in hybrid and electric. Prices, taxes, grid emissions and the model list describe Finland.
 
-- Live site: https://tapiot1986.github.io/CarFootprint/ (GitHub Pages, branch `main`, root)
+- Live site: https://autonkulut.fi/ (own domain since 12/2026, bought at Nordweb, DNS there: A/AAAA to GitHub Pages,
+  www CNAME tapiot1986.github.io; CNAME file in the root). Old address https://tapiot1986.github.io/CarFootprint/ redirects.
+  GitHub Pages, branch `main`, root.
 - Repository: https://github.com/TapioT1986/CarFootprint
 - Owner: Tapio (GitHub TapioT1986). A hobby and climate-activism project: no ads, no sponsors,
   no tracking.
@@ -247,7 +249,7 @@ Build: `python tools/build.py` (rebuilds index.html from data/). With the large 
   version, OS, window width) -> issue titled with the kind. Automatic error reports: listener at the top of the script
   (FEEDBACK_URL and PAGE_VER live there), only on ERR_HOSTS (the live host), own-code errors only, page URL and share
   hash stripped from the stack, max 3 per visit; the worker keeps one open issue per fingerprint [hash of message + place].
-  Add a custom domain to ERR_HOSTS, ORIGINS and LINK_PREFIX when one is taken into use.
+  autonkulut.fi is in ERR_HOSTS, the worker's ORIGINS and LINK_PREFIXES (old github.io address kept in all three).
 - Search engines: <head> has canonical and schema.org WebApplication JSON-LD; <body> starts with a <noscript> summary
   (FI + EN); sitemap.xml in the root. No analytics or verification tags.
 - Phone layout (≤ 900 px): `#dock` is a fixed summary bar filled in update(), hidden (class `off`) by an
