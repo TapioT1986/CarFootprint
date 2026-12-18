@@ -401,6 +401,12 @@ are from the 30.6.2026 extract with an undocumented method and were left as they
   their trip length (default one row of 19.5 km = HLT 2021 car-driver trip), scaled by k / G.km; taxi = km/10 x NC_TAXI10
   (app 20 = top of Traficom 13-20 EUR, call 34.92 = Taksiliitto median 30.77 + VAT 13.5 %), rental/share user prices (empty =
   missing), season ticket 12 x pt once, walk 0. ncUpdate() draws #ncChart and the crossing km per car. Notes m-nocar. Smoke 16.
+- Past and future (`#hist` <details> before #nocar, 1.33, owner 2026-12-19, ROADMAP 3.1.1): actual cost of the current car since purchase vs. every
+  car over the next equally many years at the same km/yr. Inputs in c.hist {y, m, price, odo, serv, loan} (saved with the car, not in share links, not
+  GIDS). histCalc(c, G, now) reuses calc() for litres, kWh, tax etc. (keeps the present age, so tax table and consumption follow the model year) and
+  replaces depreciation (price paid in today's money - present value), energy (PHIST = prices.json `history`: yearly averages and CPI from 2009,
+  update_prices.py fetch_history(), monthly), servicing and loan costs if typed, else own money tied up. Tax, insurance and tyres at today's level.
+  Private view (biz/netWork off, toEnd off). Its chart stays in the section because it needs its own inputs (like #ncChart). Notes m-hist. Smoke 26.
 - Electricity contract (1.02, owner 2026-12-17): E and P cards show `[data-elsrc]` (Fine-tune, below the powertrain), a copy
   of the global #elSrc ("Sähkön alkuperä", More settings); default grid average (location-based, GHG Protocol Scope 2),
   contract source = market-based. update() syncs the copies; the #cars input handler ignores them.
@@ -416,7 +422,7 @@ are from the 30.6.2026 extract with an undocumented method and were left as they
 - The break-even line chart (`#beChart`, `.charts.befirst`) is the first thing in the results section (owner 2026-11-19).
   **Rule (owner 2026-12-18): keep the charts together at the top of the results section**, before the result cards: #beChart, then #costChart and
   #emChart side by side, then #yrChart. New charts of the comparison go into this group; do something else only for a good reason, told to the
-  owner first. Exception: #ncChart belongs to its own folded section (no car of your own). Smoke check 20.
+  owner first. Exceptions: #ncChart (no car of your own) and #hChart (past and future) belong to their own folded sections. Smoke check 20.
 - Home charger (car field `chg` = one-off EUR, share letter I; owner 2026-11-20/21): default chgDef(pt) = 1200 for E and P
   (Elisa device 699 + installation from 499; Nettiauto 1 037-1 395). calc(): bought with the car (buy = price + chg, financed like
   the car: loan and own money tied), value wears out over CHARGER.years 10 (assumption) -> r.chg = wear per year, rest of the value

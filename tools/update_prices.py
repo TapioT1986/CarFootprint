@@ -25,6 +25,10 @@ the yearly cost would have been at the cheapest and dearest energy prices of tha
 period. 12-month averages, because a car's energy bill builds up over the year
 and a single expensive month does not describe it.
 
+Price history ("history" in prices.json): yearly average prices as paid and the yearly average CPI
+from HISTORY_FROM on. The page's "past versus future" comparison uses them to price the driving
+already done; the last year covers the months published so far.
+
 Fuel prices lag by a few weeks, electricity prices by a few months, so the
 figures are the most recent official ones rather than today's pump price. Every value carries
 the month it describes, and the page shows it.
@@ -55,6 +59,7 @@ CPI_TABLE = "khi/11xs.px"
 CPI_URL = f"{PAGE}/StatFin__khi/11xs.px/"
 CPI_CODE = "ip_0_2005"                            # Pisteluku, 2005=100 (the 2015 base starts only in 2015)
 RANGE_YEARS = 15
+HISTORY_FROM = 2009                               # ehi/13rb starts in 2009
 
 # Refuse a value outside these bounds: a unit change upstream should fail
 # loudly, not quietly put an absurd default in front of users.
@@ -173,6 +178,35 @@ def fetch_ranges():
     return out
 
 
+def yearly(series):
+    """Yearly averages from HISTORY_FROM to the last year with data, no gaps allowed."""
+    out, last = [], int(max(series)[:4])
+    for y in range(HISTORY_FROM, last + 1):
+        vals = [v for m, v in series.items() if m.startswith(f"{y}M")]
+        if not vals or (y < last and len(vals) < 12):
+            raise ValueError(f"history: {len(vals)} months for {y}")
+        out.append(round(sum(vals) / len(vals), 4))
+    return out
+
+
+def fetch_history():
+    cpi = monthly(CPI_TABLE, [item("contentscode", [CPI_CODE])])
+    out = {"from": HISTORY_FROM}
+    to = {}
+    for name, code in FUEL_ROWS.items():
+        s = monthly(FUEL_TABLE, [item("coicop_13_20160512", [code]),
+                                 item("contentscode", ["khi-keskihinta"])])
+        out[name], to[name] = yearly(s), max(s)
+    s = monthly(ELEC_TABLE, [item("energia_48_20220905", [ELEC_COMPONENT]),
+                             item("energia_49_20220905", [ELEC_CONSUMER]),
+                             item("contentscode", ["hinta_snt_kwh"])])
+    out["electricity"], to["electricity"] = [round(v / 100, 4) for v in yearly(s)], max(s)
+    out["cpi"], to["cpi"] = yearly(cpi), max(cpi)
+    out["cpi_last"] = round(cpi[max(cpi)], 2)
+    out["to"] = to
+    return out
+
+
 def main():
     root = pathlib.Path(__file__).resolve().parent.parent
     out = root / "data" / "prices.json"
@@ -192,11 +226,22 @@ def main():
             return 1
         prices["ranges"] = old["ranges"]
 
+    try:
+        prices["history"] = fetch_history()
+    except (urllib.error.URLError, KeyError, ValueError, TimeoutError) as e:
+        print(f"price history update failed, keeping the old one: {e}", file=sys.stderr)
+        old = json.loads(out.read_text(encoding="utf-8")) if out.exists() else {}
+        if "history" in old:
+            prices["history"] = old["history"]
+
     for name, (lo, hi) in SANE.items():
         for v in (prices[name]["value"], prices["ranges"][name]["lo"], prices["ranges"][name]["hi"]):
             if not lo <= v <= hi:
                 print(f"{name} = {v} is outside {lo}-{hi}, refusing to write", file=sys.stderr)
                 return 1
+        if any(not lo / 2 <= v <= hi for v in prices.get("history", {}).get(name, [])):
+            print(f"{name}: history outside {lo / 2}-{hi}, refusing to write", file=sys.stderr)
+            return 1
 
     prices["checked"] = dt.date.today().isoformat()
     prices["source"] = {

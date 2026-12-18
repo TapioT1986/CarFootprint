@@ -351,6 +351,33 @@ async () => {
     if (JSON.stringify(cars.map(c => Math.round(calc(c, g()).total * 100))) !== before || /^Työsuhdeauto/.test(cars[0].name)) problems.push(`${lang}: turning the company car off does not restore the results`);
     cars = keep; $('workKm').value = w0; renderCars(); fire($('workKm'), 'input');
   }
+  // 26. Past and future: the actual costs of the current car match a calculation by hand, the result cards do not change, the purchase
+  //     details stay out of shared links, and bad input gives a message instead of figures
+  if ($('hist')) {
+    const keep = cars, big = () => [...document.querySelectorAll('#sums .big')].map(e => e.textContent).join(), type = (id, v) => { $(id).value = v; $(id).dispatchEvent(new Event('input', {bubbles: true})); };
+    const row = CATALOG.find(r => r[0] === 'Toyota' && r[1] === 'Corolla' && r[2] === 'H'), a = carFromRow(row, 6), b = carFromRow(row, 1);
+    Object.assign(a, {price: 12000, odo: 90000, own: {price: true, age: true, odo: true}, exAuto: false}); cars = [a, b]; $('hist').open = true; renderCars(); update(); histUpdate(g());
+    const pick = document.querySelector('[data-hcar="0"]'); if (!pick) problems.push(`${lang}: no button to choose the car whose history is wanted`); else pick.click();
+    if (!cars[0].mine || $('hFields').hidden) problems.push(`${lang}: choosing the car does not open the purchase details`);
+    const before = big(), link = carToShare(cars[0], 0);
+    const c = cars[0]; c.hist = {y: '2020', m: '1', price: '24000', odo: '0', serv: '3000', loan: '1200'};
+    const G = g(), H = histCalc(c, G, 2026), P = PHIST, k = y => P.cpi_last / P.cpi[y - P.from], ys = [2020, 2021, 2022, 2023, 2024, 2025], mean = f => ys.reduce((s, y) => s + f(y), 0) / 6;
+    const r = calc(c, {...G, years: 6, perCar: false, toEnd: false}, 15000);
+    const hand = (24000 * k(2020) - 12000) / 6 + r.litres * mean(y => P.petrol[y - P.from] * k(y)) + (3000 + 1200) / 6 * mean(k) + r.ins + r.tax + r.tyres + r.tyre;
+    if (H.err || Math.abs(H.km - 15000) > 0.01 || Math.abs(H.total - hand) > 0.5) problems.push(`${lang}: past cost ${H.total} (${H.err}), by hand ${hand}`);
+    const nom = 12000 + 6 * r.litres * mean(y => P.petrol[y - P.from]) + 4200 + 6 * (r.ins + r.tax + r.tyres + r.tyre) * mean(y => 1 / k(y));
+    if (Math.abs(H.nominal - nom) > 1) problems.push(`${lang}: past cost in the euros of the time ${H.nominal}, by hand ${nom}`);
+    c.hist = {}; document.activeElement.blur(); histUpdate(g());
+    if (!$('hOut').textContent.includes(T('hi_need').slice(0, 12))) problems.push(`${lang}: no hint for missing purchase details`);
+    type('hYear', String(CUR_YEAR - 4)); type('hMonth', '1'); type('hPrice', '20000');
+    if (($('hOut').innerHTML.match(/class="dot"/g) || []).length !== 2 || !$('hChart').querySelector('svg')) problems.push(`${lang}: typed purchase details give no comparison`);
+    if (/NaN|undefined|Infinity/.test($('hOut').innerHTML + $('hChart').innerHTML)) problems.push(`${lang}: the past and future section is broken`);
+    fits('with the past and future section');
+    type('hOdo', '95000'); if ($('hChart').innerHTML) problems.push(`${lang}: an impossible odometer reading is accepted`);
+    if (newCar({...c}).hist.price !== '20000') problems.push(`${lang}: purchase details are not restored from a save`);
+    if (big() !== before || carToShare(c, 0) !== link) problems.push(`${lang}: purchase details change the results or the shared link`);
+    $('hist').open = false; cars = keep; renderCars(); update();
+  }
   // 13. No tracking: the page loads nothing from other hosts (fonts come from fonts/ in the repository)
   const foreign = performance.getEntriesByType('resource').map(e => e.name).filter(u => new URL(u).host !== location.host);
   if (foreign.length) problems.push(`${lang}: page loaded files from other hosts: ${[...new Set(foreign)].join(', ')}`);

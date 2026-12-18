@@ -1,6 +1,9 @@
 {
  "description": "Changes shown in the page's 'What's new' list (newest first). fb = made from user feedback (thumbs, bug reports, comments). No names or feedback text, only what changed. Add a row whenever a change made from feedback is published.",
  "items": [
+  {"date": "2026-12-19", "ver": "1.33", "fb": true,
+   "fi": "Uusi osio: Historia ja tulevaisuus. Kirjoita ostovuosi ja ostohinta, niin näet, paljonko nykyinen autosi on maksanut silloisilla energian hinnoilla ja mitä vertailun autot maksaisivat seuraavat yhtä monta vuotta. Kiitos ideasta!",
+   "en": "New section: Past and future. Enter the year of purchase and the price you paid to see what your current car has cost at the energy prices of the time, and what the cars here would cost over the next equally many years. Thanks for the idea!"},
   {"date": "2026-12-18", "ver": "1.32", "fb": true,
    "fi": "Ladattavien hybridien sähkönkulutus korjattu: laskuri käytti painotettua keskiarvoa, nyt kulutusta sähköllä ajettaessa (esim. vanhempi Mitsubishi Outlander 16,9 → 28 kWh/100 km). Vuosikulu nousee yleensä noin prosentin. Kiitos palautteesta!",
    "en": "Electricity consumption of plug-in hybrids corrected: the calculator used a weighted average, now the consumption when driving on electricity (e.g. the older Mitsubishi Outlander 16.9 → 28 kWh/100 km). The yearly cost usually rises by about one per cent. Thanks for the feedback!"},
