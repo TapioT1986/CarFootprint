@@ -32,7 +32,8 @@
 // Setup: Workers & Pages -> D1 -> Create database (e.g. autonkulut-kaytto); this worker -> Settings -> Bindings ->
 //   Add binding -> D1 database, variable name DB. The table is created automatically.
 // Viewing: Settings -> Variables and Secrets -> add secret STATS_KEY (any long password), then open
-//   https://<worker address>/?stats=<STATS_KEY>  -> a table of daily totals for the last 90 days.
+//   https://<worker address>/?stats=<STATS_KEY>  -> a table of daily totals for the last 90 days, and above it the
+//   number of thumbs, texts and reports, counted from the feedback repository's issues (open and closed, old ones too).
 
 const KINDS = {bug: ['🐞 Virhe', 'Jokin ei toimi'], num: ['🔢 Outo luku', 'Luku näyttää väärältä'], idea: ['💡 Idea', 'Idea tai toive']};
 const ERR_TAG = '⚠️ Automaattinen virhe';
@@ -93,6 +94,24 @@ async function addUsage(db, events, lang) {
   await db.batch(keys.map(ev => db.prepare('INSERT INTO usage (day, ev, n) VALUES (?1, ?2, 1) ON CONFLICT (day, ev) DO UPDATE SET n = n + 1').bind(day, ev)));
 }
 
+// Feedback totals by kind from the issue titles (older issues have no labels). Deleted issues are not counted.
+async function feedbackTotals(env) {
+  const kinds = [['👍', 'peukku ylös'], ['👎', 'peukku alas'], [KINDS.bug[0], 'vika'], [KINDS.num[0], 'outo luku'],
+    [KINDS.idea[0], 'idea'], [ERR_TAG, 'automaattinen virhe']];
+  const t = new Map([...kinds.map(k => k[1]), 'muu palaute'].map(k => [k, {all: 0, recent: 0}])), since = Date.now() - 30 * 864e5;
+  for (let page = 1; page <= 20; page++) {
+    const list = await github(env, `/issues?state=all&per_page=100&page=${page}`);
+    for (const i of list) {
+      if (i.pull_request) continue;
+      const c = t.get((kinds.find(k => i.title.startsWith(k[0])) || [0, 'muu palaute'])[1]);
+      c.all++;
+      if (Date.parse(i.created_at) >= since) c.recent++;
+    }
+    if (list.length < 100) break;
+  }
+  return [...t];
+}
+
 // Daily totals as a plain HTML table (owner only: needs the STATS_KEY secret in the address)
 async function stats(env) {
   const esc = t => String(t).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
@@ -106,9 +125,14 @@ async function stats(env) {
     mine: 'nykyinen auto', 'lang:fi': 'suomi', 'lang:en': 'englanti'};
   const days = [...new Set(rows.map(r => r.day))], at = (d, e) => (rows.find(r => r.day === d && r.ev === e) || {n: 0}).n;
   const sum = e => rows.filter(r => r.ev === e).reduce((s, r) => s + r.n, 0);
+  let fb = '<p>Palautteiden määrää ei saatu GitHubista.</p>';
+  try {
+    fb = `<table><tr><th>palaute</th><th>30 päivää</th><th>kaikki</th></tr>${(await feedbackTotals(env))
+      .map(([k, c]) => `<tr><td>${esc(k)}</td><td>${c.recent}</td><td>${c.all}</td></tr>`).join('')}</table>`;
+  } catch { /* the usage table is shown anyway */ }
   const html = `<!DOCTYPE html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AutonKulut.fi – käyttö</title>
 <style>body{font:15px/1.4 system-ui,sans-serif;margin:16px}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:4px 8px;text-align:right}th:first-child,td:first-child{text-align:left}</style>
-<h1>AutonKulut.fi – nimetön käyttömäärä</h1><p>Käyntejä, joissa toimintoa käytettiin, päivittäin (Suomen aikaa), 90 päivää. Suuntaa antava.</p>
+<h1>AutonKulut.fi</h1><h2>Palautteet</h2>${fb}<h2>Nimetön käyttömäärä</h2><p>Käyntejä, joissa toimintoa käytettiin, päivittäin (Suomen aikaa), 90 päivää. Suuntaa antava.</p>
 <table><tr><th>päivä</th>${cols.map(c => `<th>${esc(names[c])}</th>`).join('')}</tr>
 <tr><th>yhteensä</th>${cols.map(c => `<th>${sum(c)}</th>`).join('')}</tr>
 ${days.map(d => `<tr><td>${esc(d)}</td>${cols.map(c => `<td>${at(d, c)}</td>`).join('')}</tr>`).join('\n')}</table>`;
@@ -228,6 +252,8 @@ export default {
       if (d.error && typeof d.error === 'object') {
         const msg = clean(d.error.msg, 300).replace(/\n/g, ' '), at = clean(d.error.at, 20), stack = clean(d.error.stack, 1500);
         if (!msg) return reply(origin, 400, {ok: false});
+        // harmless browser notice (a layout update moved to the next frame), not a fault in the page
+        if (msg.includes('ResizeObserver loop')) return reply(origin, 200, {ok: true});
         const fp = await fingerprint(msg + '|' + at);
         const open = await github(env, '/issues?state=open&per_page=100');
         if (open.some(i => i.title.includes(`[${fp}]`))) return reply(origin, 200, {ok: true});

@@ -284,7 +284,8 @@ are from the 30.6.2026 extract with an undocumented method and were left as they
   names + lang as text/plain (no preflight) to FEEDBACK_URL. Only on USE_HOSTS (live host); off with the notes checkbox #noCount
   (localStorage `carfootprint.nocount`), GPC or DNT. km = g().km differs from kmLoad (set after the first applyLang). Worker:
   {count:[...]} before the GitHub checks, own spam limit 20/10 min, D1 binding DB, table usage(day Helsinki, ev, n) upsert,
-  'lang:fi/en' too; GET /?stats=<STATS_KEY secret> shows a 90-day table. Without DB the counts are dropped. Notes m-usage.
+  'lang:fi/en' too; GET /?stats=<STATS_KEY secret> shows a 90-day table and above it
+  feedback totals by kind (thumbs etc., 30 days / all) counted from the feedback repo's issue titles. ResizeObserver loop notices are dropped. Without DB the counts are dropped. Notes m-usage.
 - What's new (ROADMAP 4.6, 1.17, owner 2026-12-17): `#news` <details> under the header meta; data/changelog.json items {date, ver,
   fb, fi, en} newest first, injected as CHANGELOG (`__CHANGELOG__`), rendered in applyLang; fb = made from user feedback (tag
   news_fb). Feedback is anonymous and the feedback repo private, so this is the only reply users see: add a row whenever a change
