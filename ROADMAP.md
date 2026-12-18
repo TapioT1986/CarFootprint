@@ -355,6 +355,8 @@ nämä kolme ideaa puuttuvat meiltä.
 - Auton kortilla valinta "Yksityisleasing oston sijaan": kuukausierä omasta tarjouksesta, ensimmäinen erä, sopimusaika, ajomäärä,
   ylikilometrit ja erään sisältyvät kulut (huolto, renkaat, vakuutukset, vero). Oletusehdot: K-Auton esimerkkisopimukset
   (k-auto.fi/leasing/yksityisleasing, luettu 18.12.2026; tarjoukset voimassa 31.12.2026 asti → tarkista ehdot vuodenvaihteen jälkeen).
+- ✅ Vaihtoehdot (1.28): K-Auto, Volvo, Toyota, Ayvens, Auto Bassadone, Autoleasing.fi, K-Auto käytetyt ja Hertz MiniLeasing.
+  Audin sivu ei auennut (403). Puuttuu vielä: Kia, Hyundai, BMW, Mercedes, Tesla, OP, Secto ja muut, joiden ehtoja ei löytynyt haulla.
 - Myöhemmin: ajamattomien kilometrien hyvitys, palautusvauriot ja ennenaikainen päättäminen (lähde puuttuu); leasing "Hae edullisin"
   -hakuun vain, jos löytyy avoin tarjousdata; yritysleasing yrittäjäosan mukana (vaihe 11).
 
@@ -563,6 +565,7 @@ kokonaiskustannuksista perusteluihin.
 | Touko–heinäkuu | Katsastustilasto | Automaattinen (20. pv) |
 | Kerran vuodessa, alkuvuosi | Verohallinnon verotusarvot → hinta-arviot | `tools/budget_values.py --write`, tiedostot latauksena |
 | Kerran vuodessa, syksy | EEA:n rekisteri (kulutus, toimintasäde) | Tietokatselimen CSV:t, `tools/ev_range.py` |
+| **Vähintään kerran vuodessa, tammikuu** (omistaja 18.12.2026) | Leasingvaihtoehdot: tarjoajat, ehdot ja hinnat | `data/leasing.json` käsin tarjoajien sivuilta: päivitä `read`, `valid` ja tarjoukset. Useimmat tarjoukset päättyvät 31.12.2026. Koontiskripti varoittaa yli vuoden vanhoista tiedoista, ja sivu merkitsee päättyneet tarjoukset itse |
 | Kerran vuodessa | VCA:n WLTP-vaiheet | `tools/city_ratio.py` |
 | Kerran vuodessa | Vakuutusvertailut, maahantuojien hinnastot, Suomen Pankin korot | Käsin, lähdelinkit päivitetään |
 | Lain muuttuessa | Ajoneuvoverotaulukot | `tools/vehicle_tax.py` |

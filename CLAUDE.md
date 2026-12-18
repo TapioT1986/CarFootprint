@@ -327,6 +327,9 @@ are from the 30.6.2026 extract with an undocumented method and were left as they
   is null until a payment is typed (then the car counts as bought). calc(): price 0, lease = 12 x mo + up / years + extra km, included costs 0,
   servicing by contract length. Defaults LEASE = K-Auto example contracts (read 18.12.2026; highest extra-km price). Toggling on sets age and
   odometer 0 (c.leaseBack restores). Cases 21-23, smoke check 21, notes m-lease.
+  Options (1.28): data/leasing.json -> LEASING; select [data-lopt] sets c.leaseOpt ('provider' or 'provider.offer', share letter p) and fills terms
+  and price; 'unstated' terms are named on the card. Check the file by hand at least once a year (owner): build.py warns after 365 days, the page
+  marks expired offers and old data. No partnership with providers. Smoke check 22.
 - Other-costs levels (globals `tyreLvl` 30-150, `servLvl` 30-200, % of default, last in GIDS = share letters u, v): `#more` section
   'Muut kulut' with sliders + chips `[data-set]` b/m/p from LVL (tyres: data/tyres.json `levels`, Rengas365 205/55 R16 19.11.2026:
   lower quartile 57 %, median 83 %, Premium 100 % = the Nokian anchor, which is the default; servicing: 42 % = Statistics Finland

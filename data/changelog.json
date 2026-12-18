@@ -1,6 +1,9 @@
 {
  "description": "Changes shown in the page's 'What's new' list (newest first). fb = made from user feedback (thumbs, bug reports, comments). No names or feedback text, only what changed. Add a row whenever a change made from feedback is published.",
  "items": [
+  {"date": "2026-12-18", "ver": "1.28", "fb": false,
+   "fi": "Leasingiin lisätty vaihtoehtoja: kahdeksan vaihtoehdon ehdot ja 28 esimerkkihintaa uusille ja käytetyille autoille sekä kuukausi kerrallaan maksettavalle vuokra-autolle, lähteineen.",
+   "en": "More leasing options: the terms of eight options and 28 example prices for new and used cars and for a month-to-month rental car, with sources."},
   {"date": "2026-12-18", "ver": "1.27", "fb": false,
    "fi": "Yksityisleasing mukana: valitse auton kortilta leasing oston sijaan ja kirjoita erä omasta tarjouksestasi, niin näet kumpi on edullisempi. Ylikilometrit ja erästä puuttuvat kulut lasketaan mukaan.",
    "en": "Private leasing: on the car card, choose leasing instead of buying and enter the payment from your own offer to see which is cheaper. Extra kilometres and costs missing from the payment are included."},

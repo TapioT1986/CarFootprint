@@ -1,0 +1,325 @@
+{
+ "description": "Private leasing options in Finland for the page: terms as stated on each provider's own page, and example offers. Prices EUR/month incl. VAT. inc: s servicing and repairs, t tyres, i insurance, v vehicle tax. 'unstated' lists the terms the provider does not give on the page read; the page then uses the calculator's default and says so.",
+ "maintenance": "Check every provider, term and price at least once a year (January: most offers run to 31 December). Update 'read', 'valid' and the offers. The page marks expired offers and data older than 12 months by itself, and build.py warns.",
+ "read": "2026-12-18",
+ "options": [
+  {
+   "id": "kauto",
+   "type": "new",
+   "name": "K-Auto (VW, Audi, Cupra, Seat, Porsche)",
+   "url": "https://www.k-auto.fi/leasing/yksityisleasing/tarjoukset/",
+   "term": 48,
+   "km": 10000,
+   "over": 0.3,
+   "inc": "st",
+   "unstated": [],
+   "fi": "Sopimus yleensä 24–60 kk. Ylikilometrit autosta riippuen alkaen 0,17–0,30 €/km. Vakuutus on lisäpalvelu, ajoneuvovero maksetaan itse.",
+   "en": "Contract usually 24–60 months. Extra km from €0.17 to €0.30 depending on the car. Insurance is an extra service; you pay the vehicle tax.",
+   "offers": [
+    {
+     "id": "idpolo",
+     "name": "VW ID. Polo Trend",
+     "mo": 359,
+     "over": 0.17,
+     "valid": "2026-12-31"
+    },
+    {
+     "id": "troc",
+     "name": "VW T-Roc Comfort",
+     "mo": 495,
+     "over": 0.17,
+     "valid": "2026-12-31"
+    },
+    {
+     "id": "id3neo",
+     "name": "VW ID.3 Neo Trend",
+     "mo": 519,
+     "over": 0.17,
+     "valid": "2026-12-31"
+    },
+    {
+     "id": "idtiguan",
+     "name": "VW ID. Tiguan Comfort",
+     "mo": 599,
+     "over": 0.17,
+     "valid": "2026-12-31"
+    },
+    {
+     "id": "id7gtx",
+     "name": "VW ID.7 GTX 4MOTION Business",
+     "mo": 729,
+     "over": 0.22,
+     "valid": "2026-12-31"
+    },
+    {
+     "id": "tavascan",
+     "name": "Cupra Tavascan 140 kW 58 kWh",
+     "mo": 569,
+     "over": 0.17,
+     "valid": "2026-12-31"
+    },
+    {
+     "id": "tavascanvz",
+     "name": "Cupra Tavascan VZ 250 kW 77 kWh 4DRIVE",
+     "mo": 662,
+     "over": 0.17,
+     "valid": "2026-12-31"
+    },
+    {
+     "id": "macan2",
+     "name": "Porsche Macan 2",
+     "mo": 999,
+     "over": 0.22,
+     "valid": "2026-12-31"
+    },
+    {
+     "id": "macan4",
+     "name": "Porsche Macan 4",
+     "mo": 1129,
+     "over": 0.22,
+     "valid": "2026-12-31"
+    },
+    {
+     "id": "cayenne4",
+     "name": "Porsche Cayenne 4 (sähkö)",
+     "mo": 1369,
+     "over": 0.3,
+     "valid": "2026-12-31"
+    },
+    {
+     "id": "taycan2",
+     "name": "Porsche Taycan 2",
+     "mo": 1459,
+     "over": 0.3,
+     "valid": "2026-12-31"
+    },
+    {
+     "id": "cayenneeh",
+     "name": "Porsche Cayenne E-Hybrid",
+     "mo": 1899,
+     "over": 0.3,
+     "valid": "2026-12-31"
+    },
+    {
+     "id": "panamera",
+     "name": "Porsche Panamera 4 E-Hybrid",
+     "mo": 2089,
+     "over": 0.3,
+     "valid": "2026-12-31"
+    }
+   ]
+  },
+  {
+   "id": "volvo",
+   "type": "new",
+   "name": "Volvo (NF Fleet)",
+   "url": "https://www.volvocars.com/fi/l/rahoituspalvelut/yksityisleasing/",
+   "term": 48,
+   "km": 10000,
+   "over": 0.2,
+   "inc": "st",
+   "unstated": [
+    "km"
+   ],
+   "fi": "Enintään 30 000 km vuodessa. 5 %:n ylitys ei maksa mitään (laskuri ei huomioi tätä). Vakuutus on lisäpalvelu, ajoneuvovero maksetaan itse. Päättäminen kesken: ilmoitus 30 päivää ennen ja purkumaksu.",
+   "en": "At most 30,000 km a year. Going 5% over is free (the calculator ignores this). Insurance is an extra service; you pay the vehicle tax. Ending early: 30 days' notice and a termination fee.",
+   "offers": []
+  },
+  {
+   "id": "toyota",
+   "type": "new",
+   "name": "Toyota Yksityisleasing",
+   "url": "https://www.toyota.fi/ostajalle/rahoitus/toyota-yksityisleasing",
+   "term": 48,
+   "km": 10000,
+   "over": 0.3,
+   "inc": "st",
+   "unstated": [
+    "km",
+    "over",
+    "v"
+   ],
+   "fi": "Sopimus 24–48 kk, enintään 50 000 km vuodessa. Kaskovakuutus vaaditaan; sen saa samaan sopimukseen lisäpalveluna.",
+   "en": "Contract 24–48 months, at most 50,000 km a year. Comprehensive insurance is required and can be added to the contract.",
+   "offers": []
+  },
+  {
+   "id": "ayvens",
+   "type": "new",
+   "name": "Ayvens (monimerkki)",
+   "url": "https://www.ayvens.com/fi-fi/leasing/leasingratkaisut/yksityisleasing/",
+   "term": 48,
+   "km": 10000,
+   "over": 0.3,
+   "inc": "st",
+   "unstated": [
+    "km",
+    "over"
+   ],
+   "fi": "Vain uusia autoja, sopimus yleensä 2–4 vuotta. Täysvakuutuksen saa mukaan lisäpalveluna, ajoneuvovero maksetaan itse.",
+   "en": "New cars only, contract usually 2–4 years. Full insurance can be added; you pay the vehicle tax.",
+   "offers": []
+  },
+  {
+   "id": "bassadone",
+   "type": "new",
+   "name": "Auto Bassadone (Dacia, Suzuki ym.)",
+   "url": "https://www.autobassadone.fi/yksityisleasing",
+   "term": 48,
+   "km": 10000,
+   "over": 0.3,
+   "inc": "st",
+   "unstated": [
+    "km",
+    "over",
+    "v"
+   ],
+   "fi": "Sopimus tyypillisesti 36 tai 48 kk. Vakuutus ei sisälly. Hinnat ovat alkaen-hintoja, joiden ehtoja sivu ei kerro.",
+   "en": "Contract typically 36 or 48 months. Insurance not included. The prices are 'from' prices without stated terms.",
+   "offers": [
+    {
+     "id": "suzuki",
+     "name": "Suzuki (alkaen)",
+     "mo": 249
+    },
+    {
+     "id": "dacia",
+     "name": "Dacia (alkaen)",
+     "mo": 389
+    }
+   ]
+  },
+  {
+   "id": "nordea",
+   "type": "new",
+   "name": "Autoleasing.fi (Nordea / NF Fleet, monimerkki)",
+   "url": "https://autoleasing.fi/",
+   "term": 48,
+   "km": 10000,
+   "over": 0.3,
+   "inc": "st",
+   "unstated": [
+    "term",
+    "km",
+    "over",
+    "v"
+   ],
+   "fi": "Huollot, korjaukset, renkaat ja katsastukset sisältyvät, vakuutuksen saa lisäpalveluna. Hinnat ovat alkaen-hintoja, joiden ehtoja sivu ei kerro.",
+   "en": "Servicing, repairs, tyres and inspections included; insurance can be added. The prices are 'from' prices without stated terms.",
+   "offers": [
+    {
+     "id": "yaris",
+     "name": "Toyota Yaris 1,5 Hybrid 116 Active (alkaen)",
+     "mo": 389
+    },
+    {
+     "id": "yariscross",
+     "name": "Toyota Yaris Cross 1.5 Hybrid 130 Active (alkaen)",
+     "mo": 429
+    },
+    {
+     "id": "frontera",
+     "name": "Opel Frontera 54 kWh GS (alkaen)",
+     "mo": 499
+    },
+    {
+     "id": "leaf",
+     "name": "Nissan Leaf 52 kWh Engage Plus (alkaen)",
+     "mo": 599
+    }
+   ]
+  },
+  {
+   "id": "kused",
+   "type": "used",
+   "name": "K-Auto, käytetty auto",
+   "url": "https://www.k-auto.fi/leasing/kaytetty-leasing-auto/",
+   "term": 24,
+   "km": 10000,
+   "over": 0.3,
+   "inc": "st",
+   "unstated": [
+    "over",
+    "v"
+   ],
+   "fi": "Sopimus esimerkiksi 6–24 kk. 10 %:n jousto kilometreissä (laskuri ei huomioi tätä). Päättäminen kesken maksaa yhden kuukauden vuokran. Vakuutus on lisäpalvelu. Muuta auton ikä ja mittarilukema.",
+   "en": "Contract for example 6–24 months. 10% flexibility in kilometres (the calculator ignores this). Ending early costs one month's rent. Insurance is an extra service. Change the car's age and odometer.",
+   "offers": [
+    {
+     "id": "arona",
+     "name": "SEAT Arona 1.0 EcoTSI DSG 2024, 81 000 km",
+     "mo": 375,
+     "age": 2,
+     "odo": 81000
+    },
+    {
+     "id": "golf54",
+     "name": "VW Golf 1.0 eTSI 2024, 54 000 km",
+     "mo": 391,
+     "age": 2,
+     "odo": 54000
+    },
+    {
+     "id": "golf60",
+     "name": "VW Golf Variant 1.5 eTSI 2024, 60 000 km",
+     "mo": 402,
+     "age": 2,
+     "odo": 60000
+    },
+    {
+     "id": "golf51",
+     "name": "VW Golf 1.0 eTSI 2024, 51 000 km",
+     "mo": 420,
+     "age": 2,
+     "odo": 51000
+    },
+    {
+     "id": "leon",
+     "name": "SEAT Leon Sportstourer 1.5 PHEV 2025, 34 000 km",
+     "mo": 553,
+     "age": 1,
+     "odo": 34000
+    },
+    {
+     "id": "passat",
+     "name": "VW Passat Variant eHybrid 2025, 48 000 km",
+     "mo": 604,
+     "age": 1,
+     "odo": 48000
+    }
+   ]
+  },
+  {
+   "id": "hertz",
+   "type": "month",
+   "name": "Hertz MiniLeasing (kuukausi kerrallaan)",
+   "url": "https://www.hertz.fi/p/minileasing/yksityiskayttoon",
+   "term": 1,
+   "km": 24000,
+   "over": 0.18,
+   "inc": "stiv",
+   "unstated": [
+    "v"
+   ],
+   "fi": "Vuokra-auto 30 päivän jaksoissa, 2 000 km jaksossa, ei irtisanomisaikaa. Liikennevakuutus sekä kolari- ja varkausturva sisältyvät (omavastuu 500 €, sähköautoilla 1 000 €). Hinta on muutettu 30 päivän jaksosta kuukaudeksi (× 365/360). Ajamattomia kilometrejä ei hyvitetä. Veron oletetaan sisältyvän, koska kyse on vuokra-autosta.",
+   "en": "A rental car in 30-day periods, 2,000 km each, no notice period. Motor liability and collision and theft cover included (excess €500, €1,000 for EVs). The price is converted from 30 days to a month (× 365/360). Unused kilometres are not refunded. The tax is assumed to be included because it is a rental car.",
+   "offers": [
+    {
+     "id": "yc",
+     "name": "Toyota Yaris Cross, automaatti (950 € / 30 pv)",
+     "mo": 963
+    },
+    {
+     "id": "corolla",
+     "name": "Toyota Corolla Touring Sports Hybrid (995 € / 30 pv)",
+     "mo": 1009
+    },
+    {
+     "id": "ex30",
+     "name": "Volvo EX30 (1 400 € / 30 pv)",
+     "mo": 1419
+    }
+   ]
+  }
+ ]
+}

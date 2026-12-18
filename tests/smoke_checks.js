@@ -280,6 +280,20 @@ async () => {
     if (JSON.stringify(calc(cars[0], g())) !== before) problems.push(`${lang}: turning leasing off does not restore the bought car`);
     cars = keep; renderCars(); update();
   }
+  // 22. Leasing options: every offer fills a working payment and terms, keeps its name in a shared link, and has its source link
+  if (typeof LEASING !== 'undefined') {
+    const keep = cars, fire = el => el.dispatchEvent(new Event('change', {bubbles: true}));
+    cars = [Object.assign(carFromRow(CATALOG.find(r => r[2] === 'H' && MV0[CATALOG.indexOf(r)]), 0), {lease: '1'})]; renderCars(); update();
+    for (const op of LEASING.options) for (const id of [op.id, ...op.offers.map(f => op.id + '.' + f.id)]) {
+      $('leaseOpt0').value = id; fire($('leaseOpt0'));
+      const c = cars[0], r = calc(c, g()), of = op.offers.find(f => op.id + '.' + f.id === id);
+      if (c.leaseOpt !== id || (of && (!(r.total > 0) || r.le.mo !== of.mo)) || /NaN|undefined/.test($('sums').innerHTML + $('cars').innerHTML)) problems.push(`${lang}: leasing option ${id} does not work`);
+      if (of && carFromShare(carToShare(c, 0), 0, EX_VERSION).leaseOpt !== id) problems.push(`${lang}: leasing option ${id} is lost in a shared link`);
+      if (!$('cars').querySelector(`a.src[href="${op.url}"]`)) problems.push(`${lang}: leasing option ${id} has no source link`);
+    }
+    fits('with a leasing option');
+    cars = keep; renderCars(); update();
+  }
   // 13. No tracking: the page loads nothing from other hosts (fonts come from fonts/ in the repository)
   const foreign = performance.getEntriesByType('resource').map(e => e.name).filter(u => new URL(u).host !== location.host);
   if (foreign.length) problems.push(`${lang}: page loaded files from other hosts: ${[...new Set(foreign)].join(', ')}`);

@@ -772,6 +772,12 @@ def main():
     page = page.replace("__RESALE__", json.dumps(rs or {}, separators=(",", ":")))
     # Tyre cost model: prices by rim size, lifetime, EV wear (data/tyres.json)
     page = page.replace("__TYRES__", (root / "data" / "tyres.json").read_text(encoding="utf-8").strip())
+    # Private leasing options and example offers (data/leasing.json), checked by hand at least once a year
+    leasing = json.loads((root / "data" / "leasing.json").read_text(encoding="utf-8"))
+    import datetime as _dt
+    if (_dt.date.today() - _dt.date.fromisoformat(leasing["read"])).days > 365:
+        print(f"   WARNING: data/leasing.json was last checked {leasing['read']}: check the terms and prices", file=sys.stderr)
+    page = page.replace("__LEASING__", json.dumps({k: leasing[k] for k in ("read", "options")}, ensure_ascii=False, separators=(",", ":")))
     page = page.replace("__CITY_M__", json.dumps(cr_model, separators=(",", ":")))
     # Estimated value when new for every catalogue row (tools/budget_values.py), for prices when a model is picked
     mvp = root / "data" / "model_values.json"
