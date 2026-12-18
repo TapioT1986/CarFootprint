@@ -150,8 +150,9 @@ are from the 30.6.2026 extract with an undocumented method and were left as they
   results (CSV)"). build.py ev_range_for_page() matches like add_electricity and takes the 2025 figure, or 2020-2024
   first for rows whose register years end before 2025 (Golf PHEV 65 km, not the 2025 eHybrid's 128). 1.16 (user report, Enyaq 60): a 2025
   group under EV_MIN_2025 = 50 cars gives way to a larger 2020-2024 group, and then the page catalogue's kWh (r[7], r[8]) comes from the
-  same older cars (eea_ev_range_fi.csv now has a kwh column; data/catalog.json keeps the 2025 figure); 51 rows. 1.19 (user feedback, Outlander plug-in): rows whose register years ended
-  before 2025 but whose name is also in the 2025 table take the kWh from the same 2020-2024 cars too; 18 more rows. 214/223 rows (30.9.2026 catalogue). Winter = NAF El Prix averages: mild −18 % (2025, −6…+8 °C), hard frost −38 % (2026,
+  same older cars (eea_ev_range_fi.csv now has a kwh column; data/catalog.json keeps the 2025 figure); 51 rows. 1.19/1.20 (user feedback, Outlander plug-in): every row whose range is
+  from 2020-2024 takes its kWh from the same cars; rows whose register years start in 2025 or later never take the older period
+  (iX3 50). Known limit: models still sold show 2025 figures also for older used cars (Tiguan PHEV 107 km, older ones 52). 213/223 rows (30.9.2026 catalogue). Winter = NAF El Prix averages: mild −18 % (2025, −6…+8 °C), hard frost −38 % (2026,
   −7…−32 °C). Discodata's firewall blocks filtered SQL; use the data viewer's CSV download instead.
   build_catalog() checks for the Traficom file before importing pandas, so a sources/ folder with only small
   extracts keeps the plain build working.

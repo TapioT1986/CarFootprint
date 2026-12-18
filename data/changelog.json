@@ -1,6 +1,9 @@
 {
  "description": "Changes shown in the page's 'What's new' list (newest first). fb = made from user feedback (thumbs, bug reports, comments). No names or feedback text, only what changed. Add a row whenever a change made from feedback is published.",
  "items": [
+  {"date": "2026-12-18", "ver": "1.20", "fb": true,
+   "fi": "Kaikki sähköautot ja lataushybridit tarkistettu: kulutus ja toimintasäde tulevat nyt aina samoista rekisteriautoista. Suurimmat muutokset: Volvo XC40 sähkö 25,1 → 18,7, Volvo C40 21,0 → 18,2 ja Renault Zoe 20,0 → 17,7 kWh/100 km. Tallennetussa vertailussa valitse malli uudelleen.",
+   "en": "All electric and plug-in models checked: consumption and range now always come from the same register cars. Largest changes: Volvo XC40 electric 25.1 → 18.7, Volvo C40 21.0 → 18.2 and Renault Zoe 20.0 → 17.7 kWh/100 km. In a saved comparison, pick the model again."},
   {"date": "2026-12-18", "ver": "1.19", "fb": true,
    "fi": "Sähkönkulutus korjattu 18 sähkö- ja lataushybridimallille, jotka saivat vuoden 2025 uudemman mallin kulutuksen (esim. Mitsubishi Outlander 23,4 → 16,9 ja Hyundai Ioniq 20,6 → 13,8 kWh/100 km). Jos autosi on jo tallessa vertailussa, valitse malli uudelleen. Kiitos palautteesta!",
    "en": "Electricity consumption corrected for 18 electric and plug-in models that had a newer 2025 model's figure (e.g. Mitsubishi Outlander 23.4 → 16.9 and Hyundai Ioniq 20.6 → 13.8 kWh/100 km). If your car is already saved in the comparison, pick the model again. Thanks for the feedback!"},
