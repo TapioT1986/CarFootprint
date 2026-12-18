@@ -144,6 +144,20 @@ def compute(case, vtax, cur_year):
     tyres = 0 if "t" in ex or "t" in inc else tyre_cost(c, km) * G.get("tyreL", 1)
     other = tyres + (0 if "o" in ex else c["other"]) + chg + (0 if "i" in inc else c["traf"] + c["kasko"]) + tax + serv
     total = dep + cap + lease + energy + other
+    # sole trader: deductible costs x (1 - 5.5 % entrepreneur deduction) x marginal tax. Leased: actual costs for the business
+    # share; over half business driving: actual costs, loan costs and depreciation for the share; otherwise 0.58 EUR/km
+    tax_save = 0
+    if G.get("biz") and G.get("bizKm"):
+        w = min(G["bizKm"], km)
+        share = w / km
+        if le:
+            ded = share * (lease + energy + other + per_year)
+        elif share > 0.5:
+            ded = share * (dep + per_year + energy + other)
+        else:
+            ded = w * 0.58
+        tax_save = ded * 0.945 * G["tr"]
+        total -= tax_save
     drive = litres * (G["eD"] if pt == "D" else G["eB"]) + kwh * G["eEl"]
     batt = c["batt"] if pt in "EP" else 0
     make_t = (c["make"] + batt * BATT_T_PER_KWH) * 1000
@@ -155,6 +169,8 @@ def compute(case, vtax, cur_year):
              drive=drive, make=make, em=drive + make, swMake=sw_make, swEm=drive * n + sw_make, pay=pay, cash=cash)
     if le:
         r["lease"] = lease
+    if G.get("biz"):
+        r["taxSave"] = tax_save
     return {k: round(v, 2) for k, v in r.items()}
 
 

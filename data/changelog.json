@@ -1,6 +1,9 @@
 {
  "description": "Changes shown in the page's 'What's new' list (newest first). fb = made from user feedback (thumbs, bug reports, comments). No names or feedback text, only what changed. Add a row whenever a change made from feedback is published.",
  "items": [
+  {"date": "2026-12-18", "ver": "1.29", "fb": false,
+   "fi": "Yrittäjille: Lisäasetuksista voi valita omistukseksi toiminimen. Kun kirjoitat yritystoiminnan ajot ja veroprosenttisi, tulokset näkyvät verovähennyksen jälkeen. Osakeyhtiö ja pakettiautot tulevat myöhemmin.",
+   "en": "For entrepreneurs: choose sole trader (toiminimi) as the ownership under More settings. Enter your business driving and tax rate, and the results are shown after the tax deduction. Limited companies and vans come later."},
   {"date": "2026-12-18", "ver": "1.28", "fb": false,
    "fi": "Leasingiin lisätty vaihtoehtoja: kahdeksan vaihtoehdon ehdot ja 28 esimerkkihintaa uusille ja käytetyille autoille sekä kuukausi kerrallaan maksettavalle vuokra-autolle, lähteineen.",
    "en": "More leasing options: the terms of eight options and 28 example prices for new and used cars and for a month-to-month rental car, with sources."},

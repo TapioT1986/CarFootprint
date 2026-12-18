@@ -523,6 +523,20 @@ nämä kolme ideaa puuttuvat meiltä.
   selaimessa ajettava koodi näkyy aina, ja työttömyysetuuden vaikutus).
 - Päätettävää: tuleeko mukaan yhdistelmä 6.3:n kanssa (kakkosautona pakettiauto).
 
+## Vaihe 12 – Yritysosio (omistaja 18.12.2026: avoimesti, lisenssi pysyy AGPL:nä)
+
+### 12.1 Toiminimi · koko M · ✅ tehty 18.12.2026 (versio 1.29)
+- Omistus: yksityinen / toiminimi, oma marginaalivero ja yritystoiminnan ajot. Lähteet: Verohallinnon ohje VH/721/00.01.00/2025 (matkakustannukset),
+  päätös 58 snt/km vuodelle 2027, yrittäjävähennys 5,5 % (2027).
+- Puuttuu: todellisten kulujen vertailu, kun työajoa on enintään puolet (ohjeen 5.5.4); poistojen ajoitus (25 %); alv yksinomaisessa käytössä.
+
+### 12.2 Osakeyhtiö ja autoetu · koko L · seuraavaksi
+- Yhtiön auto + autoetu vs. oma auto + veroton kilometrikorvaus. Haettava: autoedun arvot 2027 (vuoden 2026 arvot vaiheessa 11), yhteisövero 2027
+  (tilitoimiston mukaan 18 %, varmista vero.fi:stä), autoedun sivukulut ja sähköauton vähennys 2027. Yritysleasing (alv 0 %) samaan.
+
+### 12.3 Pakettiautot yritysosioon · odottaa vaiheen 11 dataa
+- Alv-vähennys käytön mukaan, alempi vero; yrittäjälle suurin hyöty.
+
 ## Muut laskurit ja vertailukohdat (kartoitus 20.11.2026)
 
 Hyödyllisiä oletusten tarkistamiseen ja ideoiksi. Mikään löydetty ei yhdistä käytettyjä autoja, mallikohtaista todellista
@@ -565,6 +579,7 @@ kokonaiskustannuksista perusteluihin.
 | Touko–heinäkuu | Katsastustilasto | Automaattinen (20. pv) |
 | Kerran vuodessa, alkuvuosi | Verohallinnon verotusarvot → hinta-arviot | `tools/budget_values.py --write`, tiedostot latauksena |
 | Kerran vuodessa, syksy | EEA:n rekisteri (kulutus, toimintasäde) | Tietokatselimen CSV:t, `tools/ev_range.py` |
+| Kerran vuodessa, tammikuu | Kilometrikorvaus, yrittäjävähennys ja autoedun arvot | Verohallinnon päätökset; `KM_ALLOW`, `ENTR_DED` sivupohjassa ja tests/calc_reference.py |
 | **Vähintään kerran vuodessa, tammikuu** (omistaja 18.12.2026) | Leasingvaihtoehdot: tarjoajat, ehdot ja hinnat | `data/leasing.json` käsin tarjoajien sivuilta: päivitä `read`, `valid` ja tarjoukset. Useimmat tarjoukset päättyvät 31.12.2026. Koontiskripti varoittaa yli vuoden vanhoista tiedoista, ja sivu merkitsee päättyneet tarjoukset itse |
 | Kerran vuodessa | VCA:n WLTP-vaiheet | `tools/city_ratio.py` |
 | Kerran vuodessa | Vakuutusvertailut, maahantuojien hinnastot, Suomen Pankin korot | Käsin, lähdelinkit päivitetään |

@@ -294,6 +294,22 @@ async () => {
     fits('with a leasing option');
     cars = keep; renderCars(); update();
   }
+  // 23. Sole trader: choosing it without business kilometres changes nothing; with them the tax benefit is subtracted everywhere,
+  //     the setting survives a shared link, and going back to private restores the results
+  if (document.querySelector('[data-owner]')) {
+    const btn = v => document.querySelector(`[data-owner="${v}"]`), big = () => [...document.querySelectorAll('#sums .big')].map(e => e.textContent).join();
+    const before = big(), w0 = $('workKm').value;
+    btn('t').click();
+    if (big() !== before || $('taxBox').hidden || !$('bizNote').textContent) problems.push(`${lang}: sole trader without business kilometres`);
+    const ev = new Event('input', {bubbles: true}); $('workKm').value = String(Math.round(g().km * 0.7)); $('workKm').dispatchEvent(ev);
+    const r = calc(cars[0], g());
+    if (!r.bizAsset || !(r.taxSave > 0) || Math.abs(r.gross - r.taxSave - r.total) > 0.001 || big() === before) problems.push(`${lang}: sole trader tax benefit ${r.taxSave}`);
+    if (/NaN|undefined/.test($('sums').innerHTML + $('costs').innerHTML + $('yrChart').innerHTML + $('beChart').innerHTML)) problems.push(`${lang}: the sole trader view is broken`);
+    const own = shareState().g.owner; if (own !== 't') problems.push(`${lang}: sole trader is lost in a shared link`);
+    fits('as a sole trader');
+    $('workKm').value = w0; $('workKm').dispatchEvent(new Event('input', {bubbles: true})); btn('').click();
+    if (big() !== before || !$('taxBox').hidden) problems.push(`${lang}: going back to private does not restore the results`);
+  }
   // 13. No tracking: the page loads nothing from other hosts (fonts come from fonts/ in the repository)
   const foreign = performance.getEntriesByType('resource').map(e => e.name).filter(u => new URL(u).host !== location.host);
   if (foreign.length) problems.push(`${lang}: page loaded files from other hosts: ${[...new Set(foreign)].join(', ')}`);
