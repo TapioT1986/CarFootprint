@@ -665,6 +665,7 @@ details.info a{color:var(--accent)}
             <h3 id="beTitle"></h3>
             <p class="lead" id="beLead"></p>
             <div class="svgbox" id="beChart"></div>
+            <div class="hint" data-i="be_kink"></div>
           </div>
         </div>
         <!-- Omistusajan mukaan (ROADMAP 8.1): vuosikulu, kertyneet kulut ja kertyneet päästöt, jos auto pidetään 1–15 vuotta.
@@ -1112,7 +1113,8 @@ fi: {
   yr_lead:'Keskimääräinen vuosikulu, jos auto pidetään 1–15 vuotta. Pidempi omistus jakaa arvonaleneman useammalle vuodelle, mutta huollot ja korjaukset kasvavat. Täytetty ympyrä on auton edullisin omistusaika, valkoinen ympyrä kohta, jossa järjestys vaihtuu, ja katkoviiva oma omistusaikasi.',
   be_one_t:'Kustannus ajomäärän mukaan', be_one_l:'Lisää toinen auto nähdäksesi, missä kohdassa toinen tulee halvemmaksi.',
   be_none_t:(b,lo,hi)=>`${b} on halvin koko välillä ${lo}–${hi} km`, be_none_l:'Käyrät eivät leikkaa tällä ajomäärävälillä.',
-  be_x_t:(a,b,k)=>`${a} ja ${b} maksavat saman ${k} km:n vuosiajolla`, be_x_l:'Ympyrät näyttävät leikkauspisteet. Katkoviiva on oma ajomääräsi.',
+  be_x_t:(a,b,k)=>`${a} ja ${b} maksavat saman ${k} km:n vuosiajolla`, be_kink:'Miksi viiva jyrkkenee kesken matkan? Renkaiden ja huollon kulut alkavat kasvaa vasta tietyn ajomäärän jälkeen.¦¦<b>Renkaat:</b> vähän ajavalla renkaat vanhenevat ennen kuin kuluvat loppuun, joten kulu on sama noin 10 000 km:iin asti vuodessa (sähköautolla noin 8 300 km:iin). Sen jälkeen jokainen kilometri kuluttaa niitä. <a class="why" href="#m-tyre">perustelut</a><br><b>Huolto ja korjaukset</b> kallistuvat, kun auton mittariin tulee omistusaikana noin 80 000 ja 161 000 km, joten kohta riippuu auton mittarilukemasta ja omistusajasta. <a class="why" href="#m-serv">perustelut</a><br><b>Arvo</b> laskee nopeammin, kun ajat yli 15 000 km vuodessa. <a class="why" href="#m-dep">perustelut</a><br>Todellisuudessa muutokset ovat loivempia. Taite erottuu parhaiten autossa, jonka polttoaine tai sähkö on halpaa.',
+  be_x_l:'Ympyrät näyttävät leikkauspisteet. Katkoviiva on oma ajomääräsi.',
   foot:'AutonKulut.fi on vapaata ohjelmistoa (AGPL-3.0). Lähdekoodi, data ja laskentamalli:',
   prices_src:'__PRICES_NOTE_FI__'
 },
@@ -1378,7 +1380,8 @@ en: {
   yr_lead:'Average yearly cost if the car is kept 1–15 years. Keeping it longer spreads depreciation over more years, but servicing and repairs rise. A filled circle is the car\'s cheapest ownership period, a white circle where the order changes, and the dashed line your own ownership period.',
   be_one_t:'Cost by annual mileage', be_one_l:'Add a second car to see where one becomes cheaper than the other.',
   be_none_t:(b,lo,hi)=>`${b} is cheapest across ${lo}–${hi} km`, be_none_l:'The lines do not cross in this mileage range.',
-  be_x_t:(a,b,k)=>`${a} and ${b} cost the same at ${k} km per year`, be_x_l:'Circles mark the break-even points. The dashed line is your own mileage.',
+  be_x_t:(a,b,k)=>`${a} and ${b} cost the same at ${k} km per year`, be_kink:'Why does a line get steeper part of the way? Tyre and servicing costs start to rise only after a certain mileage.¦¦<b>Tyres:</b> if you drive little, tyres age before they wear out, so the cost stays the same up to about 10,000 km a year (about 8,300 km for an electric car). After that every kilometre wears them. <a class="why" href="#m-tyre">reasoning</a><br><b>Servicing and repairs</b> get dearer when the odometer passes about 80,000 and 161,000 km during ownership, so the point depends on the car\'s odometer and the ownership period. <a class="why" href="#m-serv">reasoning</a><br><b>The value</b> falls faster if you drive more than 15,000 km a year. <a class="why" href="#m-dep">reasoning</a><br>In reality the changes are more gradual. The bend shows best in a car with cheap fuel or electricity.',
+be_x_l:'Circles mark the break-even points. The dashed line is your own mileage.',
   foot:'AutonKulut.fi is free software (AGPL-3.0). Source code, data and calculation model:',
   prices_src:'__PRICES_NOTE_EN__'
 }};
