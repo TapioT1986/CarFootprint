@@ -349,7 +349,6 @@ are from the 30.6.2026 extract with an undocumented method and were left as they
   not move it. Smoke check 15 also doubles the budget and expects the cheapest not to rise. Notes item m-find. Smoke check 15.
   Minimum electric range (1.22, ROADMAP 6.4): globals `minRange` (km, '' = none) and `rangeMode` ('' = hard frost, default; 's' = summer),
   last in GIDS; rangeOk(c, min) compares evKm(c).cold / .now (same figures as the card); electric cars only, per model year. Smoke check 18.
-  With toEnd (1.25, owner) the finder says so and drops candidates with lifeLeft(c).left < years (lastsOk()). Smoke check 19.
   With a current car (c.mine) it shows its yearly cost as a reference and each result's difference; #findRepl
   (replaceWithCheapest, confirm) keeps the current car and fills the rest of the four slots with the cheapest results.
 - New cars only (global `newOnly`, hidden text input '' / '1', last in GIDS; owner 2026-12-17, 0.95): checkboxes
@@ -413,7 +412,11 @@ are from the 30.6.2026 extract with an undocumented method and were left as they
   the cost-table row reads ct.dep_end; the depreciation tipping point and the resale range are skipped. Notes m-dep. Test case 19.
   1.08: `#toEndInfo` (toEndInfo() in update()) lists each car's lifeLeft(c) = inspection median lifetime of its model series (medx
   above 25 -> 25; imports or no series -> INSP.all.med, starred) minus age, clamped 1-20 (the years LIM); chips [data-life] set
-  #years; a warning when the spread is >= 5 years. Per-car ownership periods = ROADMAP 8.4 (later).
+  #years; a warning when the spread is >= 5 years. Per-car periods (1.26, owner, ROADMAP 8.4): g().perCar = toEnd;
+  carYears(c, G) = c.endYears (card field, share letter E, '' = estimate) or lifeLeft(c).left (1-25), else G.years; calc() returns n. #years is
+  disabled, totals are per car (no total differences), switching emissions per year, the years tipping point is skipped, charts pass
+  perCar:false and mark each car's end with a square. calc_reference has no perCar (it only chooses n). The finder shows the life only then (owner: nothing changes when toEnd is off).
+  Smoke check 19.
 - Phone touch targets >= 44 px and small text >= 13 px (CSS block at the end of <style>; smoke check 11).
 - Readability (owner 2026-11-20, Samsung dark/night mode): notes text in --ink at 15 px (16 px on phones), hints 13.5 px
   (15 px on phones), dark --muted #aeb9c3. Rotation keeps the reading place: the block at the top of the screen and the

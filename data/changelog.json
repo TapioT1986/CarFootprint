@@ -1,6 +1,9 @@
 {
  "description": "Changes shown in the page's 'What's new' list (newest first). fb = made from user feedback (thumbs, bug reports, comments). No names or feedback text, only what changed. Add a row whenever a change made from feedback is published.",
  "items": [
+  {"date": "2026-12-18", "ver": "1.26", "fb": false,
+   "fi": "Ajan auton loppuun: jokainen auto ajetaan nyt oman arvioidun jäljellä olevan käyttöikänsä loppuun, ja aikaa voi muuttaa auton kortilla. Hae edullisin näyttää silloin jokaisen auton jäljellä olevan käyttöiän.",
+   "en": "Driven until scrapped: each car is now driven to the end of its own estimated remaining life, which you can change on the car card. Find the cheapest then shows the remaining life of every car."},
   {"date": "2026-12-18", "ver": "1.25", "fb": false,
    "fi": "Hae edullisin ottaa nyt \"Ajan auton loppuun\" -valinnan kunnolla huomioon: se kertoo valinnasta ja jättää pois autot, joiden arvioitu käyttöikä ei riitä omistusajaksi.",
    "en": "Find the cheapest now takes the \"driven until scrapped\" choice fully into account: it says so and leaves out cars whose estimated lifetime does not cover the ownership period."},

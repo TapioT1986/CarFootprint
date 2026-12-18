@@ -240,11 +240,21 @@ async () => {
     if (evKm(old) || !evRangeText(old).includes('2012')) problems.push(`${lang}: a 2012 Leaf shows a newer car's range`);
     if (!evKm(named)) problems.push(`${lang}: a 2018 Leaf 40 kWh has no range`);
   }
-  // 19. Driven until scrapped: the search says so and leaves out cars not expected to last the ownership period
-  if (typeof lastsOk === 'function') {
-    const G = {...g(), years: 10, toEnd: true}, end = findCheapest(G, ''), all = findCheapest({...G, toEnd: false}, '');
-    if (!end.length || end.some(o => { const l = lifeLeft(o.c); return l && l.left < 10; })) problems.push(`${lang}: the search offers cars that will not last 10 years`);
-    if (end.length && all.length && Math.abs(end[0].t.total - all[0].t.total) < 1) problems.push(`${lang}: driven until scrapped does not change the search`);
+  // 19. Driven until scrapped: every car gets its own estimated remaining life (or the typed one), the search uses and shows
+  //     it, the card field survives a shared link, and the charts still step through the years
+  if (typeof carYears === 'function') {
+    const G = {...g(), toEnd: true, perCar: true}, P = {...G, perCar: false}, row = CATALOG.find(r => r[0] === 'Toyota' && r[1] === 'Corolla' && r[2] === 'H') || CATALOG[0];
+    const a = carFromRow(row, 2), b = carFromRow(row, 8), la = lifeLeft(a).left, lb = lifeLeft(b).left;
+    if (!(la > lb) || calc(a, G).n !== la || calc(b, G).n !== lb) problems.push(`${lang}: own ownership periods ${calc(a, G).n} / ${calc(b, G).n}, lives ${la} / ${lb}`);
+    if (Math.abs(calc(a, G).total - calc(a, {...P, years: la}).total) > 0.01) problems.push(`${lang}: own period gives another cost than the same shared period`);
+    a.endYears = '7'; if (calc(a, G).n !== 7 || calc(a, {...P, years: 4}).n !== 4) problems.push(`${lang}: a typed remaining life is not used`);
+    const s = carFromShare(carToShare(a, 0), 0, EX_VERSION); if (String(s.endYears) !== '7') problems.push(`${lang}: shared remaining life ${s.endYears}`);
+    const top = findCheapest(G, '')[0]; if (!top || top.t.n !== lifeLeft(top.c).left) problems.push(`${lang}: the search does not use the car's own life`);
+    const chk = $('toEndChk'), was = chk.checked; chk.checked = true; chk.dispatchEvent(new Event('change', {bubbles: true}));
+    if (!$('endy0') || !$('years').disabled || $('sums').textContent.includes('NaN') || /NaN|undefined/.test($('yrChart').innerHTML + $('costs').innerHTML + $('toEndInfo').innerHTML)) problems.push(`${lang}: the driven-until-scrapped view is broken`);
+    fits('driven until scrapped');
+    chk.checked = was; chk.dispatchEvent(new Event('change', {bubbles: true}));
+    if (!was && ($('endy0') || $('years').disabled)) problems.push(`${lang}: turning driven-until-scrapped off leaves its fields`);
   }
   // 13. No tracking: the page loads nothing from other hosts (fonts come from fonts/ in the repository)
   const foreign = performance.getEntriesByType('resource').map(e => e.name).filter(u => new URL(u).host !== location.host);
