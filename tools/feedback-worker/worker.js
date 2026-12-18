@@ -19,6 +19,8 @@
 //   {error:{msg, at, stack}, env, lang, version}      -> {ok:true}   automatic error report from the live page: one open
 //                                                       issue per error (same message + place); repeats add nothing
 //   {count:["open","pick",...], lang}                 -> {ok:true}   anonymous usage count (below)
+//   GET /votes                                        -> {ok:true, up, down}   public: the number of thumbs, shown beside
+//                                                       the page's buttons (nothing else about the feedback is public)
 //   website (honeypot field, hidden from people): if filled in, the request is accepted and silently dropped.
 //
 // Labels (12/2026): every new issue gets a label by its kind (LABELS below: thumbs up / down, text feedback, bug, odd number,
@@ -110,6 +112,17 @@ async function feedbackTotals(env) {
     if (list.length < 100) break;
   }
   return [...t];
+}
+
+// Public thumb counts, kept in memory for 10 minutes so that visitors do not use up the GitHub request limit
+let votes = null, votesAt = 0;
+async function publicVotes(env) {
+  if (!votes || Date.now() - votesAt > 10 * 60 * 1000) {
+    const t = new Map(await feedbackTotals(env));
+    votes = {up: t.get('peukku ylös').all, down: t.get('peukku alas').all};
+    votesAt = Date.now();
+  }
+  return votes;
 }
 
 // Daily totals as a plain HTML table (owner only: needs the STATS_KEY secret in the address)
@@ -213,7 +226,13 @@ export default {
   async fetch(request, env) {
     // Owner's usage table: GET /?stats=<STATS_KEY>
     if (request.method === 'GET') {
-      const key = new URL(request.url).searchParams.get('stats');
+      const url = new URL(request.url), key = url.searchParams.get('stats');
+      if (url.pathname === '/votes') {
+        const head = {'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*'};
+        try {
+          return new Response(JSON.stringify({ok: true, ...await publicVotes(env)}), {headers: {...head, 'Cache-Control': 'public, max-age=300'}});
+        } catch { return new Response('{"ok":false}', {status: 503, headers: {...head, 'Cache-Control': 'no-store'}}); }
+      }
       if (env.STATS_KEY && env.DB && key === env.STATS_KEY) return stats(env);
       return new Response('Not found', {status: 404});
     }
@@ -280,6 +299,7 @@ export default {
       }
       const title = [vote, text ? text.split('\n')[0].slice(0, 70) : (lang === 'en' ? 'Thumb only' : 'Pelkkä peukku')].filter(Boolean).join(' ');
       const issue = await newIssue(env, d.vote === 'up' ? 'up' : d.vote === 'down' ? 'down' : 'text', {title, body: details({text, link, lang, version})});
+      if (votes && (d.vote === 'up' || d.vote === 'down')) votes[d.vote]++;
       return reply(origin, 200, {ok: true, id: issue.number, key: await sign(env.GITHUB_TOKEN, issue.number)});
     } catch (e) {
       return reply(origin, 502, {ok: false, error: 'github'});

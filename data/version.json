@@ -1,5 +1,5 @@
 {
- "version": 122,
+ "version": 123,
  "patch": 0,
  "date": "2026-12-18",
  "note": "Page version shown in the header: 0.<version><patch>. py tools/build.py --release = change in what the page does (0.83 -> 0.84); --patch = cosmetic fix (0.83 -> 0.831)."

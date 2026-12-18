@@ -1,6 +1,9 @@
 {
  "description": "Changes shown in the page's 'What's new' list (newest first). fb = made from user feedback (thumbs, bug reports, comments). No names or feedback text, only what changed. Add a row whenever a change made from feedback is published.",
  "items": [
+  {"date": "2026-12-18", "ver": "1.23", "fb": false,
+   "fi": "Palautenappien vieressä näkyy, kuinka moni on antanut peukun ylös ja kuinka moni alas.",
+   "en": "The feedback buttons show how many thumbs up and thumbs down the calculator has been given."},
   {"date": "2026-12-18", "ver": "1.22", "fb": false,
    "fi": "Hae edullisin: sähköautoille voi asettaa vähimmäistoimintasäteen, joko kovassa pakkasessa tai kesällä. Ennen vuotta 2020 valmistetulle autolle ei enää näytetä uudemman auton toimintasädettä (esim. vuoden 2012 Nissan Leaf).",
    "en": "Find the cheapest: you can set a minimum range for electric cars, in hard frost or in summer. A car made before 2020 no longer shows a newer car's range (e.g. the 2012 Nissan Leaf)."},
