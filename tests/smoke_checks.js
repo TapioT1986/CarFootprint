@@ -203,6 +203,25 @@ async () => {
     if (Math.abs(ncCost(G, G.km / 2).total - b / 2) > 0.5) problems.push(`${lang}: no-car cost does not scale with mileage`);
     NC = keep;
   }
+  // 17. Electric figures follow the model year: an age change moves untouched consumption and battery, typed values stay,
+  //     the figures survive a shared link, and an older save (EX_VERSION 13) is moved to its model year
+  if (typeof evFig === 'function') {
+    const row = CATALOG.find(r => r[0] === 'Volkswagen' && r[1] === 'Tiguan' && r[2] === 'P'), E = EVY[CATALOG.indexOf(row)];
+    const at = y => E.find(x => x[0] === y), c = carFromRow(row, CUR_YEAR - 2021);
+    if (c.kwh !== at(2021)[2] || evFig(row, evYear(c)).km !== at(2021)[1]) problems.push(`${lang}: 2021 Tiguan has ${c.kwh} kWh`);
+    if (!evRangeText(c).includes('2021')) problems.push(`${lang}: the range text does not name the year`);
+    c.age = CUR_YEAR - 2025; refreshStd(c);
+    if (c.kwh !== at(2025)[2] || c.batt !== battDef(row, 'P', 2025)) problems.push(`${lang}: 2025 Tiguan has ${c.kwh} kWh, battery ${c.batt}`);
+    c.kwh = 30; c.batt = 11; c.age = CUR_YEAR - 2021; refreshStd(c);
+    if (c.kwh !== 30 || c.batt !== 11) problems.push(`${lang}: a typed consumption or battery changed with the age`);
+    const s = carFromShare(carToShare(carFromRow(row, CUR_YEAR - 2021), 0), 0, EX_VERSION);
+    if (s.kwh !== at(2021)[2]) problems.push(`${lang}: shared 2021 Tiguan opens with ${s.kwh} kWh`);
+    const save = {pt: 'P', age: CUR_YEAR - 2021, kwh: 19.4, batt: battDef(row, 'P'), picked: [...row].map((v, i) => i === 7 ? 19.4 : v)};
+    const [mv] = migrateCars([save], 13), [own] = migrateCars([{...save, kwh: 25, batt: 12}], 13);
+    if (mv.kwh !== at(2021)[2] || own.kwh !== 25 || own.batt !== 12) problems.push(`${lang}: old save moved to ${mv.kwh} / ${own.kwh} kWh`);
+    CATALOG.forEach((r, i) => { if (EVY[i]) EVY[i].forEach(([y]) => { const b = battDef(r, r[2], y);
+      if (!(b >= 10 && b <= 160)) problems.push(`${lang}: ${r[1]} ${y} battery ${b} kWh is implausible`); }); });
+  }
   // 13. No tracking: the page loads nothing from other hosts (fonts come from fonts/ in the repository)
   const foreign = performance.getEntriesByType('resource').map(e => e.name).filter(u => new URL(u).host !== location.host);
   if (foreign.length) problems.push(`${lang}: page loaded files from other hosts: ${[...new Set(foreign)].join(', ')}`);

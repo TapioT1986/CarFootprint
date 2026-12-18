@@ -14,6 +14,9 @@ periods: "2025" (the latest year) and "2020-2024" (older years). build.py uses t
 when the model is there with enough cars, and the older one otherwise (see ev_range_for_page),
 matching the model list the same way as the electricity consumption.
 
+The same medians per registration year go to data/eea_ev_years_fi.csv: the page gives a used car the
+figures of its own model year (build.ev_years_for_page).
+
 Plain Python (no pandas), so it runs on the owner's PC:
     py tools/ev_range.py
 """
@@ -31,7 +34,7 @@ SANE = (10, 1200)  # km; a value outside this is a reporting error
 LATEST = "2025"
 
 
-def read(src, groups, period):
+def read(src, groups, period, years, year):
     rows = 0
     with src.open(encoding="utf-8-sig", newline="") as f:
         for r in csv.DictReader(f):
@@ -54,10 +57,11 @@ def read(src, groups, period):
                 wh = float(r.get("z (Wh/km)") or "nan")
             except ValueError:
                 wh = float("nan")
-            g = groups.setdefault((period, brand, model, pt), ([], []))
-            g[0].append(km)
-            if 80 <= wh <= 400:  # Wh/km; outside = reporting error (same limits as build.add_electricity)
-                g[1].append(wh)
+            for g in (groups.setdefault((period, brand, model, pt), ([], [])),
+                      years.setdefault((year, brand, model, pt), ([], []))):
+                g[0].append(km)
+                if 80 <= wh <= 400:  # Wh/km; outside = reporting error (same limits as build.add_electricity)
+                    g[1].append(wh)
     return rows
 
 
@@ -67,7 +71,7 @@ def main():
     if not files:
         print("no sources/eea_fi_*range*.csv found", file=sys.stderr)
         return 1
-    groups, used = {}, []
+    groups, years, used = {}, {}, []
     for src in files:
         m = re.match(r"eea_fi_(\d{4})([FP])", src.name)
         if not m:
@@ -76,7 +80,7 @@ def main():
         period = LATEST if year == LATEST else "2020-2024" if "2020" <= year <= "2024" else None
         if period is None:
             continue
-        rows = read(src, groups, period)
+        rows = read(src, groups, period, years, year)
         used.append(f"{year} {'final' if status == 'F' else 'provisional'} ({src.name}, {rows} rows)")
         print(f"  {src.name}: {rows} rows", file=sys.stderr)
     out = root / "data" / "eea_ev_range_fi.csv"
@@ -89,10 +93,16 @@ def main():
         "# Made by tools/ev_range.py.",
         "period|make|model|pt|range_km|n|kwh",
     ]
-    for (per, b, m, p), (v, wh) in sorted(groups.items()):
-        kwh = f"{statistics.median(wh) / 10:.1f}" if wh else ""
-        lines.append(f"{per}|{b}|{m}|{p}|{round(statistics.median(v))}|{len(v)}|{kwh}")
-    out.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
+    def table(g):
+        for (per, b, m, p), (v, wh) in sorted(g.items()):
+            kwh = f"{statistics.median(wh) / 10:.1f}" if wh else ""
+            yield f"{per}|{b}|{m}|{p}|{round(statistics.median(v))}|{len(v)}|{kwh}"
+
+    out.write_text("\n".join(lines + list(table(groups))) + "\n", encoding="utf-8", newline="\n")
+    head = [lines[0], lines[1].replace("per period", "per registration year"), *lines[2:-1],
+            "year|make|model|pt|range_km|n|kwh"]
+    (root / "data" / "eea_ev_years_fi.csv").write_text("\n".join(head + list(table(years))) + "\n",
+                                                       encoding="utf-8", newline="\n")
     print(f"{len(groups)} model groups from {len(used)} files -> {out.relative_to(root)}", file=sys.stderr)
     return 0
 

@@ -592,6 +592,61 @@ def ev_range_for_page(catalog, root):
     return out, kwh_over
 
 
+EV_MIN_YEAR = 20  # cars; a registration year with fewer is left out and the nearest other year is used
+
+
+def ev_years_for_page(catalog, root):
+    """WLTP range and consumption per registration year and catalogue row: [[year, km, kWh/100 km], ...] or 0.
+
+    data/eea_ev_years_fi.csv (tools/ev_range.py, EEA register, Finland 2020-2025). The page gives a used car
+    the figures of the year nearest to its model year, so a 2021 Tiguan plug-in no longer shows the 2025
+    generation's range. Matching as in ev_range_for_page: make, powertrain and model name; the model family
+    only when the name is found in no year. Years outside the row's register years are another generation.
+    A year needs EV_MIN_YEAR cars (EV_MIN_2025 for the provisional 2025, unless it is the only year)."""
+    path = root / "data" / "eea_ev_years_fi.csv"
+    if not path.exists():
+        return [0] * len(catalog)
+    table = {}
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if line.startswith("#") or line.startswith("year|") or not line.strip():
+            continue
+        y, b, m, p, km, n, kwh = line.split("|")
+        if kwh:
+            table.setdefault((b, p), []).append((int(y), m, int(km), int(n), float(kwh)))
+
+    def wmedian(hits, k):
+        vals = sorted(hits, key=lambda h: h[k])
+        half, acc = sum(h[3] for h in vals) / 2, 0
+        for h in vals:
+            acc += h[3]
+            if acc >= half:
+                return h[k]
+
+    out = []
+    for r in catalog:
+        if r[2] not in "EP":
+            out.append(0)
+            continue
+        brand, model = EEA_BRAND_ALIASES.get(norm(r[0]), norm(r[0])), norm(r[1])
+        same = table.get((brand, r[2]), [])
+        hits = [h for h in same if h[1] == model or h[1].startswith(model + " ")]
+        if not hits:
+            family = model.split(" ")[0]
+            hits = [h for h in same if len(family) >= 2 and (h[1] == family or h[1].startswith(family + " "))]
+        span = [int(x) for x in str(r[5]).split("–") if x.strip().isdigit()]
+        lo, hi = (span[0], span[-1]) if span else (0, 9999)
+        rows = []
+        for y in range(max(lo, 2020), min(hi, 2025) + 1):
+            hy = [h for h in hits if h[0] == y]
+            n = sum(h[3] for h in hy)
+            if n >= EV_MIN_YEAR:
+                rows.append([y, wmedian(hy, 2), wmedian(hy, 4), n])
+        if len(rows) > 1 and rows[-1][0] == 2025 and rows[-1][3] < EV_MIN_2025:
+            rows.pop()
+        out.append([x[:3] for x in rows] or 0)
+    return out
+
+
 # --- page version -------------------------------------------------------------
 
 def page_version(root, release=False, patch=False):
@@ -727,6 +782,9 @@ def main():
     print(f"   WLTP electric range for {sum(1 for x in evr if x)} of "
           f"{sum(1 for r in catalog if r[2] in 'EP')} electric and plug-in models", file=sys.stderr)
     page = page.replace("__EVRANGE__", json.dumps(evr, separators=(",", ":")))
+    evy = ev_years_for_page(catalog, root)
+    print(f"   yearly range and consumption for {sum(1 for x in evy if x)} of them", file=sys.stderr)
+    page = page.replace("__EVYEARS__", json.dumps(evy, separators=(",", ":")))
     # 'What's new' list (data/changelog.json): changes, marked when made from user feedback
     clp = root / "data" / "changelog.json"
     cl = json.loads(clp.read_text(encoding="utf-8"))["items"] if clp.exists() else []

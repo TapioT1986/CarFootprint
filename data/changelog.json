@@ -1,6 +1,9 @@
 {
  "description": "Changes shown in the page's 'What's new' list (newest first). fb = made from user feedback (thumbs, bug reports, comments). No names or feedback text, only what changed. Add a row whenever a change made from feedback is published.",
  "items": [
+  {"date": "2026-12-18", "ver": "1.21", "fb": true,
+   "fi": "Sähköautojen ja lataushybridien kulutus, toimintasäde ja akkuarvio tulevat nyt auton vuosimallin mukaan. Esimerkiksi vuoden 2021 VW Tiguan -lataushybridille näkyy 47 km sähköllä eikä uuden mallin 107 km. Tallennetut autot päivittyvät itsestään, ellet ole kirjoittanut lukuja itse.",
+   "en": "Consumption, range and battery estimate of electric and plug-in cars now follow the car's model year. For example a 2021 VW Tiguan plug-in shows 47 km on electricity, not the new model's 107 km. Saved cars update by themselves unless you typed the figures."},
   {"date": "2026-12-18", "ver": "1.20", "fb": true,
    "fi": "Kaikki sähköautot ja lataushybridit tarkistettu: kulutus ja toimintasäde tulevat nyt aina samoista rekisteriautoista. Suurimmat muutokset: Volvo XC40 sähkö 25,1 → 18,7, Volvo C40 21,0 → 18,2 ja Renault Zoe 20,0 → 17,7 kWh/100 km. Tallennetussa vertailussa valitse malli uudelleen.",
    "en": "All electric and plug-in models checked: consumption and range now always come from the same register cars. Largest changes: Volvo XC40 electric 25.1 → 18.7, Volvo C40 21.0 → 18.2 and Renault Zoe 20.0 → 17.7 kWh/100 km. In a saved comparison, pick the model again."},

@@ -113,6 +113,7 @@ data/eea_obfcm_2024_models.csv       measured consumption per model
 data/realworld.json                  measured consumption per brand
 data/eea_obfcm_2024_aggregated.csv   EEA measured-consumption table (source data)
 data/eea_ev_consumption_fi_2020_2022.csv  electricity use of models no longer sold new
+data/eea_ev_years_fi.csv  WLTP range and consumption per model and registration year (2020-2025), used by model year
 data/depreciation.json               depreciation rates by age, with method and caveats
 data/budget_cars.json                example-car candidates and their estimated value when new
 tools/budget_values.py               example cars' value when new from Tax Administration files in sources/ (needs xlrd)
