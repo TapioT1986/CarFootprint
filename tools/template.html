@@ -347,8 +347,10 @@ details.more[open]>summary::before{transform:rotate(45deg)}
 .dock.n4 .dv .yr{display:none}
 .dock .db{font-size:10.5px;font-weight:600;color:var(--good);line-height:1.25}
 .dock .db:empty{display:none}
-.fb{margin:24px 0 0;padding:16px 0 0;border-top:1px solid var(--line);max-width:640px}
-.fb h3{font-size:19px;margin-bottom:8px}
+.fb{margin:16px 0;padding:12px 14px;background:var(--surface);border:1px solid var(--line);border-radius:10px}
+.fb h3{font-size:19px;margin:0}
+.fbtop{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
+.fb .fbmore,.fb details.info{max-width:640px}
 .fbvote{display:flex;gap:8px;flex-wrap:wrap}
 .fbvote .btn[aria-pressed="true"]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--input))}
 .lifel{margin:4px 0;padding-left:18px}
@@ -381,7 +383,8 @@ details.more[open]>summary::before{transform:rotate(45deg)}
 .finder .rng{max-width:360px}
 .fbhp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 #fbMsg:empty,#bugMsg:empty{display:none}
-.bugrow{margin-top:12px}
+.bugrow{margin:0}
+@media (min-width:901px){.bugrow{margin-left:auto}}
 .fbmore select{width:auto;max-width:100%}
 details.fold{margin:4px 0 0}
 details.fold>summary{cursor:pointer;color:var(--accent);font-weight:600;font-size:13px;width:max-content;max-width:100%}
@@ -704,6 +707,36 @@ details.info a{color:var(--accent)}
         <p class="hint exclnote" id="exclNote" role="status"></p>
         <!-- Vertailusta pois jätetyt kulut: s = huolto ja korjaukset, o = renkaat ja muut (tallentuu ja kulkee jakolinkissä) -->
         <input type="text" id="excl" value="" hidden aria-hidden="true" tabindex="-1">
+        <!-- Palaute: peukku yhdellä napautuksella, sen jälkeen vapaaehtoinen teksti. Vastaanottaja tools/feedback-worker/worker.js.
+             Heti tuloskorttien alla, ennen kulutaulukkoa (omistaja 18.12.2026): kysytään, kun tulos on juuri nähty. -->
+        <section class="fb" id="fb" hidden aria-labelledby="fbH">
+          <div class="fbtop"><h3 id="fbH" data-i="fb_h"></h3>
+          <div class="fbvote" role="group" aria-labelledby="fbH">
+            <button class="btn" type="button" data-vote="up" aria-pressed="false"><span aria-hidden="true">👍</span> <span data-i="fb_up"></span> <span class="fbn" data-votes="up" hidden></span></button>
+            <button class="btn" type="button" data-vote="down" aria-pressed="false"><span aria-hidden="true">👎</span> <span data-i="fb_down"></span> <span class="fbn" data-votes="down" hidden></span></button>
+          </div>
+          <div class="rowbtns bugrow"><button class="btn" type="button" id="bugOpen" aria-expanded="false" aria-controls="bugForm"><span aria-hidden="true">🐞</span> <span data-i="bug_open"></span></button></div></div>
+          <p class="hint" id="fbMsg" role="status"></p>
+          <form class="fbmore" id="fbMore" hidden>
+            <label class="label" for="fbText" data-i="fb_text_l"></label>
+            <textarea id="fbText" rows="4" maxlength="2000"></textarea>
+            <label class="fbchk"><input type="checkbox" id="fbLink"> <span data-i="fb_link"></span></label>
+            <div class="fbhp" aria-hidden="true"><label for="fbWeb">Website</label><input id="fbWeb" name="website" tabindex="-1" autocomplete="off"></div>
+            <div class="rowbtns"><button class="btn share" type="submit" id="fbSend" data-i="fb_send"></button></div>
+          </form>
+          <!-- Virheilmoitus: aihe + teksti, mukaan versio, kieli, ikkunan leveys ja selain (versio, käyttöjärjestelmä) -->
+          <form class="fbmore" id="bugForm" hidden>
+            <label class="label" for="bugKind" data-i="bug_kind_l"></label>
+            <select id="bugKind"><option value="bug" selected data-i="bug_k_bug"></option><option value="num" data-i="bug_k_num"></option><option value="idea" data-i="bug_k_idea"></option></select>
+            <label class="label" for="bugText" data-i="bug_text_l"></label>
+            <textarea id="bugText" rows="4" maxlength="2000"></textarea>
+            <label class="fbchk"><input type="checkbox" id="bugLink" checked> <span data-i="fb_link"></span></label>
+            <p class="hint" id="bugTech"></p>
+            <div class="rowbtns"><button class="btn share" type="submit" id="bugSend" data-i="fb_send"></button></div>
+          </form>
+          <p class="hint" id="bugMsg" role="status"></p>
+          <details class="info"><summary data-i="fb_priv_s"></summary><p data-i="fb_priv"></p></details>
+        </section>
         <div class="costs" id="costs"></div>
         <details class="info" id="rangeInfo"><summary data-i="rng_sum"></summary><div id="rangeBody"></div></details>
         <p class="hint disclaim" data-i="disclaim"></p>
@@ -727,35 +760,6 @@ details.info a{color:var(--accent)}
           <div class="ncout" id="ncOut" aria-live="polite"></div>
           <div class="svgbox" id="ncChart"></div>
         </details>
-        <!-- Palaute: peukku yhdellä napautuksella, sen jälkeen vapaaehtoinen teksti. Vastaanottaja tools/feedback-worker/worker.js -->
-        <section class="fb" id="fb" hidden aria-labelledby="fbH">
-          <h3 id="fbH" data-i="fb_h"></h3>
-          <div class="fbvote" role="group" aria-labelledby="fbH">
-            <button class="btn" type="button" data-vote="up" aria-pressed="false"><span aria-hidden="true">👍</span> <span data-i="fb_up"></span> <span class="fbn" data-votes="up" hidden></span></button>
-            <button class="btn" type="button" data-vote="down" aria-pressed="false"><span aria-hidden="true">👎</span> <span data-i="fb_down"></span> <span class="fbn" data-votes="down" hidden></span></button>
-          </div>
-          <p class="hint" id="fbMsg" role="status"></p>
-          <form class="fbmore" id="fbMore" hidden>
-            <label class="label" for="fbText" data-i="fb_text_l"></label>
-            <textarea id="fbText" rows="4" maxlength="2000"></textarea>
-            <label class="fbchk"><input type="checkbox" id="fbLink"> <span data-i="fb_link"></span></label>
-            <div class="fbhp" aria-hidden="true"><label for="fbWeb">Website</label><input id="fbWeb" name="website" tabindex="-1" autocomplete="off"></div>
-            <div class="rowbtns"><button class="btn share" type="submit" id="fbSend" data-i="fb_send"></button></div>
-          </form>
-          <!-- Virheilmoitus: aihe + teksti, mukaan versio, kieli, ikkunan leveys ja selain (versio, käyttöjärjestelmä) -->
-          <div class="rowbtns bugrow"><button class="btn" type="button" id="bugOpen" aria-expanded="false" aria-controls="bugForm"><span aria-hidden="true">🐞</span> <span data-i="bug_open"></span></button></div>
-          <form class="fbmore" id="bugForm" hidden>
-            <label class="label" for="bugKind" data-i="bug_kind_l"></label>
-            <select id="bugKind"><option value="bug" selected data-i="bug_k_bug"></option><option value="num" data-i="bug_k_num"></option><option value="idea" data-i="bug_k_idea"></option></select>
-            <label class="label" for="bugText" data-i="bug_text_l"></label>
-            <textarea id="bugText" rows="4" maxlength="2000"></textarea>
-            <label class="fbchk"><input type="checkbox" id="bugLink" checked> <span data-i="fb_link"></span></label>
-            <p class="hint" id="bugTech"></p>
-            <div class="rowbtns"><button class="btn share" type="submit" id="bugSend" data-i="fb_send"></button></div>
-          </form>
-          <p class="hint" id="bugMsg" role="status"></p>
-          <details class="info"><summary data-i="fb_priv_s"></summary><p data-i="fb_priv"></p></details>
-        </section>
       </section>
 
       <div class="notes">

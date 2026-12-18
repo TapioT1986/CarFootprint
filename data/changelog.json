@@ -1,6 +1,9 @@
 {
  "description": "Changes shown in the page's 'What's new' list (newest first). fb = made from user feedback (thumbs, bug reports, comments). No names or feedback text, only what changed. Add a row whenever a change made from feedback is published.",
  "items": [
+  {"date": "2026-12-18", "ver": "1.263", "fb": false,
+   "fi": "Palautekysymys (Oliko laskurista apua?) ja virheilmoitus ovat nyt heti tuloskorttien alla.",
+   "en": "The feedback question (Was the calculator helpful?) and the bug report are now right below the result cards."},
   {"date": "2026-12-18", "ver": "1.262", "fb": false,
    "fi": "Kuvaajat ovat nyt yhdessä Tulos-osion alussa: vuosikustannuksen osat ja vuosipäästöt nousivat heti ajomääräkuvaajan alle.",
    "en": "The charts are now together at the start of the results: the parts of the yearly cost and the yearly emissions moved up right below the mileage chart."},

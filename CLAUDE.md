@@ -264,7 +264,8 @@ are from the 30.6.2026 extract with an undocumented method and were left as they
   description follow the language (applyLang). Feedback: the on-page channel below, or GitHub issues (no e-mail address on the page).
 - Fonts are self-hosted in fonts/ (woff2, latin + latin-ext, OFL licences there), @font-face at the top of <style>: no
   Google Fonts, so no visitor IP goes to Google. The page must load nothing from other hosts (smoke check 13).
-- Feedback channel (`#fb`, under the charts; done 2026-11-19): 👍/👎 sends at once, then optional text + "attach my comparison"
+- Feedback channel (`#fb`, right after the result cards and before the cost table since 1.263, owner 2026-12-18: ask when the result has just been
+  seen; one row `.fbtop` = question, thumbs, bug button; done 2026-11-19): 👍/👎 sends at once, then optional text + "attach my comparison"
   (share link) as a comment on the same issue. FEEDBACK_URL in the template ('' hides the section) points to the Cloudflare
   Worker carfootprint-palaute.carfootprint.workers.dev (owner's account; subdomain chosen without his surname). Code in
   tools/feedback-worker/worker.js: the owner pastes it in the dashboard (Edit code -> Deploy) after changes; no GitHub link

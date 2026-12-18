@@ -256,9 +256,9 @@ async () => {
     chk.checked = was; chk.dispatchEvent(new Event('change', {bubbles: true}));
     if (!was && ($('endy0') || $('years').disabled)) problems.push(`${lang}: turning driven-until-scrapped off leaves its fields`);
   }
-  // 20. Charts stay together at the top of the results, in this order, before the result cards (owner 18.12.2026)
+  // 20. Charts stay together at the top of the results, in this order, before the result cards; the feedback row comes right after the cards (owner 18.12.2026)
   {
-    const ids = ['beChart', 'costChart', 'emChart', 'yrChart', 'sums'], order = [...document.querySelectorAll(ids.map(x => '#' + x).join(','))].map(e => e.id);
+    const ids = ['beChart', 'costChart', 'emChart', 'yrChart', 'sums', 'fb', 'costs'], order = [...document.querySelectorAll(ids.map(x => '#' + x).join(','))].map(e => e.id);
     if (order.join() !== ids.join()) problems.push(`${lang}: results are in the order ${order.join(', ')}`);
   }
   // 13. No tracking: the page loads nothing from other hosts (fonts come from fonts/ in the repository)
