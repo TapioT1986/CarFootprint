@@ -246,6 +246,36 @@ oletukseksi, (3) näytetäänkö vaihtoehto vain pienillä ajomäärillä (esim.
   perusteluihin; esim. kuinka suuri osa kotitalouksista omistaa kaksi autoa ja paljonko kakkosauto ajaa).
 - Päätettävää: oma näkymä vai lisävalinta nykyiseen vertailuun; montako yhdistelmää verrataan; tuleeko mukaan vuokra-auto.
 
+### 6.4 Haku vähimmäistoimintasäteen mukaan · koko S–M · tutkittu 18.12.2026, odottaa omistajan päätöstä (omistajan toive)
+
+"Hae edullisin" saa sähköautoille rajan "Toimintasäde vähintään … km". Data on jo sivulla (EVY: WLTP-toimintasäde
+rekisteröintivuosittain, 1.21), joten uutta aineistoa ei tarvita vuosien 2020–2026 autoille.
+
+- **Kattavuus:** 130 sähköautoriviä, joista haussa (hinta-arvio ja vähintään 200 autoa) 115; niistä toimintasäde puuttuu
+  kahdelta (BMW iX3 50, MG Marvel R).
+- **Mikä toimintasäde?** Kokeilu oletusajolla, enimmäishinta 25 000 €, montako mallisarjaa täyttää rajan:
+  | Raja | WLTP uutena | Nyt (akun kunto arvioitu) | Kova pakkanen (−38 %) |
+  |---|---|---|---|
+  | 200 km | 27 | 27 | 25 |
+  | 300 km | 27 | 26 | 4 |
+  | 400 km | 17 | 10 | 0 |
+  Ehdotus: valinta "Nyt, kesällä" / "Kovassa pakkasessa"; oletus pakkanen (pessimistinen, vastaa kysymykseen "pääsenkö
+  perille talvella"). Luvut samat kuin auton kortissa (sohOf, NAF_WINTER).
+- **Este: ennen vuotta 2020 rekisteröidyt.** EEA-aineisto alkaa 2020, ja vanhempi auto saa vanhimman vuoden luvun:
+  vuoden 2012 Nissan Leafille näkyy 270 km, vaikka se on 24 kWh:n auto, jonka EPA-toimintasäde oli 73–84 mailia
+  (117–135 km; luvut tarkistettava lähteestä). Sama Leaf on nyt haun edullisin tulos. Koskee 19 sähköautoriviä, mutta vain
+  4 403 sähköautoa 209 703:sta (2 %, Traficom 30.9.2026).
+  → Toimintasäderajan kanssa hakuun otetaan vain vuosimallit, joilta on oma luku, tai joiden akku näkyy mallin nimessä
+  (Leaf 40 kWh); ohitettujen määrä kerrotaan. → Lisäksi kortilla ei pidä näyttää uudemman auton lukua vanhalle.
+- **Lähteitä vanhoille:** EEA:n vuodet 2018–2019 (katselin katkolla 18.12., kentän saatavuus tarkistamatta);
+  Yhdysvaltain EPA:n fueleconomy.gov-tietokanta (toimintasäde vuosimalleittain 2011 alkaen, vehicles.csv; palvelin antoi
+  18.12. virheen 503): Leaf, Model S/X, i3, e-Golf, Ioniq, Kona, Soul; ei Zoea. EPA-luku on WLTP:tä pienempi, joten se
+  merkitään erikseen. Traficomin rekisterissä ei ole toimintasädettä eikä akun kokoa.
+- **Lataushybridit:** oma raja sähköllä ajettavalle matkalle (esim. työmatka 50 km) on mahdollinen samalla tavalla; ensin
+  sähköautot. Kun raja on käytössä, muut käyttövoimat jätetään haussa rauhaan (niillä ei ole toimintasädeongelmaa).
+- **Toteutus:** globaali `minRange` (tyhjä = ei rajaa, GIDS:n loppuun) ja `rangeMode`; ehto findCheapest()-silmukkaan
+  vuosimalleittain; LIM_OPT-raja; toimintasäde näkyviin tulosriville; teksti m-find; savutesti: kaikki tulokset täyttävät rajan.
+
 ## Vaihe 7 – Ideoita bilbil.fi:n laskurista (omistaja 20.11.2026)
 
 Vertailukohta: https://bilbil.fi/laskurit/auton-kustannukset (Actus Analytics Group Oy, käytettyjen autojen kauppapaikka).
