@@ -451,7 +451,26 @@ nämä kolme ideaa puuttuvat meiltä.
     - **Ehdotus oletukseksi**, jos mallikohtaista ei saada: dieselpakettien ero 16,5 % (komission 2021, suurempi kuin
       2022:n alustava 13 % = pessimistinen valinta), molemmat sivulla näkyviin. Vanhoille (NEDC) ICCT:n henkilöautojen ero
       on vain varaoletus ja merkitään sellaiseksi. Rekisterin NEDC/WLTP-CO₂ antaa virallisen kulutuksen, jos EEA:sta ei osumaa.
-  - ? Arvonalenema (Verohallinnon verotusarvotaulukot pakettiautoille), vakuutus, huolto ja C-renkaat: ei vielä haettu.
+  - **Arvonalenema (selvitys 18.12.2026):** ✔ Verohallinto julkaisee pakettiautoille samat "sovelletut verotusarvot"
+    -taulukot kuin henkilöautoille (vero.fi, Ajoneuvojen sovellettuja verotusarvoja, päivitetty 8.12.2026; vuodet 2016–2026,
+    xls, vuosi = autoveropäätöksen vuosi, 2021 alkaen kuukaudet välilehdillä): pakettiautojen-sovelletut-verotusarvot-2026.xls
+    (0,87 MB) ja -2025.xls (0,97 MB), kansio /contentassets/f3326d05d3954bed9c1686a17917754d/. → Arvonalenemakäyrä samalla
+    menetelmällä kuin data/depreciation.json (tools/budget_values.py, xlrd). ? Sarakkeet tarkistetaan, kun tiedostot on ladattu
+    sources/-kansioon (lataus vaatii omistajan luvan). Huom: käytettyjen tuontipakettien verotusarvot eivät kata kotimaassa
+    uutena ostettuja, sama rajoitus kuin henkilöautoilla.
+  - **Vakuutus (selvitys 18.12.2026):** ? Pakettiautoille ei löytynyt riippumatonta hintavertailua (Taloustaito ja Moottori
+    vertailevat vain henkilöautoja; vertailusivujen "80–1 000 €/v" ei kelpaa lähteeksi). Finanssivalvonnan liikennevakuutuksen
+    kannattavuusselvitys 2019–2023 (14.1.2025) jakaa maksutulon vain asiakasryhmittäin (yksityiset, yritykset, luvanvarainen),
+    ei ajoneuvoluokittain. Vaihtoehdot: (a) omistaja pyytää 3–4 vakuutusyhtiöltä verkkotarjouksen samalle esimerkkipaketille
+    (Transit Custom / Transporter, yksityinen, 15 000 km) ja kirjataan päivä ja yhtiöt, kuten Taloustaito tekee; (b) siihen asti
+    henkilöauton INS_DEF merkittynä oletukseksi "ei lähdettä pakettiautoille".
+  - ✔ **C-renkaat** (Rengas365, 215/65 R16C eli Transit Customin, Vivaron ja Transporterin yleinen koko, luettu 18.12.2026,
+    kuormitusindeksi ≥ 104 = C-rengas, €/kpl sis. alv): kesä n = 23, alakvartiili 136,88, mediaani 158,28 (Nokian Hakka Van
+    179,24); pohjoismainen talvi (kitka + nasta) n = 10, alakvartiili 134,93, mediaani 152,55 (Hakkapeliitta C4 176,29, CR4
+    177,34). Henkilöauton 205/55 R16 mediaanit (data/tyres.json levels, 19.11.2026) 98,13 ja 132,99 → pakettiauton
+    rengaspari mediaaneilla 310,83 € vs 231,12 € = kerroin 1,34 (kesä 1,61, talvi 1,15). → Pakettiautolle tyreCost() × 1,34
+    tai oma ankkuri (Nokian-pari 355,53 € Rengas365:ssa). Kulumismatka 30 000 km on henkilöautojen oletus; raskaan kuorman
+    vaikutukselle ei löytynyt lähdettä.
 - ✅ Päätetty 18.12.2026: laskuri tehdään myös yrittäjille (alv-vähennys, poistot, verotus, kilometrikorvaus vs. yrityksen
   auto). Avoin: julkaistaanko yrittäjäosa heti avoimesti vai harkitaanko kaupallista mallia (omistaja pohtii; huom. AGPL,
   selaimessa ajettava koodi näkyy aina, ja työttömyysetuuden vaikutus).
