@@ -519,8 +519,9 @@ def ev_range_for_page(catalog, root):
     "ID.4") when at least 5 cars match. Several matches give the car-weighted median.
 
     Returns (ranges, kwh): kwh maps a row index to the older period's WLTP kWh/100 km and its
-    car count when the small-2025 rule chose that period, so the page's consumption follows
-    the same cars as the range (applied to the page's catalogue only; data/catalog.json keeps
+    car count when that period was chosen although the model also has 2025 cars (small 2025 group,
+    or register years ended: Outlander plug-in 2017-2024 had 45 km but the 2025 model's 23.4 kWh,
+    now 16.9; user feedback 18.12.2026), so the page's consumption follows the same cars as the range (applied to the page's catalogue only; data/catalog.json keeps
     the 2025 register figure)."""
     path = root / "data" / "eea_ev_range_fi.csv"
     if not path.exists():
@@ -576,6 +577,8 @@ def ev_range_for_page(catalog, root):
         old = match(tables.get("2020-2024", {}), brand, model, r[2])
         if ended:
             pick = old if old[0] else new
+            if old[0] and new[0] and old[2]:  # the catalogue's kWh is from the 2025 cars, another generation
+                kwh_over[len(out)] = (old[2], old[1])
         elif new[0] and new[1] < EV_MIN_2025 and old[0] and old[1] > new[1]:
             pick = old
             small += 1

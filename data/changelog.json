@@ -1,6 +1,9 @@
 {
  "description": "Changes shown in the page's 'What's new' list (newest first). fb = made from user feedback (thumbs, bug reports, comments). No names or feedback text, only what changed. Add a row whenever a change made from feedback is published.",
  "items": [
+  {"date": "2026-12-18", "ver": "1.19", "fb": true,
+   "fi": "Sähkönkulutus korjattu 18 sähkö- ja lataushybridimallille, jotka saivat vuoden 2025 uudemman mallin kulutuksen (esim. Mitsubishi Outlander 23,4 → 16,9 ja Hyundai Ioniq 20,6 → 13,8 kWh/100 km). Jos autosi on jo tallessa vertailussa, valitse malli uudelleen. Kiitos palautteesta!",
+   "en": "Electricity consumption corrected for 18 electric and plug-in models that had a newer 2025 model's figure (e.g. Mitsubishi Outlander 23.4 → 16.9 and Hyundai Ioniq 20.6 → 13.8 kWh/100 km). If your car is already saved in the comparison, pick the model again. Thanks for the feedback!"},
   {"date": "2026-12-18", "ver": "1.181", "fb": false,
    "fi": "Näin laskenta toimii -osion alussa on nyt lista laskurin rajoituksista: mitä se ei vielä laske.",
    "en": "The start of How the calculation works now lists the calculator's limitations: what it does not cover yet."},
