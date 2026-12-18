@@ -12,15 +12,14 @@
 //   REPO          text:   owner/name of the private feedback repository, e.g. TapioT1986/CarFootprint-palaute
 //
 // API (JSON over POST, only from the page's own address):
-//   {vote:"up"|"down", lang, version}                 -> {ok:true, id, key}   creates an issue
+//   {vote:"up"|"down", lang, version}                 -> {ok:true, id, key, votes:{up, down}}   creates an issue;
+//                                                       votes = all thumbs so far with this one, shown to the voter
 //   {id, key, text, link, lang, version}              -> {ok:true}            adds the optional details as a comment
 //   {text, link, lang, version} (no vote, no id)      -> {ok:true, id, key}   text-only feedback, creates an issue
 //   {kind:"bug"|"num"|"idea", text, link, env, lang, version}   -> {ok:true, id, key}   bug report, creates an issue
 //   {error:{msg, at, stack}, env, lang, version}      -> {ok:true}   automatic error report from the live page: one open
 //                                                       issue per error (same message + place); repeats add nothing
 //   {count:["open","pick",...], lang}                 -> {ok:true}   anonymous usage count (below)
-//   GET /votes                                        -> {ok:true, up, down}   public: the number of thumbs, shown beside
-//                                                       the page's buttons (nothing else about the feedback is public)
 //   website (honeypot field, hidden from people): if filled in, the request is accepted and silently dropped.
 //
 // Labels (12/2026): every new issue gets a label by its kind (LABELS below: thumbs up / down, text feedback, bug, odd number,
@@ -114,9 +113,9 @@ async function feedbackTotals(env) {
   return [...t];
 }
 
-// Public thumb counts, kept in memory for 10 minutes so that visitors do not use up the GitHub request limit
+// Thumb counts shown to a visitor who has just voted, kept in memory for 10 minutes to spare the GitHub request limit
 let votes = null, votesAt = 0;
-async function publicVotes(env) {
+async function voteCounts(env) {
   if (!votes || Date.now() - votesAt > 10 * 60 * 1000) {
     const t = new Map(await feedbackTotals(env));
     votes = {up: t.get('peukku ylös').all, down: t.get('peukku alas').all};
@@ -226,13 +225,7 @@ export default {
   async fetch(request, env) {
     // Owner's usage table: GET /?stats=<STATS_KEY>
     if (request.method === 'GET') {
-      const url = new URL(request.url), key = url.searchParams.get('stats');
-      if (url.pathname === '/votes') {
-        const head = {'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*'};
-        try {
-          return new Response(JSON.stringify({ok: true, ...await publicVotes(env)}), {headers: {...head, 'Cache-Control': 'public, max-age=300'}});
-        } catch { return new Response('{"ok":false}', {status: 503, headers: {...head, 'Cache-Control': 'no-store'}}); }
-      }
+      const key = new URL(request.url).searchParams.get('stats');
       if (env.STATS_KEY && env.DB && key === env.STATS_KEY) return stats(env);
       return new Response('Not found', {status: 404});
     }
@@ -297,10 +290,14 @@ export default {
           body: details({kindText: kind[1], text, link, env: envLine, lang, version})});
         return reply(origin, 200, {ok: true, id: issue.number, key: await sign(env.GITHUB_TOKEN, issue.number)});
       }
+      // read the totals before the new issue, so this thumb is counted exactly once; a failure never blocks the feedback
+      let totals = null;
+      if (vote) try { totals = await voteCounts(env); } catch { /* the page shows no numbers */ }
       const title = [vote, text ? text.split('\n')[0].slice(0, 70) : (lang === 'en' ? 'Thumb only' : 'Pelkkä peukku')].filter(Boolean).join(' ');
       const issue = await newIssue(env, d.vote === 'up' ? 'up' : d.vote === 'down' ? 'down' : 'text', {title, body: details({text, link, lang, version})});
-      if (votes && (d.vote === 'up' || d.vote === 'down')) votes[d.vote]++;
-      return reply(origin, 200, {ok: true, id: issue.number, key: await sign(env.GITHUB_TOKEN, issue.number)});
+      if (totals) totals[d.vote]++;
+      return reply(origin, 200, {ok: true, id: issue.number, key: await sign(env.GITHUB_TOKEN, issue.number),
+        ...(totals && {votes: {...totals}})});
     } catch (e) {
       return reply(origin, 502, {ok: false, error: 'github'});
     }

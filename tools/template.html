@@ -909,7 +909,7 @@ fi: {
   fb_text_l:'Mitä jäi puuttumaan tai mikä oli vaikeaa? (vapaaehtoinen)', fb_link:'Liitä vertailuni (jakolinkki autoista ja asetuksista)', fb_send:'Lähetä',
   fb_sent:'Kiitos, palaute on perillä.', fb_sending:'Lähetetään…', fb_err:'Lähetys ei onnistunut. Kokeile hetken päästä uudelleen; kirjoittamasi teksti on tallessa.', fb_rate:'Liian monta lähetystä lyhyessä ajassa. Kokeile hetken päästä uudelleen.',
   fb_priv_s:'Mihin palaute menee?',
-  fb_priv:'Nappien vieressä näkyy kaikkien antamien peukkujen määrä. Se haetaan palautepalvelusta, kun tämä kohta tulee näkyviin, eikä hausta tallennu mitään. Määrä on suuntaa antava, koska sama ihminen voi antaa useita peukkuja. Palaute tallentuu laskurin tekijän yksityiseen GitHub-repositorioon, jota vain hän lukee. Välittäjänä on Cloudflare Workers -palvelu, joka näkee yhteyden teknisesti, kuten verkkopalvelut aina. Palautteesta tallentuvat vain peukku, kirjoittamasi teksti, jakolinkki jos valitsit sen, sivun versio, kieli ja aika. IP-osoitetta, evästeitä tai laitetietoja ei tallenneta; IP-osoitetta käytetään vain hetken muistissa liian tiheiden lähetysten estoon. Virheilmoitukseen liitetään lisäksi aihe, ikkunan leveys sekä selaimen ja käyttöjärjestelmän nimi ja versio (esim. Chrome 131 · Android), jotta vika voidaan toistaa. Jos sivun koodi kaatuu, sivu lähettää itse automaattisen virheilmoituksen: virheen tekstin, kohdan koodissa, sivun version, kielen ja saman selaintiedon – ei autojasi, asetuksiasi eikä mitään kirjoittamaasi; enintään kolme ilmoitusta käyntiä kohden. Älä kirjoita tekstiin nimeä tai muita henkilötietoja. Lähdekoodi: tools/feedback-worker/worker.js GitHubissa.',
+  fb_priv:'Kun olet antanut peukun, nappien vieressä näkyy kaikkien antamien peukkujen määrä. Se on suuntaa antava, koska sama ihminen voi antaa useita peukkuja. Palaute tallentuu laskurin tekijän yksityiseen GitHub-repositorioon, jota vain hän lukee. Välittäjänä on Cloudflare Workers -palvelu, joka näkee yhteyden teknisesti, kuten verkkopalvelut aina. Palautteesta tallentuvat vain peukku, kirjoittamasi teksti, jakolinkki jos valitsit sen, sivun versio, kieli ja aika. IP-osoitetta, evästeitä tai laitetietoja ei tallenneta; IP-osoitetta käytetään vain hetken muistissa liian tiheiden lähetysten estoon. Virheilmoitukseen liitetään lisäksi aihe, ikkunan leveys sekä selaimen ja käyttöjärjestelmän nimi ja versio (esim. Chrome 131 · Android), jotta vika voidaan toistaa. Jos sivun koodi kaatuu, sivu lähettää itse automaattisen virheilmoituksen: virheen tekstin, kohdan koodissa, sivun version, kielen ja saman selaintiedon – ei autojasi, asetuksiasi eikä mitään kirjoittamaasi; enintään kolme ilmoitusta käyntiä kohden. Älä kirjoita tekstiin nimeä tai muita henkilötietoja. Lähdekoodi: tools/feedback-worker/worker.js GitHubissa.',
   bug_open:'Ilmoita virheestä tai oudosta luvusta', bug_kind_l:'Aihe', bug_k_bug:'Jokin ei toimi', bug_k_num:'Luku näyttää väärältä', bug_k_idea:'Idea tai toive',
   bug_text_l:'Mitä teit ja mitä tapahtui? Mitä odotit?', bug_tech:'Mukaan liitetään: ', bug_sent:'Kiitos! Ilmoitus on perillä, ja tekijä katsoo sen.', bug_empty:'Kirjoita muutama sana siitä, mitä tapahtui.',
   feedback:'Palaute ja virheilmoitukset: <a href="https://github.com/TapioT1986/CarFootprint/issues/new" target="_blank" rel="noopener">kirjoita GitHubiin</a> (vaatii ilmaisen GitHub-tunnuksen).',
@@ -1168,7 +1168,7 @@ en: {
   fb_text_l:'What was missing or hard? (optional)', fb_link:'Attach my comparison (share link to the cars and settings)', fb_send:'Send',
   fb_sent:'Thank you, the feedback has arrived.', fb_sending:'Sending…', fb_err:'Sending failed. Try again in a moment; your text is kept.', fb_rate:'Too many sends in a short time. Try again in a moment.',
   fb_priv_s:'Where does the feedback go?',
-  fb_priv:'The number beside each button is the number of thumbs given by everyone. It is fetched from the feedback service when this section comes into view, and the request stores nothing. The count is indicative, because one person can give several thumbs. Feedback is stored in a private GitHub repository that only the author of the calculator reads. It passes through Cloudflare Workers, which sees the connection technically, as any web service does. From feedback, only the thumb, the text you write, the share link if you chose it, the page version, language and time are stored. No IP address, cookies or device data are stored; the IP address is kept briefly in memory only to stop too frequent sends. A bug report also carries the topic, the window width and the browser and operating system name and version (e.g. Chrome 131 · Android), so the fault can be reproduced. If the page code crashes, the page itself sends an automatic error report: the error text, the place in the code, the page version, language and the same browser details – not your cars, settings or anything you typed; at most three reports per visit. Please do not write names or other personal data. Source code: tools/feedback-worker/worker.js on GitHub.',
+  fb_priv:'After you give a thumb, the number beside each button shows the thumbs given by everyone. It is indicative, because one person can give several thumbs. Feedback is stored in a private GitHub repository that only the author of the calculator reads. It passes through Cloudflare Workers, which sees the connection technically, as any web service does. From feedback, only the thumb, the text you write, the share link if you chose it, the page version, language and time are stored. No IP address, cookies or device data are stored; the IP address is kept briefly in memory only to stop too frequent sends. A bug report also carries the topic, the window width and the browser and operating system name and version (e.g. Chrome 131 · Android), so the fault can be reproduced. If the page code crashes, the page itself sends an automatic error report: the error text, the place in the code, the page version, language and the same browser details – not your cars, settings or anything you typed; at most three reports per visit. Please do not write names or other personal data. Source code: tools/feedback-worker/worker.js on GitHub.',
   bug_open:'Report a bug or an odd number', bug_kind_l:'Topic', bug_k_bug:'Something does not work', bug_k_num:'A number looks wrong', bug_k_idea:'Idea or wish',
   bug_text_l:'What did you do and what happened? What did you expect?', bug_tech:'Attached: ', bug_sent:'Thank you! The report has arrived and the author will look at it.', bug_empty:'Write a few words about what happened.',
   feedback:'Feedback and bug reports: <a href="https://github.com/TapioT1986/CarFootprint/issues/new" target="_blank" rel="noopener">write on GitHub</a> (needs a free GitHub account).',
@@ -3026,17 +3026,6 @@ function applyShared(st){
   }
   const say = k => { $('fbMsg').textContent = T(k); };
   if (FEEDBACK_URL) $('fb').hidden = false;
-  // Kaikkien antamien peukkujen määrä nappien vieressä (omistaja 18.12.2026). Haetaan vasta, kun osio tulee näkyviin;
-  // jos haku ei onnistu, napit toimivat ilman lukuja. Vain julkaistulla sivulla (savutesti 13: ei latauksia muualta).
-  let votes = null;
-  const showVotes = () => { if (votes) document.querySelectorAll('[data-votes]').forEach(e => { e.textContent = votes[e.dataset.votes]; e.hidden = false; }); };
-  if (FEEDBACK_URL && USE_HOSTS.includes(location.hostname) && window.IntersectionObserver){
-    const io = new IntersectionObserver(async en => { if (!en.some(x => x.isIntersecting)) return;
-      io.disconnect();
-      try { const d = await (await fetch(FEEDBACK_URL + 'votes')).json();
-        if (d.ok && Number.isInteger(d.up) && Number.isInteger(d.down) && !fb.vote){ votes = {up:d.up, down:d.down}; showVotes(); } } catch(e){} }, {rootMargin:'200px'});
-    io.observe($('fb'));
-  }
   document.querySelectorAll('[data-vote]').forEach(b => b.onclick = async () => {
     if (fb.busy || fb.vote) return;
     fb.busy = true; say('fb_sending');
@@ -3044,7 +3033,8 @@ function applyShared(st){
       const d = await fbPost({vote: b.dataset.vote});
       Object.assign(fb, {id:d.id, key:d.key, vote:b.dataset.vote});
       b.setAttribute('aria-pressed', 'true');
-      if (votes){ votes[fb.vote]++; showVotes(); }
+      // Kaikkien antamat peukut nappien vieressä vasta oman peukun jälkeen, jotta luvut eivät ohjaa äänestystä (omistaja 18.12.2026)
+      if (d.votes) document.querySelectorAll('[data-votes]').forEach(e => { const n = d.votes[e.dataset.votes]; if (Number.isInteger(n)){ e.textContent = n; e.hidden = false; } });
       document.querySelectorAll('[data-vote]').forEach(x => x.disabled = true);
       say('fb_thanks'); $('fbMore').hidden = false;
     } catch(e){ say(String(e.message)==='rate' ? 'fb_rate' : 'fb_err'); }

@@ -286,8 +286,8 @@ are from the 30.6.2026 extract with an undocumented method and were left as they
   {count:[...]} before the GitHub checks, own spam limit 20/10 min, D1 binding DB, table usage(day Helsinki, ev, n) upsert,
   'lang:fi/en' too; GET /?stats=<STATS_KEY secret> shows a 90-day table and above it
   feedback totals by kind (thumbs etc., 30 days / all) counted from the feedback repo's issue titles. ResizeObserver loop notices are dropped.
-  Public thumb counts (1.23): GET /votes -> {ok, up, down} (from issue titles, 10 min in memory); the page fetches it when #fb comes into
-  view (live hosts only) and shows both numbers beside the buttons ([data-votes]); on failure the buttons work without numbers. Without DB the counts are dropped. Notes m-usage.
+  Thumb counts (1.24, owner): the reply to a vote carries votes {up, down} (issue titles, 10 min in memory, own thumb included); the page
+  shows them beside the buttons ([data-votes]) only after the visitor's own thumb, so they do not steer voting. Without DB the counts are dropped. Notes m-usage.
 - What's new (ROADMAP 4.6, 1.17, owner 2026-12-17): `#news` <details> under the header meta; data/changelog.json items {date, ver,
   fb, fi, en} newest first, injected as CHANGELOG (`__CHANGELOG__`), rendered in applyLang; fb = made from user feedback (tag
   news_fb). Feedback is anonymous and the feedback repo private, so this is the only reply users see: add a row whenever a change
