@@ -88,9 +88,10 @@ Tavoite: vastata kysymykseen "kannattaako nykyinen auto pitää vai vaihtaa, rah
 ### 4.1 Palautekanava · koko M · ✅ tehty 19.11.2026 (versio 0.73): peukku + vapaaehtoinen teksti → Cloudflare Worker → yksityinen GitHub-repositorio CarFootprint-palaute
 - Suunnitelma valmiina CLAUDE.md:ssä: 👍/👎 + vapaaehtoinen teksti, vastaanotin esim. Cloudflare Workers, ei seurantaa.
 
-### 4.2 Käyttäjätestaus · omistajan työ, Claude valmistelee · ohje valmis 19.11.2026: docs/kayttajatestit.md (testit tekemättä)
-- 5 oikeaa autonostajaa, sama tehtävä kaikille ("vertaa nykyistä autoasi kahteen vaihtoehtoon").
-- Claude laatii tehtävät ja kysymyslistan; tulokset palautekanavaan tai muistiinpanoina.
+### 4.2 Käyttäjätestaus, kevyt malli · omistajan työ · ohje docs/kayttajatestit.md (pikatesti tekemättä)
+- Omistaja valitsi kevyen mallin 18.12.2026: 2–3 tuttua, 5 minuuttia, yksi tehtävä ("paljonko oma autosi maksaa vuodessa").
+- Jatkuva seuranta: palaute, Facebook-kommentit ja käyttötilasto (ajomäärä muutettu ja malli valittu suhteessa sivun avauksiin).
+- Uusi pikatesti ison muutoksen jälkeen tai jos tilasto huononee. Kun ensimmäinen on tehty, lisää otsikkoon "✅ tehty" (muistutus loppuu).
 
 ### 4.3 Hakukonenäkyvyys · koko S · ✅ tehty 18.11.2026 (versio 0.68): canonical, schema.org-kuvaus, noscript-teksti, sitemap.xml. Omistaja voi halutessaan lisätä sivun Google Search Consoleen (vaatii Google-tunnuksen).
 - Staattinen lyhyt selitys ja laskentaperiaatteet HTML:ään (ei vain JavaScriptillä), `noscript`-teksti,
