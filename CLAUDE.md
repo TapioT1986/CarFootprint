@@ -322,6 +322,11 @@ are from the 30.6.2026 extract with an undocumented method and were left as they
   old "tyres and other" default (PT_DEF.tyre) becomes the new default; a custom value keeps its sum with rim 0; old links with X
   get rim 0. Cross-check in the notes: Statistics Finland household survey 14pg (per car 2022: tyres 47, parts 98, servicing
   ~380 EUR; 2016: ~80, 135, ~1 000). Recheck prices about once a year. Test cases 15-17.
+- Private leasing (1.27, owner 2026-12-18, ROADMAP 8.5): car fields lease ('1'), leaseMo (string, required), leaseUp, leaseTerm (months), leaseKm
+  (per year), leaseOver (EUR/km), leaseInc (letters s servicing, t tyres, i insurance, v vehicle tax); share letters l m u t k o i. leaseOf(c)
+  is null until a payment is typed (then the car counts as bought). calc(): price 0, lease = 12 x mo + up / years + extra km, included costs 0,
+  servicing by contract length. Defaults LEASE = K-Auto example contracts (read 18.12.2026; highest extra-km price). Toggling on sets age and
+  odometer 0 (c.leaseBack restores). Cases 21-23, smoke check 21, notes m-lease.
 - Other-costs levels (globals `tyreLvl` 30-150, `servLvl` 30-200, % of default, last in GIDS = share letters u, v): `#more` section
   'Muut kulut' with sliders + chips `[data-set]` b/m/p from LVL (tyres: data/tyres.json `levels`, Rengas365 205/55 R16 19.11.2026:
   lower quartile 57 %, median 83 %, Premium 100 % = the Nokian anchor, which is the default; servicing: 42 % = Statistics Finland

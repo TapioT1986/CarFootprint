@@ -261,6 +261,25 @@ async () => {
     const ids = ['beChart', 'costChart', 'emChart', 'yrChart', 'sums', 'fb', 'costs'], order = [...document.querySelectorAll(ids.map(x => '#' + x).join(','))].map(e => e.id);
     if (order.join() !== ids.join()) problems.push(`${lang}: results are in the order ${order.join(', ')}`);
   }
+  // 21. Private leasing on the card: without a payment the car is calculated as bought; with one there is no depreciation,
+  //     the fields survive a shared link, and turning it off brings the bought car back
+  if (typeof leaseOf === 'function') {
+    const keep = cars, fire = (el, type) => el.dispatchEvent(new Event(type, {bubbles: true}));
+    cars = [carFromRow(CATALOG.find(r => r[0] === 'Toyota' && r[1] === 'Corolla' && r[2] === 'H'), 4), keep[0]]; renderCars(); update();
+    const before = JSON.stringify(calc(cars[0], g())), tick = () => document.querySelector('[data-lease="0"]');
+    tick().checked = true; fire(tick(), 'change');
+    if (!$('leaseMo0') || $('price0') || $('leaseN0').hidden || calc(cars[0], g()).lease !== 0) problems.push(`${lang}: leasing without a payment is not calculated as bought`);
+    $('leaseMo0').value = '450'; fire($('leaseMo0'), 'input');
+    const r = calc(cars[0], g()), over = Math.max(0, g().km - 10000) * 0.3;
+    if (Math.abs(r.lease - 5400 - over) > 0.01 || r.dep !== 0 || r.loan > 0 || r.serv !== 0 || r.tyres !== 0) problems.push(`${lang}: lease ${r.lease}, depreciation ${r.dep}, loan ${r.loan}`);
+    if ($('lgLease').hidden || /NaN|undefined/.test($('sums').innerHTML + $('costs').innerHTML + $('costChart').innerHTML + $('yrChart').innerHTML)) problems.push(`${lang}: the leasing view is broken`);
+    fits('with a leased car');
+    const s = carFromShare(carToShare(cars[0], 0), 0, EX_VERSION);
+    if (Math.abs(calc(s, g()).total - r.total) > 0.01) problems.push(`${lang}: shared leased car costs ${calc(s, g()).total} instead of ${r.total}`);
+    tick().checked = false; fire(tick(), 'change');
+    if (JSON.stringify(calc(cars[0], g())) !== before) problems.push(`${lang}: turning leasing off does not restore the bought car`);
+    cars = keep; renderCars(); update();
+  }
   // 13. No tracking: the page loads nothing from other hosts (fonts come from fonts/ in the repository)
   const foreign = performance.getEntriesByType('resource').map(e => e.name).filter(u => new URL(u).host !== location.host);
   if (foreign.length) problems.push(`${lang}: page loaded files from other hosts: ${[...new Set(foreign)].join(', ')}`);

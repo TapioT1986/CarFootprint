@@ -351,6 +351,13 @@ nämä kolme ideaa puuttuvat meiltä.
   (eri pituiset jaksot: näytä vain vuosikulu tai kerro jaksot), jakolinkkeihin (uusi SHARE_F-kirjain) ja testitapauksiin.
 - Avoin: jäljellä olevan käyttöiän arvio ehdollisena jo saavutettuun ikään (nyt mediaani miinus ikä, varovainen).
 
+### 8.5 Yksityisleasing · koko M · ✅ tehty 18.12.2026 (versio 1.27; omistajan toive)
+- Auton kortilla valinta "Yksityisleasing oston sijaan": kuukausierä omasta tarjouksesta, ensimmäinen erä, sopimusaika, ajomäärä,
+  ylikilometrit ja erään sisältyvät kulut (huolto, renkaat, vakuutukset, vero). Oletusehdot: K-Auton esimerkkisopimukset
+  (k-auto.fi/leasing/yksityisleasing, luettu 18.12.2026; tarjoukset voimassa 31.12.2026 asti → tarkista ehdot vuodenvaihteen jälkeen).
+- Myöhemmin: ajamattomien kilometrien hyvitys, palautusvauriot ja ennenaikainen päättäminen (lähde puuttuu); leasing "Hae edullisin"
+  -hakuun vain, jos löytyy avoin tarjousdata; yritysleasing yrittäjäosan mukana (vaihe 11).
+
 ## Vaihe 9 – Takaisinkutsut (omistaja 17.12.2026)
 
 ### 9.1 Mallin takaisinkutsut auton kortille · koko M · odottaa Traficomin käyttölupaa

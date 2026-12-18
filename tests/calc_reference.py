@@ -112,13 +112,20 @@ def compute(case, vtax, cur_year):
     resid = 0 if G.get("toEnd") else max(0, c["price"] * keep * km_adj * G.get("residK", 1) * (1 - G.get("saleK", 0)))  # saleK: dealer trade-in margin (Kamux 2025: 10.5 %)
     # left out of the comparison by the user: "s" servicing, "t" tyres, "o" other, "c" home charger
     ex = G.get("excl", "")
-    dep = (c["price"] - resid) / n
+    # private leasing: no purchase, no depreciation, no loan for the car; payments + first payment over the contract + extra km
+    le, inc = c.get("lease") == "1" and float(c.get("leaseMo") or 0) > 0, ""
+    price, lease, lease_over, lease_years = c["price"], 0, 0, n
+    if le:
+        price, resid, inc, lease_years = 0, 0, c.get("leaseInc", "st"), c.get("leaseTerm", 48) / 12
+        lease_over = max(0, km - c.get("leaseKm", 10000)) * c.get("leaseOver", 0.30)
+        lease = 12 * float(c["leaseMo"]) + c.get("leaseUp", 0) / lease_years + lease_over
+    dep = (price - resid) / n
     # home charger: one-off investment with the purchase (default 1200 EUR for E and P, none for the current car),
     # financed like the car, value wearing out evenly over 10 years
     chg_i = 0 if c.get("mine") or "c" in ex else max(0, c.get("chg", 1200 if pt in "EP" else 0))
     chg_resid = chg_i * max(0, 1 - n / 10)
     chg = (chg_i - chg_resid) / n
-    buy = c["price"] + chg_i
+    buy = price + chg_i
     # current car: its own remaining loan; other cars: own money + current car's net value (trade-in)
     if c.get("mine"):
         loan, loan_years = max(0, c.get("debt", 0)), (float(c.get("debtYears") or 0) or G["loanYears"])
@@ -131,21 +138,23 @@ def compute(case, vtax, cur_year):
     litres = km / 100 * c["fuel"] * c["real"] * (1 - el) * city_mix(G["city"], fuel_r)
     kwh = km / 100 * c["kwh"] * c["real"] * el * (1 + G["loss"]) * city_mix(G["city"], CITY_R["E"])
     energy = litres * (G["pD"] if pt == "D" else G["pB"]) + kwh * G["pE"]
-    tax = vehicle_tax(c, vtax, cur_year) if c["tax"] in ("", None) else float(c["tax"])
+    tax = 0 if "v" in inc else vehicle_tax(c, vtax, cur_year) if c["tax"] in ("", None) else float(c["tax"])
     # price levels from the "Other costs" settings (share of the default; 1 = default)
-    serv = 0 if "s" in ex else c["serv"] * serv_factor(pt, c["odo"], c["odo"] + km * n) * G.get("servL", 1)
-    tyres = 0 if "t" in ex else tyre_cost(c, km) * G.get("tyreL", 1)
-    other = tyres + (0 if "o" in ex else c["other"]) + chg + c["traf"] + c["kasko"] + tax + serv
-    total = dep + cap + energy + other
+    serv = 0 if "s" in ex or "s" in inc else c["serv"] * serv_factor(pt, c["odo"], c["odo"] + km * lease_years) * G.get("servL", 1)
+    tyres = 0 if "t" in ex or "t" in inc else tyre_cost(c, km) * G.get("tyreL", 1)
+    other = tyres + (0 if "o" in ex else c["other"]) + chg + (0 if "i" in inc else c["traf"] + c["kasko"]) + tax + serv
+    total = dep + cap + lease + energy + other
     drive = litres * (G["eD"] if pt == "D" else G["eB"]) + kwh * G["eEl"]
     batt = c["batt"] if pt in "EP" else 0
     make_t = (c["make"] + batt * BATT_T_PER_KWH) * 1000
     make = make_t / c["life"]
     # switching decision over the whole ownership: current car 0, new car (age < 1) all, used car years / remaining life
     sw_make = 0 if c.get("mine") else make_t if c["age"] < 1 else make_t * n / max(n, c["life"] - c["age"])
-    cash = pay + (energy + other) / 12
+    cash = pay + (energy + other) / 12 + ((float(c["leaseMo"]) + lease_over / 12) if le else 0)
     r = dict(dep=dep, resid=resid, cap=cap, energy=energy, tax=tax, serv=serv, tyres=tyres, other=other, total=total,
              drive=drive, make=make, em=drive + make, swMake=sw_make, swEm=drive * n + sw_make, pay=pay, cash=cash)
+    if le:
+        r["lease"] = lease
     return {k: round(v, 2) for k, v in r.items()}
 
 
