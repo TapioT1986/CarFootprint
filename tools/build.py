@@ -752,6 +752,9 @@ def main():
     page = page.replace("__TRANSIT__", json.dumps(
         {"read": tr["read"], "regions": [r[:3] for r in tr["regions"]], "train": tr["train"]["eur_km"],
          "ebike": tr["ebike"]["eur_year"], "em": tr["em_g_km"]}, ensure_ascii=False, separators=(",", ":")))
+    # Median total mass per catalogue row for the propulsion tax (tools/car_mass.py, Traficom register), 0 = unknown
+    mass = {tuple(r[:3]): r[3] for r in json.loads((root / "data" / "car_mass.json").read_text(encoding="utf-8"))["rows"]}
+    page = page.replace("__CAR_MASS__", json.dumps([mass.get(tuple(r[:3]), 0) for r in catalog], separators=(",", ":")))
     page = page.replace("__PHIST__", json.dumps(prices.get("history"), separators=(",", ":")))
     # Periodic inspections and model lifetime, fetched by tools/update_inspection.py
     insp = inspection_for_page(catalog, root)

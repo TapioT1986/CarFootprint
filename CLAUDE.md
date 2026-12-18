@@ -116,8 +116,8 @@ are from the 30.6.2026 extract with an undocumented method and were left as they
   needs JS).
 - Vehicle tax (`vehicleTax()`): base tax from CO2 = official l/100km × 23.3 (petrol) / 26.4 (diesel),
   table 1 if NEDC (model year ≤ 2017) else 1 A; EV model year ≥ 2022 + 17.80 c/day; PHEV lowest band.
-  Propulsion tax D 5.5 / E 1.9 / P 0.95 c/day per started 100 kg of total mass; mass is a per-powertrain
-  assumption (c.mass, editable). Car field `tax` empty = automatic. "Other costs" no longer include tax
+  Propulsion tax D 5.5 / E 1.9 / P 0.95 c/day per started 100 kg of total mass; mass is the model's register
+  median since 1.35 (c.mass, editable). Car field `tax` empty = automatic. "Other costs" no longer include tax
   (EX_VERSION 5 subtracts the old tax default from older saves).
 - Manufacturing (car fields `make` = car without battery, `batt` = kWh for E/P): ICCT 2025 Table 1 (8.2 t
   B/D/H, 8.6 t P, 7.5 t E) + batt × 72.8 kg/kWh; default batt = battDef(row, pt): kWh in the model name (battFromName),
@@ -401,6 +401,11 @@ are from the 30.6.2026 extract with an undocumented method and were left as they
   their trip length (default one row of 19.5 km = HLT 2021 car-driver trip), scaled by k / G.km; taxi = km/10 x NC_TAXI10
   (app 20 = top of Traficom 13-20 EUR, call 34.92 = Taksiliitto median 30.77 + VAT 13.5 %), rental/share user prices (empty =
   missing), season ticket 12 x pt once, walk 0. ncUpdate() draws #ncChart and the crossing km per car. Notes m-nocar. Smoke 16.
+- Public charging, total mass, tyre changes (1.35, owner 2026-12-19): globals pubShare (default 22 %), pPub (0.32 EUR/kWh) and swap ('' / w 84 / h 158
+  EUR, SWAP), last in GIDS. calc(): only for E, kwhPub = share without the extra socket loss, kwhHome with it. Source: Traficom market review 2025
+  (223 GWh public, 786 home, EUR 71 M incl. VAT). CAR_MASS = data/car_mass.json from tools/car_mass.py (stdlib; median total mass per D/E/P row, rerun with a
+  new register extract and when the catalogue changes); massDef(r), PT_DEF.mass = powertrain medians; EX_VERSION 16 moves untouched old masses.
+  Notes m-pub, m-tax, m-tyre. Cases 33-34, smoke 28. Comparing versions by script: make sure it reads the file given, not index.html.
 - Car-free version 2 (1.34, owner 2026-12-19, ROADMAP 6.2.1): data/transit.json -> TRANSIT (regions [name, 30-day ticket, single], train EUR/km, e-bike
   EUR/yr, em g/km; check each January). New NC fields single, city, trainKm, bike and ways train / ebike; public transport = min(12 x season ticket,
   trips x single). ncCost(G, k, P) also returns em (kg; taxi and rental = average petrol car incl. manufacture, ncCarEm()). ncExample(G) = 10 % taxi, rest of
@@ -473,7 +478,6 @@ calculator (trade-in, remaining loan, switching emissions), uncertainty scenario
 
 
 - Use the inspection-based lifetime as the model default for `life` (owner chose information-only first, 2026-11).
-- Per-model total mass from the Traficom register (needs the ~200 MB source file) for the propulsion tax.
 - A Finnish or European source for the servicing-and-repair rise (now US Consumer Reports factors).
 - A "what the same yearly money buys" view, once the above exist.
 - No car of your own: v1 done (0.89); more sourced prices (rental, car-sharing, transit, delivery, cargo bike) in ROADMAP 6.2.

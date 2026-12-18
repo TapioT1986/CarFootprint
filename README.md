@@ -63,7 +63,7 @@ Feedback and bug reports: [GitHub issues](https://github.com/TapioT1986/CarFootp
 - The EEA measurements cover cars registered 2021–2024. WLTP cars from 2018–2020 get the same factor; NEDC cars get the ICCT gap instead, which is an EU average, not model-specific.
 - Manufacturing emissions are for a medium-size car; small cars take less to make and large ones more. Insurance and the starting level of servicing costs are rough assumptions.
 - The mileage factors for servicing and repairs come from US data. Battery wear adds no cost: it shortens the range but barely raises consumption.
-- Total mass for the propulsion tax is an assumption by powertrain, not the model's own mass. Pending government proposal HE 173/2026 (about €6 a year less base tax for combustion cars over 10 years old) is not included.
+- Total mass for the propulsion tax is the median of the model in the Traficom register (tools/car_mass.py); versions of a model differ. Electric cars are assumed to take 22 % of their electricity from public chargers at 0.32 EUR/kWh (Traficom market review 2025); both can be changed. Pending government proposal HE 173/2026 (about €6 a year less base tax for combustion cars over 10 years old) is not included.
 - Depreciation is calibrated on imported used cars, which tend to be in better condition than the average car sold in Finland. It is one rate for all models.
 - 10 of the 216 electric and plug-in models have no model-specific electricity figure and fall back to a default.
 - The example cars' prices are estimates from the Tax Administration's taxation values of imported used cars, not live market prices.

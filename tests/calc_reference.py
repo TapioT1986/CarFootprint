@@ -140,15 +140,18 @@ def compute(case, vtax, cur_year):
     cap = per_year + own_tied * G["rate"]
     fuel_r = CITY_R["B" if pt == "E" else pt]
     litres = km / 100 * c["fuel"] * c["real"] * (1 - el) * city_mix(G["city"], fuel_r)
-    kwh = km / 100 * c["kwh"] * c["real"] * el * (1 + G["loss"]) * city_mix(G["city"], CITY_R["E"])
-    energy = litres * (G["pD"] if pt == "D" else G["pB"]) + kwh * G["pE"]
+    # public charging of an electric car: share pubS at price pP, without the extra loss of a household socket
+    used, ps = km / 100 * c["kwh"] * c["real"] * el * city_mix(G["city"], CITY_R["E"]), G.get("pubS", 0) if pt == "E" else 0
+    home, public = used * (1 - ps) * (1 + G["loss"]), used * ps
+    kwh = home + public
+    energy = litres * (G["pD"] if pt == "D" else G["pB"]) + home * G["pE"] + public * G.get("pP", 0)
     ben_w = min(G.get("workKm", 0), km)
     if be:
         energy *= (km - ben_w) / km if be == "u" else 0
     tax = 0 if "v" in inc else vehicle_tax(c, vtax, cur_year) if c["tax"] in ("", None) else float(c["tax"])
     # price levels from the "Other costs" settings (share of the default; 1 = default)
     serv = 0 if "s" in ex or "s" in inc else c["serv"] * serv_factor(pt, c["odo"], c["odo"] + km * lease_years) * G.get("servL", 1)
-    tyres = 0 if "t" in ex or "t" in inc else tyre_cost(c, km) * G.get("tyreL", 1)
+    tyres = 0 if "t" in ex or "t" in inc else tyre_cost(c, km) * G.get("tyreL", 1) + G.get("swap", 0)  # swap: tyre changes at a shop
     other = tyres + (0 if "o" in ex or be == "f" else c["other"]) + chg + (0 if "i" in inc else c["traf"] + c["kasko"]) + tax + serv
     ben_v = ben_c = 0
     if be:

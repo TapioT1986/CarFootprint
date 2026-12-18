@@ -406,6 +406,26 @@ async () => {
     if (off === null) localStorage.removeItem('carfootprint.nchint'); else localStorage.setItem('carfootprint.nchint', off);
     NC = keep; $('nocar').open = false; renderNc(); set('city', city0); set('km', km0);
   }
+  // 28. Public charging (electric cars only), total mass from the register, tyre changes: settings work, survive a shared link and an
+  //     older save gets the model's mass only if the old default was untouched
+  if ($('pubShare')) {
+    const keep = cars, set = (id, v) => { $(id).value = v; $(id).dispatchEvent(new Event('input', {bubbles: true})); };
+    const E = CATALOG.find(r => r[0] === 'Tesla' && r[1] === 'MODEL 3' && r[2] === 'E'), P = CATALOG.find(r => r[0] === 'Mitsubishi' && r[1] === 'Outlander' && r[2] === 'P'), B = CATALOG.find(r => r[2] === 'B');
+    cars = [carFromRow(E, 3), carFromRow(P, 4), carFromRow(B, 4)]; renderCars(); update();
+    const en = () => cars.map(c => calc(c, g()).energy), ty = () => cars.map(c => calc(c, g()).tyres), a = en(), t = ty(), big = () => [...document.querySelectorAll('#sums .big')].map(e => e.textContent).join();
+    if (cars[0].mass !== massDef(E) || cars[0].mass === PT_DEF.E.mass || !(massDef(E) > 1800 && massDef(E) < 2600)) problems.push(`${lang}: Model 3 total mass ${cars[0].mass}`);
+    set('pubShare', '100'); const b = en(), r = calc(cars[0], g());
+    if (Math.abs(b[0] - r.kwhPub * 0.32) > 0.01 || r.kwhHome !== 0 || !(b[0] > a[0]) || b[1] !== a[1] || b[2] !== a[2]) problems.push(`${lang}: public charging gives ${b}, was ${a}`);
+    $('swap').selectedIndex = 1; $('swap').dispatchEvent(new Event('input', {bubbles: true}));
+    if (ty().some((x, i) => Math.abs(x - t[i] - 84) > 0.01)) problems.push(`${lang}: tyre changes are not added`);
+    const s = shareState(), full = big(); set('pubShare', '22'); $('swap').selectedIndex = 0; update();
+    applyShared(JSON.parse(JSON.stringify(s))); renderCars(); update();
+    if ($('pubShare').value !== '100' || $('swap').value !== 'w' || big() !== full) problems.push(`${lang}: charging or tyre-change settings are lost in a shared link`);
+    const old = m => newCar({...migrateCars([{pt: 'E', mass: m, picked: [...E], age: 3, kwh: 15, batt: 60}], 15)[0]}).mass;
+    if (old(2200) !== massDef(E) || old(2350) !== 2350) problems.push(`${lang}: masses of an older save ${old(2200)} / ${old(2350)}`);
+    if (/NaN|undefined/.test($('sums').innerHTML + $('costs').innerHTML + $('cars').innerHTML)) problems.push(`${lang}: the view with public charging is broken`);
+    set('pubShare', '22'); $('swap').selectedIndex = 0; cars = keep; renderCars(); update();
+  }
   // 13. No tracking: the page loads nothing from other hosts (fonts come from fonts/ in the repository)
   const foreign = performance.getEntriesByType('resource').map(e => e.name).filter(u => new URL(u).host !== location.host);
   if (foreign.length) problems.push(`${lang}: page loaded files from other hosts: ${[...new Set(foreign)].join(', ')}`);

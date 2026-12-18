@@ -89,6 +89,9 @@ Tavoite: vastata kysymykseen "kannattaako nykyinen auto pitää vai vaihtaa, rah
 ### 3.2 Talvi kustannuksiin · koko S–M, vaatii lähteen
 - Kuukausittainen sähkönkulutuksen kerroin Suomen lämpötiloille (lähde-ehdokkaat: NAF, VTT, Traficom/Motiva).
   Toteutetaan vain, jos lähde antaa vuositason vaikutuksen.
+- Haku 19.12.2026: mitattua koko vuoden kulutusta Suomesta tai Pohjoismaista ei löytynyt. Lähin on norjalainen tutkimus (Battery Electric Vehicle
+  Fast Charging – Evidence from the Norwegian Market, 2020): talvella noin 25 % yli WLTP:n, mutta luku on käyttäjien arvio, ei mittaus. Laskurin
+  kerroin 1,20 kattaa jo osan talvesta, joten talvilisä voisi laskea saman asian kahdesti. Ei toteuteta vielä.
 
 ## Vaihe 4 – Käyttäjät mukaan
 
@@ -161,7 +164,7 @@ Katselmus 19.11.2026, verrattu Erkan poista-ai-slop-taitoon. Fontit omalta palve
 ## Vaihe 5 – Tarkkuus (kun edelliset ovat valmiina)
 
 - Katsastuksiin perustuva käyttöikä `life`-oletukseksi (avoin idea).
-- Mallikohtainen kokonaismassa Traficomin rekisteristä käyttövoimaveroon (vaatii ~200 Mt tiedoston).
+- ✅ Mallikohtainen kokonaismassa Traficomin rekisteristä käyttövoimaveroon (19.12.2026, versio 1.35; `tools/car_mass.py`, 349/350 riviä).
 - Suomalainen tai eurooppalainen lähde huollon kasvukertoimille (nyt Consumer Reports, USA).
 - ✅ Renkaat vannekoon mukaan lähteistetyin hinnoin ja kestoin, muut kulut ADAC:n mukaan, huolto ja renkaat tarkistettu
   Tilastokeskuksen kulutustutkimusta vasten (19.11.2026, versio 0.77). Lähde puuttuu yhä arvonaleneman ajomääräkorjaukselle.
@@ -322,7 +325,7 @@ Kattaako verovapaa kilometrikorvaus auton kulut per km (ja kuinka paljon jää y
   lisäkilometrin hinta (energia + huollon kasvu + arvon lasku km:n mukaan), ei keskimääräinen €/km – liittyy avoimeen
   ideaan "€/km → lisäkilometrin hinta".
 
-### 7.2 Pikalatauksen osuus · koko S · hintalähde löydetty, osuuden lähde puuttuu
+### 7.2 Pikalatauksen osuus · koko S · ✅ tehty 19.12.2026 (versio 1.35: julkinen lataus 22 % ja 0,32 €/kWh, Traficomin markkinakatsaus 2025; alla vanhat muistiinpanot)
 Sähköautoille ja lataushybrideille kotilatauksen lisäksi pikalatauksen osuus (%) ja hinta.
 - Hinta: Eleport, Fast-charging price report lokakuu 2026 (julk. 27.10.2026): Suomen mediaani 0,35 €/kWh, 11 operaattoria
   (Tesla, Lidl, ABC, Plugit, K-Lataus, Neste, Faast, St1, Autoliitto, Recharge, IONITY), satunnaislataajan hinnat,
@@ -336,7 +339,7 @@ Sähköautoille ja lataushybrideille kotilatauksen lisäksi pikalatauksen osuus 
 ### 7.3 Kuukausi-, vuosi- ja km-näkymä · koko S · ✅ tehty 17.12.2026 (versio 1.05)
 Tuloskorttien ja kulutaulukon yksikön vaihto välilehdillä (€/kk, €/v, €/km). Kuukausiluvut ovat jo korteissa.
 
-### 7.4 Renkaanvaihdot ja rengashotelli · koko S · lähde vanha
+### 7.4 Renkaanvaihdot ja rengashotelli · koko S · ✅ tehty 19.12.2026 (versio 1.35: valinta Lisäasetuksissa, Vianor 42 € / vaihto ja 37 € / kausi "alkaen"; oletus 0 €)
 - Kuluttajaliiton hintakysely 19.3.2020 (Moottori): renkaanvaihto 20–45 € kerta (16″, kesärenkaat ilman vanteita,
   44 vastausta 13 kunnasta) → kaksi vaihtoa vuodessa 40–90 €. https://moottori.fi/uutinen/ala-maksa-liikaa-renkaanvaihdossa-hurjat-hintaerot/
 - Rengashotelli: ei luotettavaa hintaa (vanhoja 30–120 €). Etsittävä tuoreempi kysely tai ketjujen hinnastot.
@@ -624,6 +627,8 @@ kotilaturi, talvitestit) ja lakiseuranta 15.2., 15.5., 15.8. ja 15.11. Varmistuk
 | **Vähintään kerran vuodessa, tammikuu** (omistaja 18.12.2026) | Leasingvaihtoehdot: tarjoajat, ehdot ja hinnat | `data/leasing.json` käsin tarjoajien sivuilta: päivitä `read`, `valid` ja tarjoukset. Useimmat tarjoukset päättyvät 31.12.2026. Koontiskripti varoittaa yli vuoden vanhoista tiedoista, ja sivu merkitsee päättyneet tarjoukset itse |
 | Kerran vuodessa | VCA:n WLTP-vaiheet | `tools/city_ratio.py` |
 | Kerran vuodessa | Vakuutusvertailut, maahantuojien hinnastot, Suomen Pankin korot | Käsin, lähdelinkit päivitetään |
+| Kerran vuodessa | Julkisen latauksen osuus ja hinta; renkaanvaihdon hinta | Traficomin markkinakatsaus (`pubShare`, `pPub`), Vianorin hinnat (`SWAP`) |
+| Rekisterin päivittyessä | Mallien kokonaismassat | `tools/car_mass.py <rekisteri.csv>` |
 | Kerran vuodessa, tammikuu | Joukkoliikenteen liput, junan hinta ja sähköpyörä | `data/transit.json` käsin: liikennöitsijöiden hinnastot, VR:n tilinpäätös, Traficomin rataliikenne |
 | Lain muuttuessa | Ajoneuvoverotaulukot | `tools/vehicle_tax.py` |
 
