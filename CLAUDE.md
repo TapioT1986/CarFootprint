@@ -349,6 +349,7 @@ are from the 30.6.2026 extract with an undocumented method and were left as they
   not move it. Smoke check 15 also doubles the budget and expects the cheapest not to rise. Notes item m-find. Smoke check 15.
   Minimum electric range (1.22, ROADMAP 6.4): globals `minRange` (km, '' = none) and `rangeMode` ('' = hard frost, default; 's' = summer),
   last in GIDS; rangeOk(c, min) compares evKm(c).cold / .now (same figures as the card); electric cars only, per model year. Smoke check 18.
+  With toEnd (1.25, owner) the finder says so and drops candidates with lifeLeft(c).left < years (lastsOk()). Smoke check 19.
   With a current car (c.mine) it shows its yearly cost as a reference and each result's difference; #findRepl
   (replaceWithCheapest, confirm) keeps the current car and fills the rest of the four slots with the cheapest results.
 - New cars only (global `newOnly`, hidden text input '' / '1', last in GIDS; owner 2026-12-17, 0.95): checkboxes

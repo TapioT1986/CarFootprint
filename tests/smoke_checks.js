@@ -240,6 +240,12 @@ async () => {
     if (evKm(old) || !evRangeText(old).includes('2012')) problems.push(`${lang}: a 2012 Leaf shows a newer car's range`);
     if (!evKm(named)) problems.push(`${lang}: a 2018 Leaf 40 kWh has no range`);
   }
+  // 19. Driven until scrapped: the search says so and leaves out cars not expected to last the ownership period
+  if (typeof lastsOk === 'function') {
+    const G = {...g(), years: 10, toEnd: true}, end = findCheapest(G, ''), all = findCheapest({...G, toEnd: false}, '');
+    if (!end.length || end.some(o => { const l = lifeLeft(o.c); return l && l.left < 10; })) problems.push(`${lang}: the search offers cars that will not last 10 years`);
+    if (end.length && all.length && Math.abs(end[0].t.total - all[0].t.total) < 1) problems.push(`${lang}: driven until scrapped does not change the search`);
+  }
   // 13. No tracking: the page loads nothing from other hosts (fonts come from fonts/ in the repository)
   const foreign = performance.getEntriesByType('resource').map(e => e.name).filter(u => new URL(u).host !== location.host);
   if (foreign.length) problems.push(`${lang}: page loaded files from other hosts: ${[...new Set(foreign)].join(', ')}`);
