@@ -1,0 +1,45 @@
+{
+ "description": "Adult public transport prices by urban region for the 'no car of your own' section: [region, 30-day season ticket EUR, cheapest single ticket EUR (app or travel card), operator, zones]. Smallest zone of each region. Check once a year in January.",
+ "read": "2026-12-19",
+ "source": "Yle 15.11.2026, comparison of 18 urban regions (cheapest app or card price, smallest zone); Helsinki region: HSL prices from 1.1.2027",
+ "url": "https://yle.fi/a/74-20255932",
+ "hsl_url": "https://www.sttinfo.fi/tiedote/72447894/hsl-panostaa-tulevina-vuosina-kasvuun-lippujen-hintoihin-maltillisia-muutoksia-ensi-vuodelle?publisherId=4396&lang=fi",
+ "regions": [
+  ["Helsingin seutu", 75.3, 3.35, "HSL (Helsingin seudun liikenne)", "AB (2 vyöhykettä)"],
+  ["Hämeenlinna", 54.0, 2.4, "Hämeenlinnan seudun joukkoliikenne", "A (1 vyöhyke)"],
+  ["Joensuu", 69.0, 3.0, "JOJO (Joensuun seudun joukkoliikenne)", "1 vyöhyke (A, B, C tai D)"],
+  ["Jyväskylä", 60.0, 2.7, "Linkki (Jyväskylän seudun joukkoliikenne)", "1 vyöhyke (A = keskusta)"],
+  ["Kotkan seutu", 57.0, 3.25, "Kotkan seudun liikenne (Jonne & Minne)", "1 vyöhyke (A = Kotka tai B = Hamina ja Pyhtää)"],
+  ["Kouvola", 57.0, 2.9, "Kouvolan kaupungin joukkoliikenne", "Tasataksa (ei vyöhykkeitä)"],
+  ["Kuopion seutu", 61.5, 2.85, "Vilkku (Kuopion seudun joukkoliikenne)", "AB"],
+  ["Lahti", 62.0, 2.95, "Lahden seudun liikenne (LSL)", "Tasataksa (ei vyöhykkeitä)"],
+  ["Lappeenranta ja Imatra", 62.0, 2.7, "Lappeenrannan seudun joukkoliikenne (Jouko)", "1 vyöhyke (A = Lappeenrannan tai C = Imatran paikallisliikenne)"],
+  ["Mikkeli", 61.1, 2.51, "Mikkelin paikallis- ja seutuliikenne", "A–A (paikallisliikenne)"],
+  ["Oulun seutu", 64.0, 2.9, "Oulun seudun liikenne (OSL)", "Tasataksa (ei vyöhykkeitä)"],
+  ["Pori ja Ulvila", 59.0, 3.0, "Porin joukkoliikenne", "CITY A"],
+  ["Porvoo", 55.0, 2.6, "Porvoon Bussi", "Tasataksa (ei vyöhykkeitä)"],
+  ["Rovaniemi", 56.5, 2.9, "Linkkari", "A tai B (1 vyöhyke)"],
+  ["Seinäjoki", 42.0, 3.09, "Härmän Liikenne Oy", "Ei vyöhykkeitä (Kanta-Seinäjoki)"],
+  ["Tampereen seutu", 65.0, 2.5, "Tampereen seudun joukkoliikenne (Nysse)", "AB (2 vyöhykettä)"],
+  ["Turun seutu", 57.0, 2.6, "Turun seudun joukkoliikenne (Föli)", "Tasataksa (ei vyöhykkeitä)"],
+  ["Vaasan seutu", 57.1, 2.1, "Vaasan seudun joukkoliikenne (Lifti)", "1 vyöhyke (A = Kanta-Vaasa ja Sepänkylä)"]
+ ],
+ "train": {
+  "eur_km": 0.12,
+  "basis": "VR long-distance revenue 2025 EUR 474.5 M (annual results; includes Sweden and restaurant services, so the figure is high) / (16.1 M trips x 273 km average, Traficom rail statistics 2025) = 0.108, plus 13.5 % VAT = 0.123 EUR/km, rounded"
+ },
+ "ebike": {
+  "eur_year": 730,
+  "price": 3300,
+  "years": 8,
+  "running": 315,
+  "basis": "Average price of company bikes EUR 3 300 (Gobybike, Taloustaito), 8 years (TNO 2010 in ECF 2011), servicing, wear parts, electricity and battery wear EUR 315 a year at 3 000 km (Emilia Sport)"
+ },
+ "em_g_km": {
+  "pt": 95,
+  "train": 41,
+  "ebike": 17,
+  "walk": 0
+ },
+ "em_basis": "Urban bus 95 and conventional train 41 g CO2e per passenger-km, well-to-wheel, EU-27 2018 (Fraunhofer ISI and CE Delft for the EEA, tables 12.6 and 12.10); e-bike 17 g/km incl. manufacture (TNO 2010 in ECF 2011)"
+}

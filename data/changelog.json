@@ -1,6 +1,9 @@
 {
  "description": "Changes shown in the page's 'What's new' list (newest first). fb = made from user feedback (thumbs, bug reports, comments). No names or feedback text, only what changed. Add a row whenever a change made from feedback is published.",
  "items": [
+  {"date": "2026-12-19", "ver": "1.34", "fb": false,
+   "fi": "Entä ilman omaa autoa? -osio laajeni: 18 kaupunkiseudun lippuhinnat valmiina, juna ja sähköpyörä uusina kulkutapoina sekä päästöt. Jos ajat vähän tai enimmäkseen kaupungissa, laskuri kertoo itse, jos autoton vaihtoehto olisi selvästi halvempi.",
+   "en": "The section on having no car of your own has grown: ticket prices for 18 Finnish urban regions, train and e-bike as new options, and emissions. If you drive little or mostly in the city, the calculator tells you when going car-free would be clearly cheaper."},
   {"date": "2026-12-19", "ver": "1.33", "fb": true,
    "fi": "Uusi osio: Historia ja tulevaisuus. Kirjoita ostovuosi ja ostohinta, niin näet, paljonko nykyinen autosi on maksanut silloisilla energian hinnoilla ja mitä vertailun autot maksaisivat seuraavat yhtä monta vuotta. Kiitos ideasta!",
    "en": "New section: Past and future. Enter the year of purchase and the price you paid to see what your current car has cost at the energy prices of the time, and what the cars here would cost over the next equally many years. Thanks for the idea!"},

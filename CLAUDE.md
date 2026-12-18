@@ -401,6 +401,11 @@ are from the 30.6.2026 extract with an undocumented method and were left as they
   their trip length (default one row of 19.5 km = HLT 2021 car-driver trip), scaled by k / G.km; taxi = km/10 x NC_TAXI10
   (app 20 = top of Traficom 13-20 EUR, call 34.92 = Taksiliitto median 30.77 + VAT 13.5 %), rental/share user prices (empty =
   missing), season ticket 12 x pt once, walk 0. ncUpdate() draws #ncChart and the crossing km per car. Notes m-nocar. Smoke 16.
+- Car-free version 2 (1.34, owner 2026-12-19, ROADMAP 6.2.1): data/transit.json -> TRANSIT (regions [name, 30-day ticket, single], train EUR/km, e-bike
+  EUR/yr, em g/km; check each January). New NC fields single, city, trainKm, bike and ways train / ebike; public transport = min(12 x season ticket,
+  trips x single). ncCost(G, k, P) also returns em (kg; taxi and rental = average petrol car incl. manufacture, ncCarEm()). ncExample(G) = 10 % taxi, rest of
+  city share by public transport, rest by train (assumptions). Suggestion `#ncHint` after #sens (ncHint()): only with an untouched profile, private
+  ownership, km <= 8 000 or city >= 70 %, and >= 500 EUR cheaper; dismissed with localStorage `carfootprint.nchint` = '0'. Smoke 27.
 - Past and future (`#hist` <details> before #nocar, 1.33, owner 2026-12-19, ROADMAP 3.1.1): actual cost of the current car since purchase vs. every
   car over the next equally many years at the same km/yr. Inputs in c.hist {y, m, price, odo, serv, loan} (saved with the car, not in share links, not
   GIDS). histCalc(c, G, now) reuses calc() for litres, kWh, tax etc. (keeps the present age, so tax table and consumption follow the model year) and

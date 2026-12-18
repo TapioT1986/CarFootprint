@@ -747,6 +747,11 @@ def main():
     # Energy price ranges (15 years, 12-month averages in today's money), from tools/update_prices.py
     prices = json.loads((root / "data" / "prices.json").read_text(encoding="utf-8"))
     page = page.replace("__PRANGE__", json.dumps(prices.get("ranges"), separators=(",", ":")))
+    # Public transport prices by region, train price, e-bike cost and emissions for the car-free section (data/transit.json)
+    tr = json.loads((root / "data" / "transit.json").read_text(encoding="utf-8"))
+    page = page.replace("__TRANSIT__", json.dumps(
+        {"read": tr["read"], "regions": [r[:3] for r in tr["regions"]], "train": tr["train"]["eur_km"],
+         "ebike": tr["ebike"]["eur_year"], "em": tr["em_g_km"]}, ensure_ascii=False, separators=(",", ":")))
     page = page.replace("__PHIST__", json.dumps(prices.get("history"), separators=(",", ":")))
     # Periodic inspections and model lifetime, fetched by tools/update_inspection.py
     insp = inspection_for_page(catalog, root)

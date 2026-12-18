@@ -378,6 +378,34 @@ async () => {
     if (big() !== before || carToShare(c, 0) !== link) problems.push(`${lang}: purchase details change the results or the shared link`);
     $('hist').open = false; cars = keep; renderCars(); update();
   }
+  // 27. Car-free, version 2: ticket prices by region, season ticket or single tickets whichever is cheaper, train, e-bike and emissions;
+  //     the suggestion shows only for low mileage or city driving, its figure matches the example, and the results do not change
+  if (typeof ncHint === 'function') {
+    const keep = NC, off = localStorage.getItem('carfootprint.nchint'), km0 = $('km').value, city0 = $('city').value, set = (id, v) => { $(id).value = v; $(id).dispatchEvent(new Event('input', {bubbles: true})); };
+    const big = () => [...document.querySelectorAll('#sums .big')].map(e => e.textContent).join();
+    localStorage.removeItem('carfootprint.nchint'); NC = ncDefault(); $('nocar').open = true; renderNc(); set('city', '39'); set('km', '15000');
+    if (!$('ncHint').hidden) problems.push(`${lang}: car-free suggestion shows at 15 000 km`);
+    set('km', '5000'); const before = big();
+    if ($('ncHint').hidden) problems.push(`${lang}: no car-free suggestion at 5 000 km`);
+    set('ncCity', 'Tampereen seutu');
+    if (+NC.pt !== 65 || +NC.single !== 2.5) problems.push(`${lang}: region prices ${NC.pt} / ${NC.single}`);
+    const G = g(), cost = rows => ncCost(G, G.km, {...NC, rows}), R = (n, km, m) => ({name: '', n, km, m});
+    const few = cost([R(100, 5, 'pt')]).total, many = cost([R(500, 10, 'pt')]).total, tr = cost([R(50, 100, 'train')]), bike = cost([R('', 5, 'ebike')]);
+    if (Math.abs(few - 250) > 0.01 || Math.abs(many - 780) > 0.01) problems.push(`${lang}: public transport costs ${few} / ${many}, not 250 / 780`);
+    if (Math.abs(tr.total - 600) > 0.01 || Math.abs(tr.em - 205) > 0.01 || Math.abs(bike.total - 730) > 0.01 || Math.abs(bike.em - 85) > 0.01) problems.push(`${lang}: train ${tr.total} / ${tr.em}, e-bike ${bike.total} / ${bike.em}`);
+    fits('with the car-free suggestion');
+    document.querySelector('[data-nchint="show"]').click();
+    const sum = NC.rows.reduce((s, r) => s + (r.n === '' ? 0 : r.n * r.km), 0);
+    if (NC.rows.length !== 3 || sum > 5000 || !$('ncHint').hidden) problems.push(`${lang}: the example was not filled in (${NC.rows.length} rows, ${sum} km)`);
+    if (big() !== before) problems.push(`${lang}: the car-free section changes the results`);
+    if (/NaN|undefined|Infinity/.test($('ncOut').innerHTML + $('ncChart').innerHTML + $('ncRows').innerHTML)) problems.push(`${lang}: the car-free section is broken`);
+    fits('with the car-free example');
+    NC = ncDefault(); renderNc(); set('km', '15000'); set('city', '80');
+    if ($('ncHint').hidden) problems.push(`${lang}: no car-free suggestion for city driving`); else document.querySelector('[data-nchint="off"]').click();
+    update(); if (!$('ncHint').hidden) problems.push(`${lang}: a dismissed suggestion comes back`);
+    if (off === null) localStorage.removeItem('carfootprint.nchint'); else localStorage.setItem('carfootprint.nchint', off);
+    NC = keep; $('nocar').open = false; renderNc(); set('city', city0); set('km', km0);
+  }
   // 13. No tracking: the page loads nothing from other hosts (fonts come from fonts/ in the repository)
   const foreign = performance.getEntriesByType('resource').map(e => e.name).filter(u => new URL(u).host !== location.host);
   if (foreign.length) problems.push(`${lang}: page loaded files from other hosts: ${[...new Set(foreign)].join(', ')}`);

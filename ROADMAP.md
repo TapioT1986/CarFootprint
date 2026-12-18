@@ -237,7 +237,10 @@ Hinnat ja oletukset näkyvät perusteluissa; puuttuvat lähteet merkitään olet
 **Päätettävää omistajan kanssa:** (1) mitkä vaihtoehdot ensimmäiseen versioon, (2) taksin hinta: sovellus vai muu tilaus
 oletukseksi, (3) näytetäänkö vaihtoehto vain pienillä ajomäärillä (esim. alle 10 000 km) vai aina.
 
-### 6.2.1 Autoton vaihtoehto 2: joukkoliikenne, pyöräily ja oma-aloitteinen ehdotus · koko M–L · omistajan toive 18.12.2026, tulevaisuudessa
+### 6.2.1 Autoton vaihtoehto 2: joukkoliikenne, pyöräily ja oma-aloitteinen ehdotus · koko M–L · ✅ tehty 19.12.2026 (versio 1.34; omistajan toive 18.12.2026)
+- **Tehty:** 18 seudun lippuhinnat (Yle 15.11.2026, HSL 2027), kertalippu tai kausilippu, juna, sähköpyörä, päästöt ja vihje tulosten alla (`data/transit.json`).
+- **Puuttuu yhä:** usean vyöhykkeen liput, tavallisen ja kuormapyörän kulu (lähde), kaupunkipyörät, kimppakyyti, kotiinkuljetus, pitkän matkan bussit,
+  vuokra- ja yhteiskäyttöauton hinnat, perheen koko, lähde matkojen jakaumalle. Alla alkuperäinen suunnitelma.
 - **Nyt (0.89):** joukkoliikenteen voi valita, mutta kausilipun hinta pitää kirjoittaa itse; kävely tai pyörä maksaa 0 €. Osio on suljettu eikä
   laskuri ehdota sitä.
 - **Kulkutavat lähteistetyin hinnoin:**
@@ -621,6 +624,7 @@ kotilaturi, talvitestit) ja lakiseuranta 15.2., 15.5., 15.8. ja 15.11. Varmistuk
 | **Vähintään kerran vuodessa, tammikuu** (omistaja 18.12.2026) | Leasingvaihtoehdot: tarjoajat, ehdot ja hinnat | `data/leasing.json` käsin tarjoajien sivuilta: päivitä `read`, `valid` ja tarjoukset. Useimmat tarjoukset päättyvät 31.12.2026. Koontiskripti varoittaa yli vuoden vanhoista tiedoista, ja sivu merkitsee päättyneet tarjoukset itse |
 | Kerran vuodessa | VCA:n WLTP-vaiheet | `tools/city_ratio.py` |
 | Kerran vuodessa | Vakuutusvertailut, maahantuojien hinnastot, Suomen Pankin korot | Käsin, lähdelinkit päivitetään |
+| Kerran vuodessa, tammikuu | Joukkoliikenteen liput, junan hinta ja sähköpyörä | `data/transit.json` käsin: liikennöitsijöiden hinnastot, VR:n tilinpäätös, Traficomin rataliikenne |
 | Lain muuttuessa | Ajoneuvoverotaulukot | `tools/vehicle_tax.py` |
 
 ## Mitä ei tehdä nyt
