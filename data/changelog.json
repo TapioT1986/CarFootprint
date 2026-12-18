@@ -1,6 +1,9 @@
 {
  "description": "Changes shown in the page's 'What's new' list (newest first). fb = made from user feedback (thumbs, bug reports, comments). No names or feedback text, only what changed. Add a row whenever a change made from feedback is published.",
  "items": [
+  {"date": "2026-12-18", "ver": "1.311", "fb": false,
+   "fi": "Renkaiden hintatasot on tarkistettu kolmesta lähteestä. Budjettitaso nousi 57 prosentista 63 prosenttiin, keskiverto pysyi 83 prosentissa.",
+   "en": "The tyre price levels were checked against three sources. The budget level rose from 57% to 63%; the average stayed at 83%."},
   {"date": "2026-12-18", "ver": "1.31", "fb": false,
    "fi": "Työsuhdeauto mukana: palkansaaja voi valita auton kortilta vapaan autoedun tai käyttöedun ja verrata sitä omaan autoon (vuoden 2027 arvot). Rengashinnat tarkistettu myös muista kaupoista.",
    "en": "Company cars: on the car card an employee can choose an unlimited or limited car benefit and compare it with an own car (2027 values). Tyre prices were checked against other shops."},

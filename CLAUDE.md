@@ -343,7 +343,7 @@ are from the 30.6.2026 extract with an undocumented method and were left as they
   ([data-bent] on the card). Cases 30-32, smoke check 25, notes m-ben.
 - Other-costs levels (globals `tyreLvl` 30-150, `servLvl` 30-200, % of default, last in GIDS = share letters u, v): `#more` section
   'Muut kulut' with sliders + chips `[data-set]` b/m/p from LVL (tyres: data/tyres.json `levels`, Rengas365 205/55 R16 19.11.2026:
-  lower quartile 57 %, median 83 %, Premium 100 % = the Nokian anchor, which is the default; servicing: 42 % = Statistics Finland
+  median 83 %; budget 63 % = lower quartile at giga-rengas.fi 18.12.2026, highest of three sources, `levels.compare`; Premium 100 % = the Nokian anchor, which is the default; servicing: 42 % = Statistics Finland
   14pg 2022 vs 2016, 100 % default, 110 % = dealer ~10 % dearer, Ford/Promira via Taloustaito 31.5.2019) and Leave out chips that
   share `excl` with the cost-table buttons (setExcl); moving a slider re-includes. calc(): serv x G.servL, tyres x G.tyreL. Test case 18.
 - 'perustelut' links (`why(k)`, class `why`): each 'Näin laskenta toimii' <li> has id `m-<key>` (dep, ex, fin, city, mine, month,

@@ -575,7 +575,7 @@ kokonaiskustannuksista perusteluihin.
 ## Ylläpitokalenteri
 
 - Rengashinnat (data/tyres.json): tarkista kerran vuodessa syksyllä, samat renkaat ja kaupat, ja kirjaa päivämäärä. Vertaa aina vähintään
-  kahteen muuhun kauppaan (kenttä `cross_check`; omistaja 18.12.2026). Hintatasot (edullinen, keskihinta) ovat vielä vain Rengas365:stä.
+  kahteen muuhun kauppaan (kenttä `cross_check`; omistaja 18.12.2026). Hintatasot laskettiin 18.12.2026 kolmesta lähteestä (`levels.compare`); käytössä suurin.
 
 | Milloin | Mitä | Miten |
 |---|---|---|
