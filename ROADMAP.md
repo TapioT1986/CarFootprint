@@ -429,10 +429,28 @@ nämä kolme ideaa puuttuvat meiltä.
     2021) 0,9 % + 315 € tai 0,21 €/km. Käyttöetu A 1,5 % + 105 € tai 0,07 €/km, B 1,2 % + 120 € tai 0,08, C 0,9 % + 135 € tai
     0,09. Uushinnasta vähennetään 3 400 €; sähköautolla −170 €/kk; työpaikkalataus 30 €/kk (lataushybridi 20 €). Vuoden
     2027 päätös on julkaistu: arvot päivitetään siitä ennen toteutusta.
-  - ? **Kulutus**: EEA:n pakettiautojen CO₂-seuranta on oma aineistonsa (co2vans.apps.eea.europa.eu, kuten co2cars);
-    OBFCM-todellinen kulutus kerätään myös pakettiautoista 2021 alkaen (Euroopan komissio). Aineiston kentät ja Suomen
-    osuus tarkistetaan lataamalla CSV kuten henkilöautoille. Pakettiautojen todellisen kulutuksen erolle (gap) ei vielä
-    löytynyt lukua. Rekisterin NEDC/WLTP-CO₂ antaa varalle virallisen kulutuksen.
+  - **Kulutus (selvitys 18.12.2026):**
+    - ✔ **Virallinen kulutus:** EEA "Monitoring of CO2 emissions from vans" (asetus 2019/631 7 art., Prod-ID DAT-130-en),
+      vuodet 2012–2025; uusin 2025 Provisional 25.6.2026 (SQL-taulu co2vans_2025Pv27), katselin co2vans.apps.eea.europa.eu,
+      kenttäkuvaus Table-definition-vans-2025-Provisional.xlsx (sdi.eea.europa.eu, record 1eab83c4-…). Sama rakenne kuin
+      henkilöautoilla, joten Suomen rivit (WLTP-kulutus, sähkön Wh/km, toimintasäde, massa) haetaan samalla tavalla:
+      katselimesta suodatus Country FI + "Download search results (CSV)" → sources/ ja tools/ev_range.py-tyyppinen skripti.
+      ? Katselin ei auennut Clauden selaimesta 18.12. (yhteys estyi); omistaja voi ladata CSV:n, tai yritetään myöhemmin.
+    - ✔ **Todellinen kulutus (OBFCM), komissio:** 2021-aineisto (SWD(2024) 59, 18.3.2024, luku 6.1.3, taulukko 13):
+      6 581 bensa- ja dieselpakettia, alle 1 % N1-rekisteröinneistä, "merely indicative": ero dieselillä 16,5 %
+      (+1,12 l/100 km, +29,4 g/km), bensalla 18,6 % (+1,13 l/100 km); N1-lataushybridit noin kolminkertainen (207 %).
+      2022-aineisto (komission uutinen 26.7.2024): 85 000 vuonna 2022 rekisteröityä dieselpakettia (9 % rekisteröinneistä,
+      painottuu raskaisiin), alustava ero noin 13 %, "insufficient to draw conclusions".
+    - ✔ **TNO 2023 R12726V2** (4.4.2024, Alankomaat, Travelcard-tankkausdata, noin 70 000 dieselpakettia): todellinen ja
+      WLTP-CO₂ melko vakaat vuoden 2020 puolivälistä; kasvu valmistusvuosina 2018–2020 selittyy painon kasvulla.
+      Prosenttiluku vain kuvissa (3-5, 3-7), ei tekstissä.
+    - ? **EEA:n OBFCM-tiedostot pakettiautoille:** "Real world emissions from cars and vans" -aineistossa on 2024-julkaisu
+      (3.9.2026, kattaa 2024); henkilöautoille käytetään tiedostoja 2024_Cars_Aggregated.csv ja 2024_Cars_Raw.csv, joten
+      vastaavat Vans-tiedostot ovat todennäköisiä. climate-energy.eea.europa.eu antoi 18.12. virheen 503: tarkistetaan
+      myöhemmin, löytyykö valmistaja- ja mallikohtainen pakettiautojen ero (kuten data/eea_obfcm_2024_*.csv).
+    - **Ehdotus oletukseksi**, jos mallikohtaista ei saada: dieselpakettien ero 16,5 % (komission 2021, suurempi kuin
+      2022:n alustava 13 % = pessimistinen valinta), molemmat sivulla näkyviin. Vanhoille (NEDC) ICCT:n henkilöautojen ero
+      on vain varaoletus ja merkitään sellaiseksi. Rekisterin NEDC/WLTP-CO₂ antaa virallisen kulutuksen, jos EEA:sta ei osumaa.
   - ? Arvonalenema (Verohallinnon verotusarvotaulukot pakettiautoille), vakuutus, huolto ja C-renkaat: ei vielä haettu.
 - ✅ Päätetty 18.12.2026: laskuri tehdään myös yrittäjille (alv-vähennys, poistot, verotus, kilometrikorvaus vs. yrityksen
   auto). Avoin: julkaistaanko yrittäjäosa heti avoimesti vai harkitaanko kaupallista mallia (omistaja pohtii; huom. AGPL,
