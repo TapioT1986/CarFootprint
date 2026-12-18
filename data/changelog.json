@@ -1,6 +1,9 @@
 {
  "description": "Changes shown in the page's 'What's new' list (newest first). fb = made from user feedback (thumbs, bug reports, comments). No names or feedback text, only what changed. Add a row whenever a change made from feedback is published.",
  "items": [
+  {"date": "2026-12-18", "ver": "1.30", "fb": false,
+   "fi": "Yrittäjille: omistukseksi voi valita myös osakeyhtiön. Laskuri vertaa yhtiön autoa ja autoetua omaan autoon ja verottomaan kilometrikorvaukseen ja näyttää edullisemman tavan (vuoden 2027 verosäännöt).",
+   "en": "For entrepreneurs: you can also choose a limited company as the owner. The calculator compares a company car with the car benefit and your own car with the tax-free mileage allowance, and shows the cheaper way (tax rules for 2027)."},
   {"date": "2026-12-18", "ver": "1.29", "fb": false,
    "fi": "Yrittäjille: Lisäasetuksista voi valita omistukseksi toiminimen. Kun kirjoitat yritystoiminnan ajot ja veroprosenttisi, tulokset näkyvät verovähennyksen jälkeen. Osakeyhtiö ja pakettiautot tulevat myöhemmin.",
    "en": "For entrepreneurs: choose sole trader (toiminimi) as the ownership under More settings. Enter your business driving and tax rate, and the results are shown after the tax deduction. Limited companies and vans come later."},

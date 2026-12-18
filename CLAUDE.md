@@ -333,7 +333,10 @@ are from the 30.6.2026 extract with an undocumented method and were left as they
 - Sole trader (1.29, owner 2026-12-18, ROADMAP phase 12; published openly, licence stays AGPL): globals `owner` ('' / 't', hidden input, [data-owner])
   and `taxRate` (default 30 %, assumption), last in GIDS; business km = workKm (the employer allowance is then off). calc(): total = gross - taxSave;
   deductible = leased: actual costs x share; share > 50 %: (running + loan costs + depreciation) x share; else km x KM_ALLOW; x (1 - ENTR_DED 5.5 %)
-  x tax rate. The cost bars are before tax. Each January check KM_ALLOW and ENTR_DED. Cases 24-26, smoke check 23, notes m-biz.
+  x tax rate. Limited company (1.30): owner 'y'; total = min(oyCo, oyOwn) from the owner's pocket: oyCo = gross - out x (gross - return on own money)
+  + carBenefit() x (tax + SAVA x (1 - out)); oyOwn = gross - out x km x KM_ALLOW; out = tax on taking the money out otherwise (`payWay`: '' dividends
+  24.15 %, 's' salary = tax rate). BENEFIT = decision 1037/2026 for 2027; car field listP (share letter n, '' = MV0 estimate). Cases 27-29, smoke 24.
+  The cost bars are before tax. Each January check KM_ALLOW, ENTR_DED, BENEFIT, SAVA, CORP and DIVID. Cases 24-26, smoke check 23, notes m-biz.
 - Other-costs levels (globals `tyreLvl` 30-150, `servLvl` 30-200, % of default, last in GIDS = share letters u, v): `#more` section
   'Muut kulut' with sliders + chips `[data-set]` b/m/p from LVL (tyres: data/tyres.json `levels`, Rengas365 205/55 R16 19.11.2026:
   lower quartile 57 %, median 83 %, Premium 100 % = the Nokian anchor, which is the default; servicing: 42 % = Statistics Finland

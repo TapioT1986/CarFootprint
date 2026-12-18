@@ -147,7 +147,19 @@ def compute(case, vtax, cur_year):
     # sole trader: deductible costs x (1 - 5.5 % entrepreneur deduction) x marginal tax. Leased: actual costs for the business
     # share; over half business driving: actual costs, loan costs and depreciation for the share; otherwise 0.58 EUR/km
     tax_save = 0
-    if G.get("biz") and G.get("bizKm"):
+    # limited company: the cheaper of a company car (costs deducted by the company, car benefit taxed) and an own car with allowance
+    if G.get("biz") == "y":
+        w, y = min(G.get("bizKm", 0), km), cur_year - round(c["age"])
+        pct, fix, per = (0.015, 330, 0.22) if y >= 2025 else (0.012, 345, 0.23) if y >= 2022 else (0.009, 360, 0.24)
+        base = math.floor((c["listP"] - 3400) * pct / 10 + 1e-9) * 10 * (0.8 if w > 30000 else 1)
+        e_km, e_mo, co2 = {"E": (0.10, 150, 170), "P": (0.04, 60, 0)}.get(pt, (0, 0, 0))
+        ben = max(0, 12 * base + min(12 * (fix - e_mo), (km - w) * (per - e_km)) - 12 * co2)
+        own_return = own_tied * G["rate"]
+        company = total - G["out"] * (total - own_return) + ben * (G["tr"] + 0.0187 * (1 - G["out"]))
+        own_car = total - G["out"] * w * 0.58
+        tax_save = total - min(company, own_car)
+        total -= tax_save
+    elif G.get("biz") and G.get("bizKm"):
         w = min(G["bizKm"], km)
         share = w / km
         if le:
@@ -171,6 +183,8 @@ def compute(case, vtax, cur_year):
         r["lease"] = lease
     if G.get("biz"):
         r["taxSave"] = tax_save
+    if G.get("biz") == "y":
+        r.update(benefit=ben, oyCo=company, oyOwn=own_car)
     return {k: round(v, 2) for k, v in r.items()}
 
 

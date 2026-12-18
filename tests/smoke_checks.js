@@ -310,6 +310,23 @@ async () => {
     $('workKm').value = w0; $('workKm').dispatchEvent(new Event('input', {bubbles: true})); btn('').click();
     if (big() !== before || !$('taxBox').hidden) problems.push(`${lang}: going back to private does not restore the results`);
   }
+  // 24. Limited company: the result is the cheaper of the company car and the own car, the car benefit follows the decision for 2027,
+  //     a typed price when new is used and shared, and going back to private restores the results
+  if (document.querySelector('[data-owner="y"]')) {
+    const btn = v => document.querySelector(`[data-owner="${v}"]`), big = () => [...document.querySelectorAll('#sums .big')].map(e => e.textContent).join();
+    const before = big(); btn('y').click();
+    const r = calc(cars[0], g());
+    if (Math.abs(r.total - Math.min(r.oyCo, r.oyOwn)) > 0.001 || $('payBox').hidden || !$('listP0')) problems.push(`${lang}: limited company result ${r.total}, ways ${r.oyCo} / ${r.oyOwn}`);
+    // 2025 car, EUR 43 400 new, 15 000 private km: 600 EUR + 0.22 EUR/km a month base -> 7 200 + 3 300; electric: 7 200 + 1 800 - 2 040
+    const t = pt => carBenefit({pt, age: CUR_YEAR - 2025, listP: '43400'}, 15000, 0);
+    if (Math.abs(t('B') - 10500) > 0.01 || Math.abs(t('E') - 6960) > 0.01) problems.push(`${lang}: car benefit ${t('B')} / ${t('E')}`);
+    $('listP0').value = '50000'; $('listP0').dispatchEvent(new Event('input', {bubbles: true}));
+    if (listPrice(cars[0]) !== 50000 || listPrice(carFromShare(carToShare(cars[0], 0), 0, EX_VERSION)) !== 50000) problems.push(`${lang}: typed price when new is not used or shared`);
+    if (/NaN|undefined/.test($('sums').innerHTML + $('costs').innerHTML + $('cars').innerHTML + $('yrChart').innerHTML)) problems.push(`${lang}: the limited company view is broken`);
+    fits('as a limited company');
+    cars[0].listP = ''; btn('').click();
+    if (big() !== before || $('listP0') || !$('payBox').hidden) problems.push(`${lang}: going back from limited company does not restore the results`);
+  }
   // 13. No tracking: the page loads nothing from other hosts (fonts come from fonts/ in the repository)
   const foreign = performance.getEntriesByType('resource').map(e => e.name).filter(u => new URL(u).host !== location.host);
   if (foreign.length) problems.push(`${lang}: page loaded files from other hosts: ${[...new Set(foreign)].join(', ')}`);
