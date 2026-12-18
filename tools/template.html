@@ -668,8 +668,23 @@ details.info a{color:var(--accent)}
             <div class="hint" data-i="be_kink"></div>
           </div>
         </div>
+        <!-- Kuvaajat pidetään yhdessä Tulos-osion yläosassa (omistaja 18.12.2026): ajomäärä, vuosikulun osat ja vuosipäästöt, omistusaika -->
+        <div class="charts">
+          <div class="chart">
+            <h3 data-i="cost_h"></h3>
+            <p class="lead" data-i="cost_lead"></p>
+            <div class="legend"><span><i style="background:var(--seg-dep)"></i><span data-i="lg_dep"></span></span><span><i style="background:var(--seg-cap)"></i><span data-i="lg_cap"></span></span><span><i style="background:var(--seg-en)"></i><span data-i="lg_en"></span></span><span><i style="background:var(--seg-oth)"></i><span data-i="lg_oth"></span></span></div>
+            <div class="svgbox" id="costChart"></div>
+          </div>
+          <div class="chart">
+            <h3 data-i="em_h"></h3>
+            <p class="lead" data-i="em_lead"></p>
+            <div class="legend"><span><i style="background:var(--seg-drive)"></i><span data-i="lg_drive"></span></span><span><i style="background:var(--seg-make)"></i><span data-i="lg_make"></span></span></div>
+            <div class="svgbox" id="emChart"></div>
+          </div>
+        </div>
         <!-- Omistusajan mukaan (ROADMAP 8.1): vuosikulu, kertyneet kulut ja kertyneet päästöt, jos auto pidetään 1–15 vuotta.
-             Heti ajomääräkuvaajan alla (omistaja 17.12.2026): kuvat kertovat enemmän kuin eritellyt luvut. Napit ovat päälle/pois-valintoja. -->
+             Kuvaajista kolmantena (omistaja 17. ja 18.12.2026): kuvat kertovat enemmän kuin eritellyt luvut. Napit ovat päälle/pois-valintoja. -->
         <div class="charts">
           <div class="chart wide">
             <h3 id="yrTitle"></h3>
@@ -693,20 +708,6 @@ details.info a{color:var(--accent)}
         <details class="info" id="rangeInfo"><summary data-i="rng_sum"></summary><div id="rangeBody"></div></details>
         <p class="hint disclaim" data-i="disclaim"></p>
         <div class="sharebar"><button class="btn share" type="button" id="share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg><span data-i="share"></span></button><span class="hint shareinv" data-i="share_inv"></span><span class="hint" id="shareMsg" role="status"></span></div>
-        <div class="charts">
-          <div class="chart">
-            <h3 data-i="cost_h"></h3>
-            <p class="lead" data-i="cost_lead"></p>
-            <div class="legend"><span><i style="background:var(--seg-dep)"></i><span data-i="lg_dep"></span></span><span><i style="background:var(--seg-cap)"></i><span data-i="lg_cap"></span></span><span><i style="background:var(--seg-en)"></i><span data-i="lg_en"></span></span><span><i style="background:var(--seg-oth)"></i><span data-i="lg_oth"></span></span></div>
-            <div class="svgbox" id="costChart"></div>
-          </div>
-          <div class="chart">
-            <h3 data-i="em_h"></h3>
-            <p class="lead" data-i="em_lead"></p>
-            <div class="legend"><span><i style="background:var(--seg-drive)"></i><span data-i="lg_drive"></span></span><span><i style="background:var(--seg-make)"></i><span data-i="lg_make"></span></span></div>
-            <div class="svgbox" id="emChart"></div>
-          </div>
-        </div>
         <!-- Ilman omaa autoa (ROADMAP 6.2): matkaprofiili, jokaiselle matkatyypille autoton kulkutapa, vertailu omiin autoihin -->
         <details class="panel nocar" id="nocar">
           <summary><span data-i="nc_h"></span></summary>

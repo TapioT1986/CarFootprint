@@ -386,12 +386,15 @@ are from the 30.6.2026 extract with an undocumented method and were left as they
   calc() with G.years changed; filled circle = interior minimum, white circles = order changes; notes m-yrs; smoke check 1.
   View toggles (1.03, 1.10): `[data-yrv]` on/off buttons c / k / e set the hidden global `yrView` (letters in 'cke' order: yearly cost,
   cumulative cost = calc total x years from 0, cumulative emissions; '' = c only, old 'b' = ce; yrSet() normalises; at least one stays on).
-  The block sits right below the break-even chart (owner 2026-12-17).
+  The block is the last of the chart group (owner 2026-12-18).
   Emissions x axis (1.13, owner): hidden global `emAxis` ('' = km driven, default; 'y' = years), `[data-emx]` seg rendered above the
   emissions svg; same x positions (km = years x annual km), round km ticks, title yr_x_em_km.
   yrSvg(G, kind): emissions use calc swEm (switching-decision method: new car's manufacturing at purchase, y = 0 point; used
   car's share by years owned; current car 0) in t CO2e. Title/heading follow the first chart shown.
 - The break-even line chart (`#beChart`, `.charts.befirst`) is the first thing in the results section (owner 2026-11-19).
+  **Rule (owner 2026-12-18): keep the charts together at the top of the results section**, before the result cards: #beChart, then #costChart and
+  #emChart side by side, then #yrChart. New charts of the comparison go into this group; do something else only for a good reason, told to the
+  owner first. Exception: #ncChart belongs to its own folded section (no car of your own). Smoke check 20.
 - Home charger (car field `chg` = one-off EUR, share letter I; owner 2026-11-20/21): default chgDef(pt) = 1200 for E and P
   (Elisa device 699 + installation from 499; Nettiauto 1 037-1 395). calc(): bought with the car (buy = price + chg, financed like
   the car: loan and own money tied), value wears out over CHARGER.years 10 (assumption) -> r.chg = wear per year, rest of the value
