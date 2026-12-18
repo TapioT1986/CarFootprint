@@ -454,10 +454,18 @@ nämä kolme ideaa puuttuvat meiltä.
   - **Arvonalenema (selvitys 18.12.2026):** ✔ Verohallinto julkaisee pakettiautoille samat "sovelletut verotusarvot"
     -taulukot kuin henkilöautoille (vero.fi, Ajoneuvojen sovellettuja verotusarvoja, päivitetty 8.12.2026; vuodet 2016–2026,
     xls, vuosi = autoveropäätöksen vuosi, 2021 alkaen kuukaudet välilehdillä): pakettiautojen-sovelletut-verotusarvot-2026.xls
-    (0,87 MB) ja -2025.xls (0,97 MB), kansio /contentassets/f3326d05d3954bed9c1686a17917754d/. → Arvonalenemakäyrä samalla
-    menetelmällä kuin data/depreciation.json (tools/budget_values.py, xlrd). ? Sarakkeet tarkistetaan, kun tiedostot on ladattu
-    sources/-kansioon (lataus vaatii omistajan luvan). Huom: käytettyjen tuontipakettien verotusarvot eivät kata kotimaassa
-    uutena ostettuja, sama rajoitus kuin henkilöautoilla.
+    (0,87 MB) ja -2025.xls (0,97 MB), kansio /contentassets/f3326d05d3954bed9c1686a17917754d/, ladattu sources/-kansioon
+    18.12.2026. Sarakkeet samat kuin henkilöautoilla (Merkki, Malli, Käyttövoima, Korimalli, Kw, Istumapaikat, Kokonaismassa,
+    Päätöspäivä, Ensirekisteröintipäivä, Ajokm/1000, Verotusarvo, Veroprosentti, Autovero).
+    ✔ **Alustava käyrä** (tools/van_depreciation.py, sama menetelmä kuin data/depreciation.json): 6 609 päätöstä (päätösvuodet 2025 ja 2026);
+    diesel 5 735, sähkö 522, bensa 166, kaasu 88. Yleisimmät Transit 1 708, Vito 959, Transporter 790, Sprinter 457, Hilux 338,
+    Caddy 338. Diesel (5 336 päätöstä, 108 malliryhmää), %/v: 0–3 v 22,2 · 3–6 v 9,8 · 6–10 v 10,7 · 10–15 v 9,9 ·
+    15–20 v 12,9 · yli 20 v 3,3 (vain 23 päätöstä, ei luotettava). Henkilöautot (bensa + diesel) 18,5 · 9,2 · 11,0 · 12,0 ·
+    13,1 · 10,2: pakettiauto halpenee alussa nopeammin, myöhemmin hitaammin. Sähköpaketti (357 päätöstä, 16 ryhmää) 16,4 · 15,8 ·
+    13,6 · 15,2 (0–2, 2–4, 4–6, 6+ v; vähän dataa). Mediaanikilometrit: 3–6 v 101 000, 6–10 v 159 000, 10–15 v 189 000
+    (henkilöautoilla 5 v 85 000) → pakettiautoja ajetaan enemmän; ylikilometrien raja 15 000 km/v voi olla pakettiautolle
+    väärä. Huom: tuontipakettien verotusarvot eivät kata kotimaassa uutena ostettuja, sama rajoitus kuin henkilöautoilla.
+    → Lisää 2024-tiedosto (henkilöautoissa käytettiin 2024–2026), niin päätöksiä on enemmän.
   - **Vakuutus (selvitys 18.12.2026):** ? Pakettiautoille ei löytynyt riippumatonta hintavertailua (Taloustaito ja Moottori
     vertailevat vain henkilöautoja; vertailusivujen "80–1 000 €/v" ei kelpaa lähteeksi). Finanssivalvonnan liikennevakuutuksen
     kannattavuusselvitys 2019–2023 (14.1.2025) jakaa maksutulon vain asiakasryhmittäin (yksityiset, yritykset, luvanvarainen),
