@@ -1,6 +1,9 @@
 {
  "description": "Changes shown in the page's 'What's new' list (newest first). fb = made from user feedback (thumbs, bug reports, comments). No names or feedback text, only what changed. Add a row whenever a change made from feedback is published.",
  "items": [
+  {"date": "2026-12-18", "ver": "1.264", "fb": false,
+   "fi": "Omistusajan kuvaaja kertoo nyt selvästi, mitä se näyttää, kun auto ajetaan loppuun: vuosikulun, jos auto kestäisi vain tietyn määrän vuosia.",
+   "en": "When cars are driven until scrapped, the ownership-period chart now says clearly what it shows: the yearly cost if the car lasted only a given number of years."},
   {"date": "2026-12-18", "ver": "1.263", "fb": false,
    "fi": "Palautekysymys (Oliko laskurista apua?) ja virheilmoitus ovat nyt heti tuloskorttien alla.",
    "en": "The feedback question (Was the calculator helpful?) and the bug report are now right below the result cards."},

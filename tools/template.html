@@ -272,7 +272,7 @@ details.carmore .tag,details.carmore .insp{display:block;margin-top:10px}
 .charts.befirst{margin:0 0 16px}
 .yrseg{max-width:420px;margin:8px 0}
 .emseg{max-width:300px;grid-template-columns:repeat(2,minmax(0,1fr));margin:4px 0 6px}
-.useg{max-width:360px;margin:0 0 10px}
+.useg{max-width:360px;margin:16px 0 10px}
 .fmseg{max-width:440px;grid-template-columns:repeat(2,minmax(0,1fr));margin:4px 0 12px}
 .yrsub{font-weight:600;font-size:14px;margin:10px 0 2px}
 .chart h3{font-size:19px}
@@ -889,7 +889,7 @@ fi: {
   parts:(d,c,e,o)=>`Vuodessa: arvonalenema ${d} €, rahoitus ${c} €, energia ${e} €, vero, vakuutus, huolto ja renkaat ${o} €.`,
   electricity:'sähkö', p_stat:'Tilastokeskus', p_own:'oma hinta',
   excl_note:p=>`Vertailusta jätetty pois: ${p}. Palauta kulutaulukosta tai Lisäasetusten kohdasta Muut kulut.`,
-  life_h:'Kukin auto ajetaan arvioidun jäljellä olevan käyttöikänsä loppuun (Traficomin katsastustiedoista). Voit muuttaa aikaa auton kortilla:',
+  life_h:'Arvioitu jäljellä oleva käyttöikä (Traficomin katsastustiedoista). Voit muuttaa aikaa auton kortilla:',
   life_y:n=>`noin ${n} v`, life_src:{m:'mallisarjan katsastustiedoista', x:'arvio jatkettu mallisarjan katsastustiedoista', a:'kaikkien mallien mediaani, mallille ei omaa tietoa'},
   life_star:'* arvio: mallin oma käyttöikä on jatkettu katsastustiedoista tai sitä ei ole, jolloin käytetään kaikkien mallien mediaania.',
   life_warn:d=>`Käyttöiät eroavat ${d} vuotta, joten vertaa vuosikuluja, älä kokonaissummia: lyhytikäisemmän auton tilalle tarvitaan aiemmin uusi.`,
@@ -1115,6 +1115,7 @@ fi: {
   yr_one_t:'Vuosikulu omistusajan mukaan', yr_axis:'omistusaika, vuotta', your_years:'oma omistusaikasi', yr_aria:'Keskimääräinen vuosikulu omistusajan mukaan', yrs:'vuotta',
   yr_none_t:(b,n)=>`${b} on edullisin kaikilla omistusajoilla 1–${n} vuotta`, yr_x_t:(a,b,y)=>`${a} ja ${b} maksavat saman verran, kun auto pidetään noin ${y} vuotta`,
   yr_min:(y,v)=>`edullisin, kun auto pidetään ${y} vuotta (${v} € / v)`,
+  yr_life_t:'Vuosikulu, jos auto kestää lyhyemmän tai pidemmän ajan', yr_lead_life:'Kuvaaja näyttää, mitä vuosikulu olisi, jos auto kestäisi vain näin monta vuotta ja romutettaisiin sitten. Vasemmassa reunassa luku on suuri, koska koko hinta jakautuu yhdelle tai kahdelle vuodelle: esimerkiksi 10 000 euron auto, joka hajoaa vuodessa, maksaa 10 000 € sinä vuonna käyttökulujen lisäksi. Todennäköisin vuosikulu on neliön kohdalla. Valkoinen ympyrä on kohta, jossa järjestys vaihtuu.',
   yr_lead:'Keskimääräinen vuosikulu, jos auto pidetään 1–15 vuotta. Pidempi omistus jakaa arvonaleneman useammalle vuodelle, mutta huollot ja korjaukset kasvavat. Täytetty ympyrä on auton edullisin omistusaika, valkoinen ympyrä kohta, jossa järjestys vaihtuu, ja katkoviiva oma omistusaikasi.',
   be_one_t:'Kustannus ajomäärän mukaan', be_one_l:'Lisää toinen auto nähdäksesi, missä kohdassa toinen tulee halvemmaksi.',
   be_none_t:(b,lo,hi)=>`${b} on halvin koko välillä ${lo}–${hi} km`, be_none_l:'Käyrät eivät leikkaa tällä ajomäärävälillä.',
@@ -1155,7 +1156,7 @@ en: {
   parts:(d,c,e,o)=>`Per year: depreciation €${d}, financing €${c}, energy €${e}, tax, insurance, servicing and tyres €${o}.`,
   electricity:'electricity', p_stat:'Statistics Finland', p_own:'your price',
   excl_note:p=>`Left out of the comparison: ${p}. Bring them back in the cost table or under More settings, Other costs.`,
-  life_h:'Each car is driven to the end of its estimated remaining life (from Traficom inspection data). You can change it on the car card:',
+  life_h:'Estimated remaining life (from Traficom inspection data). You can change it on the car card:',
   life_y:n=>`about ${n} yrs`, life_src:{m:'from inspection data for the model series', x:'extrapolated from inspection data for the model series', a:'median of all models, no data for this model'},
   life_star:'* estimate: the lifetime of the model itself is extrapolated from inspection data, or missing, in which case the median of all models is used.',
   life_warn:d=>`The remaining lives differ by ${d} years, so compare yearly costs, not totals: the shorter-lived car must be replaced sooner.`,
@@ -1382,6 +1383,7 @@ en: {
   yr_one_t:'Yearly cost by ownership period', yr_axis:'ownership period, years', your_years:'your period', yr_aria:'Average yearly cost by ownership period', yrs:'years',
   yr_none_t:(b,n)=>`${b} is cheapest for every ownership period of 1–${n} years`, yr_x_t:(a,b,y)=>`${a} and ${b} cost the same when kept about ${y} years`,
   yr_min:(y,v)=>`cheapest when kept ${y} years (${v} € / yr)`,
+  yr_life_t:'Yearly cost if the car lasts a shorter or longer time', yr_lead_life:'The chart shows what the yearly cost would be if the car lasted only this many years and was then scrapped. The figure is high at the left edge because the whole price falls on one or two years: for example a €10,000 car that breaks down within a year costs €10,000 that year on top of the running costs. The most likely yearly cost is at the square. A white circle marks where the order changes.',
   yr_lead:'Average yearly cost if the car is kept 1–15 years. Keeping it longer spreads depreciation over more years, but servicing and repairs rise. A filled circle is the car\'s cheapest ownership period, a white circle where the order changes, and the dashed line your own ownership period.',
   be_one_t:'Cost by annual mileage', be_one_l:'Add a second car to see where one becomes cheaper than the other.',
   be_none_t:(b,lo,hi)=>`${b} is cheapest across ${lo}–${hi} km`, be_none_l:'The lines do not cross in this mileage range.',
@@ -2627,8 +2629,8 @@ function update(){
     $('beTitle').textContent = T('be_x_t')(cars[c0.a].name, cars[c0.b].name, fmt(Math.round(c0.k/500)*500));
     $('beLead').textContent = T('be_x_l'); }
   { const out = yearsChart($('yrChart'), G), o = out[0], em = o.k === 'em';
-    const lead = out.map(x => T(x.k === 'em' ? 'yr_lead_em' : x.k === 'cum' ? 'yr_lead_cum' : 'yr_lead')).join(' ') + (G.perCar ? ' ' + T('yr_lead_end') : '') + why('yrs'), yref = G.perCar ? Math.max(1, Math.round(R.reduce((a,r) => a + r.n, 0)/R.length)) : G.years;
-    if (cars.length < 2 || G.perCar) $('yrTitle').textContent = T(em ? 'yr_one_em' : o.k === 'cum' ? 'yr_sub_cum' : 'yr_one_t');
+    const lead = out.map(x => T(x.k === 'em' ? 'yr_lead_em' : x.k === 'cum' ? 'yr_lead_cum' : G.perCar ? 'yr_lead_life' : 'yr_lead')).join(' ') + (G.perCar ? ' ' + T('yr_lead_end') : '') + why('yrs'), yref = G.perCar ? Math.max(1, Math.round(R.reduce((a,r) => a + r.n, 0)/R.length)) : G.years;
+    if (cars.length < 2 || G.perCar) $('yrTitle').textContent = T(em ? 'yr_one_em' : o.k === 'cum' ? 'yr_sub_cum' : G.perCar ? 'yr_life_t' : 'yr_one_t');
     else if (!o.cross.length){ const at = o.series.map(s => s.pts[o.ys.indexOf(yref)]), best = cars[at.indexOf(Math.min(...at))].name;
       $('yrTitle').textContent = T(em ? 'yr_none_em' : 'yr_none_t')(best, o.max); }
     else { const c0 = o.cross.sort((x,y) => Math.abs(x.y-yref)-Math.abs(y.y-yref))[0];
