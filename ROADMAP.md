@@ -361,6 +361,29 @@ nämä kolme ideaa puuttuvat meiltä.
   (valinta kuten sähkösopimus; pessimistinen oletus maakaasu, ellei lähde kerro jakelun biokaasuosuutta).
 - Arvonalenema, huolto ja renkaat kuten bensiiniautolla, ellei parempaa lähdettä löydy.
 
+## Vaihe 11 – Pakettiautot (omistaja 18.12.2026: kirjataan)
+
+### 11.1 Pakettiautojen vertailu · koko L · vaatii lähteet
+- Lähtökohta: laskurissa on nyt vain henkilöautot (M1). Pakettiautot (N1) kiinnostavat sekä yrittäjiä että kotitalouksia
+  (FB-kommentoija aikoo vaihtaa tilavamman bensa-auton Kia PV5 -tyyppiseen sähköpakettiautoon, ks. 6.3). Ilmastopaneelin
+  Autokalkulaattorilla on erillinen paketti- ja kuorma-autojen versio, eli tarve on tunnettu.
+- Data, jota tarvitaan (kaikki tarkistettava ennen toteutusta):
+  1. **Malliluettelo:** Traficomin ajoneuvojen avoin data sisältää myös N1-luokan (sama Ajoneuvorekisteri.zip); build.py
+     ottaa nyt vain M1:t. Mukaan mallit, määrät, käyttövoima, vuodet, ajomäärät ja kokonaismassa.
+  2. **Kulutus:** EEA:n pakettiautojen CO₂-seuranta (oma aineistonsa, WLTP) ja OBFCM-todellinen kulutus pakettiautoille,
+     jos aineistossa on tarpeeksi autoja; muuten oletus, merkitty.
+  3. **Verot:** ajoneuvoveron perusvero ja käyttövoimavero pakettiautoille (ajoneuvoverolaki; peruste voi olla eri kuin
+     henkilöautoissa) ja autovero (pakettiautoille omat säännöt). Selvitetään Finlexistä ja Verohallinnolta.
+  4. **Arvonalenema:** Verohallinnon sovellettujen verotusarvojen taulukoissa on myös pakettiautoja; käyrä samalla
+     menetelmällä kuin henkilöautoille (tools/budget_values.py).
+  5. **Vakuutus, huolto ja renkaat:** pakettiautoille omat lähteet (vertailut, C-renkaiden hinnat); ilman lähdettä
+     oletukseksi merkitty arvo.
+- Yrityskäyttö: arvonlisäveron vähennysoikeus ja poistot muuttavat laskelmaa paljon; ensimmäinen versio voisi olla
+  kotitalouden näkökulma (hinnat sis. alv) ja yrityskäyttö myöhemmin omana valintanaan.
+- Käyttöliittymä: oma valinta "Henkilöauto / Pakettiauto" malliluetteloon ja Hae edullisin -hakuun (ristiinvertailu
+  sallittu, esim. farmari vs. pakettiauto). Ehkä kuorman tai tilavuuden suodatin, jos rekisteristä saa tiedon.
+- Päätettävää: kotitalous vai myös yrittäjä; tuleeko mukaan yhdistelmä 6.3:n kanssa (kakkosautona pakettiauto).
+
 ## Muut laskurit ja vertailukohdat (kartoitus 20.11.2026)
 
 Hyödyllisiä oletusten tarkistamiseen ja ideoiksi. Mikään löydetty ei yhdistä käytettyjä autoja, mallikohtaista todellista
