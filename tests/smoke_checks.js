@@ -327,6 +327,26 @@ async () => {
     cars[0].listP = ''; btn('').click();
     if (big() !== before || $('listP0') || !$('payBox').hidden) problems.push(`${lang}: going back from limited company does not restore the results`);
   }
+  // 25. Company car for an employee: the benefit is taxed, own cars get the mileage allowance for the same business driving, the
+  //     choice survives a shared link and turning it off restores the results
+  if (typeof benOf === 'function') {
+    const keep = cars, w0 = $('workKm').value, fire = (el, t) => el.dispatchEvent(new Event(t, {bubbles: true})), tick = () => document.querySelector('[data-ben="0"]');
+    const row = CATALOG.find(r => r[0] === 'Toyota' && r[1] === 'Corolla' && r[2] === 'H');
+    cars = [carFromRow(row, 1), carFromRow(row, 3)]; $('workKm').value = '3000'; renderCars(); fire($('workKm'), 'input');
+    const before = JSON.stringify(cars.map(c => Math.round(calc(c, g()).total * 100)));
+    tick().checked = true; fire(tick(), 'change');
+    const G = g(), r = calc(cars[0], G), o = calc(cars[1], G);
+    if (!r.be || r.dep !== 0 || r.energy !== 0 || Math.abs(r.benC - r.benV * G.tr) > 0.01 || $('price0') || !$('listP0')) problems.push(`${lang}: company car cost ${r.benC} of benefit ${r.benV}`);
+    if (Math.abs(o.gross - o.total - 3000 * 0.58) > 0.01) problems.push(`${lang}: own car compared with a company car lacks the mileage allowance`);
+    $('benK0').value = 'u'; fire($('benK0'), 'change');
+    const u = calc(cars[0], g()); if (!(u.benV < r.benV && u.energy > 0)) problems.push(`${lang}: limited car benefit ${u.benV}, energy ${u.energy}`);
+    if (carFromShare(carToShare(cars[0], 0), 0, EX_VERSION).ben !== 'u') problems.push(`${lang}: company car is lost in a shared link`);
+    if (/NaN|undefined/.test($('sums').innerHTML + $('costs').innerHTML + $('cars').innerHTML + $('yrChart').innerHTML + $('costChart').innerHTML)) problems.push(`${lang}: the company car view is broken`);
+    fits('with a company car');
+    tick().checked = false; fire(tick(), 'change');
+    if (JSON.stringify(cars.map(c => Math.round(calc(c, g()).total * 100))) !== before || /^Työsuhdeauto/.test(cars[0].name)) problems.push(`${lang}: turning the company car off does not restore the results`);
+    cars = keep; $('workKm').value = w0; renderCars(); fire($('workKm'), 'input');
+  }
   // 13. No tracking: the page loads nothing from other hosts (fonts come from fonts/ in the repository)
   const foreign = performance.getEntriesByType('resource').map(e => e.name).filter(u => new URL(u).host !== location.host);
   if (foreign.length) problems.push(`${lang}: page loaded files from other hosts: ${[...new Set(foreign)].join(', ')}`);

@@ -337,6 +337,10 @@ are from the 30.6.2026 extract with an undocumented method and were left as they
   + carBenefit() x (tax + SAVA x (1 - out)); oyOwn = gross - out x km x KM_ALLOW; out = tax on taking the money out otherwise (`payWay`: '' dividends
   24.15 %, 's' salary = tax rate). BENEFIT = decision 1037/2026 for 2027; car field listP (share letter n, '' = MV0 estimate). Cases 27-29, smoke 24.
   The cost bars are before tax. Each January check KM_ALLOW, ENTR_DED, BENEFIT, SAVA, CORP and DIVID. Cases 24-26, smoke check 23, notes m-biz.
+- Company car for an employee (1.31, owner 2026-12-18): car fields ben ('f' unlimited, 'u' limited; share letter b) and benCut (gross salary cut per
+  month, c); benOf(c) is null with a lease or an entrepreneur ownership. Cost = carBenefit(c, km, work km, use) x tax rate + cut x (1 - rate); 'u' also
+  pays energy for private km and washing. G.netWork (some car has ben): other cars get KM_ALLOW x work km subtracted (r.allow). Shares taxRate
+  ([data-bent] on the card). Cases 30-32, smoke check 25, notes m-ben.
 - Other-costs levels (globals `tyreLvl` 30-150, `servLvl` 30-200, % of default, last in GIDS = share letters u, v): `#more` section
   'Muut kulut' with sliders + chips `[data-set]` b/m/p from LVL (tyres: data/tyres.json `levels`, Rengas365 205/55 R16 19.11.2026:
   lower quartile 57 %, median 83 %, Premium 100 % = the Nokian anchor, which is the default; servicing: 42 % = Statistics Finland

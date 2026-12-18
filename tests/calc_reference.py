@@ -119,6 +119,10 @@ def compute(case, vtax, cur_year):
         price, resid, inc, lease_years = 0, 0, c.get("leaseInc", "st"), c.get("leaseTerm", 48) / 12
         lease_over = max(0, km - c.get("leaseKm", 10000)) * c.get("leaseOver", 0.30)
         lease = 12 * float(c["leaseMo"]) + c.get("leaseUp", 0) / lease_years + lease_over
+    # employee's company car: the employer owns the car and pays its costs
+    be = c.get("ben") if not le and not G.get("biz") else None
+    if be:
+        price, resid, inc = 0, 0, "stiv"
     dep = (price - resid) / n
     # home charger: one-off investment with the purchase (default 1200 EUR for E and P, none for the current car),
     # financed like the car, value wearing out evenly over 10 years
@@ -138,12 +142,26 @@ def compute(case, vtax, cur_year):
     litres = km / 100 * c["fuel"] * c["real"] * (1 - el) * city_mix(G["city"], fuel_r)
     kwh = km / 100 * c["kwh"] * c["real"] * el * (1 + G["loss"]) * city_mix(G["city"], CITY_R["E"])
     energy = litres * (G["pD"] if pt == "D" else G["pB"]) + kwh * G["pE"]
+    ben_w = min(G.get("workKm", 0), km)
+    if be:
+        energy *= (km - ben_w) / km if be == "u" else 0
     tax = 0 if "v" in inc else vehicle_tax(c, vtax, cur_year) if c["tax"] in ("", None) else float(c["tax"])
     # price levels from the "Other costs" settings (share of the default; 1 = default)
     serv = 0 if "s" in ex or "s" in inc else c["serv"] * serv_factor(pt, c["odo"], c["odo"] + km * lease_years) * G.get("servL", 1)
     tyres = 0 if "t" in ex or "t" in inc else tyre_cost(c, km) * G.get("tyreL", 1)
-    other = tyres + (0 if "o" in ex else c["other"]) + chg + (0 if "i" in inc else c["traf"] + c["kasko"]) + tax + serv
-    total = dep + cap + lease + energy + other
+    other = tyres + (0 if "o" in ex or be == "f" else c["other"]) + chg + (0 if "i" in inc else c["traf"] + c["kasko"]) + tax + serv
+    ben_v = ben_c = 0
+    if be:
+        y, u = cur_year - round(c["age"]), be == "u"
+        pct, fix, per = (0.015, 105 if u else 330, 0.07 if u else 0.22) if y >= 2025 else \
+            (0.012, 120 if u else 345, 0.08 if u else 0.23) if y >= 2022 else (0.009, 135 if u else 360, 0.09 if u else 0.24)
+        base = math.floor((c["listP"] - 3400) * pct / 10 + 1e-9) * 10 * (0.8 if ben_w > 30000 else 1)
+        e_km, e_mo = (0, 0) if u else {"E": (0.10, 150), "P": (0.04, 60)}.get(pt, (0, 0))
+        ben_v = max(0, 12 * base + min(12 * (fix - e_mo), (km - ben_w) * (per - e_km)) - (12 * 170 if pt == "E" else 0))
+        ben_c = ben_v * G["tr"] + 12 * c.get("benCut", 0) * (1 - G["tr"])
+    total = dep + cap + lease + ben_c + energy + other
+    if G.get("netWork") and not be:
+        total -= ben_w * 0.58
     # sole trader: deductible costs x (1 - 5.5 % entrepreneur deduction) x marginal tax. Leased: actual costs for the business
     # share; over half business driving: actual costs, loan costs and depreciation for the share; otherwise 0.58 EUR/km
     tax_save = 0
@@ -181,6 +199,8 @@ def compute(case, vtax, cur_year):
              drive=drive, make=make, em=drive + make, swMake=sw_make, swEm=drive * n + sw_make, pay=pay, cash=cash)
     if le:
         r["lease"] = lease
+    if be:
+        r.update(benV=ben_v, benC=ben_c, cash=cash + ben_c / 12)
     if G.get("biz"):
         r["taxSave"] = tax_save
     if G.get("biz") == "y":

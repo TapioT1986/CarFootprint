@@ -517,7 +517,8 @@ nämä kolme ideaa puuttuvat meiltä.
     177,34). Henkilöauton 205/55 R16 mediaanit (data/tyres.json levels, 19.11.2026) 98,13 ja 132,99 → pakettiauton
     rengaspari mediaaneilla 310,83 € vs 231,12 € = kerroin 1,34 (kesä 1,61, talvi 1,15). → Pakettiautolle tyreCost() × 1,34
     tai oma ankkuri (Nokian-pari 355,53 € Rengas365:ssa). Kulumismatka 30 000 km on henkilöautojen oletus; raskaan kuorman
-    vaikutukselle ei löytynyt lähdettä.
+    vaikutukselle ei löytynyt lähdettä. ✔ Ristiintarkistus Hintaoppaasta 18.12.2026 (alin hinta, 32 C-rengasta): talvi mediaani 158 €, kesä ja
+    ympärivuotiset 133 €; samat Nokianit 177–180 € (Rengas365 176–179 €).
 - ✅ Päätetty 18.12.2026: laskuri tehdään myös yrittäjille (alv-vähennys, poistot, verotus, kilometrikorvaus vs. yrityksen
   auto). Avoin: julkaistaanko yrittäjäosa heti avoimesti vai harkitaanko kaupallista mallia (omistaja pohtii; huom. AGPL,
   selaimessa ajettava koodi näkyy aina, ja työttömyysetuuden vaikutus).
@@ -533,7 +534,8 @@ nämä kolme ideaa puuttuvat meiltä.
 ### 12.2 Osakeyhtiö ja autoetu · koko L · ✅ tehty 18.12.2026 (versio 1.30)
 - Yhtiön auto + vapaa autoetu vs. oma auto + veroton kilometrikorvaus, omistajan kannalta verojen jälkeen; edullisempi näytetään.
 - Lähteet: luontoisetupäätös 1037/2026 (2027), yhteisövero 18 % (2027), osinko 7,5 %, työnantajan sairausvakuutusmaksu 1,87 % (VNA 1044/2026).
-- Puuttuu: käyttöetu, palkansaajan työsuhdeauto, yritysleasing alv 0 %, poistojen ajoitus, hinnat uutena maahantuojien listoilta (nyt arvio mallin arvosta).
+- ✅ Palkansaajan työsuhdeauto (vapaa autoetu ja käyttöetu) auton kortilla (versio 1.31).
+- Puuttuu: yrittäjän käyttöetu, yritysleasing alv 0 %, poistojen ajoitus, hinnat uutena maahantuojien listoilta (nyt arvio mallin arvosta).
 
 ### 12.3 Pakettiautot yritysosioon · odottaa vaiheen 11 dataa
 - Alv-vähennys käytön mukaan, alempi vero; yrittäjälle suurin hyöty.
@@ -572,7 +574,8 @@ kokonaiskustannuksista perusteluihin.
 
 ## Ylläpitokalenteri
 
-- Rengashinnat (data/tyres.json): tarkista kerran vuodessa syksyllä, samat renkaat ja kaupat, ja kirjaa päivämäärä.
+- Rengashinnat (data/tyres.json): tarkista kerran vuodessa syksyllä, samat renkaat ja kaupat, ja kirjaa päivämäärä. Vertaa aina vähintään
+  kahteen muuhun kauppaan (kenttä `cross_check`; omistaja 18.12.2026). Hintatasot (edullinen, keskihinta) ovat vielä vain Rengas365:stä.
 
 | Milloin | Mitä | Miten |
 |---|---|---|
