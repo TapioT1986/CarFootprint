@@ -182,8 +182,13 @@ async () => {
       if (i && all[i - 1].t.total > o.t.total) problems.push(`${lang}: search results not sorted at ${o.r[1]}`);
     });
     if (findCheapest(G, 'E').some(o => o.r[2] !== 'E')) problems.push(`${lang}: powertrain filter E lets other powertrains through`);
-    if (all[0]) { const c = carFromRow(all[0].r), t = calc(c, G).total;
+    if (all[0]) { const c = carFromRow(all[0].r, typeof findYoung === 'function' && !findYoung() ? all[0].c.age : null), t = calc(c, G).total;
       if (Math.abs(t - all[0].t.total) > 0.5) problems.push(`${lang}: added car costs ${t} but the search showed ${all[0].t.total}`); }
+    // default mode = cheapest model year within the limits: a higher maximum price never makes the cheapest dearer
+    if (typeof findYoung === 'function' && !findYoung() && all[0]) {
+      const top = findCheapest({...G, budget: G.budget * 2}, '')[0];
+      if (!top || top.t.total > all[0].t.total + 0.5) problems.push(`${lang}: doubling the maximum price made the cheapest dearer`);
+    }
   }
   // 16. No car of your own: the default profile (the whole mileage as app-booked taxi trips) costs mileage / 10 x €20,
   //     a fixed rental-car row adds trips x (day price + km x fuel), and the cost scales with mileage

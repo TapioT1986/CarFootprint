@@ -329,7 +329,12 @@ are from the 30.6.2026 extract with an undocumented method and were left as they
 - Find the cheapest (`#finder` <details> at the top of <main>, right above step 2, since 0.882, ROADMAP 6.1, 0.86): findCheapest(G, pt) runs carFromRow() (same as a
   model pick: autoPriceAge + fromRow + battDef) over catalogue rows with MV0 and >= FIND_MIN (200) register cars, drops
   those over budget, calc() with the current globals, keeps the cheapest version per make + first model word + pt, sorted.
-  renderFinder() only when open (also from update()); [data-find] adds the car (max 4). Notes item m-find. Smoke check 15.
+  renderFinder() only when open (also from update()); [data-find] adds the car (max 4).
+  Mode (global `findMode`, hidden text input, last in GIDS, 1.18, owner 2026-12-18): '' (default) = for each row every age within the
+  model years, capFor/loFor and the price range (estPrice, budget, minPrice) is calculated and the lowest yearly total wins (younger on
+  a tie), so a higher budget never makes the cheapest dearer; 'y' = the old youngest-that-fits pick. `[data-fm]` seg in the finder.
+  In the default mode the found age goes to the car as c.own.age (carFromRow(r, age), data-age on [data-find]), so budget edits do
+  not move it. Smoke check 15 also doubles the budget and expects the cheapest not to rise. Notes item m-find. Smoke check 15.
   With a current car (c.mine) it shows its yearly cost as a reference and each result's difference; #findRepl
   (replaceWithCheapest, confirm) keeps the current car and fills the rest of the four slots with the cheapest results.
 - New cars only (global `newOnly`, hidden text input '' / '1', last in GIDS; owner 2026-12-17, 0.95): checkboxes
