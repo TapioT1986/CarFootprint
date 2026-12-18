@@ -106,7 +106,7 @@ Katselmus 19.11.2026, verrattu Erkan poista-ai-slop-taitoon. Fontit omalta palve
 - Periaate (omistaja 19.11.2026): tieto ja lähdeviitteet pysyvät sivulla tekstinä, vain piilotettuina avattavien kohtien taakse.
 - Muutokset tarkistetaan ennen ja jälkeen -kuvina puhelimella ennen pushausta.
 
-### 4.5 Käytetäänkö laskuria? Käyttömäärän seuranta ilman seurantaa · koko S–M · ✅ sivu tehty 17.12.2026 (versio 1.14: nimetön käyttötapahtumien laskenta); odottaa workerin päivitystä Cloudflareen ja D1-tietokantaa
+### 4.5 Käytetäänkö laskuria? Käyttömäärän seuranta ilman seurantaa · koko S–M · ✅ sivu tehty 17.12.2026 (versio 1.14: nimetön käyttötapahtumien laskenta); käytössä Cloudflaressa 18.12.2026 alkaen, tilastosivulla myös palautteiden määrät
 - Tarve: omistaja haluaisi tietää, käyttääkö laskuria kukaan, mutta sivun lupaus on "ei seurantaa" eikä sivu lataa mitään
   muilta palvelimilta (smoke check 13). Nyt käytöstä kertovat vain palautteet ja automaattiset virheilmoitukset.
 - Vaihtoehdot (yksityisyyttä parhaiten suojaavasta alkaen):
@@ -173,7 +173,7 @@ mallin valinta täyttää hinnan, iän ja mittarilukeman (MV0, autoPriceAge), ja
   joilla on vähän dataa (pieni rekisterimäärä, ei mallikohtaista kulutusta). Valinta lisää auton vertailuun.
 - Avoin kysymys omistajalle: suodattimet (käyttövoima, koko/korimalli, vain yleiset mallit) – korimallia ei vielä ole datassa.
 
-### 6.2 Ilman omaa autoa: taksi, vuokra-auto, yhteiskäyttöauto ja muut · koko L · suunnitelma 20.11.2026, lähteet osin auki
+### 6.2 Ilman omaa autoa: taksi, vuokra-auto, yhteiskäyttöauto ja muut · koko L · ✅ ensimmäinen versio tehty (0.89); lisää lähteistettyjä hintoja puuttuu
 **Versio 1 tehty 20.11.2026 (0.89):** matkaprofiili, taksi lähteistetysti (sovellus 20 € / puhelin 34,92 € per 10 km), vuokra-auto,
 yhteiskäyttöauto ja kausilippu käyttäjän hinnoilla, kävely/pyörä 0 €, kaavio ja leikkauspisteet. Jäljellä alla luetellut lähteet.
 Kysymys: missä ajomäärässä ja millaisilla matkoilla oma auto tulee halvemmaksi kuin "ei omaa autoa" -yhdistelmä.
@@ -576,6 +576,9 @@ kokonaiskustannuksista perusteluihin.
 
 - Rengashinnat (data/tyres.json): tarkista kerran vuodessa syksyllä, samat renkaat ja kaupat, ja kirjaa päivämäärä. Vertaa aina vähintään
   kahteen muuhun kauppaan (kenttä `cross_check`; omistaja 18.12.2026). Hintatasot laskettiin 18.12.2026 kolmesta lähteestä (`levels.compare`); käytössä suurin.
+  **Etsi samalla, onko markkinoille tullut uusia, mahdollisesti edullisempia rengaskauppoja** (omistaja 18.12.2026): hae hintavertailuista
+  (Hintaopas, Easy Garagen kauppavertailu) ja hakukoneella, lisää luotettavat vertailuun ja laske tasot uudelleen. Nyt tarkistetut: Rengas365,
+  giga-rengas.fi, Hintaopas, Rengas Online, 1001renkaat, eRenkaat, Renkaat Vaihtoon, Skruvat, Vianor.
 
 | Milloin | Mitä | Miten |
 |---|---|---|
@@ -584,6 +587,7 @@ kokonaiskustannuksista perusteluihin.
 | Kerran vuodessa, alkuvuosi | Verohallinnon verotusarvot → hinta-arviot | `tools/budget_values.py --write`, tiedostot latauksena |
 | Kerran vuodessa, syksy | EEA:n rekisteri (kulutus, toimintasäde) | Tietokatselimen CSV:t, `tools/ev_range.py` |
 | Kerran vuodessa, tammikuu | Kilometrikorvaus, yrittäjävähennys, autoedun arvot, yhteisövero ja sairausvakuutusmaksu | Verohallinnon päätökset; `KM_ALLOW`, `ENTR_DED`, `BENEFIT`, `SAVA`, `CORP`, `DIVID` sivupohjassa ja tests/calc_reference.py |
+| Kerran vuodessa, syksy | Renkaiden hinnat ja hintatasot; **uudet, edullisemmat rengaskaupat** | `data/tyres.json` (`cross_check`, `levels.compare`), ohje yllä |
 | **Vähintään kerran vuodessa, tammikuu** (omistaja 18.12.2026) | Leasingvaihtoehdot: tarjoajat, ehdot ja hinnat | `data/leasing.json` käsin tarjoajien sivuilta: päivitä `read`, `valid` ja tarjoukset. Useimmat tarjoukset päättyvät 31.12.2026. Koontiskripti varoittaa yli vuoden vanhoista tiedoista, ja sivu merkitsee päättyneet tarjoukset itse |
 | Kerran vuodessa | VCA:n WLTP-vaiheet | `tools/city_ratio.py` |
 | Kerran vuodessa | Vakuutusvertailut, maahantuojien hinnastot, Suomen Pankin korot | Käsin, lähdelinkit päivitetään |
