@@ -1,0 +1,65 @@
+name: Yearly check reminder
+
+# Opens an issue on 12 January and 7 October listing the figures that must be checked by hand (ROADMAP.md, Ylläpitokalenteri).
+# It only reminds; it changes nothing. A backup for the scheduled checks in the owner's Claude app, which run only when the
+# computer is on. Can also be started by hand from the Actions tab (choose the month).
+on:
+  schedule:
+    - cron: "0 7 12 1 *"
+    - cron: "0 7 7 10 *"
+  workflow_dispatch:
+    inputs:
+      month:
+        description: "Which list"
+        type: choice
+        options: [tammikuu, lokakuu]
+        default: tammikuu
+
+permissions:
+  issues: write
+
+jobs:
+  remind:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Open the reminder issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          PICKED: ${{ inputs.month }}
+        run: |
+          month="$PICKED"
+          if [ -z "$month" ]; then
+            if [ "$(date +%m)" = "01" ]; then month=tammikuu; else month=lokakuu; fi
+          fi
+          title="Vuositarkistus: $month $(date +%Y)"
+          if gh issue list --state all --limit 200 --json title --jq '.[].title' | grep -qxF "$title"; then
+            echo "The reminder already exists."
+            exit 0
+          fi
+          if [ "$month" = "tammikuu" ]; then
+            cat > body.md <<'EOF'
+          Laskurin vuosittain tarkistettavat luvut:
+
+          - [ ] Verohallinto: kilometrikorvaus, yrittäjävähennys, autoedun arvot, yhteisövero, sairausvakuutusmaksu
+          - [ ] Leasing: tarjoajat, ehdot ja hinnat (`data/leasing.json`)
+          - [ ] Verohallinnon verotusarvotiedostot (henkilö- ja pakettiautot)
+
+          Clauden ajastettu tarkistus tekee vertailun 10.1., jos tietokone on päällä. Jos raporttia ei tullut, pyydä laskurin
+          keskustelussa: "Tee tammikuun tarkistus". Tarkemmin: ROADMAP.md, Ylläpitokalenteri.
+          EOF
+          else
+            cat > body.md <<'EOF'
+          Laskurin vuosittain tarkistettavat luvut:
+
+          - [ ] Renkaat: hinnat, hintatasot ja uudet, edullisemmat rengaskaupat (`data/tyres.json`)
+          - [ ] Vakuutusvertailut
+          - [ ] EEA:n kulutus- ja toimintasädetiedot
+          - [ ] Korot, kotilaturin hinta ja talvitestit
+
+          Clauden ajastettu tarkistus tekee vertailun 5.10., jos tietokone on päällä. Jos raporttia ei tullut, pyydä laskurin
+          keskustelussa: "Tee lokakuun tarkistus". Tarkemmin: ROADMAP.md, Ylläpitokalenteri.
+          EOF
+          fi
+          gh issue create --title "$title" --body-file body.md --assignee "$GITHUB_REPOSITORY_OWNER"

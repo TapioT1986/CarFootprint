@@ -591,6 +591,11 @@ kokonaiskustannuksista perusteluihin.
 
 ## Ylläpitokalenteri
 
+**Ajastettu 18.12.2026** (omistajan toive). Clauden ajastukset omistajan koneella tarkistavat ja raportoivat, mutta eivät muuta mitään:
+tammikuun tarkistus 10.1. (verot, autoetu, leasing, verotusarvot), lokakuun tarkistus 5.10. (renkaat ja uudet kaupat, vakuutukset, EEA, korot,
+kotilaturi, talvitestit) ja lakiseuranta 15.2., 15.5., 15.8. ja 15.11. Varmistuksena GitHub avaa muistutuksen 12.1. ja 7.10.
+(`.github/workflows/yearly-reminder.yml`), vaikka kone olisi kiinni. Luvut päivitetään laskuriin vasta omistajan hyväksyttyä ne.
+
 - Rengashinnat (data/tyres.json): tarkista kerran vuodessa syksyllä, samat renkaat ja kaupat, ja kirjaa päivämäärä. Vertaa aina vähintään
   kahteen muuhun kauppaan (kenttä `cross_check`; omistaja 18.12.2026). Hintatasot laskettiin 18.12.2026 kolmesta lähteestä (`levels.compare`); käytössä suurin.
   **Etsi samalla, onko markkinoille tullut uusia, mahdollisesti edullisempia rengaskauppoja** (omistaja 18.12.2026): hae hintavertailuista
