@@ -382,6 +382,40 @@ nämä kolme ideaa puuttuvat meiltä.
   kotitalouden näkökulma (hinnat sis. alv) ja yrityskäyttö myöhemmin omana valintanaan.
 - Käyttöliittymä: oma valinta "Henkilöauto / Pakettiauto" malliluetteloon ja Hae edullisin -hakuun (ristiinvertailu
   sallittu, esim. farmari vs. pakettiauto). Ehkä kuorman tai tilavuuden suodatin, jos rekisteristä saa tiedon.
+- **Selvitys 18.12.2026** (✔ = luettu lähteestä, ? = tarkistettava ennen toteutusta):
+  - ✔ **Rekisteri** (Traficom 30.9.2026, sama TieliikenneAvoinData-tiedosto kuin henkilöautoilla): N1 281 932 + N1G 55 441
+    pakettiautoa. Käyttövoima: diesel 265 779, sähkö 7 811, bensiini 7 025, kaasu 938. Kentät: kaupallinenNimi (96 %),
+    matkamittarilukema (90 %), kokonaismassa (99 %; 2 500 kg:aan 61 000, 3 000 kg:aan 132 000, 3 500 kg:aan 141 000),
+    korityyppi (73 %), NEDC-CO₂ (64 %), WLTP-CO₂ (21 %). Yleisimmät: VW Transporter, Ford Transit ja Transit Custom,
+    Mercedes Vito, Toyota Hiace ja Proace, Sprinter, Renault Trafic; lavallisina Hilux, Ranger, Amarok. Sähköiset:
+    Toyota Proace 797, VW ID. Buzz Cargo 717 (+264), Citroën Jumpy 580, Ford Transit 510, Vito 474, ë-Berlingo 440,
+    Kia PV5 160. Mallinimet ovat sotkuisempia kuin henkilöautoissa (mallimerkinnässä korityyppi), kaupallinenNimi parempi.
+  - ✔ **Ajoneuvoveron perusvero** koskee myös pakettiautoja (ajoneuvoverolaki 1281/2003 10 §: M1, N1, M1G, N1G); CO₂:n
+    mukaan, päästötiedottomille kokonaismassan mukaan (HE 144/2024: 170,82–580,35 €/v 1.1.2025 alkaen). ? Samat taulukot
+    1 / 1 A kuin henkilöautoilla, ja CO₂-perusteisuuden raja (lähteissä mainitaan käyttöönotto 1.1.2008).
+  - ✔ **Käyttövoimavero** pakettiautolle 0,9 c/päivä kokonaismassan alkavalta 100 kg:lta (1281/2003 11 §, myös HE 144/2024),
+    eli 3 000 kg:n dieselpaketti noin 99 €/v (henkilöauto 5,5 c → noin 600 €/v). ? Koskeeko 0,9 c myös sähköpakettiautoa
+    (814/2024 nosti henkilöautojen sähkön 1,9 c:iin). Tarkistetaan ajantasaisesta Finlexistä (avoin data -rajapinta antaa
+    vain alkuperäisen 2003 tekstin ja muutossäädökset; ajantasaista versiota ei löytynyt rajapinnasta).
+  - ✔ **Autovero** pakettiautoille: täysi tai alennettu vero (autoverolaki 777/2020), CO₂-taulukot 1 A (WLTP) / 1 (NEDC),
+    alennettu kokonaismassan mukaan (taulukot 2 ja 2A), sähkö- ja vetypaketti 0 %. Vero.fi, autoveroprosentit ajoneuvoille.
+    Laskurissa autovero sisältyy hintaan, joten se vaikuttaa vain uusien hinta-arvioon. ? Alennetun veron ehdot.
+  - ✔ **Arvonlisävero** (vero.fi, Ajoneuvon ja sen käyttökulujen arvonlisävero, 5.5.2026): pakettiauto (N1, enintään 3,5 t)
+    vähennys hankinnasta ja käyttökuluista liiketoimintakäytön osuudelta; henkilöautolla vähennys vain, jos auto on
+    yksinomaan vähennykseen oikeuttavassa käytössä (pienikin yksityisajo vie koko vähennyksen). Yleinen alv 25,5 %.
+    Ajopäiväkirja tai vastaava selvitys. → Tämä on yrittäjälle pakettiauton suurin ero henkilöautoon.
+  - ✔ **Tulovero** (vero.fi, ajoneuvojen kulut, 29.6.2022; veroilmoituksen täyttöohje): auto on elinkeinotoiminnan
+    kalustoa, jos yli 50 % ajosta on liikeajoa; silloin todelliset kulut ja poistot (enintään 25 % menojäännöksestä,
+    poistot ja pienhankinnat 1.1.2025), yksityiskäyttö tuloksi. 50 % tai alle: yksityisauto, elinkeinonharjoittaja ei voi
+    maksaa itselleen verovapaata kilometrikorvausta vaan tekee lisävähennyksen (enintään 0,55 €/km 2026, 0,58 €/km 2027
+    × liikeajon km). ? Koskeeko 25 % autoja sellaisenaan (lomake 62).
+  - ✔ **Autoetu**: työnantajan henkilö- tai pakettiauton yksityiskäytöstä syntyy autoetu (vero.fi). ? Pakettiauton
+    arvot Verohallinnon päätöksestä luontoisetujen laskentaperusteista 2026.
+  - ? **Kulutus**: EEA:n pakettiautojen CO₂-seuranta on oma aineistonsa (co2vans.apps.eea.europa.eu, kuten co2cars);
+    OBFCM-todellinen kulutus kerätään myös pakettiautoista 2021 alkaen (Euroopan komissio). Aineiston kentät ja Suomen
+    osuus tarkistetaan lataamalla CSV kuten henkilöautoille. Pakettiautojen todellisen kulutuksen erolle (gap) ei vielä
+    löytynyt lukua. Rekisterin NEDC/WLTP-CO₂ antaa varalle virallisen kulutuksen.
+  - ? Arvonalenema (Verohallinnon verotusarvotaulukot pakettiautoille), vakuutus, huolto ja C-renkaat: ei vielä haettu.
 - ✅ Päätetty 18.12.2026: laskuri tehdään myös yrittäjille (alv-vähennys, poistot, verotus, kilometrikorvaus vs. yrityksen
   auto). Avoin: julkaistaanko yrittäjäosa heti avoimesti vai harkitaanko kaupallista mallia (omistaja pohtii; huom. AGPL,
   selaimessa ajettava koodi näkyy aina, ja työttömyysetuuden vaikutus).

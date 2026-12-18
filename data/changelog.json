@@ -1,6 +1,9 @@
 {
  "description": "Changes shown in the page's 'What's new' list (newest first). fb = made from user feedback (thumbs, bug reports, comments). No names or feedback text, only what changed. Add a row whenever a change made from feedback is published.",
  "items": [
+  {"date": "2026-12-18", "ver": "1.181", "fb": false,
+   "fi": "Näin laskenta toimii -osion alussa on nyt lista laskurin rajoituksista: mitä se ei vielä laske.",
+   "en": "The start of How the calculation works now lists the calculator's limitations: what it does not cover yet."},
   {"date": "2026-12-18", "ver": "1.18", "fb": false,
    "fi": "Hae edullisin etsii nyt kustakin mallista sen vuosimallin, jonka vuosikulu on pienin hinta-, ikä- ja kilometrirajojen sisällä. Enimmäishinnan nostaminen ei enää kallista tulosta. Vanha tapa (nuorin hintaan mahtuva) on valittavissa.",
    "en": "Find the cheapest now takes, for each model, the model year with the lowest yearly cost within the price, age and mileage limits. Raising the maximum price no longer makes the result dearer. The old way (youngest that fits the price) can still be chosen."},

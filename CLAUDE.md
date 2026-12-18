@@ -284,6 +284,10 @@ are from the 30.6.2026 extract with an undocumented method and were left as they
   fb, fi, en} newest first, injected as CHANGELOG (`__CHANGELOG__`), rendered in applyLang; fb = made from user feedback (tag
   news_fb). Feedback is anonymous and the feedback repo private, so this is the only reply users see: add a row whenever a change
   made from feedback is published (no names, no feedback text). fb_thanks points to it.
+- Limitations (`m-lim`, first notes item FI/EN, owner 2026-12-18: keep it up to date): what the calculator does not cover
+  (passenger cars only, powertrains, Finland only, private person, model averages, no body type, cars as alternatives, no
+  separate big repairs). Whenever a release adds or removes such a limit (vans, entrepreneurs, gas cars, households...), update
+  the item and its "päivitetty / updated" date in the same push.
 - Search engines: <head> has canonical and schema.org WebApplication JSON-LD; <body> starts with a <noscript> summary
   (FI + EN); sitemap.xml in the root. No analytics or verification tags.
 - Phone layout (≤ 900 px): `#dock` is a fixed summary bar filled in update(), hidden (class `off`) by an
