@@ -155,7 +155,7 @@ are from the 30.6.2026 extract with an undocumented method and were left as they
   (iX3 50). 1.21: figures by
   model year. ev_range.py also writes data/eea_ev_years_fi.csv; build.ev_years_for_page() -> EVY[row] = [[year, km, kWh], ...] (>= 20 cars,
   2025 >= 50, only the row's register years). Page: evFig(r, year) = nearest year, else EVR / r[7]; c.evY = model year the car's kWh and
-  battery were filled for; refreshEv() (from refreshStd) moves untouched kWh/batt when the age changes. EX_VERSION 14 moves saves. 213/223 rows (30.9.2026 catalogue). Winter = NAF El Prix averages: mild −18 % (2025, −6…+8 °C), hard frost −38 % (2026,
+  battery were filled for; pre-2020 cars get no range (evKnown(), text evr_unk) unless the battery size is in the model name; refreshEv() (from refreshStd) moves untouched kWh/batt when the age changes. EX_VERSION 14 moves saves. 213/223 rows (30.9.2026 catalogue). Winter = NAF El Prix averages: mild −18 % (2025, −6…+8 °C), hard frost −38 % (2026,
   −7…−32 °C). Discodata's firewall blocks filtered SQL; use the data viewer's CSV download instead.
   build_catalog() checks for the Traficom file before importing pandas, so a sources/ folder with only small
   extracts keeps the plain build working.
@@ -345,6 +345,8 @@ are from the 30.6.2026 extract with an undocumented method and were left as they
   a tie), so a higher budget never makes the cheapest dearer; 'y' = the old youngest-that-fits pick. `[data-fm]` seg in the finder.
   In the default mode the found age goes to the car as c.own.age (carFromRow(r, age), data-age on [data-find]), so budget edits do
   not move it. Smoke check 15 also doubles the budget and expects the cheapest not to rise. Notes item m-find. Smoke check 15.
+  Minimum electric range (1.22, ROADMAP 6.4): globals `minRange` (km, '' = none) and `rangeMode` ('' = hard frost, default; 's' = summer),
+  last in GIDS; rangeOk(c, min) compares evKm(c).cold / .now (same figures as the card); electric cars only, per model year. Smoke check 18.
   With a current car (c.mine) it shows its yearly cost as a reference and each result's difference; #findRepl
   (replaceWithCheapest, confirm) keeps the current car and fills the rest of the four slots with the cheapest results.
 - New cars only (global `newOnly`, hidden text input '' / '1', last in GIDS; owner 2026-12-17, 0.95): checkboxes

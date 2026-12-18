@@ -222,6 +222,24 @@ async () => {
     CATALOG.forEach((r, i) => { if (EVY[i]) EVY[i].forEach(([y]) => { const b = battDef(r, r[2], y);
       if (!(b >= 10 && b <= 160)) problems.push(`${lang}: ${r[1]} ${y} battery ${b} kWh is implausible`); }); });
   }
+  // 18. Minimum electric range: every electric result meets it, hard frost is the stricter default, other powertrains stay,
+  //     and a car made before 2020 gets no range estimate unless the battery size is in its name
+  if (typeof evKm === 'function') {
+    const el = $('minRange'), md = $('rangeMode'), G = {...g(), budget: 40000}, keep = [el.value, md.value];
+    el.value = '300'; md.value = '';
+    const cold = findCheapest(G, 'E'), mixed = findCheapest(G, '');
+    md.value = 's'; const summer = findCheapest(G, 'E');
+    el.value = ''; const free = findCheapest(G, 'E');
+    [el.value, md.value] = keep;
+    if (!cold.length || cold.some(o => !(evKm(o.c)?.cold >= 300))) problems.push(`${lang}: range limit in hard frost lets short ranges through`);
+    if (!summer.length || summer.some(o => !(evKm(o.c)?.now >= 300))) problems.push(`${lang}: range limit in summer lets short ranges through`);
+    if (!(cold.length < summer.length && summer.length <= free.length)) problems.push(`${lang}: range limit counts ${cold.length} / ${summer.length} / ${free.length}`);
+    if (!mixed.some(o => o.r[2] !== 'E')) problems.push(`${lang}: the range limit removed other powertrains`);
+    const leaf = n => CATALOG.find(r => r[0] === 'Nissan' && r[1] === n && r[2] === 'E');
+    const old = carFromRow(leaf('LEAF'), CUR_YEAR - 2012), named = carFromRow(leaf('LEAF 40KWH'), CUR_YEAR - 2018);
+    if (evKm(old) || !evRangeText(old).includes('2012')) problems.push(`${lang}: a 2012 Leaf shows a newer car's range`);
+    if (!evKm(named)) problems.push(`${lang}: a 2018 Leaf 40 kWh has no range`);
+  }
   // 13. No tracking: the page loads nothing from other hosts (fonts come from fonts/ in the repository)
   const foreign = performance.getEntriesByType('resource').map(e => e.name).filter(u => new URL(u).host !== location.host);
   if (foreign.length) problems.push(`${lang}: page loaded files from other hosts: ${[...new Set(foreign)].join(', ')}`);

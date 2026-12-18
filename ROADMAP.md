@@ -246,7 +246,7 @@ oletukseksi, (3) näytetäänkö vaihtoehto vain pienillä ajomäärillä (esim.
   perusteluihin; esim. kuinka suuri osa kotitalouksista omistaa kaksi autoa ja paljonko kakkosauto ajaa).
 - Päätettävää: oma näkymä vai lisävalinta nykyiseen vertailuun; montako yhdistelmää verrataan; tuleeko mukaan vuokra-auto.
 
-### 6.4 Haku vähimmäistoimintasäteen mukaan · koko S–M · tutkittu 18.12.2026, odottaa omistajan päätöstä (omistajan toive)
+### 6.4 Haku vähimmäistoimintasäteen mukaan · koko S–M · ✅ tehty 18.12.2026 (versio 1.22; sähköautot, oletus kova pakkanen; ennen 2020 tehtyjen luvut yhä auki)
 
 "Hae edullisin" saa sähköautoille rajan "Toimintasäde vähintään … km". Data on jo sivulla (EVY: WLTP-toimintasäde
 rekisteröintivuosittain, 1.21), joten uutta aineistoa ei tarvita vuosien 2020–2026 autoille.
