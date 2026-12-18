@@ -229,6 +229,23 @@ Hinnat ja oletukset näkyvät perusteluissa; puuttuvat lähteet merkitään olet
 **Päätettävää omistajan kanssa:** (1) mitkä vaihtoehdot ensimmäiseen versioon, (2) taksin hinta: sovellus vai muu tilaus
 oletukseksi, (3) näytetäänkö vaihtoehto vain pienillä ajomäärillä (esim. alle 10 000 km) vai aina.
 
+### 6.2.1 Autoton vaihtoehto 2: joukkoliikenne, pyöräily ja oma-aloitteinen ehdotus · koko M–L · omistajan toive 18.12.2026, tulevaisuudessa
+- **Nyt (0.89):** joukkoliikenteen voi valita, mutta kausilipun hinta pitää kirjoittaa itse; kävely tai pyörä maksaa 0 €. Osio on suljettu eikä
+  laskuri ehdota sitä.
+- **Kulkutavat lähteistetyin hinnoin:**
+  - joukkoliikenne: kuukausiliput suurimmilla seuduilla (HSL, Nysse, Föli, Oulu, muut Waltti-kaupungit) valikosta, juna ja bussi pitkille matkoille
+  - pyörä, sähköpyörä ja kuormapyörä: hankinta, käyttöikä, huolto ja lataus vuodessa; työsuhdepyörä (luontoisetupäätöksessä oma kohtansa)
+  - kaupunkipyörät ja sähköpotkulaudat, kimppakyyti, yhteiskäyttöauto ja kotiinkuljetus
+  - myös päästöt kulkutavoittain (nyt autoton vaihtoehto vertaa vain euroja).
+- **Laskuri ehdottaa vaihtoehtoa itse**, kun se on todennäköisesti järkevä: ajo on pääosin kaupunkiajoa (`city`) tai ajomäärä on pieni (`km`).
+  Lyhyt vihje tulosten yhteyteen, esim. "Ajat vähän: ilman omaa autoa voisit säästää noin X € vuodessa", ja linkki osioon. Ehdotus:
+  - näytetään vain, jos laskettu autoton yhdistelmä on oikeasti halvempi kuin vertailun halvin auto
+  - rajat (esim. alle 8 000 km/v tai kaupunkiajoa yli 70 %) ovat oletuksia: perustele ne laskelmalla tai lähteellä ennen toteutusta
+  - sävy tarjoava, ei saarnaava; vihjeen voi sulkea, eikä se tule takaisin
+  - kerrotaan, että saatavuus riippuu asuinpaikasta ja että matka-aika ei ole mukana; maanteillä ajavalle vihjettä ei näytetä.
+- Lähteet haettava: seutujen lippuhinnat (tarkistus vuosittain), pyörien hinnat ja käyttöikä, junien ja bussien keskihinnat, kulkutapojen
+  päästökertoimet (esim. VTT/Lipasto tai Traficom), matkojen pituusjakauma (HLT, ks. 6.2).
+
 ### 6.3 Kahden auton taloudet · koko L · idea (FB-palaute 17.12.2026, omistaja: kirjataan)
 - Lähtökohta: kommentoijalla "aina vähintään 2 autoa" (sähköauto + tilavampi bensa-auto, joka aikanaan vaihtuu sähköiseen
   pakettiautoon). Laskuri vertaa nyt autoja toistensa vaihtoehtoina, ei kotitalouden autoja yhdessä.
