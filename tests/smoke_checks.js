@@ -208,17 +208,21 @@ async () => {
   if (typeof evFig === 'function') {
     const row = CATALOG.find(r => r[0] === 'Volkswagen' && r[1] === 'Tiguan' && r[2] === 'P'), E = EVY[CATALOG.indexOf(row)];
     const at = y => E.find(x => x[0] === y), c = carFromRow(row, CUR_YEAR - 2021);
-    if (c.kwh !== at(2021)[2] || evFig(row, evYear(c)).km !== at(2021)[1]) problems.push(`${lang}: 2021 Tiguan has ${c.kwh} kWh`);
+    const el = y => evKwh(row, y); // consumption when driving on electricity: the official weighted figure / WLTP electric share x 1.20
+    if (!(el(2021) > at(2021)[2] * 1.3 && el(2021) < at(2021)[2] * 2)) problems.push(`${lang}: plug-in electric consumption ${el(2021)} from ${at(2021)[2]}`);
+    if (c.kwh !== el(2021) || evFig(row, evYear(c)).km !== at(2021)[1]) problems.push(`${lang}: 2021 Tiguan has ${c.kwh} kWh`);
     if (!evRangeText(c).includes('2021')) problems.push(`${lang}: the range text does not name the year`);
     c.age = CUR_YEAR - 2025; refreshStd(c);
-    if (c.kwh !== at(2025)[2] || c.batt !== battDef(row, 'P', 2025)) problems.push(`${lang}: 2025 Tiguan has ${c.kwh} kWh, battery ${c.batt}`);
-    c.kwh = 30; c.batt = 11; c.age = CUR_YEAR - 2021; refreshStd(c);
-    if (c.kwh !== 30 || c.batt !== 11) problems.push(`${lang}: a typed consumption or battery changed with the age`);
+    if (c.kwh !== el(2025) || c.batt !== battDef(row, 'P', 2025)) problems.push(`${lang}: 2025 Tiguan has ${c.kwh} kWh, battery ${c.batt}`);
+    c.kwh = 31.5; c.batt = 11; c.age = CUR_YEAR - 2021; refreshStd(c);
+    if (c.kwh !== 31.5 || c.batt !== 11) problems.push(`${lang}: a typed consumption or battery changed with the age`);
     const s = carFromShare(carToShare(carFromRow(row, CUR_YEAR - 2021), 0), 0, EX_VERSION);
-    if (s.kwh !== at(2021)[2]) problems.push(`${lang}: shared 2021 Tiguan opens with ${s.kwh} kWh`);
-    const save = {pt: 'P', age: CUR_YEAR - 2021, kwh: 19.4, batt: battDef(row, 'P'), picked: [...row].map((v, i) => i === 7 ? 19.4 : v)};
+    if (s.kwh !== el(2021)) problems.push(`${lang}: shared 2021 Tiguan opens with ${s.kwh} kWh`);
+    const save = {pt: 'P', age: CUR_YEAR - 2021, kwh: 19.4, batt: PT_DEF.P.batt, picked: [...row].map((v, i) => i === 7 ? 19.4 : v)};
     const [mv] = migrateCars([save], 13), [own] = migrateCars([{...save, kwh: 25, batt: 12}], 13);
-    if (mv.kwh !== at(2021)[2] || own.kwh !== 25 || own.batt !== 12) problems.push(`${lang}: old save moved to ${mv.kwh} / ${own.kwh} kWh`);
+    if (mv.kwh !== el(2021) || own.kwh !== 25 || own.batt !== 12) problems.push(`${lang}: old save moved to ${mv.kwh} / ${own.kwh} kWh`);
+    const [m14] = migrateCars([{pt: 'P', age: CUR_YEAR - 2021, evY: 2021, kwh: at(2021)[2], batt: PT_DEF.P.batt, picked: [...row]}], 14);
+    if (m14.kwh !== el(2021)) problems.push(`${lang}: save of version 14 moved to ${m14.kwh} kWh`);
     CATALOG.forEach((r, i) => { if (EVY[i]) EVY[i].forEach(([y]) => { const b = battDef(r, r[2], y);
       if (!(b >= 10 && b <= 160)) problems.push(`${lang}: ${r[1]} ${y} battery ${b} kWh is implausible`); }); });
   }

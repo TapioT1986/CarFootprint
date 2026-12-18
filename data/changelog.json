@@ -1,6 +1,9 @@
 {
  "description": "Changes shown in the page's 'What's new' list (newest first). fb = made from user feedback (thumbs, bug reports, comments). No names or feedback text, only what changed. Add a row whenever a change made from feedback is published.",
  "items": [
+  {"date": "2026-12-18", "ver": "1.32", "fb": true,
+   "fi": "Ladattavien hybridien sähkönkulutus korjattu: laskuri käytti painotettua keskiarvoa, nyt kulutusta sähköllä ajettaessa (esim. vanhempi Mitsubishi Outlander 16,9 → 28 kWh/100 km). Vuosikulu nousee yleensä noin prosentin. Kiitos palautteesta!",
+   "en": "Electricity consumption of plug-in hybrids corrected: the calculator used a weighted average, now the consumption when driving on electricity (e.g. the older Mitsubishi Outlander 16.9 → 28 kWh/100 km). The yearly cost usually rises by about one per cent. Thanks for the feedback!"},
   {"date": "2026-12-18", "ver": "1.311", "fb": false,
    "fi": "Renkaiden hintatasot on tarkistettu kolmesta lähteestä. Budjettitaso nousi 57 prosentista 63 prosenttiin, keskiverto pysyi 83 prosentissa.",
    "en": "The tyre price levels were checked against three sources. The budget level rose from 57% to 63%; the average stayed at 83%."},

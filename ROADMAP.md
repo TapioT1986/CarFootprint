@@ -79,6 +79,12 @@ Tavoite: vastata kysymykseen "kannattaako nykyinen auto pitää vai vaihtaa, rah
   on hyvä ehdokas; korjauksille Traficomin katsastusdata ei riitä, tarvitaan muu lähde).
 - Näytetään kääntöpisteinä: "järjestys vaihtuu, jos Golfin jälleenmyyntiarvo on 18 % pienempi".
 
+### 3.1.1 Historia vastaan tulevaisuus · koko M · idea (käyttäjäpalaute 18.12.2026, Outlander PHEV)
+- Kysymys: olenko maksanut vanhalla autolla 6 vuodessa enemmän kuin mitä uusi maksaisi seuraavat 6 vuotta? Onnistuu nyt käsin: vanha auto
+  ostohetken tiedoilla, oma arvonalenema-%, sama omistusaika. Puuttuu: ostovuosi, jolloin menneiden vuosien energian hinnat (Tilastokeskus) ja
+  verot otettaisiin todellisina, ja "toteutunut" arvonalenema kahdesta hinnasta ilman prosenttilaskua.
+- Samasta palautteesta: vanhempi lataushybridi käynnistää talvella moottorin lämmitystä varten (sähköajon osuus talvella, ks. 3.2).
+
 ### 3.2 Talvi kustannuksiin · koko S–M, vaatii lähteen
 - Kuukausittainen sähkönkulutuksen kerroin Suomen lämpötiloille (lähde-ehdokkaat: NAF, VTT, Traficom/Motiva).
   Toteutetaan vain, jos lähde antaa vuositason vaikutuksen.
