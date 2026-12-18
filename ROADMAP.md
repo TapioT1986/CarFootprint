@@ -382,7 +382,10 @@ nämä kolme ideaa puuttuvat meiltä.
   kotitalouden näkökulma (hinnat sis. alv) ja yrityskäyttö myöhemmin omana valintanaan.
 - Käyttöliittymä: oma valinta "Henkilöauto / Pakettiauto" malliluetteloon ja Hae edullisin -hakuun (ristiinvertailu
   sallittu, esim. farmari vs. pakettiauto). Ehkä kuorman tai tilavuuden suodatin, jos rekisteristä saa tiedon.
-- Päätettävää: kotitalous vai myös yrittäjä; tuleeko mukaan yhdistelmä 6.3:n kanssa (kakkosautona pakettiauto).
+- ✅ Päätetty 18.12.2026: laskuri tehdään myös yrittäjille (alv-vähennys, poistot, verotus, kilometrikorvaus vs. yrityksen
+  auto). Avoin: julkaistaanko yrittäjäosa heti avoimesti vai harkitaanko kaupallista mallia (omistaja pohtii; huom. AGPL,
+  selaimessa ajettava koodi näkyy aina, ja työttömyysetuuden vaikutus).
+- Päätettävää: tuleeko mukaan yhdistelmä 6.3:n kanssa (kakkosautona pakettiauto).
 
 ## Muut laskurit ja vertailukohdat (kartoitus 20.11.2026)
 
