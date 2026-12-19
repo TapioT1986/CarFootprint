@@ -1,6 +1,9 @@
 {
  "description": "Changes shown in the page's 'What's new' list (newest first). fb = made from user feedback (thumbs, bug reports, comments). No names or feedback text, only what changed. Add a row whenever a change made from feedback is published.",
  "items": [
+  {"date": "2026-12-19", "ver": "1.36", "fb": false,
+   "fi": "Sivun alku on yksinkertaisempi: harvoin tarvittavat asetukset ovat nyt avattavien otsikoiden takana. Kaupunkiajo sekä iän ja kilometrien rajat löytyvät kohdasta Lisää, leasing, työsuhdeauto ja akun tiedot autokortin otsikoista. Mitään ei poistettu, ja tulokset ovat samat kuin ennen.",
+   "en": "A simpler start: rarely needed settings are now behind headings you can open. City driving and the age and mileage limits are under More; leasing, company car and battery details are under headings on the car card. Nothing was removed, and the results are the same as before."},
   {"date": "2026-12-19", "ver": "1.35", "fb": false,
    "fi": "Tarkempia kuluja: sähköauton sähköstä lasketaan nyt 22 % julkisena latauksena (Suomen keskiarvo, 0,32 €/kWh), ja käyttövoimavero lasketaan mallin oikeasta kokonaismassasta. Sähköauton vuosikulu nousee yleensä noin 2 %, dieselin ja lataushybridin alle 1 %. Osuuden voi muuttaa Lisäasetuksissa, ja sieltä voi lisätä myös renkaanvaihdot liikkeessä.",
    "en": "More accurate costs: 22% of an electric car's electricity is now counted as public charging (the Finnish average, €0.32/kWh), and the propulsion tax uses the model's real total mass. An electric car's yearly cost usually rises by about 2%, a diesel's or plug-in hybrid's by less than 1%. You can change the share under More settings, and add tyre changes at a shop there too."},

@@ -432,5 +432,27 @@ async () => {
   await document.fonts.ready;
   for (const f of ['16px Barlow', '600 16px "Barlow Condensed"', '16px "IBM Plex Mono"'])
     if (!document.fonts.check(f)) problems.push(`${lang}: font ${f} did not load from fonts/`);
+  // 29. Simplified start (12/2026): rarely needed settings sit in closed folds, the headings count changed settings,
+  //     an active lease opens its fold, open folds survive a redraw, and the range heading agrees with the full text
+  if (typeof carOpen !== 'undefined' && $('driveMore')) {
+    const keep = cars, city0 = $('city').value, set = (id, v) => { $(id).value = v; $(id).dispatchEvent(new Event('input', {bubbles: true})); };
+    const hidden = e => { for (let d = e && e.closest('details'); d; d = d.parentElement.closest('details')) if (!d.open && !d.querySelector('summary').contains(e)) return true; return false; };
+    carOpen.clear(); $('driveMore').open = $('more').open = false;
+    cars = [carFromRow(CATALOG.find(r => r[0] === 'Tesla' && r[2] === 'E')), carFromRow(CATALOG.find(r => r[2] === 'P' && evFig(r, 2025).km))]; renderCars(); update(); await wait(50);
+    for (const [k, e] of Object.entries({city: $('city'), 'age limit': $('maxAge'), 'new only': document.querySelector('#s-drive [data-newonly]'), lease: document.querySelector('[data-lease="0"]'), battery: $('soh0'), petrol: $('pBens')}))
+      if (!e || !hidden(e)) problems.push(`${lang}: ${k} is not folded away by default`);
+    for (const [k, e] of Object.entries({mileage: $('km'), 'maximum price': $('budget'), model: $('pick0'), price: $('price0'), age: $('age0'), odometer: $('odo0')}))
+      if (!e || hidden(e)) problems.push(`${lang}: ${k} is missing from the default view`);
+    const cnt = k => document.querySelector(`[data-cnt="${k}"]`).textContent, c1 = cnt('driveMore');
+    set('city', '70'); if (cnt('driveMore') === c1 || !/\d/.test(cnt('driveMore'))) problems.push(`${lang}: the fold does not tell that the city share was changed`); set('city', city0);
+    const text = h => { const d = document.createElement('div'); d.innerHTML = h; return d.textContent; };
+    cars.forEach((c, i) => { const s = $('evs' + i).textContent, full = text(evRangeText(c)), km = s.match(/\d[\d\s\u00a0,]*(?=[ \u00a0]km)/g) || [];
+      if (km.length !== 2 || km.some(x => !full.includes(x.trim()))) problems.push(`${lang}: range heading "${s}" does not match "${full.slice(0, 90)}"`); });
+    document.querySelector('[data-lease="0"]').click(); await wait(50);
+    if (!$('ca0').open || $('price0')) problems.push(`${lang}: choosing a lease does not open its terms`);
+    document.querySelector('[data-lease="0"]').click(); $('cm1').open = true; await wait(50); renderCars(); update(); await wait(50);
+    if (!$('cm1').open || !$('price0')) problems.push(`${lang}: an open fold closes when the cards are redrawn`);
+    cars = keep; carOpen.clear(); renderCars(); update();
+  }
   return problems;
 }

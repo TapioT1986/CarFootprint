@@ -1,6 +1,6 @@
 # AutonKulut.fi – kehityssuunnitelma
 
-Päivitetty 19.12.2026 (versio 1.351). Tässä tiedostossa on vain se, mitä on tekemättä, sekä ylläpitokalenteri.
+Päivitetty 19.12.2026 (versio 1.36). Tässä tiedostossa on vain se, mitä on tekemättä, sekä ylläpitokalenteri.
 
 - **Tehdyt kohdat** alkuperäisine teksteineen: [docs/roadmap-arkisto.md](docs/roadmap-arkisto.md)
 - **Lähteet ja selvitykset** avoimiin kohtiin: [docs/selvitykset.md](docs/selvitykset.md)
@@ -16,7 +16,7 @@ maksaa ja päästää vuodessa, ja kannattaako se vaihtaa.
 Laskenta on nyt kattava. Suurin riski on monimutkaisuus: tallennettavia yleisasetuksia oli marraskuun puolivälissä 19 ja nyt 44 (osa
 piilossa). Siksi seuraavaksi:
 
-1. **Yksinkertaista** se, mitä käyttäjä näkee ensin.
+1. **Yksinkertaista** se, mitä käyttäjä näkee ensin (ensimmäinen vaihe tehty versiossa 1.36).
 2. **Testaa oikeilla ihmisillä** ja vertaa lukuja oikeiden omistajien kuluihin.
 3. **Tee laskuri tunnetuksi**, kun kaksi ensimmäistä ovat kunnossa.
 
@@ -36,14 +36,14 @@ ei mainoksia, seurantaa, kirjautumista eikä maksullisia rajapintoja; ei lukuja 
 | Pikatesti (4.2) | Testaaja pääsee tulokseen ilman apua |
 | Automaattiset virheilmoitukset | Ei uusia julkaisujen jälkeen |
 
-Lähtötaso kirjataan tilastosivulta ennen kuin 13.1 julkaistaan, jotta muutoksen vaikutus näkyy.
+Yksinkertaistettu alku julkaistiin 19.12.2026. Tilastosivulla näkyy 90 päivää, joten verrataan lukuja ennen ja jälkeen sen päivän tammikuussa.
 
 ## Ehdotettu järjestys
 
 | | Kohta | Kuka | Koko |
 |---|---|---|---|
-| 1 | **13.1** Sivun alun yksinkertaistaminen | Claude, omistaja hyväksyy ehdotuksen | M |
-| 2 | **4.2** Pikatesti 2–3 tutulla (sopii myös ennen kohtaa 13.1) | Omistaja | S |
+| 1 | **4.2** Pikatesti 2–3 tutulla uudella sivulla | Omistaja | S |
+| 2 | **13.1** Yksinkertaistamisen jatko pikatestin havaintojen mukaan | Claude, omistaja hyväksyy ehdotuksen | S–M |
 | 3 | **Tammikuun tarkistus** 10.1.: verot, autoetu, leasing, lippuhinnat | Claude, omistaja hyväksyy | S |
 | 4 | **14.1** Vertailu toteutuneisiin kuluihin | Molemmat | S–M |
 | 5 | **15.1** Laskuri tunnetuksi | Omistaja, Claude luonnostelee | S |
@@ -51,9 +51,7 @@ Lähtötaso kirjataan tilastosivulta ennen kuin 13.1 julkaistaan, jotta muutokse
 | 7 | **6.3** Kahden auton taloudet tai **11.1** pakettiautot | Claude, omistaja valitsee | L |
 
 **Pienet korjaukset seuraavan sivujulkaisun yhteydessä**
-- Rajoituksiin (`m-lim`) maininta, että pysäköintikulut puuttuvat, kunnes 5.4 on tehty.
-- "Vertailu muihin laskureihin" (`m-cmp`) sanoo, ettei laskurissa ole kotilaturia. Se lisättiin versiossa 0.91. Samalla tarkistetaan vertailu
-  uudelleen, koska Autokalkulaattorin hinnat päivitettiin 27.5.2026.
+- "Vertailu muihin laskureihin" (`m-cmp`) tarkistetaan uudelleen, koska Autokalkulaattorin hinnat päivitettiin 27.5.2026.
 - BEUC 2025 -raportti käytettyjen autojen kokonaiskustannuksista perusteluihin.
 
 ## Odottaa jotakuta muuta
@@ -69,13 +67,14 @@ Lähtötaso kirjataan tilastosivulta ennen kuin 13.1 julkaistaan, jotta muutokse
 
 ### Vaihe 13 – Helppokäyttöisyys
 
-#### 13.1 Sivun alun yksinkertaistaminen · koko M · seuraavaksi
-- Mitattu puhelimella 19.12.2026 (leveys 390 px): tulososio alkaa noin 5,5 ruudun päässä ja tuloskortit 7,4 ruudun päässä.
-- Hinta-, ikä- ja kilometrirajat tulevat ennen autoja, vaikka niitä tarvitsee lähinnä Hae edullisin -haku.
-- Työsuhdeauto ja leasing ovat autokortilla ennen hintaa, vaikka ne koskevat harvoja.
-- "Perustelut"-linkki toistuu lähes joka kentässä.
-- Reunaehdot: mitään ei poisteta, vain siirretään tai piilotetaan; laskennan tulokset, tallennukset ja vanhat jakolinkit eivät muutu.
-- Omistaja näkee ehdotuksen kuvina ennen julkaisua.
+#### 13.1 Sivun alun yksinkertaistaminen · koko M · ensimmäinen vaihe julkaistu 19.12.2026 (versio 1.36)
+- Tehty: kaupunkiajo ja rajaukset, leasing ja työsuhdeauto, sähköauton akku ja Lisäasetusten viisi osaa ovat avattavien otsikoiden takana, ja
+  otsikko kertoo muutettujen asetusten määrän. Puhelimella (390 px) tulososio alkaa nyt 4,2 ruudun päässä (ennen 5,5), ja ennen
+  tuloksia näkyy 19 kenttää (ennen 37).
+- Jatko pikatestin (4.2) havaintojen mukaan. Ehdolla: tulosten järjestys puhelimella (tuloskortit ovat 6,1 ruudun päässä kuvaajien alla;
+  omistajan sääntö pitää kuvaajat ylhäällä) ja perustelujen pituus.
+- Reunaehdot: ominaisuuksia ei poisteta ilman tarkkaa harkintaa (omistaja 19.12.2026), eivätkä laskennan tulokset, tallennukset ja vanhat
+  jakolinkit muutu. Omistaja näkee ehdotuksen kuvina ennen julkaisua.
 
 #### 4.2 Käyttäjätestaus, kevyt malli · koko S · omistajan työ · pikatesti tekemättä
 - 2–3 tuttua, 5 minuuttia, yksi tehtävä: "paljonko oma autosi maksaa vuodessa". Ohje: [docs/kayttajatestit.md](docs/kayttajatestit.md).
@@ -104,7 +103,7 @@ Lähtötaso kirjataan tilastosivulta ennen kuin 13.1 julkaistaan, jotta muutokse
 #### 14.3 Koodin jakaminen osiin · koko M
 - `tools/template.html` on noin 3 560 riviä. Laskennan, tekstien ja käyttöliittymän erottaminen omiksi tiedostoikseen helpottaisi muutoksia;
   koontiskripti yhdistäisi ne edelleen yhdeksi sivuksi. Käyttäjälle mikään ei muutu.
-- Tehdään vasta, kun kohta 13.1 on valmis, ja varmistetaan vertaamalla kaikki tulokset edelliseen versioon.
+- Tehdään vasta, kun alku (13.1) on vakiintunut, ja varmistetaan vertaamalla kaikki tulokset edelliseen versioon.
 
 #### 14.4 Yksityisyystiedot yhteen paikkaan · koko S
 - Sivu kertoo jo, mihin palaute menee ja mitä käytöstä lasketaan, mutta tiedot ovat kahdessa paikassa ja automaattiset virheilmoitukset

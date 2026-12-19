@@ -199,9 +199,9 @@ are from the 30.6.2026 extract with an undocumented method and were left as they
   else makeT x years / max(years, life - age) (owner chose this pessimistic option B 2026-11-19; option A = 0 is named on the page).
   Shown on result cards only when a current car is marked (sw_keep / sw_vs). Test case 13 (new car).
 - Battery health (car field `soh`, share letter H, string like dep/tax: '' = estimate): electric cars only, visible on the
-  card. sohAuto = 100 - 2.3 x age (Geotab 28.4.2026, 22,700 EVs; earlier study 1.8 %/yr, pessimistic choice), floor 50.
+  card (since 13.1 the figure in the heading of the battery fold, the field inside it). sohAuto = 100 - 2.3 x age (Geotab 28.4.2026, 22,700 EVs; earlier study 1.8 %/yr, pessimistic choice), floor 50.
   Range = WLTP x SOH, winter factors on top. Information only, not in the costs.
-- Battery size on electric cars is visible next to SOH (plug-in hybrids keep it under Fine-tune). Range also scales by
+- Battery size on electric cars is next to SOH in the card's battery fold (plug-in hybrids keep it under Fine-tune). Range also scales by
   c.batt / battRef(c), where battRef = kWh in the model name (LEAF 40KWH) or battEst; battSrc() picks the unit text (batt_u_ref / batt_u_est /
   batt_u_noref when neither exists).
 - Car card head: one field for name and model (`#pick<i>`, value = c.name). Focus selects the text (setTimeout for touch),
@@ -313,6 +313,13 @@ are from the 30.6.2026 extract with an undocumented method and were left as they
   `.stepn` headings. Car cards show model search, price, age and odometer; the rest is in `details.carmore` (`cm<i>`),
   whose open state survives re-renders in `carOpen` (indices shifted on delete). carChanged() counts carToShare() tokens
   other than N/P/A/O/U, i.e. fields that differ from the model's defaults.
+- Simplified start (ROADMAP 13.1, owner 2026-12-19: hide behind folds, remove nothing without careful thought): `details.sect`
+  `#driveMore` in step 1 holds city share, new cars only, age and mileage ranges; each part of More settings is its own `details.morepart`
+  (`#mp-own/-ins/-oc/-fin/-energy`). `[data-cnt]` in a heading shows how many GIDS inside differ from the defaults (moreCount()), so a hidden
+  setting never works unseen. On the car card `details.carmore[data-fold]`: e = battery and range (heading evShort() gives the range, hard
+  frost and battery health without opening), a = leasing / company car (forced open while chosen, because the price field is replaced),
+  m = fine-tune. Open folds live in `carOpen` as fold letter + car index. Price carries the one m-pick link for price, age and odometer.
+  New rarely needed settings go into one of these folds, not into the default view. Smoke check 29.
 - Payment choice (`[data-pay]`, payState/setPay/renderPay) is derived from `own` vs `budget` (0 = loan, ≥ budget = cash,
   else part) and is not stored: saves and links keep only `own`. Cash follows budget changes (listener before update).
   `own` counts as changed in moreCount() only in the 'part' state.
@@ -377,7 +384,7 @@ are from the 30.6.2026 extract with an undocumented method and were left as they
   With a current car (c.mine) it shows its yearly cost as a reference and each result's difference; #findRepl
   (replaceWithCheapest, confirm) keeps the current car and fills the rest of the four slots with the cheapest results.
 - New cars only (global `newOnly`, hidden text input '' / '1', last in GIDS; owner 2026-12-17, 0.95): checkboxes
-  `[data-newonly]` under the maximum price and in the finder, synced in update(). stillSold(r) = register years reach
+  `[data-newonly]` in `#driveMore` (step 1) and in the finder, synced in update(). stillSold(r) = register years reach
   CUR_YEAR - 1. On: example cars use fitBudget(..., true) (age 0, price = v0, over-budget flagged; slot falls back to used if
   no new candidate), autoPriceAge sets age 0 for still-sold models, findCheapest skips the rest (find_none_new names the
   cheapest new price). Toggling re-runs autoPriceAge only for still-sold picked cars that are not the current car. Notes m-new.
