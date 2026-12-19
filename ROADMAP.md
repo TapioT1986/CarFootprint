@@ -43,12 +43,13 @@ Yksinkertaistettu alku julkaistiin 19.12.2026. Tilastosivulla näkyy 90 päivä�
 | | Kohta | Kuka | Koko |
 |---|---|---|---|
 | 1 | **4.2** Pikatesti 2–3 tutulla uudella sivulla | Omistaja | S |
-| 2 | **13.1** Yksinkertaistamisen jatko pikatestin havaintojen mukaan | Claude, omistaja hyväksyy ehdotuksen | S–M |
-| 3 | **Tammikuun tarkistus** 10.1.: verot, autoetu, leasing, lippuhinnat | Claude, omistaja hyväksyy | S |
-| 4 | **14.1** Vertailu toteutuneisiin kuluihin | Molemmat | S–M |
-| 5 | **15.1** Laskuri tunnetuksi | Omistaja, Claude luonnostelee | S |
-| 6 | **5.4** Pysäköinti | Claude | S |
-| 7 | **6.3** Kahden auton taloudet tai **11.1** pakettiautot | Claude, omistaja valitsee | L |
+| 2 | **15.4** Hakukoneoptimointi, kohdat 1–3 | Omistaja ja Claude | S |
+| 3 | **13.1** Yksinkertaistamisen jatko pikatestin havaintojen mukaan | Claude, omistaja hyväksyy ehdotuksen | S–M |
+| 4 | **Tammikuun tarkistus** 10.1.: verot, autoetu, leasing, lippuhinnat | Claude, omistaja hyväksyy | S |
+| 5 | **14.1** Vertailu toteutuneisiin kuluihin | Molemmat | S–M |
+| 6 | **15.1** Laskuri tunnetuksi | Omistaja, Claude luonnostelee | S |
+| 7 | **5.4** Pysäköinti | Claude | S |
+| 8 | **6.3** Kahden auton taloudet tai **11.1** pakettiautot | Claude, omistaja valitsee | L |
 
 **Pienet korjaukset seuraavan sivujulkaisun yhteydessä**
 - "Vertailu muihin laskureihin" (`m-cmp`) tarkistetaan uudelleen, koska Autokalkulaattorin hinnat päivitettiin 27.5.2026.
@@ -119,9 +120,23 @@ Yksinkertaistettu alku julkaistiin 19.12.2026. Tilastosivulla näkyy 90 päivä�
 
 #### 15.1 Laskuri tunnetuksi · koko S · omistaja, Claude luonnostelee
 - Avoimen datan sovellusgalleria, oppilaitosten opiskelijatyöt ja autoilijoiden verkkoyhteisöt (kunkin sääntöjen mukaan).
-- **Hakutulos on englanniksi** (havainto 19.12.2026, DuckDuckGo): sivu valitsee kielen selaimen mukaan, ja hakurobotit käyttävät englantia, joten
-  suomenkielisessä haussa näkyy englanninkielinen otsikko. Ehdotus: suomi oletukseksi kaikille, englanti napista ja omalla osoitteella (?lang=en).
-- Google Search Console näyttäisi, millä hakusanoilla sivu löytyy; se ei vaadi muutoksia sivuun (omistajan Google-tunnus).
+
+#### 15.4 Hakukoneoptimointi · koko S–M · osin omistajan työ · uusi 19.12.2026
+Havainto 19.12.2026: haulla "auton kulut" sivua ei näy Googlen eikä DuckDuckGon ensimmäisellä sivulla; haulla "autoilunkulut" DuckDuckGo
+näyttää sen englanninkielisellä otsikolla. Verkkotunnus on rekisteröity 17.12.2026, joten osa näkymättömyydestä johtuu uutuudesta.
+- **Tehty (4.3):** otsikko ja kuvaus, canonical, schema.org, noscript-teksti, sitemap.xml, ohjaukset vanhasta osoitteesta ja www-osoitteesta.
+- **1. Google Search Console ja Bing Webmaster Tools** (omistaja, Claude opastaa): sivukartan lähetys ja indeksointipyyntö. Näyttää myös, onko
+  sivu indeksissä ja millä hauilla se löytyy. Ei muutoksia sivuun eikä seurantaa.
+- **2. Suomi oletuskieleksi:** sivu valitsee kielen selaimen mukaan, joten englanninkielinen hakurobotti saa englanninkielisen sivun.
+  Englanti napista ja omalla osoitteella (?lang=en, hreflang).
+- **3. Otsikko ja kuvaus hakusanojen mukaan:** sana "laskuri" puuttuu molemmista. Esim. "Auton kulut -laskuri: mitä auto maksaa vuodessa? |
+  AutonKulut.fi". Samat sanat luontevasti sivun pääotsikkoon.
+- **4. Tekstisivut yleisiin kysymyksiin**, omilta laskelmilta ja lähteineen: "paljonko auto maksaa vuodessa / kuukaudessa", "auton kustannukset
+  kilometriltä", "sähköauto vai bensa", "kannattaako vanha auto pitää". Hakutulosten kärjessä on enimmäkseen artikkeleita. Muutama hyvä sivu
+  riittää; ei massatuotettua tekstiä, ja luvut päivitetään vuosittain.
+- **5. Linkit muilta sivuilta** (15.1, 15.2): avoimen datan galleria ja muut luotettavat sivut.
+- **6. robots.txt**, jossa sivukartan osoite (pieni; puuttuminen ei estä indeksointia).
+- Mittari: näyttökerrat ja klikkaukset Search Consolessa, tarkistus noin kuukauden välein.
 
 #### 15.2 Yhteistyö · koko S · omistaja
 - Luontevia ovat julkiset ja voittoa tavoittelemattomat tahot (tutkimus, energianeuvonta, talousneuvonta). Autokaupat, rahoitusyhtiöt ja
