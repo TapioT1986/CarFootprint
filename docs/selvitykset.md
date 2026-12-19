@@ -278,5 +278,24 @@ kulutusta, elinkaaripäästöjä, avointa lähdekoodia ja näkyviä lähteitä s
   ei laskureita. Hyvä lähde perusteluihin. https://www.beuc.eu/reports/cost-zero-emissions-cars-europe
 - **NMN TCO Calculator** (Benelux), **Fleet News / Cap hpi** (Iso-Britannia, kaupallinen data), **ADAC Autokosten** (Saksa; jo lähteenä).
 
+**Suomalaiset kuluttajalaskurit, kartoitus 19.12.2026.** Päivä = verkkotunnuksen rekisteröinti (rdap.fi, .com Verisign), ei välttämättä laskurin
+julkaisupäivä. Tämä repositorio luotiin 11.11.2026. Missään näistä ei ollut valmistuksen päästöjä; ne ovat vain Autokalkulaattorissa.
+
+| Laskuri | Rekisteröity | Mitä laskee |
+|---|---|---|
+| autokulut.com | 8.4.2026 | 150+ mallia, uudet ja käytetyt; arvonalenema malleittain markkinahinnoista, katsastustilastot huoltoarvioon, yksi auto kerrallaan |
+| bilbil.fi | 24.9.2026 | enintään 3 autoa, rekisterikilpihaku, vakuutus iän ja bonuksen mukaan, kilometrikorvaus; arvonalenema, huolto ja renkaat omia oletuksia |
+| talouslaskurini.com | 9.10.2026 | enintään 5 itse syötettyä autoa, rahoitus, leasing, autoetu |
+| evuutiset.fi | 7.5.2026 | sähköauto vs. polttomoottori, 1–10 vuotta; mainoslinkkejä |
+| nopealaskuri.fi | ei tietoa | käyttövoimien vertailu keskiarvoilla, myös kaasu; mainoksia |
+| autoilunkulut.fi | 27.7.2026 | yhden auton kuukausikulu käsin syötetyistä luvuista; kumppanuuslinkkejä |
+| autolaskuri.fi | 29.10.2025 | energia, vero, laina ja käsin lisätyt kulut; mainoksia |
+| laskuriplus.fi | 29.6.2026 | yksi auto, prosentti arvonalenemalle (osa 143 laskurin sivustoa) |
+| sahkoautolaskuri.fi | 8.9.2025 | lataus, kulutus, sähkö vs. diesel ja bensa, leasing |
+| autoluotsi.fi | 8.11.2026 | vain energia ja käyttövoimavero |
+
+Artikkeleita ilman varsinaista laskuria: omago.fi, kultainto.com, xydata.fi. Avoin koodi: rebe/EV-TCO-costcalculator (GitHub 14.2.2026, 53 autoa, ei
+käyttöliittymää). Lähin vertailukohta on autokulut.com: kannattaa verrata muutaman yleisen mallin tuloksia.
+
 Ideat kartoituksesta: ✅ oletusten vertailu Autokalkulaattoriin ja Ayvensiin (perustelut, "Vertailu muihin laskureihin") ja ✅ kotilaturi
 (versio 0.91). Tekemättä: BEUC 2025 käytettyjen autojen kokonaiskustannuksista perusteluihin (ROADMAP, pienet korjaukset).

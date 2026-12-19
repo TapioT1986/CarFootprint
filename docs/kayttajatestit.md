@@ -24,7 +24,8 @@ Lähetä muistiinpanot laskurin keskusteluun. Claude ehdottaa korjaukset tärkey
 ## Jos et pääse paikalle
 
 > Hei! Testaan tekemääni autolaskuria, menisikö sinulta 5 minuuttia? Avaa https://autonkulut.fi ja selvitä, paljonko oma
-> autosi maksaa vuodessa. Kerro sitten: pääsitkö tulokseen, mikä oli vaikeinta ja mitä etsit etkä löytänyt? Kiitos!
+> autosi maksaa vuodessa. Kerro sitten: pääsitkö tulokseen, mikä oli vaikeinta ja mitä etsit etkä löytänyt? Kerro myös,
+> millä laitteella testasit. Kiitos!
 
 ## Jatkuva seuranta testien jälkeen
 

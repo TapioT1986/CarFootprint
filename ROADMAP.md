@@ -119,6 +119,8 @@ Yksinkertaistettu alku julkaistiin 19.12.2026. Tilastosivulla näkyy 90 päivä�
 
 #### 15.1 Laskuri tunnetuksi · koko S · omistaja, Claude luonnostelee
 - Avoimen datan sovellusgalleria, oppilaitosten opiskelijatyöt ja autoilijoiden verkkoyhteisöt (kunkin sääntöjen mukaan).
+- **Hakutulos on englanniksi** (havainto 19.12.2026, DuckDuckGo): sivu valitsee kielen selaimen mukaan, ja hakurobotit käyttävät englantia, joten
+  suomenkielisessä haussa näkyy englanninkielinen otsikko. Ehdotus: suomi oletukseksi kaikille, englanti napista ja omalla osoitteella (?lang=en).
 - Google Search Console näyttäisi, millä hakusanoilla sivu löytyy; se ei vaadi muutoksia sivuun (omistajan Google-tunnus).
 
 #### 15.2 Yhteistyö · koko S · omistaja
