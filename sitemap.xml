@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://autonkulut.fi/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://autonkulut.fi/?lang=en</loc><changefreq>weekly</changefreq></url>
 </urlset>

@@ -1,6 +1,9 @@
 {
  "description": "Changes shown in the page's 'What's new' list (newest first). fb = made from user feedback (thumbs, bug reports, comments). No names or feedback text, only what changed. Add a row whenever a change made from feedback is published.",
  "items": [
+  {"date": "2026-12-19", "ver": "1.38", "fb": true,
+   "fi": "Käyttäjätestien perusteella: oman auton voi lisätä heti sivun alussa, ja tulos kerrotaan ensin selkokielellä halvimmasta kalleimpaan. Haku ymmärtää vuosimallin (esim. octavia 2014). Sivu avautuu nyt aina suomeksi, ja englannin saa napista.",
+   "en": "From user tests: you can add your own car right at the start, and the result is first told in plain language from cheapest to dearest. The search understands a model year (e.g. octavia 2014). The page now always opens in Finnish; English is one tap away."},
   {"date": "2026-12-19", "ver": "1.37", "fb": true,
    "fi": "Käyttäjätestin perusteella: jokaisen auton käyttövoima lukee nyt tuloksissa, viivakuvaajilla on selite, ja puhelimella alapalkin autoa napauttamalla pääsee suoraan sen tuloksiin. Sivun vieritys ei enää muuta vahingossa ajomäärää: kosketusnäytöllä säädintä siirretään pallosta.",
    "en": "From a user test: the results now say what each car runs on, the line charts have a key, and on a phone tapping a car in the bottom bar opens its result. Scrolling the page no longer changes the mileage by accident: on a touch screen the slider moves only from its handle."},

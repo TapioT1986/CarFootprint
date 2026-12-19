@@ -479,5 +479,42 @@ async () => {
     if (matchMedia('(pointer:coarse)').matches && getComputedStyle(s).pointerEvents !== 'none') problems.push(`${lang}: the whole slider track reacts to touch`);
     fire($('km'), km0); cars = keep; carOpen.clear(); renderCars(); update(); scrollTo(0, 0);
   }
+  // 31. Your own car from the first step (user test 12/2026): the pick becomes the first car as the current car, replaces an untouched example of
+  //     the same kind but never a car the user chose, and the plain-language result lists every car from cheapest to dearest with the same totals
+  if ($('pickown')) {
+    const keep = cars, pick = r => { $('pickown').value = labelOf(r); $('pickown').dispatchEvent(new Event('input', {bubbles: true})); };
+    const row = (b, m, p) => CATALOG.find(r => r[0] === b && r[2] === p && r[1].toUpperCase().includes(m)), yaris = row('Toyota', 'YARIS', 'B'), tesla = row('Tesla', 'MODEL 3', 'E');
+    cars = examples(); renderCars(); update(); const names = cars.map(c => c.name);
+    if ($('exLead').hidden) problems.push(`${lang}: no reminder that the cars are examples`);
+    pick(yaris); await wait(30);
+    if (!cars[0].mine || cars[0].picked !== yaris || cars.length !== 3 || cars[1].name !== names[1] || cars[2].name !== names[2]) problems.push(`${lang}: own car gives ${JSON.stringify(cars.map(c => [c.name, c.mine]))}`);
+    if (!$('ownHint').textContent.includes(cars[0].name) || !$('ownGo')) problems.push(`${lang}: choosing the own car is not confirmed`);
+    pick(tesla); await wait(30);
+    if (cars.length !== 3 || cars.filter(c => c.mine).length !== 1 || cars[0].picked !== tesla) problems.push(`${lang}: changing the own car gives ${JSON.stringify(cars.map(c => [c.name, c.mine]))}`);
+    const G = g(), tot = cars.map(c => calc(c, G).total).sort((a, b) => a - b).map(v => fmt(v)), shown = [...document.querySelectorAll('#plain .pv > b')].map(e => e.textContent);
+    if (JSON.stringify(tot) !== JSON.stringify(shown)) problems.push(`${lang}: plain result shows ${JSON.stringify(shown)} instead of ${JSON.stringify(tot)}`);
+    const b = document.querySelector('#plain [data-dock]'); b.click();
+    if (document.activeElement !== $('sums').children[+b.dataset.dock]) problems.push(`${lang}: the plain result does not open the car's card`); document.activeElement.blur();
+    cars = ['B', 'D', 'H', 'E'].map(p => carFromRow(CATALOG.find(r => r[2] === p && r[4] > 1000))); renderCars(); update(); const four = cars.map(c => c.name).join();
+    pick(yaris); await wait(30);
+    if (cars.map(c => c.name).join() !== four || $('ownHint').textContent !== T('o1_full')) problems.push(`${lang}: the own car pushed out a car the user had chosen`);
+    ownFull = false; cars = keep; carOpen.clear(); renderCars(); update(); scrollTo(0, 0);
+  }
+  // 32. Search with a model year ("octavia 2014") finds the model and sets the age; a typed price is no longer called an estimate (second test, 12/2026)
+  if (typeof takeYear === 'function') {
+    const keep = cars, type = (id, v) => { $(id).value = v; $(id).dispatchEvent(new Event('input', {bubbles: true})); return [...$('sg' + id.slice(4)).querySelectorAll('button')]; };
+    cars = examples(); renderCars(); update();
+    const hit = type('pick0', 'skoda octavia 2014'); if (!hit.length) problems.push(`${lang}: no matches for "skoda octavia 2014"`);
+    else { hit[0].click(); await wait(30);
+      if (cars[0].age !== CUR_YEAR - 2014 || !/octavia/i.test(cars[0].name)) problems.push(`${lang}: "octavia 2014" gives ${cars[0].name}, age ${cars[0].age}`);
+      if (!$('ageu0').textContent.includes('2014')) problems.push(`${lang}: the model year is not shown next to the age`); }
+    if (!type('pick0', 'peugeot 2008').some(b => /2008/.test(b.textContent)) || pickYear) problems.push(`${lang}: Peugeot 2008 is read as a model year`);
+    const own = type('pickown', 'yaris 2016'); if (own.length) own[0].click(); await wait(30);
+    if (!cars[0].mine || cars[0].age !== CUR_YEAR - 2016) problems.push(`${lang}: own car "yaris 2016" gives age ${cars[0].age}`);
+    const est = T('price_est').slice(3, 20), unit = () => $('price0').closest('.field').querySelector('.unit').textContent;
+    if (!unit().includes(est)) problems.push(`${lang}: the price estimate is not marked`);
+    fire($('price0'), '7500'); if (unit().includes(est) || cars[0].price !== 7500) problems.push(`${lang}: a typed price is still called an estimate`);
+    cars = keep; carOpen.clear(); renderCars(); update();
+  }
   return problems;
 }

@@ -308,6 +308,13 @@ are from the 30.6.2026 extract with an undocumented method and were left as they
   heads, cost table, bar charts; carKey() = the line charts' key (#beKey, #yrKey). 111 catalogue names exist with several powertrains, so never show
   a bare model name as the only identification. Sliders `.one` on (pointer:coarse): only the 30 px thumb reacts (--p from sliderFill()), and a touch
   ending in pointercancel (scrolling) restores the GIDS values. Smoke check 30.
+- Own car first (ROADMAP 13.1 part 2): `#pickown` at the top of step 1 uses the same search handlers as the cards (data-pick="own");
+  setOwnCar(r) puts the car first with mine = true, replacing the earlier own car or an untouched example of the same slot (ex.slot, not pt: Golf eTSI
+  is H in the petrol slot), never a car the user picked (then o1_full). Own-car estimates get `.req`; loan fields come after value, age and km.
+  `#plain` (plainResult()) = plain-language result at the top of step 3, before the charts: an agreed exception to the chart rule. `#exLead` shows while an
+  untouched example is left. Any [data-dock] opens that car's result card. Smoke check 31.
+- `button` elements with display:flex need an explicit align-items: older Chrome defaults to flex-start, and long text then overflows (1.371).
+  The CI browser is older than the owner's; when it fails, read the problems without signing in from check-runs/<job id>/annotations.
 - Phone layout (≤ 900 px): `#dock` is a fixed summary bar filled in update(), one button per car ([data-dock] -> its result card, highlighted), hidden (class `off`) by an
   IntersectionObserver while `#sums` is on screen; its height goes to `--dockh` (body padding, scroll-padding).
   `#more` (<details>) holds the financing and energy panels: closed on phones, opened by JS above 900 px;
@@ -324,6 +331,10 @@ are from the 30.6.2026 extract with an undocumented method and were left as they
   frost and battery health without opening), a = leasing / company car (forced open while chosen, because the price field is replaced),
   m = fine-tune. Open folds live in `carOpen` as fold letter + car index. Price carries the one m-pick link for price, age and odometer.
   New rarely needed settings go into one of these folds, not into the default view. Smoke check 29.
+- Language: Finnish for everyone by default, also crawlers and previews (owner 2026-12-19); English via the button or `?lang=en` (hreflang, sitemap,
+  canonical and share links follow langQ()). The choice is stored in `carfootprint.langpick`; the old key `carfootprint.lang` also held the browser's
+  language and is ignored. Keep the word "laskuri" in the title and description (ROADMAP 15.4).
+- Search: suggest() reads a year that is not part of a model name ("octavia 2014") into pickYear -> age. Smoke check 32.
 - Payment choice (`[data-pay]`, payState/setPay/renderPay) is derived from `own` vs `budget` (0 = loan, ≥ budget = cash,
   else part) and is not stored: saves and links keep only `own`. Cash follows budget changes (listener before update).
   `own` counts as changed in moreCount() only in the 'part' state.

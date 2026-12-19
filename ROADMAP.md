@@ -1,6 +1,6 @@
 # AutonKulut.fi – kehityssuunnitelma
 
-Päivitetty 19.12.2026 (versio 1.37). Tässä tiedostossa on vain se, mitä on tekemättä, sekä ylläpitokalenteri.
+Päivitetty 19.12.2026 (versio 1.38). Tässä tiedostossa on vain se, mitä on tekemättä, sekä ylläpitokalenteri.
 
 - **Tehdyt kohdat** alkuperäisine teksteineen: [docs/roadmap-arkisto.md](docs/roadmap-arkisto.md)
 - **Lähteet ja selvitykset** avoimiin kohtiin: [docs/selvitykset.md](docs/selvitykset.md)
@@ -43,7 +43,7 @@ Yksinkertaistettu alku julkaistiin 19.12.2026. Tilastosivulla näkyy 90 päivä�
 | | Kohta | Kuka | Koko |
 |---|---|---|---|
 | 1 | **4.2** Pikatesti 2–3 tutulla uudella sivulla | Omistaja | S |
-| 2 | **15.4** Hakukoneoptimointi, kohdat 1–3 | Omistaja ja Claude | S |
+| 2 | **15.4** Hakukoneoptimointi, kohta 1 (ilmoittaminen hakukoneille) | Omistaja, Claude opastaa | S |
 | 3 | **13.1** Yksinkertaistamisen jatko pikatestin havaintojen mukaan | Claude, omistaja hyväksyy ehdotuksen | S–M |
 | 4 | **Tammikuun tarkistus** 10.1.: verot, autoetu, leasing, lippuhinnat | Claude, omistaja hyväksyy | S |
 | 5 | **14.1** Vertailu toteutuneisiin kuluihin | Molemmat | S–M |
@@ -83,8 +83,8 @@ Yksinkertaistettu alku julkaistiin 19.12.2026. Tilastosivulla näkyy 90 päivä�
 - **1. testi 19.12.2026** (versio 1.36, puhelin, testaaja ei aja autoa eikä tunne autoilun kuluja, 15 min):
   - ✅ 1.37: käyttövoima ei näkynyt tuloksissa; vieritys liikutti ajomäärän säädintä vahingossa; alapalkki ymmärrettiin tuloksiksi, joten sen
     autot vievät nyt tuloskortille. Samalla viivakuvaajat saivat selitteen, joka puuttui kokonaan.
-  - Avoinna (13.1): oman auton lisäämisen löytäminen kesti yli 7 minuuttia; tulosten merkitys valkeni vasta noin 10 minuutin kohdalla; hinta ja nykyinen
-    arvo jäivät huomaamatta; sivu tuntui kokonaisuutena sekavalta.
+  - ✅ 1.38: oman auton lisäämisen löytäminen kesti yli 7 minuuttia (nyt ensimmäinen kenttä); tulosten merkitys valkeni vasta noin 10 minuutin kohdalla
+    (nyt ensin selkokielellä); hinta ja nykyinen arvo jäivät huomaamatta (oman auton arviot nyt sinisellä). Seurataan seuraavassa testissä.
   - Seuraavaksi testaajaksi joku, joka omistaa auton: silloin nähdään, mikä johtuu sivusta ja mikä aiheen vieraudesta.
 - Uusi pikatesti ison muutoksen jälkeen tai jos tilasto huononee. Kun ensimmäinen testi on pidetty, merkitse se tehdyksi tämän kohdan
   otsikkoon samalla merkinnällä kuin arkistossa, niin maanantain muistutus loppuu.
@@ -127,15 +127,15 @@ näyttää sen englanninkielisellä otsikolla. Verkkotunnus on rekisteröity 17.
 - **Tehty (4.3):** otsikko ja kuvaus, canonical, schema.org, noscript-teksti, sitemap.xml, ohjaukset vanhasta osoitteesta ja www-osoitteesta.
 - **1. Google Search Console ja Bing Webmaster Tools** (omistaja, Claude opastaa): sivukartan lähetys ja indeksointipyyntö. Näyttää myös, onko
   sivu indeksissä ja millä hauilla se löytyy. Ei muutoksia sivuun eikä seurantaa.
-- **2. Suomi oletuskieleksi:** sivu valitsee kielen selaimen mukaan, joten englanninkielinen hakurobotti saa englanninkielisen sivun.
+- ✅ 1.38 **2. Suomi oletuskieleksi:** sivu valitsee kielen selaimen mukaan, joten englanninkielinen hakurobotti saa englanninkielisen sivun.
   Englanti napista ja omalla osoitteella (?lang=en, hreflang).
-- **3. Otsikko ja kuvaus hakusanojen mukaan:** sana "laskuri" puuttuu molemmista. Esim. "Auton kulut -laskuri: mitä auto maksaa vuodessa? |
+- ✅ 1.38 **3. Otsikko ja kuvaus hakusanojen mukaan:** sana "laskuri" puuttuu molemmista. Esim. "Auton kulut -laskuri: mitä auto maksaa vuodessa? |
   AutonKulut.fi". Samat sanat luontevasti sivun pääotsikkoon.
 - **4. Tekstisivut yleisiin kysymyksiin**, omilta laskelmilta ja lähteineen: "paljonko auto maksaa vuodessa / kuukaudessa", "auton kustannukset
   kilometriltä", "sähköauto vai bensa", "kannattaako vanha auto pitää". Hakutulosten kärjessä on enimmäkseen artikkeleita. Muutama hyvä sivu
   riittää; ei massatuotettua tekstiä, ja luvut päivitetään vuosittain.
 - **5. Linkit muilta sivuilta** (15.1, 15.2): avoimen datan galleria ja muut luotettavat sivut.
-- **6. robots.txt**, jossa sivukartan osoite (pieni; puuttuminen ei estä indeksointia).
+- ✅ 1.38 **6. robots.txt**, jossa sivukartan osoite (pieni; puuttuminen ei estä indeksointia).
 - Mittari: näyttökerrat ja klikkaukset Search Consolessa, tarkistus noin kuukauden välein.
 
 #### 15.2 Yhteistyö · koko S · omistaja
