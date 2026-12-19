@@ -370,8 +370,9 @@ details.morepart:not([open]){padding-top:8px;margin-top:8px}
 @media (max-width:900px) and (prefers-reduced-motion:no-preference){.dock,.secnav{transition:transform .2s ease,visibility .2s}}
 @media (max-width:900px){.secnav.hide{transform:translateY(-110%);visibility:hidden}}
 .dock .dc{min-width:0;min-height:44px;border:1px solid var(--line);border-left:4px solid var(--cc);border-radius:7px;background:var(--input);color:inherit;padding:5px 6px;
-  display:flex;flex-direction:column;gap:1px;font:inherit;text-align:left;cursor:pointer}
+  display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:1px;font:inherit;text-align:left;cursor:pointer;overflow:hidden} /* stretch: vanhempi Chrome antaa napille flex-start, ja pitkä nimi valuisi yli */
 .dock .dc:active{background:color-mix(in srgb,var(--accent) 14%,var(--input))}
+.dock .dn,.dock .dp{max-width:100%}
 .dock .dp{font-size:11.5px;line-height:1.25;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .dock .dn{font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .dock .dv{font:500 16px/1.2 var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}

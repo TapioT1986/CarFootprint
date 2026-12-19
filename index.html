@@ -370,8 +370,9 @@ details.morepart:not([open]){padding-top:8px;margin-top:8px}
 @media (max-width:900px) and (prefers-reduced-motion:no-preference){.dock,.secnav{transition:transform .2s ease,visibility .2s}}
 @media (max-width:900px){.secnav.hide{transform:translateY(-110%);visibility:hidden}}
 .dock .dc{min-width:0;min-height:44px;border:1px solid var(--line);border-left:4px solid var(--cc);border-radius:7px;background:var(--input);color:inherit;padding:5px 6px;
-  display:flex;flex-direction:column;gap:1px;font:inherit;text-align:left;cursor:pointer}
+  display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:1px;font:inherit;text-align:left;cursor:pointer;overflow:hidden} /* stretch: vanhempi Chrome antaa napille flex-start, ja pitkä nimi valuisi yli */
 .dock .dc:active{background:color-mix(in srgb,var(--accent) 14%,var(--input))}
+.dock .dn,.dock .dp{max-width:100%}
 .dock .dp{font-size:11.5px;line-height:1.25;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .dock .dn{font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .dock .dv{font:500 16px/1.2 var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -856,11 +857,11 @@ details.info a{color:var(--accent)}
 </div>
 
 <script>
-const BUILD = '4be4afc533d4'; // sivun versio (build.py), uuden version tunnistamiseen
+const BUILD = '8657dd935d64'; // sivun versio (build.py), uuden version tunnistamiseen
 // --- automaattinen virheilmoitus ---
 // FEEDBACK_URL tyhjä = palaute ja virheilmoitukset pois. Vastaanottaja tools/feedback-worker/worker.js.
 const FEEDBACK_URL = 'https://carfootprint-palaute.carfootprint.workers.dev/';
-const PAGE_VER = '1.37';
+const PAGE_VER = '1.371';
 // Selain ja käyttöjärjestelmä karkeasti (nimi + pääversio) sekä ikkunan leveys, ei koko user agent -tekstiä
 function envInfo(){
   const u = navigator.userAgent, m = re => (re.exec(u) || [])[1];
@@ -1004,7 +1005,7 @@ fi: {
   bug_open:'Ilmoita virheestä tai oudosta luvusta', bug_kind_l:'Aihe', bug_k_bug:'Jokin ei toimi', bug_k_num:'Luku näyttää väärältä', bug_k_idea:'Idea tai toive',
   bug_text_l:'Mitä teit ja mitä tapahtui? Mitä odotit?', bug_tech:'Mukaan liitetään: ', bug_sent:'Kiitos! Ilmoitus on perillä, ja tekijä katsoo sen.', bug_empty:'Kirjoita muutama sana siitä, mitä tapahtui.',
   feedback:'Palaute ja virheilmoitukset: <a href="https://github.com/TapioT1986/CarFootprint/issues/new" target="_blank" rel="noopener">kirjoita GitHubiin</a> (vaatii ilmaisen GitHub-tunnuksen).',
-  meta:'Beta 1.37 – päivitetty 19.12.2026. <b>Esimerkkiautot ovat vain alku: vaihda tilalle autot, joita itse harkitset.</b>',
+  meta:'Beta 1.371 – päivitetty 19.12.2026. <b>Esimerkkiautot ovat vain alku: vaihda tilalle autot, joita itse harkitset.</b>',
   req_hint:'Riittää, että täytät <b>sinisellä</b> merkityt: ajomäärän ja automallin. Kaikki muu on valmiina.¦¦Laskuri laskee arvonaleneman, rahoituksen, energian, renkaat ja huollot sekä elinkaaren päästöt omalla ajomäärälläsi. <span class="estb" style="display:inline-block">arvio</span> ja katkoviiva tarkoittavat laskurin arviota automallin mukaan, ja muut ovat oletuksia. Voit muuttaa mitä tahansa, kun tiedät oikean arvon. <a class="why" href="#m-pick">perustelut</a>', est:'arvio',
   step_cars:'Vertailtavat autot', step_res:'Tulos', car_more:'Tarkenna: käyttövoima, kulutus, kulut ja päästöt',
   dm_h:'Lisää: kaupunkiajo, iän ja kilometrien rajat', acq_h:'Leasing tai työsuhdeauto', acq_lease:'Yksityisleasing', acq_ben:'Työsuhdeauto',
@@ -1326,7 +1327,7 @@ en: {
   bug_open:'Report a bug or an odd number', bug_kind_l:'Topic', bug_k_bug:'Something does not work', bug_k_num:'A number looks wrong', bug_k_idea:'Idea or wish',
   bug_text_l:'What did you do and what happened? What did you expect?', bug_tech:'Attached: ', bug_sent:'Thank you! The report has arrived and the author will look at it.', bug_empty:'Write a few words about what happened.',
   feedback:'Feedback and bug reports: <a href="https://github.com/TapioT1986/CarFootprint/issues/new" target="_blank" rel="noopener">write on GitHub</a> (needs a free GitHub account).',
-  meta:'Beta 1.37 – updated 19 December 2026. Prices, taxes and the model list are for Finland. <b>The example cars are only a starting point: swap in the cars you are considering.</b>',
+  meta:'Beta 1.371 – updated 19 December 2026. Prices, taxes and the model list are for Finland. <b>The example cars are only a starting point: swap in the cars you are considering.</b>',
   req_hint:'You only need to fill in the fields marked in <b>blue</b>: annual mileage and the car model. Everything else is ready.¦¦The calculator covers depreciation, financing, energy, tyres and servicing plus lifecycle emissions at your own annual mileage. <span class="estb" style="display:inline-block">estimate</span> and a dashed border mark the calculator\'s estimate from the car model, and the rest are defaults. Change anything when you know the real value. <a class="why" href="#m-pick">reasoning</a>', est:'estimate',
   step_cars:'Cars to compare', step_res:'Result', car_more:'Fine-tune: powertrain, consumption, costs and emissions',
   dm_h:'More: city driving, age and mileage limits', acq_h:'Leasing or company car', acq_lease:'Private leasing', acq_ben:'Company car',
