@@ -1,6 +1,6 @@
 # AutonKulut.fi – kehityssuunnitelma
 
-Päivitetty 19.12.2026 (versio 1.38). Tässä tiedostossa on vain se, mitä on tekemättä, sekä ylläpitokalenteri.
+Päivitetty 19.12.2026 (versio 1.39). Tässä tiedostossa on vain se, mitä on tekemättä, sekä ylläpitokalenteri.
 
 - **Tehdyt kohdat** alkuperäisine teksteineen: [docs/roadmap-arkisto.md](docs/roadmap-arkisto.md)
 - **Lähteet ja selvitykset** avoimiin kohtiin: [docs/selvitykset.md](docs/selvitykset.md)
@@ -68,12 +68,13 @@ Yksinkertaistettu alku julkaistiin 19.12.2026. Tilastosivulla näkyy 90 päivä�
 
 ### Vaihe 13 – Helppokäyttöisyys
 
-#### 13.1 Sivun alun yksinkertaistaminen · koko M · ensimmäinen vaihe julkaistu 19.12.2026 (versio 1.36)
+#### 13.1 Sivun alun yksinkertaistaminen · koko M · julkaistu 19.12.2026 (versiot 1.36, 1.38 ja 1.39), jatko pikatestin mukaan
 - Tehty: kaupunkiajo ja rajaukset, leasing ja työsuhdeauto, sähköauton akku ja Lisäasetusten viisi osaa ovat avattavien otsikoiden takana, ja
   otsikko kertoo muutettujen asetusten määrän. Puhelimella (390 px) tulososio alkaa nyt 4,2 ruudun päässä (ennen 5,5), ja ennen
   tuloksia näkyy 19 kenttää (ennen 37).
-- Jatko pikatestin (4.2) havaintojen mukaan. Ehdolla: tulosten järjestys puhelimella (tuloskortit ovat 6,1 ruudun päässä kuvaajien alla;
-  omistajan sääntö pitää kuvaajat ylhäällä) ja perustelujen pituus.
+- 1.38: oma auto kysytään heti, ja tulos kerrotaan ensin selkokielellä. 1.39: perustelut avattavina otsikoina ja esimerkkiautot tiiviinä
+  kortteina puhelimella. Koko sivu lyheni puhelimella 52 ruudusta noin 12:een, ja tulokset alkavat 3 ruudun päässä.
+- Jatko seuraavan pikatestin (4.2) havaintojen mukaan. Ehdolla: samat vuosiluvut ovat sekä selkokielisessä listassa että tuloskorteissa.
 - Reunaehdot: ominaisuuksia ei poisteta ilman tarkkaa harkintaa (omistaja 19.12.2026), eivätkä laskennan tulokset, tallennukset ja vanhat
   jakolinkit muutu. Omistaja näkee ehdotuksen kuvina ennen julkaisua.
 

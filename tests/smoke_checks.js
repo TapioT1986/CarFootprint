@@ -516,5 +516,32 @@ async () => {
     fire($('price0'), '7500'); if (unit().includes(est) || cars[0].price !== 7500) problems.push(`${lang}: a typed price is still called an estimate`);
     cars = keep; carOpen.clear(); renderCars(); update();
   }
+  // 33. The notes are headings to open with nothing lost, every reasoning link opens its own topic, and on a phone an untouched example car is one
+  //     compact card that still can be swapped and opened (owner 19.12.2026)
+  if ($('notesList')) {
+    const items = [...document.querySelectorAll('#notesList > li')], src = document.createElement('ul'), flat = s => s.replace(/[\s:.?]+/g, '').toLowerCase(); src.innerHTML = T('notes');
+    if ([...src.children].length !== items.length) problems.push(`${lang}: ${items.length} note topics instead of ${src.children.length}`);
+    items.forEach((li, i) => { if (!li.id) return; // the one-line closing remark stays visible
+      const d = li.querySelector('details.nd'), full = flat(src.children[i].textContent);
+      if (!d || !d.querySelector('summary').textContent.trim()) return problems.push(`${lang}: note ${li.id} has no heading`);
+      const b = flat(d.querySelector('summary').textContent), body = flat(d.querySelector('.ndb').textContent);
+      if (full !== body && full !== b + body) problems.push(`${lang}: note ${li.id} lost text`); });
+    document.querySelectorAll('#notesList details.nd').forEach(d => d.open = false); await wait(30);
+    const links = [...document.querySelectorAll('a.why[href^="#m-"]')], bad = [...new Set(links.map(a => a.getAttribute('href').slice(1)))].filter(id => !document.querySelector(`#${id} details.nd`));
+    if (bad.length) problems.push(`${lang}: reasoning links without a topic: ${bad.join(', ')}`);
+    links[0].click(); const li = document.getElementById(links[0].getAttribute('href').slice(1));
+    if (!li.querySelector('details.nd').open || !li.querySelector('.whyback')) problems.push(`${lang}: a reasoning link does not open ${li.id}`);
+    li.querySelector('.whyback')?.click(); $('notesAll').click(); await wait(30);
+    if (document.querySelectorAll('#notesList details.nd:not([open])').length) problems.push(`${lang}: not every topic opens`); fits('with all notes open');
+    $('notesAll').click(); await wait(30);
+    if (document.querySelectorAll('#notesList details.nd[open]').length) problems.push(`${lang}: not every topic closes`);
+    const keep = cars, phone = matchMedia('(max-width:900px)').matches; cars = examples(); carOpen.clear(); renderCars(); update(); await wait(30);
+    if (!!$('cx0') !== phone) problems.push(`${lang}: example card is ${phone ? 'not ' : ''}compact`);
+    if (phone) {
+      if ($('cx0').open || !$('cx0').contains($('price0')) || $('cx0').contains($('pick0'))) problems.push(`${lang}: the compact example hides the search or shows the details`);
+      $('cx0').open = true; await wait(30); renderCars(); update(); await wait(30); if (!$('cx0').open) problems.push(`${lang}: an opened example closes by itself`);
+      document.querySelector('[data-mine="0"]').click(); await wait(30); if ($('cx0')) problems.push(`${lang}: your own car stays compact`); }
+    cars = keep; carOpen.clear(); renderCars(); update(); scrollTo(0, 0);
+  }
   return problems;
 }

@@ -102,12 +102,7 @@ body{background:var(--bg);color:var(--ink);font:400 15px/1.5 var(--body);
 .secnav button[aria-current="true"]{color:var(--accent);background:var(--surface)}
 .secnav button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 html{scroll-padding-top:64px}
-.ntoc{margin:6px 0 10px}
-.ntoc summary{cursor:pointer;color:var(--ink);font:600 18px/1.3 var(--display)}
-#ntoc{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(150px,100%),1fr));gap:2px 14px;margin-top:6px}
-#ntoc a{min-width:0;white-space:normal;overflow-wrap:break-word;hyphens:auto}
-#ntoc a{color:var(--accent);text-decoration:none;padding:4px 0;font-size:15px;line-height:1.3}
-#ntoc a:hover{text-decoration:underline}
+.notebar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:4px 0 10px;color:var(--muted)}
 h1,h2,h3{font-family:var(--display);font-weight:600;letter-spacing:.01em;text-wrap:balance;margin:0}
 .num{font-family:var(--mono);font-variant-numeric:tabular-nums}
 
@@ -262,6 +257,8 @@ details.carmore>summary .cc{font-weight:500;color:var(--muted);margin-left:6px}
 details.carmore[open]>summary{margin-bottom:10px}
 details.carmore .tag,details.carmore .insp,details.carmore .evr{display:block;margin-top:10px}
 details.carmore .leasebox{margin-top:0}
+details.carmore[data-fold="x"]>:not(summary){margin-top:12px}
+details.carmore[data-fold="x"]>.q{display:block}
 .sumrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
 .sum{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:6px;min-width:0}
 .sumd summary{cursor:pointer;color:var(--accent);font-size:13px;font-weight:600}
@@ -329,9 +326,12 @@ svg text{font-family:var(--body)}
 .notes h3{color:var(--ink);font-size:18px;margin-bottom:6px}
 .notes ul{padding-left:18px;margin:6px 0}
 .notes ul{list-style:none;padding-left:0}
-.notes ul > li{margin:0;padding:14px 0;border-top:1px solid var(--line)}
+.notes ul > li{margin:0;padding:0;border-top:1px solid var(--line)}
 /* kohdan otsikko (ensimmäinen lihavointi) isompana ja kirkkaana, jotta kohdat erottuvat */
-.notes li[id^="m-"] > b:first-of-type{font:600 18px/1.3 var(--display);color:var(--ink);letter-spacing:.01em}
+.notes details.nd>summary{font:600 18px/1.3 var(--display);color:var(--ink);letter-spacing:.01em;cursor:pointer;padding:11px 0}
+.notes details.nd>summary:hover{color:var(--accent)}
+.notes .ndb{padding:0 0 16px}
+.notes ul > li:not([id]){padding:14px 0}
 .notes a{color:var(--accent)}
 .notes li{scroll-margin-top:12px}
 .notes li.hl{animation:hl 2.4s ease-out}
@@ -507,7 +507,6 @@ details.info a{color:var(--accent)}
 @media (max-width:900px){
   .chip,.btn,.btn.sm,.lang,.seg button,.secnav button{min-height:44px}
   .secnav{padding:2px 0}
-  #ntoc a{min-height:44px;display:block;padding:11px 0 6px}
   .chip{font-size:14px;padding:0 14px}
   .btn.sm{font-size:13.5px;padding:0 12px}
   .car .x,.car .ren{min-width:44px;min-height:44px}
@@ -518,8 +517,6 @@ details.info a{color:var(--accent)}
   .label{font-size:13px}
   .unit,.hint,.errmsg,.evr,.q{font-size:15px}
   .notes{font-size:16px}
-  .notes li[id^="m-"] > b:first-of-type{font-size:19px}
-  #ntoc a{font-size:16px}
   .tag,.insp,.badge{font-size:13px}
   .estb{font-size:12px}
   .reqhint,.sub{font-size:14px}
@@ -871,8 +868,8 @@ details.info a{color:var(--accent)}
       <div class="notes">
         <div class="rowbtns" style="margin:0 0 18px"><button class="btn" type="button" data-reset data-i="reset"></button></div>
         <h3 id="s-notes" data-i="notes_h"></h3>
-        <details class="ntoc" open><summary data-i="toc_s"></summary><div id="ntoc"></div></details>
-        <ul data-i="notes"></ul>
+        <div class="notebar"><span data-i="notes_lead"></span> <button class="btn sm" type="button" id="notesAll"></button></div>
+        <ul data-i="notes" id="notesList"></ul>
       </div>
     </main>
   </div>
@@ -992,7 +989,7 @@ fi: {
   evr_old:' Vanhemmalle vuosimallille ei ole omaa tietoa; sen toimintasäde on usein lyhyempi.',
   evr_old0:' Luvut ovat Suomessa vuosina 2020–2025 uutena rekisteröityjen saman mallin autojen virallisia arvoja; vanhemmissa mallivuosissa toimintasäde on usein lyhyempi.',
   evr:(w,m,c)=>`<b>Toimintasäde sähköllä:</b> WLTP ${w} km · lauha talvi noin ${m} km · kova pakkanen noin ${c} km`,
-  en_km:(v)=>`ajon energia ${v} €/km`, sumd:'Erittely ja vaihteluvälit', nav_l:'Sivun osiot', nav_drive:'Ajo', nav_cars:'Autot', nav_res:'Tulos', nav_notes:'Lähteet', toc_s:'Aiheet', fold_s:'Perustelut ja lähteet', why:'perustelut', why_back:'takaisin', fold_i:'Lisätietoja ja lähteet',
+  en_km:(v)=>`ajon energia ${v} €/km`, sumd:'Erittely ja vaihteluvälit', nav_l:'Sivun osiot', nav_drive:'Ajo', nav_cars:'Autot', nav_res:'Tulos', nav_notes:'Lähteet', notes_lead:'Avaa aihe napauttamalla.', notes_open:'Avaa kaikki', notes_close:'Sulje kaikki', fold_s:'Perustelut ja lähteet', why:'perustelut', why_back:'takaisin', fold_i:'Lisätietoja ja lähteet',
   period:(y,v)=>`${y} vuodessa yhteensä ${v} €`, period_vs:v=>`${v} € enemmän kuin halvin`,
   all_km:(v)=>`Kaikki kulut kilometriä kohden: ${v} €/km (vuosikulu jaettuna ajomäärällä; suurin osa ei riipu ajetuista kilometreistä).`,
   parts:(d,c,e,o)=>`Vuodessa: arvonalenema ${d} €, rahoitus ${c} €, energia ${e} €, vero, vakuutus, huolto ja renkaat ${o} €.`,
@@ -1042,7 +1039,7 @@ fi: {
   evs_h:'Akku ja toimintasäde', evs:(a,b)=>`Toimintasäde noin ${a} km, kovassa pakkasessa ${b} km`, evs_p:(a,b)=>`Toimintasäde sähköllä ${a} km, kovassa pakkasessa noin ${b} km`, evs_soh:(s,e)=>` · akun kunto ${s} %${e ? ' (arvio)' : ''}`,
   o1_l:'Oma autosi', o1_ph:'Kirjoita merkki ja malli, esim. Toyota Yaris', o1_hint:'Valitse autosi listasta, niin näet, mitä se maksaa ja kannattaako se vaihtaa. Ei autoa? Jätä tyhjäksi.',
   o1_ok:(n,p)=>`<b>${n}</b> (${p}) on vertailussa nykyisenä autonasi. Tarkista vielä ikä, arvo ja kilometrit.`, o1_go:'Tarkista auton tiedot', o1_full:'Vertailussa on jo neljä omaa valintaasi. Poista ensin yksi auto, niin voit lisätä oman autosi.',
-  ex_lead:'Esimerkkiautot ovat vain alku: vaihda tilalle autot, joita itse harkitset.',
+  ex_sum:(p,y,k)=>`${p} € · vuosimalli ${y} · ${k} km`, ex_lead:'Esimerkkiautot ovat vain alku: vaihda tilalle autot, joita itse harkitset.',
   pl_h:'Paljonko autot maksavat vuodessa?', pl_lead:(km,y,l)=>`Kun ajat ${km} km vuodessa${y ? ` ja pidät auton ${y} vuotta` : ''}. Summassa ovat ${l ? 'arvon lasku tai leasingmaksut' : 'arvon lasku'}, lainan kulut, polttoaine tai sähkö, vakuutukset, vero, huolto ja renkaat.`,
   pl_best:'Halvin', pl_more:d=>`${d} € enemmän kuin halvin`, pl_mine:'Nykyinen autosi', pl_vs:(d,more)=>d ? `${d} € ${more ? 'enemmän' : 'vähemmän'} kuin nykyinen autosi` : 'saman verran kuin nykyinen autosi', pl_yr:'€ vuodessa', pl_mo:'€/kk', pl_go:'näytä tarkemmin',
   drive_h:'Oma auto ja ajosi', km_label:'Vuotuinen ajomäärä', km_unit:'km / vuosi',
@@ -1319,7 +1316,7 @@ en: {
   evr_old:' There are no separate figures for older model years; their range is often shorter.',
   evr_old0:' The figures are official values of the same model registered new in Finland in 2020–2025; older model years often have a shorter range.',
   evr:(w,m,c)=>`<b>Electric range:</b> WLTP ${w} km · mild winter about ${m} km · hard frost about ${c} km`,
-  en_km:(v)=>`driving energy €${v}/km`, sumd:'Breakdown and ranges', nav_l:'Page sections', nav_drive:'Driving', nav_cars:'Cars', nav_res:'Results', nav_notes:'Sources', toc_s:'Topics', fold_s:'Reasoning and sources', why:'reasoning', why_back:'back', fold_i:'More detail and sources',
+  en_km:(v)=>`driving energy €${v}/km`, sumd:'Breakdown and ranges', nav_l:'Page sections', nav_drive:'Driving', nav_cars:'Cars', nav_res:'Results', nav_notes:'Sources', notes_lead:'Tap a topic to open it.', notes_open:'Open all', notes_close:'Close all', fold_s:'Reasoning and sources', why:'reasoning', why_back:'back', fold_i:'More detail and sources',
   period:(y,v)=>`€${v} in total over ${y} years`, period_vs:v=>`€${v} more than the cheapest`,
   all_km:(v)=>`All costs per kilometre: €${v}/km (yearly cost divided by mileage; most of it does not depend on the kilometres driven).`,
   parts:(d,c,e,o)=>`Per year: depreciation €${d}, financing €${c}, energy €${e}, tax, insurance, servicing and tyres €${o}.`,
@@ -1369,7 +1366,7 @@ en: {
   evs_h:'Battery and range', evs:(a,b)=>`Range about ${a} km, ${b} km in hard frost`, evs_p:(a,b)=>`Electric range ${a} km, about ${b} km in hard frost`, evs_soh:(s,e)=>` · battery health ${s}%${e ? ' (estimate)' : ''}`,
   o1_l:'Your own car', o1_ph:'Type make and model, e.g. Toyota Yaris', o1_hint:'Pick your car from the list to see what it costs and whether switching pays off. No car? Leave this empty.',
   o1_ok:(n,p)=>`<b>${n}</b> (${p}) is in the comparison as your current car. Check its age, value and mileage.`, o1_go:'Check the car\'s details', o1_full:'You already have four cars of your own choice. Remove one first to add your own car.',
-  ex_lead:'The example cars are only a starting point: swap in the cars you are considering.',
+  ex_sum:(p,y,k)=>`€${p} · model year ${y} · ${k} km`, ex_lead:'The example cars are only a starting point: swap in the cars you are considering.',
   pl_h:'What do the cars cost per year?', pl_lead:(km,y,l)=>`When you drive ${km} km a year${y ? ` and keep the car for ${y} years` : ''}. The sum covers ${l ? 'loss of value or lease payments' : 'loss of value'}, loan costs, fuel or electricity, insurance, tax, servicing and tyres.`,
   pl_best:'Cheapest', pl_more:d=>`€${d} more than the cheapest`, pl_mine:'Your current car', pl_vs:(d,more)=>d ? `€${d} ${more ? 'more' : 'less'} than your current car` : 'the same as your current car', pl_yr:'€ a year', pl_mo:'€/month', pl_go:'show details',
   drive_h:'Your car and driving', km_label:'Annual mileage', km_unit:'km / year',
@@ -2406,9 +2403,11 @@ function leaseInfo(c){
   const {op, of} = s, miss = op.unstated.map(k => T('le_un')[k]).join(', ');
   return `<p class="hint">${esc(op[LANG] || op.fi)}${miss ? ' '+T('le_miss')(miss) : ''}${of ? ' '+T('le_ex')(esc(of.name), of.valid ? dmy(of.valid) : '', !!(of.valid && of.valid < isoToday())) : ''} <a class="src" href="${op.url}" target="_blank" rel="noopener">${T('le_src')(dmy(LEASING.read))}</a>${leaseOld() ? ` <b>${T('le_old')}</b>` : ''}</p>`;
 }
+// Puhelimella koskematon esimerkkiauto on tiivis: nimi, käyttövoima ja yksi avattava tietorivi (omistaja 19.12.2026)
+const cardMq = matchMedia('(max-width:900px)'); cardMq.addEventListener('change', () => { if (cars.some(c => c.exAuto)){ renderCars(); update(); } });
 function carCard(c,i){
   const est = k => isEst(c,k) ? ' est' + (c.mine ? ' req' : '') : '', estb = `<span class="estb">${T('est')}</span>`;
-  const showFuel = c.pt!=='E', showEl = c.pt==='E'||c.pt==='P', priced = !(leaseOf(c)||c.lease==='1'||benOf(c));
+  const showFuel = c.pt!=='E', showEl = c.pt==='E'||c.pt==='P', priced = !(leaseOf(c)||c.lease==='1'||benOf(c)), compact = c.exAuto && cardMq.matches;
   return `<div class="car" style="--cc:${COLORS[i]}" data-i="${i}" data-name="${esc(c.name)}">
     <div class="head"><span class="dot" style="--cc:${COLORS[i]}"></span>${renaming===i
         ? `<input class="nameed" id="name${i}" data-name="${i}" value="${esc(c.name)}" aria-label="${T('car_name')}" maxlength="40">`
@@ -2420,6 +2419,7 @@ function carCard(c,i){
       <div class="pickbox"><input id="pick${i}" data-pick="${i}" value="${esc(pickText(c))}"${c.ownName?` aria-label="${T('pick_l')}"`:''} placeholder="${T('pick_ph')}" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sg${i}"${i===0?' aria-describedby="pickh0"':''}>
       <div class="sugg" id="sg${i}" role="listbox" aria-label="${T('pick_l')}" hidden></div></div>
       ${i===0?`<div class="hint" id="pickh${i}">${fold(T('pick_hint'))}</div>`:''}</div>
+    ${compact ? `<details class="carmore" data-fold="x" id="cx${i}"${carOpen.has('x'+i)?' open':''}><summary>${T('ex_sum')(fmt(c.price), regYear(c), fmt(c.odo))}</summary>` : ''}
     <div class="mine"><button class="minebtn" type="button" data-mine="${i}" aria-pressed="${!!c.mine}">${c.mine ? '<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg> '+T('mine_on') : '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg> '+T('mine_off')}</button>
       ${c.mine?`<div class="hint">${fold(T('mine_hint'))}</div>`:''}</div>
     <div class="fields">
@@ -2480,10 +2480,11 @@ function carCard(c,i){
     <span class="tag" id="tag${i}"></span>
     <span class="insp" id="insp${i}"></span>
     </details>
+    ${compact ? '</details>' : ''}
   </div>`;
 }
 // Kortin avoimet osiot säilyvät, kun kortit piirretään uudelleen (esim. mallin valinta). Avain = osio + auton järjestysnumero:
-// m = Tarkenna, e = akku ja toimintasäde, a = leasing tai työsuhdeauto (auki aina, kun jompikumpi on valittu, koska hinta korvautuu)
+// x = esimerkkiauton kaikki tiedot puhelimella, m = Tarkenna, e = akku ja toimintasäde, a = leasing tai työsuhdeauto (auki aina, kun jompikumpi on valittu, koska hinta korvautuu)
 const carOpen = new Set();
 $('cars').addEventListener('toggle', e => { const d = e.target, k = d.dataset && d.dataset.fold, card = k && d.closest('.car'); if (!card) return;
   if (d.open) carOpen.add(k + card.dataset.i); else carOpen.delete(k + card.dataset.i); }, true);
@@ -3258,15 +3259,23 @@ function moreCount(){
   addEventListener('resize', () => { if (innerWidth === w) return; w = innerWidth; clearTimeout(t);
     restore(); setTimeout(restore, 120); setTimeout(restore, 400); });
 })();
-// Näin laskenta toimii -osion aiheluettelo: kohtien lihavoiduista otsikoista, linkit toimivat kuten perustelut-linkit
-function buildToc(){
-  const box = $('ntoc'); if (!box) return;
-  box.innerHTML = [...document.querySelectorAll('.notes li[id^="m-"]')].map(li => {
-    const b = li.querySelector('b'); if (!b) return '';
-    let t = b.textContent.replace(/\s*\(.*?\)\s*/g, ' ').replace(/[:?]\s*$/, '').trim();
-    t = t.split(/ (?:on|is) /)[0];
-    return `<a class="why toc" href="#${li.id}">${esc(t)}</a>`; }).join('');
+// Perustelujen kohdat avattaviksi otsikoiksi (omistaja 19.12.2026: tekstit veivät puhelimella 41 ruutua). Otsikko = kohdan ensimmäinen lihavointi;
+// jos se on lauseen alku ("Renkaat kuluvat ..."), se jää myös tekstiin. Teksti pysyy sivulla, ja selaimen haku sivulta löytää sen.
+const noteOpen = new Set();
+function foldNotes(){
+  document.querySelectorAll('#notesList > li[id^="m-"]').forEach(li => {
+    const b = li.querySelector('b'); if (!b || li.querySelector('details.nd')) return;
+    const full = b.textContent.trim(), title = full.replace(/[:.]\s*$/, ''), own = /[:.?]$/.test(full);
+    const d = document.createElement('details'), s = document.createElement('summary'), body = document.createElement('div');
+    d.className = 'nd'; d.open = noteOpen.has(li.id); s.textContent = title; body.className = 'ndb';
+    if (own){ b.remove(); const n = li.firstChild; if (n && n.nodeType === 3) n.data = n.data.trimStart().replace(/^[a-zåäö]/, x => x.toUpperCase()); }
+    body.append(...li.childNodes); d.append(s, body); li.append(d); });
+  notesBtn();
 }
+const notesBtn = () => { const ds = [...document.querySelectorAll('#notesList details.nd')]; $('notesAll').textContent = T(ds.length && ds.every(d => d.open) ? 'notes_close' : 'notes_open'); };
+$('notesList').addEventListener('toggle', e => { const d = e.target; if (!d.classList.contains('nd')) return;
+  noteOpen[d.open ? 'add' : 'delete'](d.parentElement.id); notesBtn(); }, true);
+$('notesAll').onclick = () => { const ds = [...document.querySelectorAll('#notesList details.nd')], open = !ds.every(d => d.open); ds.forEach(d => d.open = open); };
 
 // --- kielen vaihto ---
 // Pitkä ohje: '¦' erottaa näkyvän alun ja loppuosan, joka taitetaan "Perustelut ja lähteet" -avauksen taakse.
@@ -3285,7 +3294,7 @@ function applyLang(lang){
   document.title = T('title'); $('metaDesc').content = T('desc'); $('canon').href = 'https://autonkulut.fi/' + langQ();
   document.querySelectorAll('[data-i]').forEach(el => { const v = T(el.dataset.i); if (typeof v === 'string') el.innerHTML = fold(v); });
   document.querySelectorAll('[data-i-label]').forEach(el => el.setAttribute('aria-label', T(el.dataset.iLabel)));
-  buildToc();
+  foldNotes();
   $('newsList').innerHTML = CHANGELOG.map(x => { const [y, m, d] = x.date.split('-').map(Number);
     return `<li><b>${LANG==='en' ? `${d} ${['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][m-1]} ${y}` : `${d}.${m}.${y}`} · ${esc(x.ver)}</b> ${esc(x[LANG] || x.fi)}${x.fb ? ` <span class="fbtag">${T('news_fb')}</span>` : ''}</li>`; }).join('');
   if ($('noCount')) $('noCount').checked = noCount();
@@ -3317,6 +3326,7 @@ document.addEventListener('click', e => {
   const a = e.target.closest('a.why'); if (!a) return;
   const li = document.getElementById(a.getAttribute('href').slice(1)); if (!li) return;
   e.preventDefault(); whyFrom = a; document.querySelectorAll('.whyback').forEach(x => x.remove());
+  { const d = li.querySelector('details.nd'); if (d) d.open = true; }
   li.insertAdjacentHTML('afterbegin', `<a class="whyback" href="#">← ${T('why_back')}</a> `);
   li.scrollIntoView({block:'start'}); li.classList.remove('hl'); void li.offsetWidth; li.classList.add('hl');
   li.querySelector('.whyback').focus({preventScroll:true});
