@@ -63,6 +63,8 @@ def main():
         print("\nProblems found:")
         for f in failures:
             print(" -", f)
+            # also as a GitHub annotation, readable without signing in (check-runs/<job id>/annotations)
+            print("::error title=Smoke check::" + f.replace("%", "%25").replace("\r", "").replace("\n", "%0A"))
         sys.exit(1)
     print("All checks passed.")
 
