@@ -33,6 +33,9 @@ jobs:
       - name: Calculation test cases match the independent reference
         run: python tests/calc_reference.py
 
+      - name: Page texts have no duplicate or missing keys
+        run: node tests/i18n_check.js tools/template.html
+
       - name: Install the test browser
         run: |
           pip install playwright==1.47.0
