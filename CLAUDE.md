@@ -74,6 +74,9 @@ data/eea_ev_range_fi.csv  WLTP electric range per model (EEA, Finland 2025 and 2
 data/inspection.json  Traficom periodic inspections per model series: failure % by age (latest year), fault
                       areas, survival from age 10; from tools/update_inspection.py (PxWeb API, stdlib). Yearly.
 data/eea_*.csv        source tables with provenance headers
+ROADMAP.md            open work only (order, metrics, yearly calendar); item numbers are permanent ids, never renumber
+docs/roadmap-arkisto.md  finished items with their original texts; move an item here when it is done
+docs/selvitykset.md   background research for open items (vans, gas cars, car-free option, recalls, other calculators)
 ```
 
 Build: `python tools/build.py` (rebuilds index.html from data/). Catalogue refresh (done 2026-12-17 with the 30.9.2026 extract): download
@@ -473,12 +476,10 @@ are from the 30.6.2026 extract with an undocumented method and were left as they
 
 ## Open ideas (not started)
 
-The prioritised plan is in ROADMAP.md (Finnish, 2026-11-18): calculation test suite first, then the keep-or-switch
-calculator (trade-in, remaining loan, switching emissions), uncertainty scenarios, feedback channel and SEO, user testing.
+The prioritised plan is in ROADMAP.md (Finnish, rewritten 2026-12-19). Simplify the first view (13.1) and get the quick user test
+done (4.2) before new features; a new setting needs a real user question, and look for something to hide or remove at the same time.
+ROADMAP.md is public: no names of possible partners or the owner's private matters there. The scheduled tasks read item 4.2 (they stop when
+its heading says it is done), phases 11 and 12 and the Ylläpitokalenteri, so keep those headings.
 
-
-- Use the inspection-based lifetime as the model default for `life` (owner chose information-only first, 2026-11).
-- A Finnish or European source for the servicing-and-repair rise (now US Consumer Reports factors).
 - A "what the same yearly money buys" view, once the above exist.
-- No car of your own: v1 done (0.89); more sourced prices (rental, car-sharing, transit, delivery, cargo bike) in ROADMAP 6.2.
 
