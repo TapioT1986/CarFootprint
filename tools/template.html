@@ -96,7 +96,7 @@ body{background:var(--bg);color:var(--ink);font:400 15px/1.5 var(--body);
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 48px}
 .wrap{max-width:1240px;margin:0 auto}
 /* Osionavigaatio: ylälaidassa kiinni; puhelimella piiloutuu alaspäin vieritettäessä ja palaa ylöspäin vieritettäessä */
-.secnav{position:sticky;top:0;z-index:25;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;
+.secnav{position:sticky;top:0;z-index:25;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;
   margin:-16px 0 20px;padding:6px 0;background:var(--bg);border-bottom:1px solid var(--line)}
 .secnav button{font:600 14px/1.1 var(--body);color:var(--muted);background:none;border:0;border-radius:6px;padding:8px 4px;cursor:pointer;min-height:40px}
 .secnav button[aria-current="true"]{color:var(--accent);background:var(--surface)}
@@ -310,7 +310,8 @@ details.carmore[data-fold="x"]>.q{display:block}
 .pllist .pd{grid-column:1/-1;font-size:14px}
 .ptn{font-size:13px;font-weight:500;color:var(--muted)}
 .sum .ptn{margin:-4px 0 0 18px}
-.car .head .ptn{margin-left:auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.car .head .ptn{margin-left:auto;min-width:min-content;line-height:1.15;text-align:right}
+@media (min-width:901px){.car .head{gap:5px}.car .head .ptn{font-size:12.5px}}
 .car .head .label{white-space:nowrap;flex:0 0 auto}
 .ctable th .ptn{display:block}
 .sum.hit{animation:hit 2.6s ease-out}
@@ -375,6 +376,21 @@ details.sect>summary::before{content:'';width:7px;height:7px;border-right:2px so
 details.sect[open]>summary::before{transform:rotate(45deg)}
 details.sect[open]>summary{margin-bottom:10px}
 #driveMore{margin-top:14px;padding-top:10px;border-top:1px solid var(--line)}
+.guide{margin:0 0 14px;padding:0 14px;background:var(--surface);border:1px solid var(--line);border-radius:10px;scroll-margin-top:64px}
+.guide>summary{cursor:pointer;font:600 17px/1.3 var(--display);color:var(--accent);padding:11px 0}
+.guide:focus{outline:none}
+.gsteps,.gtopics{max-width:75ch;line-height:1.55}
+@media (min-width:901px){.gbody{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px;align-items:start;padding-top:4px}.gtopics>li:first-child{border-top:0}}
+.gsteps{margin:0 0 12px;padding-left:22px}
+.gsteps li{margin:0 0 8px;padding-left:4px}
+.gsteps li::marker{font-weight:700;color:var(--accent)}
+.gtopics{list-style:none;margin:0 0 8px;padding:0}
+.gtopics>li{border-top:1px solid var(--line);scroll-margin-top:64px}
+.gtopics summary{cursor:pointer;font-weight:600;padding:10px 0}
+.gtopics p{margin:0 0 12px}
+.gtopics li.hl{animation:hl 2.4s ease-out}
+.guide i.ui{font-style:normal;font-weight:600}
+.guide a{color:var(--accent)}
 details.morepart>summary{color:inherit}
 details.morepart:not([open]){padding-top:8px;margin-top:8px}
 /* Puhelimen tiivistelmäpalkki: autot ja €/v alareunassa, kunnes tulokset ovat ruudulla */
@@ -554,8 +570,14 @@ details.info a{color:var(--accent)}
 
   <!-- Osionavigaatio: napit vierittävät osioon (ei osoitteen #-muutosta, koska # kantaa jakolinkit) -->
   <nav class="secnav" id="secnav" data-i-label="nav_l">
-    <button type="button" data-go="s-drive" data-i="nav_drive"></button><button type="button" data-go="s-cars" data-i="nav_cars"></button><button type="button" data-go="resultsH" data-i="nav_res"></button><button type="button" data-go="s-notes" data-i="nav_notes"></button>
+    <button type="button" data-go="s-drive" data-i="nav_drive"></button><button type="button" data-go="s-cars" data-i="nav_cars"></button><button type="button" data-go="resultsH" data-i="nav_res"></button><button type="button" data-go="s-notes" data-i="nav_notes"></button><button type="button" data-go="s-guide" data-help data-i="nav_help"></button>
   </nav>
+
+  <!-- Näin käytät laskuria (ROADMAP 13.3, omistaja 19.12.2026): yksi avautuva ohje; i.ui = painikkeen tai kentän nimi, jonka savutesti tarkistaa -->
+  <details class="guide" id="s-guide"><summary data-i="g_h"></summary>
+    <div class="gbody"><ol class="gsteps" data-i="g_steps"></ol>
+    <ul class="gtopics" data-i="g_topics"></ul></div>
+  </details>
 
   <div class="grid">
     <aside>
@@ -989,7 +1011,7 @@ fi: {
   evr_old:' Vanhemmalle vuosimallille ei ole omaa tietoa; sen toimintasäde on usein lyhyempi.',
   evr_old0:' Luvut ovat Suomessa vuosina 2020–2025 uutena rekisteröityjen saman mallin autojen virallisia arvoja; vanhemmissa mallivuosissa toimintasäde on usein lyhyempi.',
   evr:(w,m,c)=>`<b>Toimintasäde sähköllä:</b> WLTP ${w} km · lauha talvi noin ${m} km · kova pakkanen noin ${c} km`,
-  en_km:(v)=>`ajon energia ${v} €/km`, sumd:'Erittely ja vaihteluvälit', nav_l:'Sivun osiot', nav_drive:'Ajo', nav_cars:'Autot', nav_res:'Tulos', nav_notes:'Lähteet', notes_lead:'Avaa aihe napauttamalla.', notes_open:'Avaa kaikki', notes_close:'Sulje kaikki', fold_s:'Perustelut ja lähteet', why:'perustelut', why_back:'takaisin', fold_i:'Lisätietoja ja lähteet',
+  en_km:(v)=>`ajon energia ${v} €/km`, sumd:'Erittely ja vaihteluvälit', nav_l:'Sivun osiot', nav_drive:'Ajo', nav_cars:'Autot', nav_res:'Tulos', nav_notes:'Lähteet', nav_help:'Ohje', notes_lead:'Avaa aihe napauttamalla.', notes_open:'Avaa kaikki', notes_close:'Sulje kaikki', fold_s:'Perustelut ja lähteet', why:'perustelut', why_back:'takaisin', fold_i:'Lisätietoja ja lähteet',
   period:(y,v)=>`${y} vuodessa yhteensä ${v} €`, period_vs:v=>`${v} € enemmän kuin halvin`,
   all_km:(v)=>`Kaikki kulut kilometriä kohden: ${v} €/km (vuosikulu jaettuna ajomäärällä; suurin osa ei riipu ajetuista kilometreistä).`,
   parts:(d,c,e,o)=>`Vuodessa: arvonalenema ${d} €, rahoitus ${c} €, energia ${e} €, vero, vakuutus, huolto ja renkaat ${o} €.`,
@@ -1033,10 +1055,23 @@ fi: {
   bug_text_l:'Mitä teit ja mitä tapahtui? Mitä odotit?', bug_tech:'Mukaan liitetään: ', bug_sent:'Kiitos! Ilmoitus on perillä, ja tekijä katsoo sen.', bug_empty:'Kirjoita muutama sana siitä, mitä tapahtui.',
   feedback:'Palaute ja virheilmoitukset: <a href="https://github.com/TapioT1986/CarFootprint/issues/new" target="_blank" rel="noopener">kirjoita GitHubiin</a> (vaatii ilmaisen GitHub-tunnuksen).',
   meta:'Beta __VERSION__ – päivitetty __UPDATED_FI__.',
-  req_hint:'Riittää, että täytät <b>sinisellä</b> merkityt: ajomäärän ja automallin. Kaikki muu on valmiina.¦¦Laskuri laskee arvonaleneman, rahoituksen, energian, renkaat ja huollot sekä elinkaaren päästöt omalla ajomäärälläsi. <span class="estb" style="display:inline-block">arvio</span> ja katkoviiva tarkoittavat laskurin arviota automallin mukaan, ja muut ovat oletuksia. Voit muuttaa mitä tahansa, kun tiedät oikean arvon. <a class="why" href="#m-pick">perustelut</a>', est:'arvio',
+  req_hint:'Riittää, että täytät <b>sinisellä</b> merkityt: ajomäärän ja automallin. Kaikki muu on valmiina.', est:'arvio',
   step_cars:'Vertailtavat autot', step_res:'Tulos', car_more:'Tarkenna: käyttövoima, kulutus, kulut ja päästöt',
   dm_h:'Lisää: kaupunkiajo, iän ja kilometrien rajat', acq_h:'Leasing tai työsuhdeauto', acq_lease:'Yksityisleasing', acq_ben:'Työsuhdeauto',
   evs_h:'Akku ja toimintasäde', evs:(a,b)=>`Toimintasäde noin ${a} km, kovassa pakkasessa ${b} km`, evs_p:(a,b)=>`Toimintasäde sähköllä ${a} km, kovassa pakkasessa noin ${b} km`, evs_soh:(s,e)=>` · akun kunto ${s} %${e ? ' (arvio)' : ''}`,
+  g_h:'Näin käytät laskuria',
+  g_steps:`<li><b>Lisää oma autosi.</b> Kirjoita kenttään <i class="ui">Oma autosi</i> merkki ja malli, ja halutessasi vuosimalli, esimerkiksi "octavia 2014". Valitse auto listasta. Jos sinulla ei ole autoa, jätä kenttä tyhjäksi.</li>
+<li><b>Kirjoita, paljonko ajat vuodessa.</b> Vähennä nykyisestä mittarilukemasta vuoden takainen lukema, esimerkiksi huoltokirjasta. Jos et tiedä, käytä kentän alla olevia pikavalintoja.</li>
+<li><b>Tarkista auton arvo, ikä ja kilometrit.</b> Arvo on hinta, jonka saisit, jos myisit auton nyt. Laskuri täyttää arviot, mutta omat lukusi ovat tarkempia.</li>
+<li><b>Valitse autot, joihin vertaat.</b> Kirjoita esimerkkiauton tilalle malli, jota harkitset. Voit myös avata kohdan <i class="ui">Hae edullisin minun ajollani</i>, niin laskuri etsii halvimmat puolestasi.</li>
+<li><b>Katso tulos.</b> Kohdassa <i class="ui">Tulos</i> autot ovat halvimmasta kalleimpaan. Napauta autoa, niin näet sen tarkemmat luvut. Puhelimella tulokset näkyvät koko ajan myös ruudun alareunassa.</li>`,
+  g_topics:`<li id="g-sum"><details class="nd"><summary>Mitä tuloksen summa tarkoittaa?</summary><p>Summa on auton kulut vuodessa yhteensä: polttoaine tai sähkö, vakuutukset, vero, huolto, renkaat, lainan kulut ja <b>arvon lasku</b>. Arvon lasku on raha, jonka menetät, kun auto on myytäessä halvempi kuin ostettaessa. Siitä ei tule laskua, joten summa on yleensä suurempi kuin miltä autoilu arjessa tuntuu. Tuloskortin luku <i class="ui">tililtä lähtee</i> kertoo, paljonko maksat kuukaudessa keskimäärin. <a class="why" href="#m-month">perustelut</a></p></details></li>
+<li id="g-switch"><details class="nd"><summary>Kannattaako auto vaihtaa?</summary><p>Kun oma autosi on lisätty, jokaisen muun auton kohdalla lukee, montako euroa enemmän tai vähemmän se maksaa vuodessa. Jos autosi on jo listalla, napauta sen kortilla <i class="ui">Merkitse nykyiseksi autoksesi</i>. Muista, että yksittäistä suurta remonttia laskuri ei ennusta. <a class="why" href="#m-mine">perustelut</a></p></details></li>
+<li id="g-est"><details class="nd"><summary>Mitä tarkoittavat "arvio" ja "perustelut"?</summary><p><span class="estb" style="display:inline-block">arvio</span> ja katkoviiva tarkoittavat, että laskuri on täyttänyt luvun automallin mukaan. Muut valmiit luvut ovat oletuksia. Voit muuttaa mitä tahansa, kun tiedät oikean arvon. "Perustelut" vie kohtaan, jossa kerrotaan, mistä luku tulee. Sieltä pääset takaisin napauttamalla "takaisin". <a class="why" href="#m-pick">perustelut</a></p></details></li>
+<li id="g-more"><details class="nd"><summary>Mistä löydän muut asetukset?</summary><p><b>Leasing ja työsuhdeauto:</b> auton kortilla <i class="ui">Leasing tai työsuhdeauto</i>. <b>Kulutus, vakuutukset ja muut auton kulut:</b> auton kortilla Tarkenna. <b>Kaupunkiajo sekä iän ja kilometrien rajat:</b> vaiheen 1 lopussa Lisää. <b>Omistusaika, laina, energian hinnat, renkaat ja yrityksen auto:</b> <i class="ui">Lisäasetukset</i>. Esimerkkiauton kortti avautuu puhelimella napauttamalla sen hintariviä.</p></details></li>
+<li id="g-data"><details class="nd"><summary>Mihin tietoni tallentuvat?</summary><p>Autot ja luvut tallentuvat vain tämän laitteen selaimeen. Ne lähtevät eteenpäin vain, jos itse lähetät linkin napilla <i class="ui">Jaa vertailu</i> tai liität vertailun palautteeseen. <i class="ui">Nollaa asetukset</i> palauttaa kaiken alkuun. <a class="why" href="#m-usage">käyttömäärän laskenta</a></p></details></li>
+<li id="g-not"><details class="nd"><summary>Mitä laskuri ei laske?</summary><p>Luvut ovat mallien keskiarvoja, eivät juuri sinun autosi tietoja, ja esimerkiksi pysäköinti ja pakettiautot puuttuvat. <a class="why" href="#m-lim">Koko luettelo</a></p></details></li>`,
+  pl_what:'Mitä summa tarkoittaa?',
   o1_l:'Oma autosi', o1_ph:'Kirjoita merkki ja malli, esim. Toyota Yaris', o1_hint:'Valitse autosi listasta, niin näet, mitä se maksaa ja kannattaako se vaihtaa. Ei autoa? Jätä tyhjäksi.',
   o1_ok:(n,p)=>`<b>${n}</b> (${p}) on vertailussa nykyisenä autonasi. Tarkista vielä ikä, arvo ja kilometrit.`, o1_go:'Tarkista auton tiedot', o1_full:'Vertailussa on jo neljä omaa valintaasi. Poista ensin yksi auto, niin voit lisätä oman autosi.',
   ex_sum:(p,y,k)=>`${p} € · vuosimalli ${y} · ${k} km`, ex_lead:'Esimerkkiautot ovat vain alku: vaihda tilalle autot, joita itse harkitset.',
@@ -1316,7 +1351,7 @@ en: {
   evr_old:' There are no separate figures for older model years; their range is often shorter.',
   evr_old0:' The figures are official values of the same model registered new in Finland in 2020–2025; older model years often have a shorter range.',
   evr:(w,m,c)=>`<b>Electric range:</b> WLTP ${w} km · mild winter about ${m} km · hard frost about ${c} km`,
-  en_km:(v)=>`driving energy €${v}/km`, sumd:'Breakdown and ranges', nav_l:'Page sections', nav_drive:'Driving', nav_cars:'Cars', nav_res:'Results', nav_notes:'Sources', notes_lead:'Tap a topic to open it.', notes_open:'Open all', notes_close:'Close all', fold_s:'Reasoning and sources', why:'reasoning', why_back:'back', fold_i:'More detail and sources',
+  en_km:(v)=>`driving energy €${v}/km`, sumd:'Breakdown and ranges', nav_l:'Page sections', nav_drive:'Driving', nav_cars:'Cars', nav_res:'Results', nav_notes:'Sources', nav_help:'Help', notes_lead:'Tap a topic to open it.', notes_open:'Open all', notes_close:'Close all', fold_s:'Reasoning and sources', why:'reasoning', why_back:'back', fold_i:'More detail and sources',
   period:(y,v)=>`€${v} in total over ${y} years`, period_vs:v=>`€${v} more than the cheapest`,
   all_km:(v)=>`All costs per kilometre: €${v}/km (yearly cost divided by mileage; most of it does not depend on the kilometres driven).`,
   parts:(d,c,e,o)=>`Per year: depreciation €${d}, financing €${c}, energy €${e}, tax, insurance, servicing and tyres €${o}.`,
@@ -1360,10 +1395,23 @@ en: {
   bug_text_l:'What did you do and what happened? What did you expect?', bug_tech:'Attached: ', bug_sent:'Thank you! The report has arrived and the author will look at it.', bug_empty:'Write a few words about what happened.',
   feedback:'Feedback and bug reports: <a href="https://github.com/TapioT1986/CarFootprint/issues/new" target="_blank" rel="noopener">write on GitHub</a> (needs a free GitHub account).',
   meta:'Beta __VERSION__ – updated __UPDATED_EN__. Prices, taxes and the model list are for Finland.',
-  req_hint:'You only need to fill in the fields marked in <b>blue</b>: annual mileage and the car model. Everything else is ready.¦¦The calculator covers depreciation, financing, energy, tyres and servicing plus lifecycle emissions at your own annual mileage. <span class="estb" style="display:inline-block">estimate</span> and a dashed border mark the calculator\'s estimate from the car model, and the rest are defaults. Change anything when you know the real value. <a class="why" href="#m-pick">reasoning</a>', est:'estimate',
+  req_hint:'You only need to fill in the fields marked in <b>blue</b>: annual mileage and the car model. Everything else is ready.', est:'estimate',
   step_cars:'Cars to compare', step_res:'Result', car_more:'Fine-tune: powertrain, consumption, costs and emissions',
   dm_h:'More: city driving, age and mileage limits', acq_h:'Leasing or company car', acq_lease:'Private leasing', acq_ben:'Company car',
   evs_h:'Battery and range', evs:(a,b)=>`Range about ${a} km, ${b} km in hard frost`, evs_p:(a,b)=>`Electric range ${a} km, about ${b} km in hard frost`, evs_soh:(s,e)=>` · battery health ${s}%${e ? ' (estimate)' : ''}`,
+  g_h:'How to use the calculator',
+  g_steps:`<li><b>Add your own car.</b> Type the make and model in <i class="ui">Your own car</i>, and the model year if you like, for example "octavia 2014". Pick the car from the list. If you have no car, leave the field empty.</li>
+<li><b>Enter how much you drive in a year.</b> Subtract the odometer reading of a year ago, for example from the service book, from today's reading. If you do not know, use the shortcuts under the field.</li>
+<li><b>Check the car's value, age and mileage.</b> The value is what you would get if you sold the car now. The calculator fills in estimates, but your own figures are more accurate.</li>
+<li><b>Choose the cars to compare with.</b> Type a model you are considering in place of an example car. You can also open <i class="ui">Find the cheapest for my driving</i> to let the calculator find the cheapest ones for you.</li>
+<li><b>See the result.</b> Under <i class="ui">Result</i> the cars run from cheapest to dearest. Tap a car for its detailed figures. On a phone the results also stay at the bottom of the screen.</li>`,
+  g_topics:`<li id="g-sum"><details class="nd"><summary>What does the sum in the result mean?</summary><p>The sum is the car's total cost for a year: fuel or electricity, insurance, tax, servicing, tyres, loan costs and <b>loss of value</b>. Loss of value is the money you lose because the car is worth less when you sell it than when you bought it. Nobody bills you for it, so the sum is usually higher than driving feels like day to day. The figure <i class="ui">paid out</i> on the result card tells what you pay per month on average. <a class="why" href="#m-month">reasoning</a></p></details></li>
+<li id="g-switch"><details class="nd"><summary>Is it worth switching cars?</summary><p>Once your own car is added, every other car says how many euros more or less it costs per year. If your car is already in the list, tap <i class="ui">Mark as your current car</i> on its card. Remember that the calculator does not predict a single large repair. <a class="why" href="#m-mine">reasoning</a></p></details></li>
+<li id="g-est"><details class="nd"><summary>What do "estimate" and "reasoning" mean?</summary><p><span class="estb" style="display:inline-block">estimate</span> and a dashed border mean that the calculator filled in the figure from the car model. Other ready figures are defaults. Change anything when you know the real value. "Reasoning" takes you to where the figure comes from. Tap "back" there to return. <a class="why" href="#m-pick">reasoning</a></p></details></li>
+<li id="g-more"><details class="nd"><summary>Where are the other settings?</summary><p><b>Leasing and company car:</b> <i class="ui">Leasing or company car</i> on the car card. <b>Consumption, insurance and other costs of a car:</b> Fine-tune on the car card. <b>City driving, age and mileage limits:</b> More at the end of step 1. <b>Ownership period, loan, energy prices, tyres and a business car:</b> <i class="ui">More settings</i>. On a phone an example car's card opens by tapping its price row.</p></details></li>
+<li id="g-data"><details class="nd"><summary>Where are my figures stored?</summary><p>Cars and figures are stored only in this device's browser. They leave it only if you send a link with <i class="ui">Share comparison</i> or attach the comparison to your feedback. <i class="ui">Reset all</i> puts everything back to the start. <a class="why" href="#m-usage">how use is counted</a></p></details></li>
+<li id="g-not"><details class="nd"><summary>What does the calculator leave out?</summary><p>The figures are model averages, not data on your particular car, and for example parking and vans are missing. <a class="why" href="#m-lim">The full list</a></p></details></li>`,
+  pl_what:'What does the sum mean?',
   o1_l:'Your own car', o1_ph:'Type make and model, e.g. Toyota Yaris', o1_hint:'Pick your car from the list to see what it costs and whether switching pays off. No car? Leave this empty.',
   o1_ok:(n,p)=>`<b>${n}</b> (${p}) is in the comparison as your current car. Check its age, value and mileage.`, o1_go:'Check the car\'s details', o1_full:'You already have four cars of your own choice. Remove one first to add your own car.',
   ex_sum:(p,y,k)=>`€${p} · model year ${y} · ${k} km`, ex_lead:'The example cars are only a starting point: swap in the cars you are considering.',
@@ -2656,7 +2704,7 @@ function plainResult(R, G){
   const mi = cars.findIndex(c => c.mine), order = cars.map((c,i) => i).sort((a,b) => R[a].total - R[b].total), best = R[order[0]].total;
   const note = i => { const d = Math.round(R[i].total) - Math.round(mi >= 0 ? R[mi].total : best), a = fmt(Math.abs(d));
     return mi >= 0 ? (i === mi ? T('pl_mine') : T('pl_vs')(d ? a : 0, d > 0)) : i === order[0] ? '' : T('pl_more')(a); };
-  $('plain').innerHTML = `<h3>${T('pl_h')}</h3><p class="lead">${T('pl_lead')(fmt(G.km), G.perCar ? 0 : G.years, R.some(r => r.le))}</p><ol class="pllist">` + order.map((i, k) => { const c = cars[i], n = note(i);
+  $('plain').innerHTML = `<h3>${T('pl_h')}</h3><p class="lead">${T('pl_lead')(fmt(G.km), G.perCar ? 0 : G.years, R.some(r => r.le))} <a class="why" href="#g-sum">${T('pl_what')}</a></p><ol class="pllist">` + order.map((i, k) => { const c = cars[i], n = note(i);
     return `<li><button type="button" data-dock="${i}" style="--cc:${COLORS[i]}"><span class="pn"><span class="dot"></span><b>${esc(c.name)}</b> <span class="ptn">${ptLabel(c)}</span></span><span class="pv"><b>${fmt(R[i].total)}</b> ${T('pl_yr')}<span class="pm">${fmt(R[i].total/12)} ${T('pl_mo')}</span></span><span class="pd">${k === 0 && cars.length > 1 ? `<span class="badge win">${T('pl_best')}</span> ` : ''}${n}</span></button></li>`; }).join('') + '</ol>';
 }
 // Käyttövoima sanana tuloksiin: nimi ei aina kerro sitä (esim. Opel Corsa on sekä bensiini- että sähköauto; käyttäjätesti 19.12.2026)
@@ -3229,9 +3277,9 @@ function moreCount(){
 
 // Osionavigaatio: napautus vierittää osioon, korostettuna se osio, jossa ollaan; puhelimella palkki väistää alaspäin vieritettäessä
 (() => {
-  const nav = $('secnav'), bs = [...nav.querySelectorAll('[data-go]')], smooth = () => matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth';
+  const nav = $('secnav'), bs = [...nav.querySelectorAll('[data-go]:not([data-help])')], smooth = () => matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth';
   nav.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (!b) return;
-    const t = $(b.dataset.go); if (t) { t.scrollIntoView({behavior: smooth(), block:'start'}); t.setAttribute('tabindex','-1'); t.focus({preventScroll:true}); } });
+    const t = $(b.dataset.go); if (t) { if (t.tagName === 'DETAILS') t.open = true; t.scrollIntoView({behavior: smooth(), block:'start'}); t.setAttribute('tabindex','-1'); t.focus({preventScroll:true}); } });
   let lastY = scrollY, tick = false;
   const spy = () => { tick = false; const y = scrollY, line = nav.offsetHeight + 24;
     let cur = 0; bs.forEach((b,i) => { const t = $(b.dataset.go); if (t && t.getBoundingClientRect().top <= line + 40) cur = i; });
@@ -3326,7 +3374,7 @@ document.addEventListener('click', e => {
   const a = e.target.closest('a.why'); if (!a) return;
   const li = document.getElementById(a.getAttribute('href').slice(1)); if (!li) return;
   e.preventDefault(); whyFrom = a; document.querySelectorAll('.whyback').forEach(x => x.remove());
-  { const d = li.querySelector('details.nd'); if (d) d.open = true; }
+  { const d = li.querySelector('details.nd'); if (d) d.open = true; for (let p = li.closest('details'); p; p = p.parentElement.closest('details')) p.open = true; }
   li.insertAdjacentHTML('afterbegin', `<a class="whyback" href="#">← ${T('why_back')}</a> `);
   li.scrollIntoView({block:'start'}); li.classList.remove('hl'); void li.offsetWidth; li.classList.add('hl');
   li.querySelector('.whyback').focus({preventScroll:true});

@@ -543,5 +543,22 @@ async () => {
       document.querySelector('[data-mine="0"]').click(); await wait(30); if ($('cx0')) problems.push(`${lang}: your own car stays compact`); }
     cars = keep; carOpen.clear(); renderCars(); update(); scrollTo(0, 0);
   }
+  // 34. The guide is one closed row; the section bar opens it, its links work, "what does the sum mean" opens the right topic, and every button or
+  //     field it names (i.ui) exists on the page under that name
+  if ($('s-guide')) {
+    const guide = $('s-guide'), keep = cars; cars = examples(); carOpen.clear(); renderCars(); update(); await wait(30);
+    if (guide.open) problems.push(`${lang}: the guide is open by default`);
+    document.querySelector('#secnav [data-go="s-guide"]').click(); if (!guide.open) problems.push(`${lang}: the section bar does not open the guide`);
+    if (guide.querySelectorAll('.gsteps li').length !== 5) problems.push(`${lang}: the guide has ${guide.querySelectorAll('.gsteps li').length} steps`);
+    guide.querySelectorAll('a.why').forEach(a => { if (!document.getElementById(a.getAttribute('href').slice(1))) problems.push(`${lang}: guide link ${a.getAttribute('href')} leads nowhere`); });
+    const rest = document.body.cloneNode(true); rest.querySelector('#s-guide').remove(); rest.querySelectorAll('script, style, noscript').forEach(x => x.remove());
+    guide.querySelectorAll('i.ui').forEach(x => { if (!rest.textContent.includes(x.textContent)) problems.push(`${lang}: the guide mentions "${x.textContent}", which is not on the page`); });
+    const words = guide.textContent.trim().split(/\s+/).length; if (words > (lang === 'fi' ? 400 : 550)) problems.push(`${lang}: the guide has grown to ${words} words`);
+    guide.querySelectorAll('details').forEach(d => d.open = true); fits('with the guide open'); guide.querySelectorAll('details').forEach(d => d.open = false);
+    guide.open = false; document.querySelector('#plain a.why').click();
+    if (!guide.open || !document.querySelector('#g-sum details').open) problems.push(`${lang}: "what does the sum mean" does not open its topic`);
+    document.querySelector('#g-sum .whyback')?.click(); guide.querySelectorAll('details').forEach(d => d.open = false); guide.open = false;
+    cars = keep; carOpen.clear(); renderCars(); update(); scrollTo(0, 0);
+  }
   return problems;
 }

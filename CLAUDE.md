@@ -331,6 +331,10 @@ are from the 30.6.2026 extract with an undocumented method and were left as they
   frost and battery health without opening), a = leasing / company car (forced open while chosen, because the price field is replaced),
   m = fine-tune. Open folds live in `carOpen` as fold letter + car index. Price carries the one m-pick link for price, age and odometer.
   New rarely needed settings go into one of these folds, not into the default view. Smoke check 29.
+- Guide (ROADMAP 13.3, 1.40): `#s-guide` <details> between the section bar and the grid, closed by default; texts g_h, g_steps, g_topics (topics =
+  li#g-* with details.nd). The section bar's [data-help] button opens it and is left out of the scroll spy. Links `a.why` to `#g-*` open every parent
+  details. Names of buttons and fields in the guide are `<i class="ui">` and must match the page (smoke check 34), so renaming a control means
+  updating the guide. Under 400 Finnish words; how figures are calculated belongs in the notes.
 - Language: Finnish for everyone by default, also crawlers and previews (owner 2026-12-19); English via the button or `?lang=en` (hreflang, sitemap,
   canonical and share links follow langQ()). The choice is stored in `carfootprint.langpick`; the old key `carfootprint.lang` also held the browser's
   language and is ignored. Keep the word "laskuri" in the title and description (ROADMAP 15.4).

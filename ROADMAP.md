@@ -1,6 +1,6 @@
 # AutonKulut.fi – kehityssuunnitelma
 
-Päivitetty 19.12.2026 (versio 1.39). Tässä tiedostossa on vain se, mitä on tekemättä, sekä ylläpitokalenteri.
+Päivitetty 19.12.2026 (versio 1.40). Tässä tiedostossa on vain se, mitä on tekemättä, sekä ylläpitokalenteri.
 
 - **Tehdyt kohdat** alkuperäisine teksteineen: [docs/roadmap-arkisto.md](docs/roadmap-arkisto.md)
 - **Lähteet ja selvitykset** avoimiin kohtiin: [docs/selvitykset.md](docs/selvitykset.md)
@@ -89,6 +89,17 @@ Yksinkertaistettu alku julkaistiin 19.12.2026. Tilastosivulla näkyy 90 päivä�
   - Seuraavaksi testaajaksi joku, joka omistaa auton: silloin nähdään, mikä johtuu sivusta ja mikä aiheen vieraudesta.
 - Uusi pikatesti ison muutoksen jälkeen tai jos tilasto huononee. Kun ensimmäinen testi on pidetty, merkitse se tehdyksi tämän kohdan
   otsikkoon samalla merkinnällä kuin arkistossa, niin maanantain muistutus loppuu.
+
+#### 13.3 Näin käytät laskuria -ohje · koko S · omistajan toive 19.12.2026 · julkaistu versiossa 1.40, seurataan testissä
+- **Ratkaisu:** yksi avautuva ohje sivun alussa, ei monta erillistä ohjetta eri puolilla sivua. Kiinni se on yhden rivin korkuinen. Vierivässä
+  palkissa on pikalinkki "Ohje", joka avaa sen mistä kohtaa sivua tahansa.
+- **Sisältö:** viisi vaihetta (oma auto, ajomäärä, arvon tarkistus, vertailtavat autot, tulos) ja niiden alla vaikeat kohdat omina avattavina
+  aiheinaan: mitä summa tarkoittaa, kannattaako vaihtaa, arviot ja perustelut, mistä löytyvät harvinaisemmat asetukset, mihin tiedot tallentuvat.
+- **Vaikean kohdan vieressä** on ohjeeseen vievä linkki vain, jos testi osoittaa sen tarpeelliseksi. Ensimmäinen: "Mitä summa tarkoittaa?"
+  tuloksen yhteydessä (1. testissä merkitys valkeni vasta 10 minuutin kohdalla).
+- **Säännöt:** alle 400 sanaa suomeksi, ei laskentaperusteita (ne ovat kohdassa Näin laskenta toimii). Painikkeiden nimet tarkistaa savutesti,
+  jotta ohje ei vanhene huomaamatta.
+- Seurataan seuraavassa pikatestissä: avaako testaaja ohjeen, ja jääkö jokin kohta silti epäselväksi. Uusi linkki lisätään vain havainnon perusteella.
 
 #### 13.2 Saavutettavuus · koko S–M
 - Kunnossa: kosketuskohteet vähintään 44 px, kenttien nimet, tekstin kontrasti (viimeisin korjaus 1.351).
