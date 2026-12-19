@@ -1,6 +1,9 @@
 {
  "description": "Changes shown in the page's 'What's new' list (newest first). fb = made from user feedback (thumbs, bug reports, comments). No names or feedback text, only what changed. Add a row whenever a change made from feedback is published.",
  "items": [
+  {"date": "2026-12-19", "ver": "1.41", "fb": false,
+   "fi": "Tietokoneella tulokset kulkevat nyt mukana ruudun alareunassa, kuten puhelimella: näet heti, miten luvut ja autojen erot muuttuvat, kun säädät tietoja. Samasta palkista voi jakaa vertailun.",
+   "en": "On a computer the results now stay at the bottom of the screen, as on a phone: you see at once how the figures and the differences change as you adjust things. You can share the comparison from the same bar."},
   {"date": "2026-12-19", "ver": "1.40", "fb": true,
    "fi": "Sivulla on nyt lyhyt ohje Näin käytät laskuria: viisi vaihetta ja vastaukset vaikeisiin kohtiin. Ohje-painike on mukana vierivässä palkissa, ja tuloksen yhteydessä on linkki Mitä summa tarkoittaa?",
    "en": "The page now has a short guide, How to use the calculator: five steps and answers to the hard parts. The Help button stays in the bar at the top as you scroll, and the result links to What does the sum mean?"},

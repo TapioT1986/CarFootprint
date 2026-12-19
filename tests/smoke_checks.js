@@ -35,10 +35,10 @@ async () => {
     if (wide.length) problems.push(`${lang} ${when}: elements over the right edge: ${wide.join(', ')}`);
   }
 
-  // 6. Phone summary bar: same cars and yearly costs as the result cards, each value fits its cell
+  // 6. Summary bar at the bottom: same cars and yearly costs as the result cards, each value fits its cell
   function dockOk(when) {
     const dock = $('dock');
-    if (!dock || document.documentElement.clientWidth > 900) return;
+    if (!dock) return;
     if (getComputedStyle(dock).position !== 'fixed') { problems.push(`${lang} ${when}: summary bar is not fixed`); return; }
     const vals = [...dock.querySelectorAll('.dv')].map(e => e.firstChild.textContent.trim());
     const bigs = [...document.querySelectorAll('#sums .big')].map(e => e.textContent.trim());
@@ -558,6 +558,23 @@ async () => {
     guide.open = false; document.querySelector('#plain a.why').click();
     if (!guide.open || !document.querySelector('#g-sum details').open) problems.push(`${lang}: "what does the sum mean" does not open its topic`);
     document.querySelector('#g-sum .whyback')?.click(); guide.querySelectorAll('details').forEach(d => d.open = false); guide.open = false;
+    cars = keep; carOpen.clear(); renderCars(); update(); scrollTo(0, 0);
+  }
+  // 35. The summary bar on a desktop (owner 19.12.2026): differences match the shown figures also with a current car, the share button copies the
+  //     same kind of link as the one in the results, figures follow a change at once, and on a phone neither extra is shown
+  if ($('dockShare')) {
+    const wide = document.documentElement.clientWidth > 900, keep = cars, n = s => +s.replace(/\u2212/g, '-').replace(/[^\d-]/g, ''), vis = e => getComputedStyle(e).display !== 'none' && getComputedStyle(e.parentElement).display !== 'none';
+    const vals = () => [...document.querySelectorAll('#dock .dv')].map(e => n(e.firstChild.textContent)), difs = () => [...document.querySelectorAll('#dock .dd')];
+    cars = examples(); renderCars(); update(); await wait(30);
+    if (vis($('dockShare')) !== wide || vis(difs()[0]) !== wide) problems.push(`${lang}: share button or difference in the summary bar is ${wide ? 'missing' : 'shown on a phone'}`);
+    let v = vals(); difs().forEach((e, i) => { const d = v[i] - Math.min(...v); if (d ? n(e.textContent) !== d : e.textContent) problems.push(`${lang}: summary bar says ${e.textContent} for a difference of ${d}`); });
+    cars[1].mine = true; cars[1].exAuto = false; renderCars(); update(); v = vals();
+    difs().forEach((e, i) => { if (i === 1 ? e.textContent !== T('dock_mine') : v[i] !== v[1] && n(e.textContent) !== v[i] - v[1]) problems.push(`${lang}: compared with the current car the bar says ${e.textContent}`); });
+    const km0 = $('km').value, was = vals().join(); fire($('km'), '31000'); if (vals().join() === was) problems.push(`${lang}: the summary bar does not follow the mileage`); fire($('km'), km0);
+    if (wide) {
+      for (const b of document.querySelectorAll('[data-uv]')) { b.click(); await wait(10); dockOk('unit ' + b.dataset.uv); } document.querySelector('[data-uv=""]').click();
+      $('dockShare').click(); for (let k = 0; k < 20 && !$('dockMsg').textContent; k++) await wait(50);
+      if (!$('dockMsg').textContent) problems.push(`${lang}: sharing from the summary bar gives no confirmation`); $('dockMsg').textContent = ''; }
     cars = keep; carOpen.clear(); renderCars(); update(); scrollTo(0, 0);
   }
   return problems;

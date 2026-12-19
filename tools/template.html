@@ -393,17 +393,18 @@ details.sect[open]>summary{margin-bottom:10px}
 .guide a{color:var(--accent)}
 details.morepart>summary{color:inherit}
 details.morepart:not([open]){padding-top:8px;margin-top:8px}
-/* Puhelimen tiivistelmäpalkki: autot ja €/v alareunassa, kunnes tulokset ovat ruudulla */
-.dock{display:none}
-@media (max-width:900px){
-  .dock{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:7px;
-    padding:7px max(10px,env(safe-area-inset-right,0px)) calc(7px + env(safe-area-inset-bottom,0px)) max(10px,env(safe-area-inset-left,0px));
-    background:var(--surface);color:var(--ink);border-top:1px solid var(--line);box-shadow:0 -6px 18px rgba(0,0,0,.14)}
-  .dock.off{visibility:hidden;transform:translateY(110%)}
-  body{padding-bottom:calc(var(--dockh,0px) + 48px)}
-  html{scroll-padding-bottom:calc(var(--dockh,0px) + 12px)}
-}
-@media (max-width:900px) and (prefers-reduced-motion:no-preference){.dock,.secnav{transition:transform .2s ease,visibility .2s}}
+/* Alapalkki: autot ja €/v alareunassa, kunnes tuloskortit ovat ruudulla */
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--surface);color:var(--ink);border-top:1px solid var(--line);box-shadow:0 -6px 18px rgba(0,0,0,.14);
+  padding:7px max(10px,env(safe-area-inset-right,0px)) calc(7px + env(safe-area-inset-bottom,0px)) max(10px,env(safe-area-inset-left,0px))}
+.dcs{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:7px}
+.dock.off{visibility:hidden;transform:translateY(110%)}
+body{padding-bottom:calc(var(--dockh,0px) + 48px)}
+html{scroll-padding-bottom:calc(var(--dockh,0px) + 12px)}
+.dock .dd{display:none}
+@media (max-width:900px){.dside{display:none}}
+@media print{.dock{display:none}}
+@media (prefers-reduced-motion:no-preference){.dock{transition:transform .2s ease,visibility .2s}}
+@media (max-width:900px) and (prefers-reduced-motion:no-preference){.secnav{transition:transform .2s ease,visibility .2s}}
 @media (max-width:900px){.secnav.hide{transform:translateY(-110%);visibility:hidden}}
 .dock .dc{min-width:0;min-height:44px;border:1px solid var(--line);border-left:4px solid var(--cc);border-radius:7px;background:var(--input);color:inherit;padding:5px 6px;
   display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:1px;font:inherit;text-align:left;cursor:pointer;overflow:hidden} /* stretch: vanhempi Chrome antaa napille flex-start, ja pitkä nimi valuisi yli */
@@ -413,12 +414,33 @@ details.morepart:not([open]){padding-top:8px;margin-top:8px}
 .dock .dn{font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .dock .dv{font:500 16px/1.2 var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
 .dock .dv small{font:500 11.5px var(--body);color:var(--muted)}
-.dock.n4{gap:5px}
-.dock.n4 .dc{padding:5px 4px}
-.dock.n4 .dv{font-size:14px}
-.dock.n4 .dv .yr{display:none}
 .dock .db{font-size:10.5px;font-weight:600;color:var(--good);line-height:1.25}
 .dock .db:empty{display:none}
+/* Puhelimella neljä autoa tiiviimmin; tietokoneella kaksi riviä autoa kohden: nimi ja käyttövoima, luku ja ero */
+@media (max-width:900px){.dock.n4 .dcs{gap:5px}.dock.n4 .dc{padding:5px 4px}.dock.n4 .dv{font-size:14px}.dock.n4 .dv .yr{display:none}}
+@media (min-width:901px){
+  .dock{display:flex;align-items:center;gap:14px;padding:7px max(16px,calc((100vw - 1240px)/2))}
+  .dcs{flex:1 1 auto;min-width:0;grid-auto-columns:minmax(0,300px)}
+  .dock .dc{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:1px 8px;align-items:baseline;padding:5px 10px}
+  .dock .dc:hover{border-color:var(--accent);border-left-color:var(--cc)}
+  .dock .dn{font-size:13.5px;grid-column:1 / 3}
+  .dock .dp{font-size:12px;text-align:right}
+  .dock .dv{font-size:17px}
+  .dock .dv.flash{border-radius:4px;animation:flash 2.5s ease-out}
+  .dock .db{font-size:12px;text-align:right;grid-column:2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .dock .dd{display:block;grid-column:3;font-size:12.5px;text-align:right;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .dside{flex:none;position:relative}
+  .dside .btn.share{font-size:14.5px;padding:10px 14px}
+  .dmsg{position:absolute;right:0;bottom:calc(100% + 14px);width:max-content;max-width:min(420px,80vw);padding:9px 13px;border-radius:8px;background:var(--ink);color:var(--surface);font-size:14px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+  .dmsg:empty{display:none}
+}
+/* Neljä autoa kapeassa ikkunassa: jakonapista vain kuvake, ja halvimman auton merkintä menee eron edelle */
+@media (min-width:901px) and (max-width:1250px){
+  .dock.n4 .dside .btn.share span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .dock.n4 .db:not(:empty)+.dd,.dock.n4 .dv .yr{display:none}
+  .dock.n4 .dc{padding:5px 7px;column-gap:6px}.dock.n4 .db{font-size:11.5px}
+}
+@media (min-width:901px) and (prefers-reduced-motion:reduce){.dock .dv.flash{animation:none}}
 .fb{margin:16px 0;padding:12px 14px;background:var(--surface);border:1px solid var(--line);border-radius:10px}
 .fb h3{font-size:19px;margin:0}
 .fbtop{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
@@ -896,7 +918,10 @@ details.info a{color:var(--accent)}
     </main>
   </div>
 
-  <div class="dock off" id="dock" role="group"></div>
+  <!-- Alapalkki: autot ja vuosikulut näkyvissä, kunnes tuloskortit ovat ruudulla. Tietokoneella lisäksi ero ja Jaa vertailu (omistaja 19.12.2026).
+       Ei muita toimintoja: palkki pidetään tuloksissa ja jakamisessa. -->
+  <div class="dock off" id="dock"><div class="dcs" id="dockCars" role="group"></div>
+    <div class="dside"><button class="btn share" type="button" id="dockShare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg><span data-i="share"></span></button><div class="dmsg" id="dockMsg" role="status"></div></div></div>
 
   <footer class="foot">
     <span data-i="foot"></span>
@@ -1086,7 +1111,7 @@ fi: {
   pay_l:'Maksutapa', pay_cash:'Käteinen', pay_part:'Osittain lainalla', pay_loan:'Kokonaan lainalla',
   pay_n_cash:'Koko hinta omalla rahalla ja vaihtohyvityksellä (enintään enimmäishinta).', pay_n_part:(o)=>`${o} € omaa rahaa tai vaihtohyvitystä, loput lainaa.`, pay_n_loan:'Koko hinta lainalla.',
   pay_n_more:' Summan ja lainaehdot voi tarkentaa Lisäasetuksissa.', own_h:'Omistus ja kuukausibudjetti',
-  more_h:'Lisäasetukset', more_n:(n)=>`· ${n} muutettu`, dock_aria:'Tulokset autoittain: napauta autoa, niin näet tarkemmat luvut', dock_cheap:'Halvin', dock_clean:'Vähin CO₂',
+  more_h:'Lisäasetukset', more_n:(n)=>`· ${n} muutettu`, dock_aria:'Tulokset autoittain: napauta autoa, niin näet tarkemmat luvut', dock_mine:'nykyinen', dock_vs:'Ero halvimpaan', dock_vs_mine:'Ero nykyiseen autoosi', dock_cheap:'Halvin', dock_clean:'Vähin CO₂',
   city_l:'Kaupunki- ja maantieajo', city_out:p=>`kaupunkiajoa ${p} %, maantieajoa ${100-p} %`,
   city_hint:'Oletus 39 % on suomalaisten keskiarvo. <a class="why" href="#m-city">perustelut</a>',
   oc_h:'Muut kulut', oc_lead:'Renkaiden ja huollon hintataso kaikille autoille. Pikanapit ovat lähteistä laskettuja tasoja; voit myös jättää kulun kokonaan pois vertailusta, jos esimerkiksi huollat itse tai ostat käytetyt renkaat. Vannekoko ja euromäärät ovat autokohtaisia (auton kohta Tarkenna).',
@@ -1426,7 +1451,7 @@ en: {
   pay_l:'Payment', pay_cash:'Cash', pay_part:'Partly on loan', pay_loan:'Fully on loan',
   pay_n_cash:'The whole price from own money and trade-in (up to the maximum price).', pay_n_part:(o)=>`€${o} own money or trade-in, the rest on loan.`, pay_n_loan:'The whole price on loan.',
   pay_n_more:' The amount and loan terms can be fine-tuned under More settings.', own_h:'Ownership and monthly budget',
-  more_h:'More settings', more_n:(n)=>`· ${n} changed`, dock_aria:'Results by car: tap a car for the detailed figures', dock_cheap:'Cheapest', dock_clean:'Lowest CO₂',
+  more_h:'More settings', more_n:(n)=>`· ${n} changed`, dock_aria:'Results by car: tap a car for the detailed figures', dock_mine:'current', dock_vs:'Compared with the cheapest', dock_vs_mine:'Compared with your current car', dock_cheap:'Cheapest', dock_clean:'Lowest CO₂',
   city_l:'City and highway driving', city_out:p=>`${p}% city, ${100-p}% highway`,
   city_hint:'The default 39% is the Finnish average. <a class="why" href="#m-city">reasoning</a>',
   oc_h:'Other costs', oc_lead:'Price level of tyres and servicing for all cars. The shortcut buttons are levels worked out from sources; you can also leave a cost out of the comparison altogether, for example if you service the car yourself or buy used tyres. Rim size and euro amounts are set per car (Fine-tune on the car).',
@@ -3168,13 +3193,17 @@ function update(){
       <details class="sumd"><summary>${T('sumd')}</summary><div class="sub">${r.be ? T('be_parts')(fmt(r.benC), fmt(r.energy), fmt(r.other+r.cap)) : r.le ? T('parts_l')(fmt(r.lease), fmt(r.cap), fmt(r.energy), fmt(r.other)) : T('parts')(fmt(r.dep), fmt(r.cap), fmt(r.energy), fmt(r.other))}</div><div class="sub">${T('all_km')(fmt(r.total/G.km,2))}</div><div class="sub">${T('en_km')(fmt(r.energy/G.km,2))} · ${priceText(c, G)}</div>${rng[i]?`<div class="sub">${T('rng')(fmt(rng[i][0]), fmt(rng[i][1]))}</div>`:''}${rsr[i]?`<div class="sub">${T('rs_rng')(fmt(Math.round(rsr[i][0]/10)*10), fmt(Math.round(rsr[i][1]/10)*10))}</div>`:''}</details>
     </div>`;}).join('');
   plainResult(R, G); renderOwn();
-  const dock = $('dock');
-  dock.classList.toggle('n4', cars.length>3);
+  const dock = $('dockCars'), dockWas = [...dock.querySelectorAll('.dv')].map(e => e.textContent), dRef = mineR ? mineR.total : minCost;
+  // ero halvimpaan tai nykyiseen autoon samassa yksikössä ja samoin pyöristettynä kuin palkin luvut
+  const dUnit = v => uView()==='m' ? Math.round(v/12) : uView()==='k' ? Math.round(v/G.km*1000)/1000 : Math.round(v);
+  const dDiff = (r, i) => { const d = dUnit(r.total) - dUnit(dRef); return cars.length < 2 ? '' : i === mi ? T('dock_mine') : d ? sgn(d, uView()==='k' ? 3 : 0) + ' €' : ''; };
+  $('dock').classList.toggle('n4', cars.length>3);
   dock.setAttribute('aria-label', T('dock_aria'));
   dock.innerHTML = cars.map((c,i)=>{ const r=R[i], b=[];
     if (cars.length>1 && r.total===minCost) b.push(T('dock_cheap'));
     if (cars.length>1 && r.em===minEm) b.push(T('dock_clean'));
-    return `<button class="dc" type="button" data-dock="${i}" style="--cc:${COLORS[i]}"><span class="dn">${esc(c.name)}</span><span class="dp">${ptLabel(c)}</span><span class="dv">${uFmt(r.total, G)} <small>${uView() ? uLabel() : `€<span class="yr">/${yr}</span>`}</small></span><span class="db">${b.join(' · ')}</span></button>`; }).join('');
+    return `<button class="dc" type="button" data-dock="${i}" style="--cc:${COLORS[i]}"><span class="dn">${esc(c.name)}</span><span class="dp">${ptLabel(c)}</span><span class="dv">${uFmt(r.total, G)} <small>${uView() ? uLabel() : `€<span class="yr">/${yr}</span>`}</small></span><span class="db">${b.join(' · ')}</span><span class="dd" title="${T(mineR ? 'dock_vs_mine' : 'dock_vs')}">${dDiff(r, i)}</span></button>`; }).join('');
+  dock.querySelectorAll('.dv').forEach((e,i) => { if (dockWas[i] !== undefined && dockWas[i] !== e.textContent) e.classList.add('flash'); });
   moreCount(); renderPay();
   rangeInfo(G);
   const tips = tipping(G);
@@ -3339,7 +3368,7 @@ const langQ = () => LANG === 'en' ? '?lang=en' : '';
 function applyLang(lang){
   const prev = LANG; LANG = I18N[lang] ? lang : 'fi';
   document.documentElement.lang = LANG;
-  document.title = T('title'); $('metaDesc').content = T('desc'); $('canon').href = 'https://autonkulut.fi/' + langQ();
+  document.title = T('title'); $('metaDesc').content = T('desc'); $('dockShare').title = T('share'); $('canon').href = 'https://autonkulut.fi/' + langQ();
   document.querySelectorAll('[data-i]').forEach(el => { const v = T(el.dataset.i); if (typeof v === 'string') el.innerHTML = fold(v); });
   document.querySelectorAll('[data-i-label]').forEach(el => el.setAttribute('aria-label', T(el.dataset.iLabel)));
   foldNotes();
@@ -3721,10 +3750,10 @@ function applyShared(st){
     $('bugSend').disabled = false; fb.busy = false;
   };
 }
-$('share').onclick = async () => {
+async function doShare(msg){
   useEv('share');
   const url = location.origin + location.pathname + langQ() + '#s=' + await encodeShare(shareState());
-  const msg = $('shareMsg'); msg.textContent = '';
+  msg.textContent = '';
   if (navigator.share && matchMedia('(pointer:coarse)').matches){
     try { await navigator.share({title:document.title, text:T('share_text'), url}); return; }
     catch(e){ if (e.name==='AbortError') return; }
@@ -3734,7 +3763,10 @@ $('share').onclick = async () => {
     const inp = document.createElement('input'); inp.readOnly = true; inp.value = url; inp.className = 'sharelink';
     inp.setAttribute('aria-label', T('share_copy')); msg.append(T('share_copy') + ' ', inp); inp.focus(); inp.select();
   }
-};
+}
+$('share').onclick = () => doShare($('shareMsg'));
+let dmT = 0;
+$('dockShare').onclick = async () => { await doShare($('dockMsg')); clearTimeout(dmT); if (!$('dockMsg').querySelector('input')) dmT = setTimeout(() => { $('dockMsg').textContent = ''; }, 7000); };
 // Avattiin jaettu linkki: näytä se, mutta säilytä avaajan omat autot palautettaviksi
 (async () => {
   const m = /^#s=([jz][A-Za-z0-9_-]+|y[A-Za-z0-9_.~%-]+)$/.exec(location.hash);

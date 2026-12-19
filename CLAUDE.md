@@ -335,6 +335,10 @@ are from the 30.6.2026 extract with an undocumented method and were left as they
   li#g-* with details.nd). The section bar's [data-help] button opens it and is left out of the scroll spy. Links `a.why` to `#g-*` open every parent
   details. Names of buttons and fields in the guide are `<i class="ui">` and must match the page (smoke check 34), so renaming a control means
   updating the guide. Under 400 Finnish words; how figures are calculated belongs in the notes.
+- Summary bar on desktop too (1.41, owner 2026-12-19): `#dock` holds `#dockCars` (one .dc per car, same on both) and `.dside` (desktop only: `#dockShare`,
+  confirmation bubble `#dockMsg`). Desktop cells also show .dd = difference to the cheapest, or to the current car when one is marked, in the chosen
+  unit and rounded like the shown figures. doShare(msg) serves both share buttons. Keep the bar to results and sharing, about 70 px high. Hidden while
+  #sums is on screen. Smoke check 35.
 - Language: Finnish for everyone by default, also crawlers and previews (owner 2026-12-19); English via the button or `?lang=en` (hreflang, sitemap,
   canonical and share links follow langQ()). The choice is stored in `carfootprint.langpick`; the old key `carfootprint.lang` also held the browser's
   language and is ignored. Keep the word "laskuri" in the title and description (ROADMAP 15.4).
