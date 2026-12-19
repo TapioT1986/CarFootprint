@@ -304,7 +304,11 @@ are from the 30.6.2026 extract with an undocumented method and were left as they
   the item and its "päivitetty / updated" date in the same push.
 - Search engines: <head> has canonical and schema.org WebApplication JSON-LD; <body> starts with a <noscript> summary
   (FI + EN); sitemap.xml in the root. No analytics or verification tags.
-- Phone layout (≤ 900 px): `#dock` is a fixed summary bar filled in update(), hidden (class `off`) by an
+- First user test (19.12.2026, 1.37): ptLabel(c) = powertrain in words (`ptl`; mild hybrid only when the name says so) on result cards, dock, car-card
+  heads, cost table, bar charts; carKey() = the line charts' key (#beKey, #yrKey). 111 catalogue names exist with several powertrains, so never show
+  a bare model name as the only identification. Sliders `.one` on (pointer:coarse): only the 30 px thumb reacts (--p from sliderFill()), and a touch
+  ending in pointercancel (scrolling) restores the GIDS values. Smoke check 30.
+- Phone layout (≤ 900 px): `#dock` is a fixed summary bar filled in update(), one button per car ([data-dock] -> its result card, highlighted), hidden (class `off`) by an
   IntersectionObserver while `#sums` is on screen; its height goes to `--dockh` (body padding, scroll-padding).
   `#more` (<details>) holds the financing and energy panels: closed on phones, opened by JS above 900 px;
   moreCount() counts GIDS inside it that differ from their HTML defaults. Closed by default on every screen size.

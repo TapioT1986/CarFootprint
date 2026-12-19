@@ -141,7 +141,19 @@ input[aria-invalid="true"]{border-color:var(--warn);box-shadow:0 0 0 1px var(--w
 .km .read{display:flex;align-items:baseline;gap:8px}
 .odo{font-family:var(--mono);font-size:30px;font-weight:500;letter-spacing:.04em}
 .kmin{width:7.2ch;padding:2px 6px;font-size:30px}
-input[type=range]{padding:0;background:none;border:0;accent-color:var(--accent)}
+input[type=range]{padding:0;background:none;border:0;accent-color:var(--accent);touch-action:pan-y pinch-zoom}
+/* Kosketusnäyttö: vain nuppi reagoi, ei koko rata, jotta sivun vieritys sormella ei muuta arvoa (käyttäjätesti 19.12.2026).
+   --p = säätimen kohta 0-1 (sliderFill), nuppi 30 px */
+@media (pointer:coarse){
+  input[type=range].one{-webkit-appearance:none;appearance:none;pointer-events:none;height:44px;
+    background:linear-gradient(to right,var(--accent) calc(15px + (100% - 30px)*var(--p,0)),var(--line) 0) center/100% 6px no-repeat}
+  input[type=range].one::-webkit-slider-runnable-track{background:none;border:0}
+  input[type=range].one::-moz-range-track{background:none;border:0}
+  input[type=range].one::-webkit-slider-thumb{pointer-events:auto;touch-action:pan-y pinch-zoom;-webkit-appearance:none;appearance:none;width:30px;height:30px;
+    border-radius:50%;background:var(--accent);border:3px solid var(--surface);box-shadow:0 0 0 1px var(--accent)}
+  input[type=range].one::-moz-range-thumb{pointer-events:auto;width:24px;height:24px;border-radius:50%;background:var(--accent);
+    border:3px solid var(--surface);box-shadow:0 0 0 1px var(--accent)}
+}
 .hint{font-size:13.5px;line-height:1.5;color:var(--muted);margin:4px 0 0}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 .chip{font:500 12.5px/1 var(--body);border:1px solid var(--line);background:var(--input);color:var(--ink);padding:6px 9px;border-radius:999px;cursor:pointer}
@@ -280,6 +292,14 @@ details.carmore .leasebox{margin-top:0}
 .yrsub{font-weight:600;font-size:14px;margin:10px 0 2px}
 .chart h3{font-size:19px}
 .chart p.lead{margin:2px 0 10px;color:var(--muted);font-size:13.5px;max-width:70ch}
+.ptn{font-size:13px;font-weight:500;color:var(--muted)}
+.sum .ptn{margin:-4px 0 0 18px}
+.car .head .ptn{margin-left:auto}
+.ctable th .ptn{display:block}
+.sum.hit{animation:hit 2.6s ease-out}
+.sum:focus{outline:none}
+@keyframes hit{0%,55%{box-shadow:0 0 0 3px var(--cc)}100%{box-shadow:0 0 0 3px transparent}}
+.carkey b{font-weight:600;color:var(--ink)}
 .legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:var(--muted);margin-bottom:8px}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
 svg text{font-family:var(--body)}
@@ -340,21 +360,24 @@ details.morepart:not([open]){padding-top:8px;margin-top:8px}
 /* Puhelimen tiivistelmäpalkki: autot ja €/v alareunassa, kunnes tulokset ovat ruudulla */
 .dock{display:none}
 @media (max-width:900px){
-  .dock{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px;
-    padding:9px max(14px,env(safe-area-inset-right,0px)) calc(9px + env(safe-area-inset-bottom,0px)) max(14px,env(safe-area-inset-left,0px));
-    background:var(--surface);color:var(--ink);border:0;border-top:1px solid var(--line);box-shadow:0 -6px 18px rgba(0,0,0,.14);
-    font:inherit;text-align:left;cursor:pointer}
+  .dock{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:7px;
+    padding:7px max(10px,env(safe-area-inset-right,0px)) calc(7px + env(safe-area-inset-bottom,0px)) max(10px,env(safe-area-inset-left,0px));
+    background:var(--surface);color:var(--ink);border-top:1px solid var(--line);box-shadow:0 -6px 18px rgba(0,0,0,.14)}
   .dock.off{visibility:hidden;transform:translateY(110%)}
   body{padding-bottom:calc(var(--dockh,0px) + 48px)}
   html{scroll-padding-bottom:calc(var(--dockh,0px) + 12px)}
 }
 @media (max-width:900px) and (prefers-reduced-motion:no-preference){.dock,.secnav{transition:transform .2s ease,visibility .2s}}
 @media (max-width:900px){.secnav.hide{transform:translateY(-110%);visibility:hidden}}
-.dock .dc{min-width:0;border-left:3px solid var(--cc);padding-left:7px;display:flex;flex-direction:column;gap:1px}
-.dock .dn{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dock .dc{min-width:0;min-height:44px;border:1px solid var(--line);border-left:4px solid var(--cc);border-radius:7px;background:var(--input);color:inherit;padding:5px 6px;
+  display:flex;flex-direction:column;gap:1px;font:inherit;text-align:left;cursor:pointer}
+.dock .dc:active{background:color-mix(in srgb,var(--accent) 14%,var(--input))}
+.dock .dp{font-size:11.5px;line-height:1.25;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dock .dn{font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .dock .dv{font:500 16px/1.2 var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
 .dock .dv small{font:500 11.5px var(--body);color:var(--muted)}
-.dock.n4{gap:7px}
+.dock.n4{gap:5px}
+.dock.n4 .dc{padding:5px 4px}
 .dock.n4 .dv{font-size:14px}
 .dock.n4 .dv .yr{display:none}
 .dock .db{font-size:10.5px;font-weight:600;color:var(--good);line-height:1.25}
@@ -524,7 +547,7 @@ details.info a{color:var(--accent)}
         <div class="km req">
           <label class="label" id="kmLabel" for="km" data-i="km_label"></label>
           <div class="read"><input type="number" class="odo kmin" id="km" min="1000" max="300000" step="500" value="15000" inputmode="numeric"><span class="unit" data-i="km_unit"></span></div>
-          <input type="range" id="kmSlider" min="1000" max="100000" step="500" value="15000" aria-labelledby="kmLabel">
+          <input type="range" class="one" id="kmSlider" min="1000" max="100000" step="500" value="15000" aria-labelledby="kmLabel">
           <div class="chips">
             <button class="chip" data-km="11800" type="button" data-i="chipB"></button>
             <button class="chip" data-km="14500" type="button" data-i="chipAll"></button>
@@ -543,7 +566,7 @@ details.info a{color:var(--accent)}
         <details class="sect" id="driveMore"><summary><span data-i="dm_h"></span><span class="morecount" data-cnt="driveMore"></span></summary>
         <div class="field full citymix">
           <label class="label" for="city" data-i="city_l"></label>
-          <input type="range" id="city" min="0" max="100" step="1" value="39">
+          <input type="range" class="one" id="city" min="0" max="100" step="1" value="39">
           <span class="unit" id="cityOut"></span>
           <div class="hint" data-i="city_hint"></div>
         </div>
@@ -597,14 +620,14 @@ details.info a{color:var(--accent)}
         <div class="fields">
           <div class="field full lvl">
             <label class="label" for="tyreLvl" data-i="tyreLvl_l"></label>
-            <input type="range" id="tyreLvl" min="30" max="150" step="1" value="100">
+            <input type="range" class="one" id="tyreLvl" min="30" max="150" step="1" value="100">
             <span class="unit" id="tyreLvlOut"></span>
             <div class="chips" data-lvl="tyreLvl"><button class="chip" type="button" data-set="b" data-i="lv_b"></button><button class="chip" type="button" data-set="m" data-i="lv_m"></button><button class="chip" type="button" data-set="p" data-i="lv_p"></button><button class="chip" type="button" data-excl="t" data-i="lv_out"></button></div>
             <div class="hint" data-i="tyreLvl_hint"></div>
           </div>
           <div class="field full lvl">
             <label class="label" for="servLvl" data-i="servLvl_l"></label>
-            <input type="range" id="servLvl" min="30" max="200" step="1" value="100">
+            <input type="range" class="one" id="servLvl" min="30" max="200" step="1" value="100">
             <span class="unit" id="servLvlOut"></span>
             <div class="chips" data-lvl="servLvl"><button class="chip" type="button" data-set="b" data-i="lv_b"></button><button class="chip" type="button" data-set="m" data-i="lv_m"></button><button class="chip" type="button" data-set="p" data-i="lv_p"></button><button class="chip" type="button" data-excl="s" data-i="lv_out"></button></div>
             <div class="hint" data-i="servLvl_hint"></div>
@@ -694,6 +717,7 @@ details.info a{color:var(--accent)}
           <div class="chart wide">
             <h3 id="beTitle"></h3>
             <p class="lead" id="beLead"></p>
+            <div class="legend carkey" id="beKey"></div>
             <div class="svgbox" id="beChart"></div>
             <div class="hint" data-i="be_kink"></div>
           </div>
@@ -723,6 +747,7 @@ details.info a{color:var(--accent)}
             <!-- Päästökuvaajan vaaka-akseli: '' = ajetut km (oletus, omistaja 17.12.2026), 'y' = omistusvuodet -->
             <input type="text" id="emAxis" value="" hidden aria-hidden="true" tabindex="-1">
             <p class="lead" id="yrLead"></p>
+            <div class="legend carkey" id="yrKey"></div>
             <div class="svgbox" id="yrChart"></div>
           </div>
         </div>
@@ -821,7 +846,7 @@ details.info a{color:var(--accent)}
     </main>
   </div>
 
-  <button class="dock off" id="dock" type="button" aria-controls="sums"></button>
+  <div class="dock off" id="dock" role="group"></div>
 
   <footer class="foot">
     <span data-i="foot"></span>
@@ -912,7 +937,7 @@ const RW = __RW__; // EEA: mitattu kulutus (OBFCM) valmistajittain + Suomen 2025
 const I18N = {
 fi: {
   locale:'fi-FI', yr:'v', mo:'kk', and:'ja',
-  pt:{B:'Bensiini',D:'Diesel',H:'Hybridi',P:'Ladattava hybridi',E:'Sähkö'},
+  ptl:{B:'Bensiiniauto',D:'Dieselauto',H:'Hybridi',M:'Kevythybridi',P:'Ladattava hybridi',E:'Sähköauto'}, pt:{B:'Bensiini',D:'Diesel',H:'Hybridi',P:'Ladattava hybridi',E:'Sähkö'},
   tagline:'Mitä auto oikeasti maksaa vuodessa – ja paljonko se päästää',
   title:'AutonKulut.fi – auton todelliset vuosikulut ja päästöt', desc:'Mitä auto oikeasti maksaa vuodessa ja paljonko se päästää. Suomen hinnoilla, veroilla ja rekisteritiedoilla. Uudet ja käytetyt autot, todellinen kulutus ja arvonalenema.',
   rng:(a,b)=>`Energian hintojen vaihtelulla: ${a}–${b} € / v`, rs_rng:(a,b)=>`Jälleenmyyntiarvon vaihtelulla: ${a}–${b} € / v`, rng_sum:'Energian hinnan vaihtelu: perustelut ja lähteet',
@@ -993,7 +1018,7 @@ fi: {
   pay_l:'Maksutapa', pay_cash:'Käteinen', pay_part:'Osittain lainalla', pay_loan:'Kokonaan lainalla',
   pay_n_cash:'Koko hinta omalla rahalla ja vaihtohyvityksellä (enintään enimmäishinta).', pay_n_part:(o)=>`${o} € omaa rahaa tai vaihtohyvitystä, loput lainaa.`, pay_n_loan:'Koko hinta lainalla.',
   pay_n_more:' Summan ja lainaehdot voi tarkentaa Lisäasetuksissa.', own_h:'Omistus ja kuukausibudjetti',
-  more_h:'Lisäasetukset', more_n:(n)=>`· ${n} muutettu`, dock_aria:'Näytä tulokset', dock_cheap:'Halvin', dock_clean:'Vähin CO₂',
+  more_h:'Lisäasetukset', more_n:(n)=>`· ${n} muutettu`, dock_aria:'Tulokset autoittain: napauta autoa, niin näet tarkemmat luvut', dock_cheap:'Halvin', dock_clean:'Vähin CO₂',
   city_l:'Kaupunki- ja maantieajo', city_out:p=>`kaupunkiajoa ${p} %, maantieajoa ${100-p} %`,
   city_hint:'Oletus 39 % on suomalaisten keskiarvo. <a class="why" href="#m-city">perustelut</a>',
   oc_h:'Muut kulut', oc_lead:'Renkaiden ja huollon hintataso kaikille autoille. Pikanapit ovat lähteistä laskettuja tasoja; voit myös jättää kulun kokonaan pois vertailusta, jos esimerkiksi huollat itse tai ostat käytetyt renkaat. Vannekoko ja euromäärät ovat autokohtaisia (auton kohta Tarkenna).',
@@ -1234,7 +1259,7 @@ fi: {
 },
 en: {
   locale:'en-GB', yr:'yr', mo:'mo', and:'and',
-  pt:{B:'Petrol',D:'Diesel',H:'Hybrid',P:'Plug-in hybrid',E:'Electric'},
+  ptl:{B:'Petrol car',D:'Diesel car',H:'Hybrid',M:'Mild hybrid',P:'Plug-in hybrid',E:'Electric car'}, pt:{B:'Petrol',D:'Diesel',H:'Hybrid',P:'Plug-in hybrid',E:'Electric'},
   tagline:'What a car really costs per year, and how much it emits',
   title:'AutonKulut.fi – what a car really costs per year and emits', desc:'What a car really costs per year and how much it emits, with Finnish prices, taxes and register data. New and used cars, real-world consumption and depreciation.',
   rng:(a,b)=>`With energy price swings: ${a}–${b} € / yr`, rs_rng:(a,b)=>`With resale value swings: ${a}–${b} € / yr`, rng_sum:'Energy price swings: reasoning and sources',
@@ -1315,7 +1340,7 @@ en: {
   pay_l:'Payment', pay_cash:'Cash', pay_part:'Partly on loan', pay_loan:'Fully on loan',
   pay_n_cash:'The whole price from own money and trade-in (up to the maximum price).', pay_n_part:(o)=>`€${o} own money or trade-in, the rest on loan.`, pay_n_loan:'The whole price on loan.',
   pay_n_more:' The amount and loan terms can be fine-tuned under More settings.', own_h:'Ownership and monthly budget',
-  more_h:'More settings', more_n:(n)=>`· ${n} changed`, dock_aria:'Show the results', dock_cheap:'Cheapest', dock_clean:'Lowest CO₂',
+  more_h:'More settings', more_n:(n)=>`· ${n} changed`, dock_aria:'Results by car: tap a car for the detailed figures', dock_cheap:'Cheapest', dock_clean:'Lowest CO₂',
   city_l:'City and highway driving', city_out:p=>`${p}% city, ${100-p}% highway`,
   city_hint:'The default 39% is the Finnish average. <a class="why" href="#m-city">reasoning</a>',
   oc_h:'Other costs', oc_lead:'Price level of tyres and servicing for all cars. The shortcut buttons are levels worked out from sources; you can also leave a cost out of the comparison altogether, for example if you service the car yourself or buy used tyres. Rim size and euro amounts are set per car (Fine-tune on the car).',
@@ -2040,7 +2065,7 @@ function histUpdate(G){
     + `<details class="info"><summary>${T('hi_sum')}</summary><p>${T('hi_parts')(fmt(H.dep), fmt(H.cap), fmt(H.energy), fmt(H.other))}</p>`
     + (c.pt!=='E' ? one(c.pt==='D' ? 'diesel' : 'petrol', H.pf, '€/l', 2) : '') + ('EP'.includes(c.pt) ? one('electricity', H.pe, '€/kWh', 3) : '') + `<p>${T('hi_note')}</p></details>`;
   const seg = r => ({...r, lease:(r.lease||0) + (r.benC||0), dep:Math.max(0, r.dep), en:r.energy, oth:r.other});
-  hbars($('hChart'), [{...seg(H), name:T('hi_rp'), color:COLORS[i]}, ...cars.map((x,j) => ({...seg(R[j]), name:x.name, color:COLORS[j]}))], ['lease','dep','cap','en','oth'], '€/'+T('yr'));
+  hbars($('hChart'), [{...seg(H), name:T('hi_rp'), color:COLORS[i]}, ...cars.map((x,j) => ({...seg(R[j]), name:x.name, ptn:ptLabel(x), color:COLORS[j]}))], ['lease','dep','cap','en','oth'], '€/'+T('yr'));
   $('hLeg').hidden = false; $('hLegL').hidden = !R.some(r => r.le || r.be);
   $('hChart').innerHTML += `<p class="hint">${T('hi_lg')}</p>`;
 }
@@ -2337,6 +2362,7 @@ function carCard(c,i){
     <div class="head"><span class="dot" style="--cc:${COLORS[i]}"></span>${renaming===i
         ? `<input class="nameed" id="name${i}" data-name="${i}" value="${esc(c.name)}" aria-label="${T('car_name')}" maxlength="40">`
         : c.ownName ? `<b class="cname">${esc(c.name)}</b>` : `<label class="label" for="pick${i}">${T('pick_l')}</label>`}
+      <span class="ptn">${ptLabel(c)}</span>
       ${renaming===i ? '' : `<button class="ren" type="button" data-ren="${i}" aria-label="${T('ren')}" title="${T('ren')}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M14 6l4 4"/></svg></button>`}
       ${cars.length>1?`<button class="x" type="button" data-del="${i}" aria-label="${T('del')}" title="${T('del')}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>`:''}</div>
     <div class="field pickwrap req">
@@ -2549,6 +2575,10 @@ $('cars').addEventListener('click', e => {
 });
 
 // --- kaaviot ---
+// Käyttövoima sanana tuloksiin: nimi ei aina kerro sitä (esim. Opel Corsa on sekä bensiini- että sähköauto; käyttäjätesti 19.12.2026)
+const ptLabel = c => T('ptl')[c.pt==='H' && /kevythybridi|mild hybrid/i.test(c.name) ? 'M' : c.pt];
+// Viivakuvaajien selite: väri, auto ja käyttövoima
+const carKey = () => cars.map((c,i) => `<span><i style="background:${COLORS[i]}"></i><b>${esc(c.name)}</b> · ${ptLabel(c)}</span>`).join('');
 function hbars(el, rows, segs, unit){
   const W = 400, rowH = 40, top = 4, left = 128, right = 58;
   const H = top + rows.length*rowH + 4;
@@ -2557,7 +2587,7 @@ function hbars(el, rows, segs, unit){
   let s = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${unit}">`;
   rows.forEach((r,i) => {
     const y = top + i*rowH; let x = left;
-    s += `<circle cx="10" cy="${y+16}" r="5" fill="${r.color}"/><text x="22" y="${y+20}" font-size="13" fill="var(--ink)">${esc(trunc(r.name,15))}</text>`;
+    s += `<circle cx="10" cy="${y+16}" r="5" fill="${r.color}"/><text x="22" y="${y+(r.ptn?14:20)}" font-size="13" fill="var(--ink)">${esc(trunc(r.name,15))}</text>${r.ptn?`<text x="22" y="${y+28}" font-size="11.5" fill="var(--muted)">${r.ptn}</text>`:''}`;
     segs.forEach(k => { const w = sx(r[k]); if (w>0) s += `<rect x="${x}" y="${y+4}" width="${w}" height="24" fill="var(--seg-${k})" rx="2"><title>${esc(r.name)}: ${fmt(r[k])} ${unit}</title></rect>`; x += w; });
     const tot = segs.reduce((a,k)=>a+r[k],0);
     s += `<text x="${x+6}" y="${y+21}" font-size="13" font-family="var(--mono)" fill="var(--ink)">${fmt(tot)}</text>`;
@@ -2717,7 +2747,7 @@ function costTable(R, G){
   const run = r => r.energy + r.other, inL = (r, k) => r.be ? L.inb : r.le && r.le.inc.includes(k) ? L.inl : '', anyL = R.some(r => r.le), anyB = R.some(r => r.be);
   const lead = uView() ? L.lead.replace(/^[^.]*\./, L.lead_u[uView()]) : L.lead;
   return `<h3>${L.h} <span class="unit">(${uLabel()})</span></h3><p class="lead">${lead}</p><div class="ctwrap"><table class="ctable" style="--n:${cars.length}">
-    <thead><tr><th></th>${cars.map((c,i) => `<th scope="col" style="--cc:${COLORS[i]}"><span class="dot"></span>${esc(trunc(c.name,18))}</th>`).join('')}</tr></thead><tbody>
+    <thead><tr><th></th>${cars.map((c,i) => `<th scope="col" style="--cc:${COLORS[i]}"><span class="dot"></span>${esc(trunc(c.name,18))}<span class="ptn">${ptLabel(c)}</span></th>`).join('')}</tr></thead><tbody>
     ${row(L.e100, r => fmt(r.energy/G.km*100,2), '', why('real') + (P.url ? src(P.url, L.src_price) + src('https://climate-energy.eea.europa.eu/topics/transport/real-world-emissions/additional_information', L.src_cons) : ''))}
     ${row(L.energy, r => uFmt(r.energy, G))}
     ${row(L.traf, (r,c) => inL(r,'i') || uFmt(num(c.traf,0), G), '', why('ins') + src('https://www.taloustaito.fi/vapaalla/2026/taloustaito-vertaili-huimat-erot-autovakuutusten-hinnoissa/'))}
@@ -2968,7 +2998,7 @@ function update(){
   syncRng(); // ikä- ja kilometrihaarukka: kopiot, liukusäätimet ja teksti; vain uudet = ikä 0
   document.querySelectorAll('[data-elsrc]').forEach(x => x.selectedIndex = $('elSrc').selectedIndex);
   const G = g(), yr = T('yr');
-  $('kmSlider').value = G.km;
+  $('kmSlider').value = G.km; sliderFill();
   // Omistus: toiminimen kentät ja tekstit näkyvät vain, kun se on valittu
   document.querySelectorAll('[data-owner]').forEach(b => b.setAttribute('aria-checked', String(b.dataset.owner === G.biz)));
   $('taxBox').hidden = !G.biz; $('payBox').hidden = G.biz!=='y'; $('ownerHint').innerHTML = G.biz ? T(G.biz==='y' ? 'owner_hy' : 'owner_h') + why('biz') : '';
@@ -2992,6 +3022,7 @@ function update(){
   $('sums').innerHTML = cars.map((c,i)=>{ const r=R[i];
     return `<div class="sum" style="--cc:${COLORS[i]}">
       <div class="nm"><span class="dot"></span><span title="${esc(c.name)}">${esc(c.name)}</span></div>
+      <div class="ptn">${ptLabel(c)}</div>
       <div><span class="big">${uFmt(r.total, G)}</span> <span class="sub">${uLabel()}</span></div>
       ${r.be ? `<div class="sub work">${T('be_card')(T(r.be.use ? 'be_u' : 'be_f'), fmt(r.benV/12), fmt(listPrice(c)), fmt(r.benV*G.tr/12))}${r.be.cut ? ' ' + T('be_cut_c')(fmt(r.be.cut), fmt(r.be.cut*(1-G.tr))) : ''}</div>` : r.allow ? `<div class="sub work">${T('be_allow')(fmt(G.work), fmt(r.allow))}</div>` : G.work > 0 ? workText(c, r, G) : ''}${r.oy ? `<div class="sub work">${oyText(c, r, G)}</div>` : r.bizKm > 0 ? `<div class="sub work">${T('biz_card')(fmt(r.taxSave), fmt(r.gross))}<br>${r.le ? T('biz_lease')(fmt(r.bizB*100)) : r.bizAsset ? T('biz_asset')(fmt(r.bizB*100)) : T('biz_km')(fmt(r.bizKm), fmt(KM_ALLOW*100))}</div>` : ''}
       <div class="mos"><div><span class="mv">${fmt(r.total/12)} <small>€/${T('mo')}</small></span><span class="ml">${T(r.le || r.be ? 'mo_true_l' : 'mo_true')}</span></div>
@@ -3010,7 +3041,7 @@ function update(){
   dock.innerHTML = cars.map((c,i)=>{ const r=R[i], b=[];
     if (cars.length>1 && r.total===minCost) b.push(T('dock_cheap'));
     if (cars.length>1 && r.em===minEm) b.push(T('dock_clean'));
-    return `<span class="dc" style="--cc:${COLORS[i]}"><span class="dn">${esc(c.name)}</span><span class="dv">${uFmt(r.total, G)} <small>${uView() ? uLabel() : `€<span class="yr">/${yr}</span>`}</small></span><span class="db">${b.join(' · ')}</span></span>`; }).join('');
+    return `<button class="dc" type="button" data-dock="${i}" style="--cc:${COLORS[i]}"><span class="dn">${esc(c.name)}</span><span class="dp">${ptLabel(c)}</span><span class="dv">${uFmt(r.total, G)} <small>${uView() ? uLabel() : `€<span class="yr">/${yr}</span>`}</small></span><span class="db">${b.join(' · ')}</span></button>`; }).join('');
   moreCount(); renderPay();
   rangeInfo(G);
   const tips = tipping(G);
@@ -3032,7 +3063,8 @@ function update(){
     const lp=$('listP'+i); if (lp) lp.placeholder = listPrice(c);
     const ey=$('endy'+i), ll=ey && lifeLeft(c); if (ey){ ey.placeholder = ll ? ll.left : G.years;
       $('endyu'+i).innerHTML = (ll ? T('endy_u')(T('life_src')[ll.src]) : T('years_u')) + why('dep'); } });
-  const rows = cars.map((c,i)=>({name:c.name,color:COLORS[i],...R[i]}));
+  const rows = cars.map((c,i)=>({name:c.name,ptn:ptLabel(c),color:COLORS[i],...R[i]}));
+  $('beKey').innerHTML = $('yrKey').innerHTML = carKey();
   hbars($('costChart'), rows.map(r=>({...r,lease:r.lease+r.benC,en:r.energy,oth:r.other})), R.some(r => r.le||r.be) ? ['lease','dep','cap','en','oth'] : ['dep','cap','en','oth'], '€/'+yr); $('lgLease').hidden = !R.some(r => r.le||r.be);
   hbars($('emChart'), rows, ['drive','make'], 'kg CO₂e/'+yr);
   const cross = breakEven($('beChart'), G);
@@ -3099,7 +3131,10 @@ function moreCount(){
 // Tiivistelmäpalkki: piiloon, kun tuloskortit näkyvät; napautus vierittää tuloksiin
 (() => {
   const dock = $('dock');
-  dock.onclick = () => $('sums').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth', block:'start'});
+  // Auton napautus vie sen tuloskortille ja korostaa kortin (omistaja 19.12.2026; aiemmin koko palkki oli yksi nappi tuloksiin)
+  dock.onclick = e => { const b = e.target.closest('[data-dock]'), s = b && $('sums').children[+b.dataset.dock]; if (!s) return;
+    s.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth', block:'start'});
+    s.classList.remove('hit'); void s.offsetWidth; s.classList.add('hit'); s.tabIndex = -1; s.focus({preventScroll:true}); };
   const setH = () => document.documentElement.style.setProperty('--dockh', dock.offsetHeight + 'px');
   if (window.ResizeObserver) new ResizeObserver(setH).observe(dock); else addEventListener('resize', setH);
   if (window.IntersectionObserver)
@@ -3181,6 +3216,13 @@ document.querySelectorAll('.lang').forEach(b => b.onclick = () => applyLang(b.da
 
 // Ajomäärän voi kirjoittaa tai valita liukusäätimellä; kirjoitettava kenttä (#km) on tallennettava arvo
 $('kmSlider').addEventListener('input', () => { $('km').value = $('kmSlider').value; update(); });
+// Kosketus, joka muuttuikin sivun vieritykseksi (selain peruu osoittimen), ei saa jättää arvoa muuttuneeksi: palautetaan asetukset
+const sliderFill = () => document.querySelectorAll('input[type=range].one').forEach(s => s.style.setProperty('--p', ((s.value - s.min)/(s.max - s.min)).toFixed(4)));
+let slideFrom = null;
+document.addEventListener('pointerdown', e => { slideFrom = e.pointerType !== 'mouse' && e.target.matches && e.target.matches('input[type=range]') ? GIDS.map(id => $(id).value) : null; }, true);
+document.addEventListener('pointerup', () => { slideFrom = null; }, true);
+document.addEventListener('pointercancel', () => { const s = slideFrom; slideFrom = null; if (!s) return;
+  GIDS.forEach((id, k) => { const el = $(id); if (el.value !== s[k]){ el.value = s[k]; el.dispatchEvent(new Event('input', {bubbles:true})); } }); }, true);
 // Kulun jättäminen pois vertailusta tai palauttaminen (kulutaulukon napit)
 let whyFrom = null;
 document.addEventListener('click', e => {

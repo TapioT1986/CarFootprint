@@ -1,6 +1,9 @@
 {
  "description": "Changes shown in the page's 'What's new' list (newest first). fb = made from user feedback (thumbs, bug reports, comments). No names or feedback text, only what changed. Add a row whenever a change made from feedback is published.",
  "items": [
+  {"date": "2026-12-19", "ver": "1.37", "fb": true,
+   "fi": "Käyttäjätestin perusteella: jokaisen auton käyttövoima lukee nyt tuloksissa, viivakuvaajilla on selite, ja puhelimella alapalkin autoa napauttamalla pääsee suoraan sen tuloksiin. Sivun vieritys ei enää muuta vahingossa ajomäärää: kosketusnäytöllä säädintä siirretään pallosta.",
+   "en": "From a user test: the results now say what each car runs on, the line charts have a key, and on a phone tapping a car in the bottom bar opens its result. Scrolling the page no longer changes the mileage by accident: on a touch screen the slider moves only from its handle."},
   {"date": "2026-12-19", "ver": "1.36", "fb": false,
    "fi": "Sivun alku on yksinkertaisempi: harvoin tarvittavat asetukset ovat nyt avattavien otsikoiden takana. Kaupunkiajo sekä iän ja kilometrien rajat löytyvät kohdasta Lisää, leasing, työsuhdeauto ja akun tiedot autokortin otsikoista. Mitään ei poistettu, ja tulokset ovat samat kuin ennen.",
    "en": "A simpler start: rarely needed settings are now behind headings you can open. City driving and the age and mileage limits are under More; leasing, company car and battery details are under headings on the car card. Nothing was removed, and the results are the same as before."},

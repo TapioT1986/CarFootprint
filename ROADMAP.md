@@ -1,6 +1,6 @@
 # AutonKulut.fi – kehityssuunnitelma
 
-Päivitetty 19.12.2026 (versio 1.36). Tässä tiedostossa on vain se, mitä on tekemättä, sekä ylläpitokalenteri.
+Päivitetty 19.12.2026 (versio 1.37). Tässä tiedostossa on vain se, mitä on tekemättä, sekä ylläpitokalenteri.
 
 - **Tehdyt kohdat** alkuperäisine teksteineen: [docs/roadmap-arkisto.md](docs/roadmap-arkisto.md)
 - **Lähteet ja selvitykset** avoimiin kohtiin: [docs/selvitykset.md](docs/selvitykset.md)
@@ -76,9 +76,15 @@ Yksinkertaistettu alku julkaistiin 19.12.2026. Tilastosivulla näkyy 90 päivä�
 - Reunaehdot: ominaisuuksia ei poisteta ilman tarkkaa harkintaa (omistaja 19.12.2026), eivätkä laskennan tulokset, tallennukset ja vanhat
   jakolinkit muutu. Omistaja näkee ehdotuksen kuvina ennen julkaisua.
 
-#### 4.2 Käyttäjätestaus, kevyt malli · koko S · omistajan työ · pikatesti tekemättä
+#### 4.2 Käyttäjätestaus, kevyt malli · koko S · omistajan työ · 1 testaaja 2–3:sta, kesken
 - 2–3 tuttua, 5 minuuttia, yksi tehtävä: "paljonko oma autosi maksaa vuodessa". Ohje: [docs/kayttajatestit.md](docs/kayttajatestit.md).
 - Kirjaa muistiinpanoihin sivun versio (näkyy sivun yläosassa).
+- **1. testi 19.12.2026** (versio 1.36, puhelin, testaaja ei aja autoa eikä tunne autoilun kuluja, 15 min):
+  - ✅ 1.37: käyttövoima ei näkynyt tuloksissa; vieritys liikutti ajomäärän säädintä vahingossa; alapalkki ymmärrettiin tuloksiksi, joten sen
+    autot vievät nyt tuloskortille. Samalla viivakuvaajat saivat selitteen, joka puuttui kokonaan.
+  - Avoinna (13.1): oman auton lisäämisen löytäminen kesti yli 7 minuuttia; tulosten merkitys valkeni vasta noin 10 minuutin kohdalla; hinta ja nykyinen
+    arvo jäivät huomaamatta; sivu tuntui kokonaisuutena sekavalta.
+  - Seuraavaksi testaajaksi joku, joka omistaa auton: silloin nähdään, mikä johtuu sivusta ja mikä aiheen vieraudesta.
 - Uusi pikatesti ison muutoksen jälkeen tai jos tilasto huononee. Kun ensimmäinen testi on pidetty, merkitse se tehdyksi tämän kohdan
   otsikkoon samalla merkinnällä kuin arkistossa, niin maanantain muistutus loppuu.
 

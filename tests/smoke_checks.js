@@ -454,5 +454,30 @@ async () => {
     if (!$('cm1').open || !$('price0')) problems.push(`${lang}: an open fold closes when the cards are redrawn`);
     cars = keep; carOpen.clear(); renderCars(); update();
   }
+  // 30. From the first user test (12/2026): results say each car's powertrain (the name alone may not: Opel Corsa is petrol or electric), the line
+  //     charts have a key, a car in the phone summary bar leads to its own result card, and a touch that turns into scrolling leaves settings alone
+  if ($('beKey')) {
+    const keep = cars, corsa = p => carFromRow(CATALOG.find(r => r[0] === 'Opel' && r[1] === 'Corsa' && r[2] === p));
+    cars = [corsa('B'), corsa('E')]; renderCars(); update(); await wait(50);
+    const lab = cars.map(ptLabel);
+    if (lab[0] === lab[1]) problems.push(`${lang}: petrol and electric Corsa have the same label ${lab[0]}`);
+    for (const [k, sel] of Object.entries({'result cards': '#sums .ptn', 'summary bar': '#dock .dp', 'cost table': '#costs thead .ptn', 'car cards': '#cars .head .ptn'})) {
+      const got = [...document.querySelectorAll(sel)].map(e => e.textContent);
+      if (JSON.stringify(got) !== JSON.stringify(lab)) problems.push(`${lang}: ${k} show powertrains ${JSON.stringify(got)}`); }
+    for (const id of ['beKey', 'yrKey', 'costChart', 'emChart']) if (!lab.every(l => $(id).textContent.includes(l))) problems.push(`${lang}: ${id} does not name the powertrains`);
+    document.querySelector('[data-dock="1"]').click();
+    if (document.activeElement !== $('sums').children[1]) problems.push(`${lang}: the summary bar does not open the second car's result`);
+    document.activeElement.blur();
+    const s = $('kmSlider'), km0 = $('km').value, bud0 = $('budget').value, touch = (el, t) => el.dispatchEvent(new PointerEvent(t, {bubbles: true, pointerType: 'touch'}));
+    fire($('km'), '23400'); touch(s, 'pointerdown'); fire(s, '61000'); if ($('km').value !== '61000') problems.push(`${lang}: the mileage slider does not follow a touch`);
+    touch(s, 'pointercancel'); if ($('km').value !== '23400' || g().km !== 23400) problems.push(`${lang}: scrolling over the slider left the mileage at ${$('km').value}`);
+    touch(s, 'pointerdown'); fire(s, '61000'); touch(s, 'pointerup'); touch(document.body, 'pointercancel');
+    if ($('km').value !== '61000') problems.push(`${lang}: a finished slider move was undone`);
+    const hi = document.querySelectorAll('#s-drive [data-rngbox="price"] input[type=range]')[1];
+    touch(hi, 'pointerdown'); fire(hi, '50000'); touch(hi, 'pointercancel');
+    if ($('budget').value !== bud0) problems.push(`${lang}: scrolling over the price slider left the maximum price at ${$('budget').value}`);
+    if (matchMedia('(pointer:coarse)').matches && getComputedStyle(s).pointerEvents !== 'none') problems.push(`${lang}: the whole slider track reacts to touch`);
+    fire($('km'), km0); cars = keep; carOpen.clear(); renderCars(); update(); scrollTo(0, 0);
+  }
   return problems;
 }
