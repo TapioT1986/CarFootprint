@@ -577,5 +577,36 @@ async () => {
       if (!$('dockMsg').textContent) problems.push(`${lang}: sharing from the summary bar gives no confirmation`); $('dockMsg').textContent = ''; }
     cars = keep; carOpen.clear(); renderCars(); update(); scrollTo(0, 0);
   }
+  // 36. Arrows of the number fields (owner 19.12.2026: battery health jumped from the estimate 89 to 30): every field moves at most one step from the
+  //     figure it shows, also when that figure is only an estimate in an empty field; a click that does not step leaves the field empty; limits hold
+  //     (in Finnish only: the arrows do not depend on the language and this is the slowest check)
+  if (lang === 'fi') {
+    const keep = cars, ncKeep = NC, opened = [], toEnd0 = $('toEnd').value, lead = `${lang}: arrows of the field `;
+    const step = (el, up) => { const was = el.value, ev = new KeyboardEvent('keydown', {key:up ? 'ArrowUp' : 'ArrowDown', bubbles:true}); // synthetic keys have no default action
+      el.dispatchEvent(ev); if (up) el.stepUp(); else el.stepDown(); if (el.value !== was) el.dispatchEvent(new Event('input', {bubbles:true})); };
+    const put = (el, v) => { el.value = v; el.dispatchEvent(new Event('input', {bubbles:true})); };
+    const HEAVY = ['finder', 'nocar', 'hist'], was = HEAVY.map(k => $(k).open); // these recalculate a lot on every change: open one at a time, for its own fields only
+    const all = async heavy => { HEAVY.forEach(k => { $(k).open = k === heavy; });
+      document.querySelectorAll('details').forEach(d => { if (!d.open && !d.closest('#s-notes, #s-guide') && !HEAVY.includes(d.id)) { d.open = true; opened.push(d); } }); await wait(60); renderNc(); update();
+      return [...(heavy ? $(heavy) : document).querySelectorAll('input[type=number]')].filter(e => e.offsetParent && !e.disabled && (heavy || !e.closest('#finder, #nocar, #hist'))).map(e => e.id); };
+    const run = async (ids, what) => { for (const id of ids) for (const up of [false, true]) {
+      const el = $(id), old = el.value, s = +el.step || 1, lim = LIM[limKey(el)] || [0, Infinity], from = old !== '' ? +old : el.dataset.auto ? +el.dataset.auto : 0;
+      const shown = parseFloat(el.placeholder); if (old === '' && shown > 0 && +el.dataset.auto !== shown) problems.push(`${lead}${id} do not start from the estimate ${shown} (${what})`);
+      step(el, up); const v = $(id).value, d = v === '' ? 0 : up ? v - from : from - v;
+      if ($(id) !== el) problems.push(`${lead}${id} redraw the field (${what})`);
+      if (d < -1e-9 || d > s + 1e-9 || (v !== '' && (+v < lim[0] || +v > lim[1]))) problems.push(`${lead}${id} go from ${from} to ${v} (${what})`);
+      await wait(1); put($(id), old); } };
+    cars = examples(); const e = cars.findIndex(c => c.pt === 'E'), o = e ? 0 : 1; cars.forEach(c => c.exAuto = false); cars[o].mine = true; renderCars(); update();
+    NC = ncDefault(); let ids = []; for (const k of [null, ...HEAVY]) { const x = await all(k); ids = ids.concat(x); await run(x, k || 'normal'); } await all();
+    for (const k of ['soh' + e, 'tax0', 'dep0', 'debtYears' + o, 'hYear', 'ncC0', 'maxAge', 'maxAge2']) if (!ids.includes(k)) problems.push(`${lang}: arrow test does not see the field ${k}`);
+    const soh = $('soh' + e), est0 = sohAuto(cars[e]); step(soh, false); if (+soh.value !== est0 - 1 || +cars[e].soh !== est0 - 1) problems.push(`${lang}: battery health goes from ${est0} to ${soh.value}`); put(soh, '');
+    for (const x of ['left', 'right']) { soh.dispatchEvent(new MouseEvent('mousedown', {bubbles:true, button:0, clientX:soh.getBoundingClientRect()[x]})); await wait(10); document.dispatchEvent(new MouseEvent('mouseup', {bubbles:true}));
+      if (soh.value !== '' || cars[e].soh !== '') problems.push(`${lang}: a click on an empty battery health field writes ${soh.value}`); }
+    soh.focus(); soh.dispatchEvent(new WheelEvent('wheel', {bubbles:true, deltaY:100})); if (document.activeElement === soh) problems.push(`${lang}: the mouse wheel over a selected number field still changes its value`);
+    $('toEnd').value = '1'; cars[1].ben = 'f'; cars[2].lease = '1'; Object.assign(cars[2], {leaseTerm:48, leaseKm:15000}); renderCars(); update(); await wait(20);
+    const seen = new Set(ids); ids = (await all()).filter(k => !seen.has(k)); for (const k of ['benT1', 'listP1', 'leaseTerm2', 'endy0']) if (!ids.includes(k)) problems.push(`${lang}: arrow test does not see the field ${k}`);
+    await run(ids, 'other ownership');
+    await wait(350); opened.forEach(d => { d.open = false; }); HEAVY.forEach((k, i) => { $(k).open = was[i]; }); $('toEnd').value = toEnd0; NC = ncKeep; cars = keep; await wait(30); carOpen.clear(); renderNc(); renderCars(); update(); save(); scrollTo(0, 0);
+  }
   return problems;
 }

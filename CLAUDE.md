@@ -339,6 +339,11 @@ are from the 30.6.2026 extract with an undocumented method and were left as they
   confirmation bubble `#dockMsg`). Desktop cells also show .dd = difference to the cheapest, or to the current car when one is marked, in the chosen
   unit and rounded like the shown figures. doShare(msg) serves both share buttons. Keep the bar to results and sharing, about 70 px high. Hidden while
   #sums is on screen. Smoke check 35.
+- Arrows of number fields (1.42, owner's bug report 2026-12-19): a field that is empty and shows its estimate as a placeholder (soh, tax, dep, listP, endYears,
+  debtYears, trip counts, upper limits with ∞, hYear) needs the estimate in data-auto: setAuto(id, value) in update(), or the attribute in the template.
+  stepBegin() writes it into the field just before the browser's own step, otherwise the browser starts from 0 or `min` (battery health jumped 89 -> 30); a step stays
+  within LIM and the field keeps its place on the screen. `min` must be a multiple of `step` (min 1 with step 500 gave 501). The wheel over a selected
+  number field scrolls the page instead of changing the value. Never redraw the cards on a field's own input/change (the next press then misses). Smoke check 36.
 - Language: Finnish for everyone by default, also crawlers and previews (owner 2026-12-19); English via the button or `?lang=en` (hreflang, sitemap,
   canonical and share links follow langQ()). The choice is stored in `carfootprint.langpick`; the old key `carfootprint.lang` also held the browser's
   language and is ignored. Keep the word "laskuri" in the title and description (ROADMAP 15.4).

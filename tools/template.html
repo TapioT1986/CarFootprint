@@ -644,8 +644,8 @@ details.info a{color:var(--accent)}
           <div class="field full"><label class="chk"><input type="checkbox" data-newonly> <span data-i="new_only"></span></label>
             <input type="text" id="newOnly" value="" hidden aria-hidden="true" tabindex="-1"></div>
           <!-- Käytettyjen ikä- ja kilometrihaarukka: kirjoitettavat ala- ja yläraja + kaksipäinen liukusäädin; hakupaneelissa kopio (id + 2) -->
-          <div class="field full rng" data-rngbox="age"><span class="label" data-i="rng_age_l"></span><div class="rngin"><input type="number" id="minAge" data-rng="age" data-end="lo" min="0" max="30" step="1" value="" placeholder="0" data-i-label="rng_age_lo"><span aria-hidden="true">–</span><input type="number" id="maxAge" data-rng="age" data-end="hi" min="0" max="30" step="1" value="" placeholder="∞" data-i-label="rng_age_hi"><span class="unit" data-i="rng_age_u"></span></div><div class="dual"><div class="trk"><div class="fill"></div></div><input type="range" data-rng="age" data-end="lo" min="0" max="30" step="1" value="0" data-i-label="rng_age_lo"><input type="range" data-rng="age" data-end="hi" min="0" max="30" step="1" value="30" data-i-label="rng_age_hi"></div><span class="unit rngout"></span></div>
-          <div class="field full rng" data-rngbox="odo"><span class="label" data-i="rng_odo_l"></span><div class="rngin"><input type="number" id="minOdo" data-rng="odo" data-end="lo" min="0" max="1000000" step="10000" value="" placeholder="0" data-i-label="rng_odo_lo"><span aria-hidden="true">–</span><input type="number" id="maxOdo" data-rng="odo" data-end="hi" min="0" max="1000000" step="10000" value="" placeholder="∞" data-i-label="rng_odo_hi"><span class="unit" data-i="rng_odo_u"></span></div><div class="dual"><div class="trk"><div class="fill"></div></div><input type="range" data-rng="odo" data-end="lo" min="0" max="300000" step="10000" value="0" data-i-label="rng_odo_lo"><input type="range" data-rng="odo" data-end="hi" min="0" max="300000" step="10000" value="300000" data-i-label="rng_odo_hi"></div><span class="unit rngout"></span></div>
+          <div class="field full rng" data-rngbox="age"><span class="label" data-i="rng_age_l"></span><div class="rngin"><input type="number" id="minAge" data-rng="age" data-end="lo" min="0" max="30" step="1" value="" placeholder="0" data-i-label="rng_age_lo"><span aria-hidden="true">–</span><input type="number" id="maxAge" data-auto="30" data-rng="age" data-end="hi" min="0" max="30" step="1" value="" placeholder="∞" data-i-label="rng_age_hi"><span class="unit" data-i="rng_age_u"></span></div><div class="dual"><div class="trk"><div class="fill"></div></div><input type="range" data-rng="age" data-end="lo" min="0" max="30" step="1" value="0" data-i-label="rng_age_lo"><input type="range" data-rng="age" data-end="hi" min="0" max="30" step="1" value="30" data-i-label="rng_age_hi"></div><span class="unit rngout"></span></div>
+          <div class="field full rng" data-rngbox="odo"><span class="label" data-i="rng_odo_l"></span><div class="rngin"><input type="number" id="minOdo" data-rng="odo" data-end="lo" min="0" max="1000000" step="10000" value="" placeholder="0" data-i-label="rng_odo_lo"><span aria-hidden="true">–</span><input type="number" id="maxOdo" data-auto="300000" data-rng="odo" data-end="hi" min="0" max="1000000" step="10000" value="" placeholder="∞" data-i-label="rng_odo_hi"><span class="unit" data-i="rng_odo_u"></span></div><div class="dual"><div class="trk"><div class="fill"></div></div><input type="range" data-rng="odo" data-end="lo" min="0" max="300000" step="10000" value="0" data-i-label="rng_odo_lo"><input type="range" data-rng="odo" data-end="hi" min="0" max="300000" step="10000" value="300000" data-i-label="rng_odo_hi"></div><span class="unit rngout"></span></div>
         </div>
         </details>
       </div>
@@ -765,8 +765,8 @@ details.info a{color:var(--accent)}
         <div class="seg fmseg" role="radiogroup" aria-labelledby="fmLabel"><button type="button" role="radio" data-fm="" data-i="fm_cheap"></button><button type="button" role="radio" data-fm="y" data-i="fm_young"></button></div>
         <input type="text" id="findMode" value="" hidden aria-hidden="true" tabindex="-1">
         <label class="chk"><input type="checkbox" data-newonly> <span data-i="new_only"></span></label>
-        <div class="field rng" data-rngbox="age"><span class="label" data-i="rng_age_l"></span><div class="rngin"><input type="number" id="minAge2" data-rng="age" data-end="lo" min="0" max="30" step="1" value="" placeholder="0" data-i-label="rng_age_lo"><span aria-hidden="true">–</span><input type="number" id="maxAge2" data-rng="age" data-end="hi" min="0" max="30" step="1" value="" placeholder="∞" data-i-label="rng_age_hi"><span class="unit" data-i="rng_age_u"></span></div><div class="dual"><div class="trk"><div class="fill"></div></div><input type="range" data-rng="age" data-end="lo" min="0" max="30" step="1" value="0" data-i-label="rng_age_lo"><input type="range" data-rng="age" data-end="hi" min="0" max="30" step="1" value="30" data-i-label="rng_age_hi"></div><span class="unit rngout"></span></div>
-        <div class="field rng" data-rngbox="odo"><span class="label" data-i="rng_odo_l"></span><div class="rngin"><input type="number" id="minOdo2" data-rng="odo" data-end="lo" min="0" max="1000000" step="10000" value="" placeholder="0" data-i-label="rng_odo_lo"><span aria-hidden="true">–</span><input type="number" id="maxOdo2" data-rng="odo" data-end="hi" min="0" max="1000000" step="10000" value="" placeholder="∞" data-i-label="rng_odo_hi"><span class="unit" data-i="rng_odo_u"></span></div><div class="dual"><div class="trk"><div class="fill"></div></div><input type="range" data-rng="odo" data-end="lo" min="0" max="300000" step="10000" value="0" data-i-label="rng_odo_lo"><input type="range" data-rng="odo" data-end="hi" min="0" max="300000" step="10000" value="300000" data-i-label="rng_odo_hi"></div><span class="unit rngout"></span></div>
+        <div class="field rng" data-rngbox="age"><span class="label" data-i="rng_age_l"></span><div class="rngin"><input type="number" id="minAge2" data-rng="age" data-end="lo" min="0" max="30" step="1" value="" placeholder="0" data-i-label="rng_age_lo"><span aria-hidden="true">–</span><input type="number" id="maxAge2" data-auto="30" data-rng="age" data-end="hi" min="0" max="30" step="1" value="" placeholder="∞" data-i-label="rng_age_hi"><span class="unit" data-i="rng_age_u"></span></div><div class="dual"><div class="trk"><div class="fill"></div></div><input type="range" data-rng="age" data-end="lo" min="0" max="30" step="1" value="0" data-i-label="rng_age_lo"><input type="range" data-rng="age" data-end="hi" min="0" max="30" step="1" value="30" data-i-label="rng_age_hi"></div><span class="unit rngout"></span></div>
+        <div class="field rng" data-rngbox="odo"><span class="label" data-i="rng_odo_l"></span><div class="rngin"><input type="number" id="minOdo2" data-rng="odo" data-end="lo" min="0" max="1000000" step="10000" value="" placeholder="0" data-i-label="rng_odo_lo"><span aria-hidden="true">–</span><input type="number" id="maxOdo2" data-auto="300000" data-rng="odo" data-end="hi" min="0" max="1000000" step="10000" value="" placeholder="∞" data-i-label="rng_odo_hi"><span class="unit" data-i="rng_odo_u"></span></div><div class="dual"><div class="trk"><div class="fill"></div></div><input type="range" data-rng="odo" data-end="lo" min="0" max="300000" step="10000" value="0" data-i-label="rng_odo_lo"><input type="range" data-rng="odo" data-end="hi" min="0" max="300000" step="10000" value="300000" data-i-label="rng_odo_hi"></div><span class="unit rngout"></span></div>
         <div class="field rng" data-rngbox="price"><span class="label" data-i="rng_price_l"></span><div class="rngin"><input type="number" id="minPrice2" data-rng="price" data-end="lo" min="0" max="1000000" step="1000" value="" placeholder="0" data-i-label="rng_price_lo"><span aria-hidden="true">–</span><input type="number" id="budget2" data-rng="price" data-end="hi" min="0" step="500" value="12000" data-i-label="budget_l"><span class="unit" data-i="rng_price_u"></span></div><div class="dual"><div class="trk"><div class="fill"></div></div><input type="range" data-rng="price" data-end="lo" min="0" max="100000" step="1000" value="0" data-i-label="rng_price_lo"><input type="range" data-rng="price" data-end="hi" min="0" max="100000" step="1000" value="12000" data-i-label="budget_l"></div><span class="unit rngout"></span></div>
         <!-- Sähköauton vähimmäistoimintasäde (ROADMAP 6.4, omistaja 18.12.2026): tyhjä = ei rajaa; oletus kova pakkanen (epäedullisempi) -->
         <div id="rangeBox">
@@ -1922,8 +1922,9 @@ const LIM = {hYear:[2009,CUR_YEAR], hPrice:[1,1e6], hOdo:[0,2e6], hServ:[0,1e6],
   km:[1000,300000], city:[0,100], tyreLvl:[30,150], servLvl:[30,200], years:[1,20], budget:[0,1e6], monthly:[0,1e5], own:[0,1e6], loanRate:[0,40], loanFee:[0,100],
   loanYears:[1,10], ownRate:[0,20], maxAge:[0,30], maxAge2:[0,30], maxOdo:[0,1e6], maxOdo2:[0,1e6], minRange:[0,1000], minPrice:[0,1e6], minPrice2:[0,1e6], budget2:[0,1e6], pubShare:[0,100], pPub:[0,2], minAge:[0,30], minAge2:[0,30], workKm:[0,300000], taxRate:[0,60], minOdo:[0,1e6], minOdo2:[0,1e6], pBens:[0,10], pDies:[0,10], pEl:[0,2], loss:[0,100], eBens:[0,10], eDies:[0,10]};
 const LIM_OPT = new Set(['hYear','hPrice','hOdo','hServ','hLoan','minRange','listP','leaseMo','endYears','dep','tax','soh','debtYears','monthly','maxAge','maxAge2','maxOdo','maxOdo2','minPrice','minPrice2','minAge','minAge2','minOdo','minOdo2','workKm']); // tyhjä = automaattinen tai ei käytössä
+const limKey = el => el.dataset.bent!==undefined ? 'taxRate' : el.dataset.k || el.id;
 function fieldOk(el){
-  const key = el.dataset.k || el.id, lim = LIM[key], t = String(el.value).trim();
+  const key = limKey(el), lim = LIM[key], t = String(el.value).trim();
   if (t==='') return LIM_OPT.has(key) || !lim;
   const v = num(t, NaN); if (!isFinite(v)) return false;
   return !lim || (v >= lim[0] && v <= lim[1]);
@@ -1932,7 +1933,7 @@ function markField(el){
   const ok = fieldOk(el), box = el.closest('.field') || el.closest('.km'); if (!box) return ok;
   let m = box.querySelector('.errmsg');
   if (!ok && !m){ m = document.createElement('span'); m.className = 'errmsg'; m.id = el.id + '_err'; box.appendChild(m); }
-  if (m){ m.hidden = ok; const lim = LIM[el.dataset.k || el.id] || [0,0], f = x => el.id==='hYear' ? x : x.toLocaleString(T('locale'));
+  if (m){ m.hidden = ok; const lim = LIM[limKey(el)] || [0,0], f = x => el.id==='hYear' ? x : x.toLocaleString(T('locale'));
     m.textContent = ok ? '' : T('err')(f(lim[0]) + '–' + f(lim[1])); }
   el.setAttribute('aria-invalid', String(!ok));
   if (m && !ok) el.setAttribute('aria-describedby', m.id); else el.removeAttribute('aria-describedby');
@@ -1945,6 +1946,32 @@ function gv(id, def){ const el = $(id);
   return gLast[id] ?? num(el.defaultValue, def); }
 // Tallennettava raaka-arvo: virheellisen tilalle viimeisin kelvollinen
 const gRaw = el => (el.type!=='number' || fieldOk(el)) ? el.value : String(gLast[el.id] ?? el.defaultValue);
+
+// Numerokentän nuolet (hiiri tai nuolinäppäimet). Tyhjä kenttä näyttää arvion vain taustatekstinä, joten selain aloittaisi
+// nollasta tai alarajasta (akun kunto hyppäsi 89 -> 30). Siksi arvio (data-auto) kirjoitetaan kenttään juuri ennen askelta ja
+// poistetaan, jos askelta ei tullut. Askel ei ylitä rajoja (LIM), ja kenttä pysyy paikallaan ruudulla, vaikka sen yläpuolinen
+// teksti vaihtuisi: muuten seuraava painallus osuisi muualle. Uusi tyhjänä arviota näyttävä kenttä tarvitsee setAuto-kutsun.
+function setAuto(id, v, show = true){ const el = $(id); if (!el) return; el.dataset.auto = v; if (show) el.placeholder = v; }
+let stepAt = null;
+function stepBegin(el, hold){ // hold = hiiri nuolten kohdalla: nuoli voi toistaa askelta, joten arvio poistetaan vasta painalluksen päättyessä
+  stepEnd(); if (!el.matches || !el.matches('input[type=number]') || el.disabled) return;
+  const s = stepAt = {el, from:el.value, top:el.getBoundingClientRect().top};
+  if (s.from==='' && el.dataset.auto && !el.validity.badInput){ el.value = el.dataset.auto; s.fill = true; if (!hold) setTimeout(() => stepUndo(s)); }
+}
+const stepUndo = s => { if (s && s.fill && !s.hit){ s.fill = false; s.el.value = ''; } }, stepEnd = () => { stepUndo(stepAt); stepAt = null; };
+document.addEventListener('mousedown', e => { if (e.button!==0 || !matchMedia('(any-hover:hover)').matches) return stepEnd();
+  const el = e.target, cs = getComputedStyle(el); stepBegin(el, e.clientX > el.getBoundingClientRect().right - parseFloat(cs.paddingRight) - parseFloat(cs.borderRightWidth) - 20); }, true);
+document.addEventListener('mouseup', stepEnd, true);
+// Hiiren rulla valitun numerokentän päällä vierittää sivua eikä muuta lukua huomaamatta
+document.addEventListener('wheel', e => { const el = document.activeElement; if (el && el.type==='number' && el===e.target) el.blur(); }, {capture:true, passive:true});
+document.addEventListener('keydown', e => { if (e.key!=='ArrowUp' && e.key!=='ArrowDown') return stepEnd();
+  stepBegin(e.target); const s = stepAt; setTimeout(() => { if (stepAt===s) stepAt = null; }); }, true);
+document.addEventListener('input', e => { const s = stepAt, el = e.target; if (!s || el !== s.el) return;
+  s.hit = true; const v = num(el.value, NaN), lim = LIM[limKey(el)], auto = el.dataset.auto; if (!isFinite(v)) return;
+  if (s.stay || s.from==='' && (auto ? el.dataset.end==='hi' && v > +auto : v <= 0)){ s.stay = true; el.value = ''; return; } // rajaton ylöspäin tai tyhjä alaspäin: pysyy tyhjänä
+  s.from = null; if (lim && (v < lim[0] || v > lim[1])) el.value = Math.min(lim[1], Math.max(lim[0], v)); }, true);
+window.addEventListener('input', e => { const s = stepAt; if (!s || e.target !== s.el || !s.el.isConnected) return;
+  const d = s.el.getBoundingClientRect().top - s.top; if (Math.abs(d) >= 1) scrollBy({top:d, behavior:'instant'}); });
 
 // Asettaa kulutusoletukset rekisteririvistä ja auton iästä.
 function fromRow(c, r){
@@ -2073,7 +2100,7 @@ function renderNc(){
   box.innerHTML = NC.rows.map((r,i) => `<div class="ncrow" data-r="${i}">
     <div class="nn"><label for="ncN${i}">${T('nc_name')}</label><input id="ncN${i}" data-f="name" value="${esc(r.name||'')}" placeholder="${T(i ? 'nc_name_ph2' : 'nc_name_ph')}"></div>
     <div><label for="ncC${i}">${T('nc_count')}</label><input type="number" id="ncC${i}" data-f="n" min="0" step="1" value="${r.n??''}" placeholder="${T('nc_auto')}"></div>
-    <div><label for="ncK${i}">${T('nc_len')}</label><input type="number" id="ncK${i}" data-f="km" min="0.1" step="0.5" value="${r.km}"></div>
+    <div><label for="ncK${i}">${T('nc_len')}</label><input type="number" id="ncK${i}" data-f="km" min="0.5" step="0.5" value="${r.km}"></div>
     <div><label for="ncM${i}">${T('nc_mode')}</label><select id="ncM${i}" data-f="m">${ncModes().map(m=>`<option value="${m}"${m===r.m?' selected':''}>${T('nc_m_'+m)}</option>`).join('')}</select></div>
     ${NC.rows.length>1?`<button class="btn sm x" type="button" data-ncdel="${i}" aria-label="${T('del')}">×</button>`:'<span></span>'}</div>`).join('');
   $('ncCity').innerHTML = `<option value="">${T('nc_city0')}</option>` + TRANSIT.regions.map(r => `<option value="${esc(r[0])}">${esc(r[0])} (${fmt(r[1], 2)} € / ${T('mo')})</option>`).join('');
@@ -2081,6 +2108,8 @@ function renderNc(){
 }
 function ncUpdate(G){
   const out = $('ncOut'); if (!out || !$('nocar').open) return;
+  { const fx = NC.rows.reduce((a,r) => a + (r.n==='' || r.n==null ? 0 : num(r.n,0)*num(r.km,NC_KM)), 0); // tyhjä määrä = loput ajosta
+    NC.rows.forEach((r,i) => setAuto('ncC'+i, Math.round(Math.max(0, G.km - fx)/Math.max(0.1, num(r.km,NC_KM))), false)); }
   const now = ncCost(G, G.km), yr = T('yr'), r10 = v => Math.round(v/10)*10;
   if (now.missing){ out.innerHTML = `<p class="hint">${T('nc_missing')(now.missing.map(m=>T('nc_m_'+m)).join(', '))}</p>`; $('ncChart').innerHTML=''; return; }
   const RC = cars.map(c => calc(c, G)), R = RC.map(r => r.total);
@@ -2183,6 +2212,7 @@ function histUpdate(G){
   $('hChart').innerHTML += `<p class="hint">${T('hi_lg')}</p>`;
 }
 $('hist').addEventListener('toggle', () => histUpdate(g()));
+setAuto('hYear', CUR_YEAR, false);
 $('hist').addEventListener('input', e => { const k = H_IDS[e.target.id], c = cars.find(x => x.mine); if (!k || !c) return;
   c.hist = {...(c.hist||{}), [k]:e.target.value}; save(); histUpdate(g()); });
 $('hist').addEventListener('click', e => { const b = e.target.closest('[data-hcar]'); if (!b) return;
@@ -2500,13 +2530,13 @@ function carCard(c,i){
       <div class="field${est('age')}"><label class="label" for="age${i}">${c.mine ? T('age_mine_l') : T('age_l')}${estb}</label><input type="number" id="age${i}" data-k="age" min="0" step="1" value="${c.age}"><span class="unit"><span id="ageu${i}">${T('age_u')(regYear(c))}</span>${priced && !c.mine ? '' : why('pick')}</span></div>
       <div class="field${est('odo')}"><label class="label" for="odo${i}">${T('odo_l')}${estb}</label><input type="number" id="odo${i}" data-k="odo" step="1000" value="${c.odo}"><span class="unit">${c.mine ? T('odo_mine_u') : T('odo_u')}</span></div>
       ${c.mine ? `<div class="field"><label class="label" for="debt${i}">${T('debt_l')}</label><input type="number" id="debt${i}" data-k="debt" step="500" min="0" value="${c.debt||0}"><span class="unit">€</span></div>
-        <div class="field"><label class="label" for="debtYears${i}">${T('debtY_l')}</label><input type="number" id="debtYears${i}" data-k="debtYears" step="0.5" min="0" value="${c.debtYears??''}" placeholder="${fmt(g().loanYears)}"><span class="unit">${T('debtY_u')}</span></div>` : ''}
-      ${$('owner').value==='y'||benOf(c)?`<div class="field${c.listP===''?' est':''}"><label class="label" for="listP${i}">${T('listp_l')}<span class="estb">${T('est')}</span></label><input type="number" id="listP${i}" data-k="listP" step="500" min="1" value="${c.listP}"><span class="unit">${T('listp_u')}${why($('owner').value==='y' ? 'biz' : 'ben')}</span></div>`:''}
+        <div class="field"><label class="label" for="debtYears${i}">${T('debtY_l')}</label><input type="number" id="debtYears${i}" data-k="debtYears" step="0.5" min="0" value="${c.debtYears??''}"><span class="unit">${T('debtY_u')}</span></div>` : ''}
+      ${$('owner').value==='y'||benOf(c)?`<div class="field${c.listP===''?' est':''}"><label class="label" for="listP${i}">${T('listp_l')}<span class="estb">${T('est')}</span></label><input type="number" id="listP${i}" data-k="listP" step="500" min="0" value="${c.listP}"><span class="unit">${T('listp_u')}${why($('owner').value==='y' ? 'biz' : 'ben')}</span></div>`:''}
       ${$('toEnd').value==='1' && c.lease!=='1' && !benOf(c)?`<div class="field${c.endYears===''?' est':''}"><label class="label" for="endy${i}">${T('endy_l')}<span class="estb">${T('est')}</span></label><input type="number" id="endy${i}" data-k="endYears" step="1" min="1" max="40" value="${c.endYears}"><span class="unit" id="endyu${i}"></span></div>`:''}
     </div>
     <span class="q" id="q${i}"></span>
     ${showEl?`<details class="carmore" data-fold="e" id="ce${i}"${carOpen.has('e'+i)?' open':''}><summary id="evs${i}"></summary>
-    ${c.pt==='E'?`<div class="fields"><div class="field"><label class="label" for="batt${i}">${T('batt_l')}</label><input type="number" id="batt${i}" data-k="batt" step="1" min="0" value="${c.batt}"><span class="unit">${battUnit(c)}</span></div><div class="field${c.soh===''?' est':''}"><label class="label" for="soh${i}">${T('soh_l')}<span class="estb">${T('est')}</span></label><input type="number" id="soh${i}" data-k="soh" step="1" min="30" max="100" value="${c.soh}" placeholder="${sohAuto(c)}"><span class="unit">${T('soh_u')}${why('range')}</span></div></div>`:''}
+    ${c.pt==='E'?`<div class="fields"><div class="field"><label class="label" for="batt${i}">${T('batt_l')}</label><input type="number" id="batt${i}" data-k="batt" step="1" min="0" value="${c.batt}"><span class="unit">${battUnit(c)}</span></div><div class="field${c.soh===''?' est':''}"><label class="label" for="soh${i}">${T('soh_l')}<span class="estb">${T('est')}</span></label><input type="number" id="soh${i}" data-k="soh" step="1" min="30" max="100" value="${c.soh}"><span class="unit">${T('soh_u')}${why('range')}</span></div></div>`:''}
     <span class="evr" id="evr${i}"></span></details>`:''}
     <details class="carmore" data-fold="a" id="ca${i}"${!priced||carOpen.has('a'+i)?' open':''}><summary>${T(c.lease==='1' || $('owner').value ? 'acq_lease' : benOf(c) ? 'acq_ben' : 'acq_h')}</summary>
     ${$('owner').value?'':`<div class="leasebox benbox"><label class="chk"><input type="checkbox" data-ben="${i}"${c.ben?' checked':''}> <span>${T('be_on')}</span></label>
@@ -2516,9 +2546,9 @@ function carCard(c,i){
       <p class="hint">${T('be_hint')}${why('ben')}</p>`:''}</div>`}
     <div class="leasebox"><label class="chk"><input type="checkbox" data-lease="${i}"${c.lease==='1'?' checked':''}> <span>${T('le_on')}</span></label>
       ${c.lease==='1'?`<div class="field"><label class="label" for="leaseOpt${i}">${T('le_opt')}</label><select id="leaseOpt${i}" data-lopt="${i}"><option value="">${T('le_opt_own')}</option>${['new','used','month'].map(t => LEASING.options.filter(x => x.type===t).map(x => `<optgroup label="${esc(T('le_t_'+t)+': '+x.name)}"><option value="${x.id}"${c.leaseOpt===x.id?' selected':''}>${T('le_opt_terms')}</option>${x.offers.map(f => `<option value="${x.id}.${f.id}"${c.leaseOpt===x.id+'.'+f.id?' selected':''}>${esc(f.name)}: ${fmt(f.mo)} €/${T('mo')}${f.valid && f.valid < isoToday() ? ' ('+T('le_exp')+')' : ''}</option>`).join('')}</optgroup>`).join('')).join('')}</select></div>
-      ${leaseInfo(c)}<div class="fields"><div class="field req"><label class="label" for="leaseMo${i}">${T('le_mo')}</label><input type="number" id="leaseMo${i}" data-k="leaseMo" step="10" min="1" value="${c.leaseMo}"><span class="unit">${T('le_mo_u')}</span></div>
+      ${leaseInfo(c)}<div class="fields"><div class="field req"><label class="label" for="leaseMo${i}">${T('le_mo')}</label><input type="number" id="leaseMo${i}" data-k="leaseMo" step="10" min="0" value="${c.leaseMo}"><span class="unit">${T('le_mo_u')}</span></div>
         <div class="field"><label class="label" for="leaseUp${i}">${T('le_up')}</label><input type="number" id="leaseUp${i}" data-k="leaseUp" step="100" min="0" value="${c.leaseUp}"><span class="unit">€</span></div>
-        <div class="field"><label class="label" for="leaseTerm${i}">${T('le_term')}</label><input type="number" id="leaseTerm${i}" data-k="leaseTerm" step="12" min="1" value="${c.leaseTerm}"><span class="unit">${T('le_term_u')}</span></div>
+        <div class="field"><label class="label" for="leaseTerm${i}">${T('le_term')}</label><input type="number" id="leaseTerm${i}" data-k="leaseTerm" step="12" min="12" value="${c.leaseTerm}"><span class="unit">${T('le_term_u')}</span></div>
         <div class="field"><label class="label" for="leaseKm${i}">${T('le_km')}</label><input type="number" id="leaseKm${i}" data-k="leaseKm" step="1000" min="0" value="${c.leaseKm}"><span class="unit">${T('le_km_u')}</span></div>
         <div class="field"><label class="label" for="leaseOver${i}">${T('le_over')}</label><input type="number" id="leaseOver${i}" data-k="leaseOver" step="0.01" min="0" value="${c.leaseOver}"><span class="unit">€/km</span></div></div>
       <fieldset class="leinc"><legend class="label">${T('le_inc')}</legend>${['s','t','i','v'].map(k => `<label class="chk"><input type="checkbox" data-linc="${k}" data-ci="${i}"${c.leaseInc.includes(k)?' checked':''}> <span>${T('le_i_'+k)}</span></label>`).join('')}</fieldset>
@@ -2530,7 +2560,7 @@ function carCard(c,i){
       <div class="field full"><label class="label" for="pt${i}">${T('pt_l')}</label>
         <select id="pt${i}" data-k="pt">${Object.entries(T('pt')).map(([k,v])=>`<option value="${k}" ${k===c.pt?'selected':''}>${v}</option>`).join('')}</select></div>
       ${(c.pt==='E'||c.pt==='P')?`<div class="field full"><label class="label" for="els${i}">${T('elsrc_car')}</label><select id="els${i}" data-elsrc>${[1,2,3,4,5].map((n,j)=>`<option${j===$('elSrc').selectedIndex?' selected':''}>${T('el'+n)}</option>`).join('')}</select><span class="unit">${T('elsrc_car_u')}${why('elem')}</span></div>`:''}
-      <div class="field"><label class="label" for="dep${i}">${T('dep_l')}</label><input type="number" id="dep${i}" data-k="dep" step="1" value="${c.dep}" placeholder="auto"><span class="unit">${T('dep_u')}${why('dep')}</span></div>
+      <div class="field"><label class="label" for="dep${i}">${T('dep_l')}</label><input type="number" id="dep${i}" data-k="dep" step="1" value="${c.dep}"><span class="unit">${T('dep_u')}${why('dep')}</span></div>
       ${showFuel?`<div class="field"><label class="label" for="fuel${i}">${T('fuel_l')}</label><input type="number" id="fuel${i}" data-k="fuel" step="0.1" value="${c.fuel}"><span class="unit" id="fuelu${i}">${c.pt==='P'?T('fuel_u_p'):(isNedc(c)?T('fuel_u_nedc'):T('fuel_u'))}${why(c.pt==='P'?'phev':isNedc(c)?'old':'real')}</span></div>`:''}
       ${showEl?`<div class="field"><label class="label" for="kwh${i}">${T('el_l')}</label><input type="number" id="kwh${i}" data-k="kwh" step="0.5" value="${c.kwh}"><span class="unit">${T(c.pt==='P' ? 'kwh_u_p' : 'kwh_u')}${why(c.pt==='P' ? 'phev' : 'ev')}</span></div>`:''}
       ${c.pt==='P'?`<div class="field"><label class="label" for="share${i}">${T('share_l')}</label><input type="number" id="share${i}" data-k="share" step="5" value="${c.share}"><span class="unit">${T('share_u')}${why('phev')}</span></div>`:''}
@@ -2540,7 +2570,7 @@ function carCard(c,i){
       <div class="field"><label class="label" for="other${i}">${T('other_l')}</label><input type="number" id="other${i}" data-k="other" step="50" value="${c.other}"><span class="unit">${T('other_u')}${why('tyre')}</span></div>
       ${'EP'.includes(c.pt)?`<div class="field"><label class="label" for="chg${i}">${T('chg_l')}</label><input type="number" id="chg${i}" data-k="chg" step="50" min="0" value="${c.chg}"><span class="unit">${T('chg_u')}${why('loss')}</span></div>`:''}
       <div class="field"><label class="label" for="serv${i}">${T('serv_l')}</label><input type="number" id="serv${i}" data-k="serv" step="50" min="0" value="${c.serv}"><span class="unit">${T('serv_u')}${why('serv')}</span></div>
-      <div class="field"><label class="label" for="tax${i}">${T('tax_l')}</label><input type="number" id="tax${i}" data-k="tax" step="10" min="0" value="${c.tax}" placeholder="auto"><span class="unit">${T('tax_u')}${why('tax')}</span></div>
+      <div class="field"><label class="label" for="tax${i}">${T('tax_l')}</label><input type="number" id="tax${i}" data-k="tax" step="10" min="0" value="${c.tax}"><span class="unit">${T('tax_u')}${why('tax')}</span></div>
     </div>
     <details class="adv"><summary>${T('more')}</summary>
       <div class="fields">
@@ -2574,6 +2604,7 @@ $('cars').addEventListener('input', e => {
   const el = e.target, card = el.closest('.car'); if (!card || el.dataset.elsrc !== undefined) return; // sähkösopimus: yleinen asetus
   const i = +card.dataset.i, c = cars[i];
   if (el.type==='number' && !markField(el)) return; // virheellinen arvo ei mene laskentaan
+  if (el.dataset.bent!==undefined){ $('taxRate').value = el.value; $('taxRate').dispatchEvent(new Event('input', {bubbles:true})); return; } // sama asetus kaikilla autoilla
   c.exAuto = false;
   if (el.dataset.pick!==undefined){
     const r = byLabel.get(el.value); if (!r){ suggest(el); return; }
@@ -2692,7 +2723,6 @@ $('cars').addEventListener('change', e => { const el = e.target;
       Object.assign(c, {leaseTerm:op.term, leaseKm:op.km, leaseOver:(of && of.over) ?? op.over, leaseInc:op.inc, leaseUp:0, leaseMo:of ? String(of.mo) : c.leaseMo});
       if (of && of.age!=null){ c.age = of.age; c.odo = of.odo; refreshStd(c); } }
     renderCars(); update(); const b = $('leaseOpt'+i); if (b) b.focus(); return; }
-  if (el.dataset.bent!==undefined){ if (markField(el)){ $('taxRate').value = el.value; $('taxRate').dispatchEvent(new Event('input', {bubbles:true})); renderCars(); save(); } return; }
   if (el.dataset.benk!==undefined){ const c = cars[+el.dataset.benk]; c.ben = el.value; c.exAuto = false; update(); return; }
   if (el.dataset.ben!==undefined){ const i = +el.dataset.ben, c = cars[i]; c.exAuto = false; c.exKey = null; // työsuhdeauto päälle tai pois
     if (el.checked){ if (c.lease==='1'){ c.lease = ''; if (c.leaseBack){ Object.assign(c, c.leaseBack); delete c.leaseBack; } else c.name = c.name.replace(/^Leasing: /, ''); refreshStd(c); }
@@ -3217,13 +3247,13 @@ function update(){
   $('costs').innerHTML = costTable(R, G);
   { const ex = G.excl || '', parts = [ex.includes('s') && T('ct').serv, ex.includes('t') && T('ct').tyres, ex.includes('o') && T('ct').tyre, ex.includes('c') && T('ct').chg].filter(Boolean);
     $('exclNote').textContent = parts.length ? T('excl_note')(parts.join(', ').toLowerCase()) : ''; }
+  document.querySelectorAll('[data-bent]').forEach(e => { if (e !== document.activeElement) e.value = gRaw($('taxRate')); });
   cars.forEach((c,i)=>{ const e=$('cc'+i); if(!e) return; const n = carChanged(c,i); e.textContent = n ? T('more_n')(n) : ''; });
   cars.forEach((c,i)=>{ const t=$('tag'+i); if(!t) return; const r=R[i];
     t.textContent = (r.be ? T('be_tag')(fmt(r.benC)) : r.le ? T('le_tag')(fmt(r.lease)) : T('tag')(fmt(r.rate*100,0), fmt(r.endAge), fmt(r.endOdo), fmt(r.resid))) + (r.loan>0?T('loan_tag')(fmt(r.loan), fmt(r.pay)):'') + T('make_tag')(fmt(r.makeT,1), battT(c)) + T('serv_tag')(fmt(r.serv), fmt(r.servF,1)) + (r.autoTax?T('tax_tag')(fmt(r.tax), fmt(r.vt.base), fmt(r.vt.prop)):'') + T('ins_tag')(fmt(num(c.traf,0)), fmt(num(c.kasko,0))) + (c.picked?T('reg')(fmt(c.picked[4]), c.picked[5]):'') + rwText(c);
-    const tx=$('tax'+i); if (tx) tx.placeholder = fmt(r.vt.total);
-    const sh=$('soh'+i); if (sh) sh.placeholder = sohAuto(c);
-    const lp=$('listP'+i); if (lp) lp.placeholder = listPrice(c);
-    const ey=$('endy'+i), ll=ey && lifeLeft(c); if (ey){ ey.placeholder = ll ? ll.left : G.years;
+    setAuto('tax'+i, Math.round(r.vt.total)); setAuto('soh'+i, sohAuto(c)); setAuto('listP'+i, listPrice(c));
+    setAuto('dep'+i, Math.round(r.rate*100)); setAuto('debtYears'+i, G.loanYears);
+    const ey=$('endy'+i), ll=ey && lifeLeft(c); if (ey){ setAuto('endy'+i, ll ? ll.left : G.years);
       $('endyu'+i).innerHTML = (ll ? T('endy_u')(T('life_src')[ll.src]) : T('years_u')) + why('dep'); } });
   const rows = cars.map((c,i)=>({name:c.name,ptn:ptLabel(c),color:COLORS[i],...R[i]}));
   $('beKey').innerHTML = $('yrKey').innerHTML = carKey();

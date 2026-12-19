@@ -1,6 +1,9 @@
 {
  "description": "Changes shown in the page's 'What's new' list (newest first). fb = made from user feedback (thumbs, bug reports, comments). No names or feedback text, only what changed. Add a row whenever a change made from feedback is published.",
  "items": [
+  {"date": "2026-12-19", "ver": "1.42", "fb": false,
+   "fi": "Korjattu: numerokentän nuolet alkavat nyt näkyvästä arviosta. Aiemmin esimerkiksi akun kunto hyppäsi 89 prosentista suoraan 30:een ja ajoneuvovero nollan lähelle. Hiiren rulla ei enää muuta valitun kentän lukua huomaamatta.",
+   "en": "Fixed: the arrows of a number field now start from the estimate shown. Before, battery health for example jumped from 89% straight to 30 and the vehicle tax to near zero. The mouse wheel no longer changes the figure in a selected field unnoticed."},
   {"date": "2026-12-19", "ver": "1.41", "fb": false,
    "fi": "Tietokoneella tulokset kulkevat nyt mukana ruudun alareunassa, kuten puhelimella: näet heti, miten luvut ja autojen erot muuttuvat, kun säädät tietoja. Samasta palkista voi jakaa vertailun.",
    "en": "On a computer the results now stay at the bottom of the screen, as on a phone: you see at once how the figures and the differences change as you adjust things. You can share the comparison from the same bar."},
