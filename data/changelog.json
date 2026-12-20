@@ -1,6 +1,9 @@
 {
  "description": "Changes shown in the page's 'What's new' list (newest first). fb = made from user feedback (thumbs, bug reports, comments). No names or feedback text, only what changed. Add a row whenever a change made from feedback is published.",
  "items": [
+  {"date": "2026-12-20", "ver": "1.44", "fb": false,
+   "fi": "Mallien vuodet ja vuosikilometrit korjattu. Käytettynä tuodut autot näyttivät todellista uudemmilta ja enemmän ajetuilta, ja monen uuden mallin kilometrit perustuivat muutamaan paljon ajettuun autoon. Mittarilukeman arvio muuttuu lähes kaikilla malleilla, mutta vuosikulut useimmilla alle 2 %.",
+   "en": "Model years and annual mileages corrected. Used imports looked newer and more driven than they are, and the mileage of many new models came from a few heavily driven cars. The estimated odometer changes for almost every model, but the yearly cost by less than 2% for most."},
   {"date": "2026-12-20", "ver": "1.43", "fb": true,
    "fi": "Hakuun lisättiin 197 vanhempaa automallia, jotka puuttuivat: esimerkiksi Toyota Avensis, Volvo V70, Nissan Note, Honda CR-V diesel ja Skoda Yeti. Niiden valmistus loppui ennen nykyistä kulutusmittausta, joten kulutus perustuu vanhempaan NEDC-arvoon ja sen tunnettuun virheeseen. Jos mallilla ei ole omaa hinta-arviota, se saa nyt karkean arvion iän mukaan.",
    "en": "The search now has 197 older car models that were missing, such as the Toyota Avensis, Volvo V70, Nissan Note, Honda CR-V diesel and Skoda Yeti. They ended before today's consumption test, so their consumption is based on the older NEDC figure and its known error. A model without a price estimate of its own now gets a rough one by age."},

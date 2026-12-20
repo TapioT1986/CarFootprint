@@ -180,13 +180,6 @@ näyttää sen englanninkielisellä otsikolla. Verkkotunnus on rekisteröity 17.
 - Summa on kaikille autoille sama, joten se ei muuta autojen järjestystä. Ehdotus: yksi vapaaehtoinen kenttä Muut kulut -kohtaan, oletus 0 €,
   ja esimerkkihintoja kaupunkien omilta sivuilta.
 
-#### 5.5 Mallien vuodet ja ajomäärät käyttöönottopäivästä · koko M · uusi 20.12.2026
-- **Ongelma:** luettelo laskee auton iän ensimmäisestä rekisteröinnistä Suomessa. Käytettynä tuotu auto näyttää silloin todellista nuoremmalta, joten mallin
-  vuosikilometrit tulevat liian suuriksi ja vuosimallit liian uusiksi. Autoista 18 % on otettu käyttöön vähintään 2 vuotta ennen Suomen rekisteröintiä.
-- **Vaikutus:** vuosikilometrit ovat tyypillisesti noin 7 % liian suuret, paljon tuoduilla malleilla enemmän (BMW 320D 25 700, oikeasti noin 19 500).
-  Virhe näkyy mittarilukeman arviossa ja sitä kautta huoltokuluissa ja Etsi edullisin -haussa. Vuosimalleja on liikaa 179 mallilla.
-- **Ratkaisu:** sama laskutapa kuin versiossa 1.43 lisätyillä 197 mallilla (käyttöönottopäivä). Muuttaa monen mallin tuloksia, joten vertaa ennen julkaisua.
-
 #### 5.6 Luettelon puutteet · koko S–M · uusi 20.12.2026
 - **Dieselhybridit** (noin 10 riviä, esim. Volvo V90 Cross Country, Audi A6 Avant, BMW 520D xDrive) lasketaan bensiinihybrideinä: väärä polttoaineen hinta ja
   noin 13 % liian suuri kulutus.
@@ -306,6 +299,7 @@ Alkuperäiset tekstit [arkistossa](docs/roadmap-arkisto.md). Muutokset versiosta
 | 4.5 Nimetön käyttömäärä | 1.14 |
 | 4.6 Mitä uutta -lista | 1.17 |
 | 5 Akun koko malleittain, renkaat ja muut kulut lähteistä, kokonaismassa rekisteristä | 0.74, 0.77, 1.35 |
+| 5.5 Mallien vuodet ja ajomäärät käyttöönottopäivästä | 1.44 |
 | 6.1 Hae edullisin | 0.86 |
 | 6.2 ja 6.2.1 Ilman omaa autoa, joukkoliikenne ja ehdotus | 0.89, 1.34 |
 | 6.4 Haku toimintasäteen mukaan | 1.22 |

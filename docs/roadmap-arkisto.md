@@ -164,6 +164,17 @@ Katselmus 19.11.2026, verrattu Erkan poista-ai-slop-taitoon. Fontit omalta palve
 - ✅ Akun koko useammalle sähköautomallille (19.11.2026, versio 0.74): arvio EEA:n WLTP-toimintasäde × kulutus, 119/123 sähköautoriviä.
 - €/km → lisäkilometrin hinta, kun huollon ja arvonaleneman kilometririippuvuudelle on lähteet.
 
+### 5.5 Mallien vuodet ja ajomäärät käyttöönottopäivästä · koko M · ✅ tehty 20.12.2026 (versio 1.44)
+- **Ongelma:** luettelo laski auton iän ensimmäisestä rekisteröinnistä Suomessa, joten käytettynä tuotu auto näytti todellista nuoremmalta. Autoista 18 % on
+  otettu käyttöön vähintään 2 vuotta ennen Suomen rekisteröintiä.
+- **Toinen virhe löytyi samalla:** rekisterin mittarilukema on viimeisimmästä katsastuksesta (4, 6, 8 ja 10 vuoden iässä, sitten vuosittain) tai tuontihetkeltä, mutta
+  se jaettiin auton nykyisellä iällä. Alle 4-vuotiailla kotimaisilla autoilla lukema on vain 3–5 %:lla, ja ne ajavat noin 45 000 km/v (todennäköisesti takseja).
+- **Ratkaisu:** vuosimalli = käyttöönottovuosi; ajomäärä = lukema / ikä lukeman aikaan; alle 30 lukemaa → käyttövoiman mediaani; viimeinen vuosimalli =
+  viimeinen vuosi, jolta on vähintään 1 % mallin autoista. Tarkistus: ajomäärä on tasainen (14 300–16 700 km/v) kaikissa ikäluokissa, ja säännöstä tulevat samat
+  viimeiset vuosimallit kuin käsin kirjatut (Auris 2019, e-Golf 2020).
+- **Vaikutus:** mediaanit bensiini 12 600 (ennen 11 800), diesel 20 800, kaikki 15 300 (14 500) km/v; BMW 320D 25 700 → 20 800. Vuosikulu muuttui 90 %:lla
+  tuloksista −0,7…+1,5 %.
+
 ## Vaihe 6 – Uudet kysymykset
 
 ### 6.1 "Hae edullisin minun ajollani" · koko M–L · ✅ tehty 20.11.2026 (versio 0.86; suodatin käyttövoiman mukaan, ei vielä korimallia)

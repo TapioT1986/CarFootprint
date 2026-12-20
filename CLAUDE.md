@@ -84,8 +84,8 @@ Ajoneuvorekisteri.zip (opendata.traficom.fi/Content/Ajoneuvorekisteri.zip, ~206 
 TieliikenneAvoinData_<date>.csv into a folder with only it and eea_fi_2025*range*.csv (add_electricity takes the first
 eea_fi_* file, so the 2020-2024 range files must not sit beside it), set REGISTER_DATE in build.py to the extract date,
 run `py tools/build.py --sources <folder>`, then `py tools/budget_values.py --write`, `py tools/city_ratio.py --write`, `py tools/car_mass.py <register csv>` and a
-plain build; update register counts and dates in the notes (m-ex, m-src). The mileage shortcut chips (11 800 / 14 500 / 20 800)
-are from the 30.6.2026 extract with an undocumented method and were left as they are. With the large source CSVs in
+plain build; update register counts and dates in the notes (m-ex, m-src). The mileage shortcut chips (12 600 / 15 300 / 20 800)
+are the medians B / all / D of the same km per year (build.py prints 'typical B' etc.; all = median of every car): update them with a new extract. With the large source CSVs in
 `sources/` (not committed): `python tools/build.py --sources sources`.
 
 ## How the calculation works (keep README and the page notes in sync when changing it)
@@ -98,11 +98,15 @@ are from the 30.6.2026 extract with an undocumented method and were left as they
 - Real-world consumption: WLTP × EEA OBFCM factor (model, else brand, else fleet).
   Cars of model year ≤ 2017 use their own NEDC figure × (1 + ICCT gap by year).
 - NEDC-only models (1.43, user feedback 20.12.2026: no Toyota Avensis): until then build_catalog() dropped every B/D/H model without a WLTP figure (200 models,
-  303 000 cars). They are now rows with r[3] = null at the END of the catalogue, so that row numbers in share links stay; keep new blocks at the end too. Their years,
-  km/yr and NEDC list use kayttoonottopvm (first use anywhere); the older rows still use ensirekisterointipvm (first registration in Finland), ROADMAP 5.5.
+  303 000 cars). They are now rows with r[3] = null at the END of the catalogue, so that row numbers in share links stay; keep new blocks at the end too.
   Page: nedcOnly(c) makes isNedc() true for all their model years (consumption, gap, tax table 1). ALWAYS_HYBRID moves old Priuses and Insights without a hybrid class
   from petrol to H. estPrice() falls back to roughV0(pt) = median v0 of the powertrain when MV0 is 0 (text price_rough); the finder still needs an own MV0.
   Rows named 'NAN' (no model name in the register) are left out of the search. Smoke check 37.
+- Model years and km/yr in the catalogue (1.44, owner 2026-12-20): year = kayttoonottopvm (first use anywhere; until then ensirekisterointipvm = first registration
+  in Finland, which made used imports look new). Range = 5th percentile to the last year with >= 1 % of the cars (and 5). km/yr = odometer / age when it was read:
+  last inspection (4, 6, 8, 10 years, then yearly) or import; under-4-year-olds without an import have a reading in 3-5 % of cases only (mostly taxis, 45 000 km/yr) and are
+  ignored; < MIN_ODOMETERS (30) readings -> powertrain median. Check after a refresh: km/yr must be flat over age classes. stillSold() compares with REG_YEAR (newest
+  year in the catalogue), not the calendar, so models do not vanish in January.
 - Electric: WLTP kWh from the EEA register (2025, or 2020–2022 for discontinued models) × 1.20.
   WLTP consumption is measured at the socket, so it already includes normal charging losses; the `loss` field (10 %)
   is an extra for household-socket charging (ADAC 8/2026: socket ~15 %, wallbox < 7 %), labelled as such on the page.

@@ -9,7 +9,7 @@
    "henkiloautojen-sovelletut-verotusarvot-2026.xls"
   ]
  },
- "method": "v0 = median over the model's tax decisions (filter 'vero') of taxation value / depreciation(age), age = decision date - first registration, depreciation = the page's AGE_DEP curve; rounded to 100. Computed by tools/budget_values.py. Model years available come from the Traficom register (catalogue field 'years', 5th-95th percentile of first registration); a discontinued model's last model year caps the range (e-Golf 2020, Auris 2019), because the register's 95th percentile also includes later imports.",
+ "method": "v0 = median over the model's tax decisions (filter 'vero') of taxation value / depreciation(age), age = decision date - first registration, depreciation = the page's AGE_DEP curve; rounded to 100. Computed by tools/budget_values.py. Model years available come from the Traficom register (catalogue field 'years', by the date of first use: 5th percentile to the last year with 1 % of the cars); a discontinued model's last model year (e-Golf 2020, Auris 2019) is kept as a cross-check.",
  "rules": {
   "petrol": "Volkswagen Golf: the petrol Golf (model years up to 2020) or, when the budget fits a younger car, the Golf eTSI mild hybrid (2020-); the youngest that fits, the petrol Golf on a tie.",
   "hybrid": "Toyota Corolla if it fits the budget, else Auris, else Yaris (the most common full hybrids).",

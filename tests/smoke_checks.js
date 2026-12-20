@@ -624,6 +624,10 @@ async () => {
     const k = CATALOG.findIndex((x, i) => !MV0[i] && x[2] === 'B' && x[3] == null), old = carFromRow(CATALOG[k], 10);
     if (!old.priceAuto || !(old.price > 3000 && old.price < 15000)) problems.push(`${lang}: ${old.name}, 10 years, is priced at ${old.price}`);
     cars = [old]; renderCars(); if (!$('price0').closest('.field').textContent.includes(T('price_rough').slice(3, 15))) problems.push(`${lang}: a rough price is not marked as one`);
+    // model years count from the first use anywhere, so used imports do not stretch them, and no model has a missing or wild mileage (1.44)
+    for (const [k, y] of [[['Toyota', 'Auris', 'H'], 2019], [['Volkswagen', 'GOLF', 'E'], 2020], [['Volkswagen', 'GOLF', 'B'], 2020]]) if (lastYear(findRow(k)) !== y) problems.push(`${lang}: ${k.join(' ')} ends in ${lastYear(findRow(k))}, not ${y}`);
+    const wild = CATALOG.filter(x => !(x[6] >= 2500 && x[6] <= 40000)); if (wild.length) problems.push(`${lang}: odd mileage for ${wild.slice(0, 5).map(x => x.slice(0, 3).join(' ') + ' ' + x[6]).join(', ')}`);
+    if (!stillSold(findRow(['Toyota', 'Corolla', 'H'])) || stillSold(findRow(['Toyota', 'Auris', 'H']))) problems.push(`${lang}: models still on sale are not recognised`);
     cars = keep; carOpen.clear(); renderCars(); update();
   }
   return problems;

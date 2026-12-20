@@ -39,10 +39,11 @@ import unicodedata
 MIN_CARS_PER_MODEL = 300      # drop models too rare to be worth listing
 MIN_CARS_PER_BRAND_FUEL = 1000  # drop brand averages built on too few cars
 MIN_CARS_PER_NEDC_YEAR = 30   # a model's NEDC figure for one year needs this many cars
+MIN_ODOMETERS = 30            # with fewer odometer readings a model gets the median km per year of its powertrain
 LAST_NEDC_YEAR = 2017         # WLTP applied to all new registrations from September 2018
 FIRST_YEAR, LAST_YEAR = 2008, 2026
-# Date of the Traficom register extract as a year fraction (30.9.2026 = 2026.75). Odometer / age gives km per year,
-# so this must follow the extract: a later extract with the old date would inflate the mileages.
+# Date of the Traficom register extract as a year fraction (30.9.2026 = 2026.75). The age at the last inspection and so the
+# km per year follow from it, so it must match the extract.
 REGISTER_DATE = 2026.75
 # WLTP CO2 (g/km) per litre of fuel burnt, used to turn the register's CO2
 # figure into a consumption figure.
@@ -196,10 +197,23 @@ def build_catalog(sources):
     df["pt"] = [powertrain(f, h) for f, h in zip(df.kayttovoima, df.sahkohybridinluokka)]
     df = df[df.pt.notna() & df.year.between(FIRST_YEAR, LAST_YEAR)]
 
-    # Odometer / age gives the mileage these cars are actually driven.
-    df["age"] = REGISTER_DATE - df.year   # was LAST_YEAR + 0.5 for the 30.6.2026 extract
+    # Model year = the year the car was first taken into use anywhere (kayttoonottopvm). ensirekisterointipvm is the first
+    # registration in Finland: until 12/2026 the age was counted from it, so used imports (18 % of cars) looked too young.
+    def year_fraction(year, month):
+        month = pd.to_numeric(month, errors="coerce")
+        return year + (month.where(month.between(1, 12), 6.5) - 0.5) / 12
+
+    df["use"] = pd.to_numeric(df.kayttoonottopvm.str[:4], errors="coerce").fillna(df.year)
+    first_use = year_fraction(df.use, df.kayttoonottopvm.str[4:6])
+    # The odometer reading comes from the last periodic inspection (at 4, 6, 8 and 10 years, then every year) or from the
+    # registration of a used import, so km per year = reading / age at that time, not age today. Cars under 4 years have a
+    # reading only if imported or inspected early (3-5 % of them, 45,000 km a year, so mostly taxis): only the imports are used.
+    age = REGISTER_DATE - first_use
+    inspected = np.select([age >= 10, age >= 8, age >= 6, age >= 4], [np.floor(age), 8, 6, 4], 0.0)
+    imported = year_fraction(df.year, df.ensirekisterointipvm.str[3:5]) - first_use
+    read_at = np.maximum(inspected, imported.where(imported >= 1, 0))
     km = df.matkamittarilukema
-    df["km_per_year"] = np.where((df.age >= 1) & km.between(1000, 1_500_000), km / df.age, np.nan)
+    df["km_per_year"] = (km / read_at.where(read_at >= 1)).where(km.between(1000, 1_500_000))
 
     df["brand"] = df.merkkiSelvakielinen.fillna("").str.replace(r",\s*VW$", "", regex=True).str.strip()
 
@@ -218,20 +232,27 @@ def build_catalog(sources):
     hybrid = [(b.upper(), m.upper()) in ALWAYS_HYBRID for b, m in zip(df.brand, df.model)]
     df.loc[pd.Series(hybrid, index=df.index) & (df.pt == "B"), "pt"] = "H"
 
+    def last_model_year(years):
+        """The last year with at least 1 % of the model's cars (and 5 cars): drops strays, keeps a model still on sale."""
+        n = years.value_counts()
+        return int(max(n[n >= max(5, 0.01 * len(years))].index, default=years.median()))
+
     grouped = df.groupby(["brand", "model", "pt"]).agg(
         count=("year", "size"),
-        year_lo=("year", lambda s: int(s.quantile(0.05))),
-        year_hi=("year", lambda s: int(s.quantile(0.95))),
+        year_lo=("use", lambda s: int(s.quantile(0.05))),
+        year_hi=("use", last_model_year),
         wltp=("WLTP_Co2", "median"),
         km_per_year=("km_per_year", "median"),
+        readings=("km_per_year", "count"),
     ).reset_index()
+    typical_km = df.groupby("pt").km_per_year.median()
     grouped = grouped[grouped["count"] >= MIN_CARS_PER_MODEL].sort_values("count", ascending=False)
 
     catalog = []
     for r in grouped.itertuples():
         factor = CO2_PER_LITRE.get(r.pt)
         litres = round(r.wltp / factor, 1) if factor and pd.notna(r.wltp) else None
-        km_year = None if pd.isna(r.km_per_year) else int(round(r.km_per_year, -2))
+        km_year = int(round(r.km_per_year if r.readings >= MIN_ODOMETERS else typical_km[r.pt], -2))
         catalog.append([r.brand, r.model, r.pt, litres, int(r.count),
                         f"{r.year_lo}–{r.year_hi}", km_year])
 
@@ -245,39 +266,26 @@ def build_catalog(sources):
     # test, whose figures are much further from real-world consumption than
     # WLTP's. Keep their own NEDC figure per model and year, so the page can
     # use it with an NEDC-specific correction instead of the WLTP one.
-    old = df[(df.year <= LAST_NEDC_YEAR) & df.pt.isin(["B", "D", "H"]) & df.NEDC_Co2.between(50, 400)]
-    per_year = old.groupby(["brand", "model", "pt", "year"]).NEDC_Co2.agg(["median", "size"]).reset_index()
+    late = {tuple(c[:3]) for c in nedc_only}
+    old = df[df.pt.isin(["B", "D", "H"]) & df.NEDC_Co2.between(50, 400)]
+    per_year = old.groupby(["brand", "model", "pt", "use"]).NEDC_Co2.agg(["median", "size"]).reset_index()
     per_year = per_year[per_year["size"] >= MIN_CARS_PER_NEDC_YEAR]
     nedc = {}
     for r in per_year.itertuples():
-        litres = round(r.median / CO2_PER_LITRE[r.pt], 1)
-        nedc.setdefault((r.brand, r.model, r.pt), []).append([int(r.year), litres])
+        if r.use <= LAST_NEDC_YEAR or (r.brand, r.model, r.pt) in late:
+            litres = round(r.median / CO2_PER_LITRE[r.pt], 1)
+            nedc.setdefault((r.brand, r.model, r.pt), []).append([int(r.use), litres])
 
-    # NEDC-only models: years, mileage per year and NEDC figures by the year the car was first taken into use anywhere.
-    # ensirekisterointipvm is the first registration in Finland, which makes used imports look too young (a C 220 CDI
-    # "of 2020"). They come last, so that the row numbers in older share links still point to the same models.
-    groups = dict(tuple(df.groupby(["brand", "model", "pt"])))
-    late = []
-    for row in nedc_only:
-        key, cars = tuple(row[:3]), groups[tuple(row[:3])]
-        use = pd.to_numeric(cars.kayttoonottopvm.str[:4], errors="coerce").fillna(cars.year)
-        if row[2] == "H" and (cars.kayttovoima == "02").mean() > 0.5:
-            continue  # diesel hybrid: the page would count it as petrol
-        by_year = []
-        for year, co2 in cars[cars.NEDC_Co2.between(50, 400)].groupby(use).NEDC_Co2:
-            if len(co2) >= MIN_CARS_PER_NEDC_YEAR:
-                by_year.append([int(year), round(co2.median() / CO2_PER_LITRE[row[2]], 1)])
-        if not by_year:
-            continue
-        age = REGISTER_DATE - use
-        km = cars.matkamittarilukema
-        per_year = (km / age)[(age >= 1) & km.between(1000, 1_500_000)].median()
-        late.append(row[:5] + [f"{int(use.quantile(0.05))}–{int(use.quantile(0.95))}",
-                               None if pd.isna(per_year) else int(round(per_year, -2))])
-        nedc[key] = by_year
-    late.sort(key=lambda c: (c[0], c[1], c[2]))
-    print(f"   {len(late)} models with NEDC figures only", file=sys.stderr)
-    return catalog + late, nedc
+    # NEDC-only models come last, so that the row numbers in older share links still point to the same models. A diesel
+    # hybrid is left out, because the page would count it as petrol.
+    diesel_hybrid = (df[df.pt == "H"].kayttovoima == "02").groupby([df.brand, df.model]).mean()
+    nedc_only = [c for c in nedc_only if tuple(c[:3]) in nedc
+                 and not (c[2] == "H" and diesel_hybrid[(c[0], c[1])] > 0.5)]
+    nedc_only.sort(key=lambda c: (c[0], c[1], c[2]))
+    print(f"   {len(nedc_only)} models with NEDC figures only", file=sys.stderr)
+    for pt, v in typical_km.items():
+        print(f"   typical {pt}: {v:.0f} km a year", file=sys.stderr)
+    return catalog + nedc_only, nedc
 
 
 def attach_nedc(catalog, nedc):

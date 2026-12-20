@@ -189,9 +189,8 @@ def main():
         data["method"] = ("v0 = median over the model's tax decisions (filter 'vero') of taxation value / depreciation(age), "
                           "age = decision date - first registration, depreciation = the page's AGE_DEP curve; rounded to 100. "
                           "Computed by tools/budget_values.py. Model years available come from the Traficom register "
-                          "(catalogue field 'years', 5th-95th percentile of first registration); a discontinued model's last "
-                          "model year caps the range (e-Golf 2020, Auris 2019), because the register's 95th percentile also "
-                          "includes later imports.")
+                          "(catalogue field 'years', by the date of first use: 5th percentile to the last year with 1 % of the cars); "
+                          "a discontinued model's last model year (e-Golf 2020, Auris 2019) is kept as a cross-check.")
         path.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
         print(f"\nwrote {path.relative_to(ROOT)}")
     catalog, v0s, ns = model_values(rows)
