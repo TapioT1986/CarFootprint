@@ -175,6 +175,15 @@ Katselmus 19.11.2026, verrattu Erkan poista-ai-slop-taitoon. Fontit omalta palve
 - **Vaikutus:** mediaanit bensiini 12 600 (ennen 11 800), diesel 20 800, kaikki 15 300 (14 500) km/v; BMW 320D 25 700 → 20 800. Vuosikulu muuttui 90 %:lla
   tuloksista −0,7…+1,5 %.
 
+### 5.6 (osa) Dieselhybridit dieselillä · koko S · ✅ tehty 20.12.2026 (versio 1.45)
+- **Ongelma:** hybridin polttoainetta ei luettu rekisteristä, joten kaikki hybridit laskettiin bensiinillä. Virhe koski 15 riviä: 8 tavallista (BMW 320d ja 520d xDrive,
+  Audi A6, Mercedes E 220 d, Volvo V60 Cross Country, V90 ja V90 Cross Country) ja 7 ladattavaa (Mercedes C, E, GLC ja GLE "de", Volvo V60 Plug-in ja Twin Engine 2013–2018).
+  Väärin olivat polttoaineen hinta, litrat CO₂-päästöstä, mitattu kulutus (bensiinimallien kertoimet), päästökerroin ja käyttövoimavero.
+- **Ratkaisu:** rekisterin polttoainekoodi ratkaisee, ja rivillä on vain yhden polttoaineen autoja. Käyttövoimavero on 5,5 snt (tavallinen dieselhybridi, kuten diesel) tai
+  3,6 snt (ladattava; ajoneuvoverolaki 11 §, muutos 814/2024). Huollon lähtötaso on sama kuin dieselillä. Uutena rivinä Mercedes E 300 BlueTEC Hybrid 2012–2015.
+- **Vaikutus:** todellinen kulutus pieneni tavallisilla dieselhybrideillä 5–26 %, mutta vuosikulu nousi (mediaani 8 %), koska käyttövoimavero puuttui kokonaan (460–520 €/v) tai
+  oli ladattavilla liian pieni (90–110 €/v, oikein 330–430 €/v). Bensiinihybridien hinta-arviot muuttuivat enintään noin 4 %, koska dieselhybridien hinnat eivät enää sekoitu niihin.
+
 ## Vaihe 6 – Uudet kysymykset
 
 ### 6.1 "Hae edullisin minun ajollani" · koko M–L · ✅ tehty 20.11.2026 (versio 0.86; suodatin käyttövoiman mukaan, ei vielä korimallia)

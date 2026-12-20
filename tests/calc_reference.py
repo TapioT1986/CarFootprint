@@ -73,18 +73,25 @@ def serv_factor(pt, a, b):
     return total / (b - a)
 
 
+def burns_diesel(car):
+    """Diesels, and hybrids marked "diesel": true (H = not chargeable, P = plug-in)."""
+    return car["pt"] == "D" or bool(car.get("diesel"))
+
+
 def vehicle_tax(car, vtax, cur_year):
     pt, g = car["pt"], 0
     reg_year = cur_year - round(car["age"])
     table = vtax["t1a"]
     if pt in "BDH":
-        g = round(car["fuel"] * CO2_PER_L[pt])
+        g = round(car["fuel"] * CO2_PER_L["D" if burns_diesel(car) else pt])
         if reg_year <= LAST_NEDC:
             table = vtax["t1"]
     base = table[max(0, min(400, g))]
     if pt == "E" and reg_year >= 2022:
         base += vtax["ev_new_add"]
-    prop = vtax["propulsion_per_100kg"].get(pt, 0) * math.ceil(max(0, car["mass"]) / 100)
+    # a diesel hybrid that cannot be plugged in pays the diesel rate, a diesel plug-in a rate of its own
+    rate = {"H": "D", "P": "PD"}.get(pt, pt) if burns_diesel(car) else pt
+    prop = vtax["propulsion_per_100kg"].get(rate, 0) * math.ceil(max(0, car["mass"]) / 100)
     return (base + prop) * 3.65   # cents per day -> euros per year
 
 
@@ -138,13 +145,13 @@ def compute(case, vtax, cur_year):
     per_year, avg_bal, pay = loan_cost(loan, G["loanRate"], G["loanFee"], loan_years, n)
     own_tied = max(0, (buy + resid + chg_resid) / 2 - avg_bal)
     cap = per_year + own_tied * G["rate"]
-    fuel_r = CITY_R["B" if pt == "E" else pt]
+    fuel_r = CITY_R["B" if pt == "E" else "D" if pt == "H" and burns_diesel(c) else pt]
     litres = km / 100 * c["fuel"] * c["real"] * (1 - el) * city_mix(G["city"], fuel_r)
     # public charging of an electric car: share pubS at price pP, without the extra loss of a household socket
     used, ps = km / 100 * c["kwh"] * c["real"] * el * city_mix(G["city"], CITY_R["E"]), G.get("pubS", 0) if pt == "E" else 0
     home, public = used * (1 - ps) * (1 + G["loss"]), used * ps
     kwh = home + public
-    energy = litres * (G["pD"] if pt == "D" else G["pB"]) + home * G["pE"] + public * G.get("pP", 0)
+    energy = litres * (G["pD"] if burns_diesel(c) else G["pB"]) + home * G["pE"] + public * G.get("pP", 0)
     ben_w = min(G.get("workKm", 0), km)
     if be:
         energy *= (km - ben_w) / km if be == "u" else 0
@@ -191,7 +198,7 @@ def compute(case, vtax, cur_year):
             ded = w * 0.58
         tax_save = ded * 0.945 * G["tr"]
         total -= tax_save
-    drive = litres * (G["eD"] if pt == "D" else G["eB"]) + kwh * G["eEl"]
+    drive = litres * (G["eD"] if burns_diesel(c) else G["eB"]) + kwh * G["eEl"]
     batt = c["batt"] if pt in "EP" else 0
     make_t = (c["make"] + batt * BATT_T_PER_KWH) * 1000
     make = make_t / c["life"]

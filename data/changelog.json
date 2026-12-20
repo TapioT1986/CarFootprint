@@ -1,6 +1,9 @@
 {
  "description": "Changes shown in the page's 'What's new' list (newest first). fb = made from user feedback (thumbs, bug reports, comments). No names or feedback text, only what changed. Add a row whenever a change made from feedback is published.",
  "items": [
+  {"date": "2026-12-20", "ver": "1.45", "fb": false,
+   "fi": "Dieselhybridit lasketaan nyt dieselillä. Aiemmin 15 mallia, kuten BMW 520d, Audi A6 Avant, Volvo V90 Cross Country ja Mercedes E 300 de, laskettiin bensiinihybrideinä. Polttoaineen hinta, kulutus, päästöt ja käyttövoimavero on korjattu, ja vuosikulu nousee näillä malleilla tyypillisesti noin 8 %. Haussa niiden nimi on nyt Dieselhybridi tai Ladattava dieselhybridi.",
+   "en": "Diesel hybrids are now calculated with diesel. Until now 15 models, such as the BMW 520d, Audi A6 Avant, Volvo V90 Cross Country and Mercedes E 300 de, were calculated as petrol hybrids. Fuel price, consumption, emissions and propulsion tax are corrected, and the yearly cost of these models typically rises by about 8%. The search now calls them Diesel hybrid or Diesel plug-in hybrid."},
   {"date": "2026-12-20", "ver": "1.44", "fb": false,
    "fi": "Mallien vuodet ja vuosikilometrit korjattu. Käytettynä tuodut autot näyttivät todellista uudemmilta ja enemmän ajetuilta, ja monen uuden mallin kilometrit perustuivat muutamaan paljon ajettuun autoon. Mittarilukeman arvio muuttuu lähes kaikilla malleilla, mutta vuosikulut useimmilla alle 2 %.",
    "en": "Model years and annual mileages corrected. Used imports looked newer and more driven than they are, and the mileage of many new models came from a few heavily driven cars. The estimated odometer changes for almost every model, but the yearly cost by less than 2% for most."},

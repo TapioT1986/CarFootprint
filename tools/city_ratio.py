@@ -14,7 +14,7 @@ highway = (23.266 x combined - 7.851 x city) / 15.416.
 
 Per model: each catalogue row (data/catalog.json) is matched to VCA rows of the same make, the same first
 word of the model name ("Corolla Hatchback ..." -> COROLLA) and the same powertrain group (petrol and diesel
-without hybrids, hybrids incl. mild hybrids, plug-in hybrids, electric). With at least 3 matching versions the
+without hybrids, hybrids incl. mild hybrids, plug-in hybrids, electric; diesel hybrids on their own). With at least 3 matching versions the
 row gets their median ratio; otherwise the powertrain median. VCA's own mild/full hybrid labels are not used,
 because they are inconsistent (e.g. Golf eTSI listed as a full hybrid); the measured phase values decide.
 
@@ -108,7 +108,8 @@ def main():
             groups.setdefault(g, []).append(cc / ch)
             make = norm(r["Manufacturer"])
             make = EEA_BRAND_ALIASES.get(make, make)
-            by_model.setdefault((make, first_word(r["Model"], make), page_group(g)), []).append(cc / ch)
+            dsl = "Diesel" in r["Fuel Type"] and page_group(g) in ("H", "P")  # diesel hybrids have catalogue rows of their own
+            by_model.setdefault((make, first_word(r["Model"], make), page_group(g), dsl), []).append(cc / ch)
     print(f"{src.name} ({name})")
     for g, v in sorted(groups.items()):
         q = statistics.quantiles(v, n=4)
@@ -123,7 +124,7 @@ def main():
         name = norm(c[1])
         if name.startswith(make + " "):
             name = name[len(make) + 1:]
-        v = by_model.get((make, first_word(name, make), c[2]), [])
+        v = by_model.get((make, first_word(name, make), c[2], len(c) > 12), [])
         if len(v) >= MIN_VERSIONS:
             model.append(round(statistics.median(v), 2))
             n.append(len(v))

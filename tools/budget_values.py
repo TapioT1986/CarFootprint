@@ -19,9 +19,10 @@ v0 x depreciation(median age), as a check.
 The same run also estimates v0 for every model in data/catalog.json (data/model_values.json), so that
 picking any model on the page can fill in an estimated price: same make, powertrain from the fuel
 ("Bensiini", "Diesel", "Sähkö"; "Bensiini ja sähkö" with a tax rate of 6 % or more = hybrid incl. mild
-hybrids, under 6 % = plug-in hybrid), and the Tax Administration's model name equal to the catalogue
-name, else sharing its first word (the model family: "ID.3 PRO 150 KW" -> "ID.3"). At least 5 decisions,
-or no estimate.
+hybrids, under 6 % = plug-in hybrid; "Diesel ja sähkö" for the catalogue's diesel hybrids), and the Tax
+Administration's model name equal to the catalogue name, else sharing its first word (the model family:
+"ID.3 PRO 150 KW" -> "ID.3"). At least 5 decisions, or no estimate. A hybrid with fewer than 20 decisions of its
+own fuel takes petrol and diesel hybrids together (Volvo V60 plug-in, Mercedes C 180).
 """
 import datetime as dt
 import json
@@ -110,7 +111,11 @@ def norm_name(t):
     return " ".join(str(t).upper().replace("-", " ").split())
 
 
-def fuel_ok(r, pt):
+MIXED = ("Bensiini ja sähkö", "Diesel ja sähkö")  # hybrids: petrol, diesel
+MIN_OWN_FUEL = 20  # decisions; a hybrid with fewer of its own fuel takes both fuels
+
+
+def fuel_ok(r, pt, mixed=MIXED):
     f = r["fuel"]
     if pt == "B":
         return f == "Bensiini"
@@ -119,9 +124,9 @@ def fuel_ok(r, pt):
     if pt == "E":
         return f == "Sähkö"
     if pt == "H":
-        return f in ("Bensiini ja sähkö", "Diesel ja sähkö") and r["pct"] >= 6
+        return f in mixed and r["pct"] >= 6
     if pt == "P":
-        return f in ("Bensiini ja sähkö", "Diesel ja sähkö") and 0 < r["pct"] < 6
+        return f in mixed and 0 < r["pct"] < 6
     return False
 
 
@@ -141,15 +146,21 @@ def model_values(rows):
         name = norm_name(norm(c[1]))
         if name.startswith(make + " ") or (name.startswith(make) and name[len(make):].isdigit()):
             name = name[len(make):].strip() or name  # "MAZDA6" -> "6"
-        cand = [r for r in by_make.get(make, []) if fuel_ok(r, c[2])]
         nospace = name.replace(" ", "")
-        exact = [r for r in cand if norm_name(r["model"]).replace(" ", "") == nospace]  # "I 30" = "I30"
         first = name.split(" ")[0]
         fams = {first, nospace}
         if len(first) > 3 and first[:-1].isdigit() and first[-1] in "IDE":
             fams.add(first[:-1])  # BMW "320D", "118I" -> "320", "118"
-        family = [r for r in cand if norm_name(r["model"]).split(" ")[0] in fams]
-        sel = exact if len(exact) >= 5 else family if len(family) >= 5 else []
+
+        def decisions_for(mixed):
+            cand = [r for r in by_make.get(make, []) if fuel_ok(r, c[2], mixed)]
+            exact = [r for r in cand if norm_name(r["model"]).replace(" ", "") == nospace]  # "I 30" = "I30"
+            family = [r for r in cand if norm_name(r["model"]).split(" ")[0] in fams]
+            return exact if len(exact) >= 5 else family if len(family) >= 5 else []
+
+        sel = decisions_for(MIXED[1:] if len(c) > 12 else MIXED[:1])  # r[12] marks a diesel hybrid
+        if c[2] in "HP" and len(sel) < MIN_OWN_FUEL:
+            sel = decisions_for(MIXED)
         if sel:
             v0s.append(round(statistics.median(r["value"] / dep_factor(r["age"]) for r in sel) / 100) * 100)
             ns.append(len(sel))

@@ -181,8 +181,9 @@ näyttää sen englanninkielisellä otsikolla. Verkkotunnus on rekisteröity 17.
   ja esimerkkihintoja kaupunkien omilta sivuilta.
 
 #### 5.6 Luettelon puutteet · koko S–M · uusi 20.12.2026
-- **Dieselhybridit** (noin 10 riviä, esim. Volvo V90 Cross Country, Audi A6 Avant, BMW 520D xDrive) lasketaan bensiinihybrideinä: väärä polttoaineen hinta ja
-  noin 13 % liian suuri kulutus.
+- ✅ Dieselhybridit lasketaan dieselillä (versio 1.45, ks. arkisto).
+- **Harvinaisempi polttoaine jää pois:** jos samannimisessä hybridissä on sekä bensiini- että dieselautoja, luettelossa on vain yleisempi. Suurimmat puuttuvat:
+  bensiinikäyttöinen Volvo V60 Cross Country (228 autoa) ja dieselkäyttöinen V60 (178). Kumpikin alittaa 300 auton rajan.
 - **Ennen vuotta 2008 loppuneet mallit** (81 mallia, 106 000 autoa, esim. Nissan Almera ja Primera, Volkswagen Bora) puuttuvat. NEDC-arvo on useimmilla.
 
 #### 3.1 Epävarmuus: suuret korjaukset · koko M · osin tehty, vaatii lähteen
@@ -300,6 +301,7 @@ Alkuperäiset tekstit [arkistossa](docs/roadmap-arkisto.md). Muutokset versiosta
 | 4.6 Mitä uutta -lista | 1.17 |
 | 5 Akun koko malleittain, renkaat ja muut kulut lähteistä, kokonaismassa rekisteristä | 0.74, 0.77, 1.35 |
 | 5.5 Mallien vuodet ja ajomäärät käyttöönottopäivästä | 1.44 |
+| 5.6 (osa) Dieselhybridit dieselillä | 1.45 |
 | 6.1 Hae edullisin | 0.86 |
 | 6.2 ja 6.2.1 Ilman omaa autoa, joukkoliikenne ja ehdotus | 0.89, 1.34 |
 | 6.4 Haku toimintasäteen mukaan | 1.22 |

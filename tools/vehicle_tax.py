@@ -68,9 +68,10 @@ def main():
                 "t1 = table 1 (NEDC and older methods), t1a = table 1 A (WLTP).",
         "ev_new_add": 17.80,
         "ev_new_from": "2021-10-01",
-        "propulsion_per_100kg": {"D": 5.5, "E": 1.9, "P": 0.95},
+        "propulsion_per_100kg": {"D": 5.5, "E": 1.9, "P": 0.95, "PD": 3.6},
         "propulsion_note": "Cents per day per started 100 kg of total mass, passenger cars, "
-                           "Ajoneuvoverolaki 11 §: diesel 5.5, electricity 1.9, electricity and petrol 0.95.",
+                           "Ajoneuvoverolaki 11 §: diesel 5.5, electricity 1.9, electricity and petrol 0.95, electricity and "
+                           "diesel (PD, plug-in) 3.6. A diesel hybrid that cannot be plugged in pays the diesel rate (Traficom).",
         "t1": tables["t1"],
         "t1a": tables["t1a"],
     }

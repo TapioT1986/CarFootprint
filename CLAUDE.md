@@ -60,7 +60,7 @@ tools/city_ratio.py   city/highway consumption ratios from UK VCA WLTP phase dat
 tools/update_prices.py  fuel and electricity prices from StatFin (khi/11xx, ehi/13rb) + 15-year ranges (CPI khi/11xs)
 .github/workflows/update-prices.yml  runs update_prices + build on the 5th of each month
 .github/workflows/update-inspection.yml  runs update_inspection + build on 20 May/June/July (Traficom's spring release)
-data/catalog.json     795 models (register 30.9.2026; the last 197 have NEDC figures only): [brand, model, pt, WLTP l/100km, count, "years", km/yr,
+data/catalog.json     796 models (register 30.9.2026; the last 198 have NEDC figures only): [brand, model, pt, WLTP l/100km, count, "years", km/yr,
                       kWh/100km, kWh n, model real-world factor, its n, [[year, NEDC l/100km]...]]
 data/realworld.json   brand/fleet real-world factors (EEA OBFCM)
 data/prices.json      default prices; the page shows their month
@@ -102,6 +102,11 @@ are the medians B / all / D of the same km per year (build.py prints 'typical B'
   Page: nedcOnly(c) makes isNedc() true for all their model years (consumption, gap, tax table 1). ALWAYS_HYBRID moves old Priuses and Insights without a hybrid class
   from petrol to H. estPrice() falls back to roughV0(pt) = median v0 of the powertrain when MV0 is 0 (text price_rough); the finder still needs an own MV0.
   Rows named 'NAN' (no model name in the register) are left out of the search. Smoke check 37.
+- Diesel hybrids (1.45, owner 2026-12-20): r[12] = 1 on H and P rows that burn diesel (register fuel code 02 or 44, build.DIESEL_CODES; 9 H and 7 P rows). Until then they were
+  petrol hybrids. A hybrid row holds only the cars of its majority fuel. Page: burnsD(c) decides fuel price, emission factor, CO2 per litre, EEA 'd' / 'de' factor (no model figure for P:
+  RW.fleet.DE 5.72 l), city ratio and propulsion tax (H = D rate, P = VTAX 'PD' 3.6 c); never test c.pt === 'D' for the fuel. defOf(pt, r) = PT_DEF with the diesel servicing
+  level. Names: ptLabel / rowPt use T('ptd'); T('pt') stays the list of powertrains in the card's select. EX_VERSION 17 moves old saves. The helper tools (car_mass, city_ratio,
+  budget_values: own fuel needs >= 20 decisions, else both) read len(row) > 12. New catalogue rows: diesel ones after the other NEDC-only rows. Cases 35-36, smoke check 38.
 - Model years and km/yr in the catalogue (1.44, owner 2026-12-20): year = kayttoonottopvm (first use anywhere; until then ensirekisterointipvm = first registration
   in Finland, which made used imports look new). Range = 5th percentile to the last year with >= 1 % of the cars (and 5). km/yr = odometer / age when it was read:
   last inspection (4, 6, 8, 10 years, then yearly) or import; under-4-year-olds without an import have a reading in 3-5 % of cases only (mostly taxis, 45 000 km/yr) and are

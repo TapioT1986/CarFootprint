@@ -134,7 +134,9 @@ async () => {
   if (typeof calc === 'function') {
     const data = await (await fetch('tests/calc_cases.json', {cache: 'reload'})).json();
     for (const cs of data.cases) {
-      const r = calc(newCar({...cs.car}), cs.g);
+      const car = newCar({...cs.car}); // a diesel hybrid is known from its catalogue row: take one without a city ratio of its own
+      if (cs.car.diesel) car.picked = CATALOG.find((x, i) => x[2] === cs.car.pt && dslRow(x) && !CITY_M[i]);
+      const r = calc(car, cs.g);
       for (const [k, v] of Object.entries(cs.expected)) {
         if (!(Math.abs(r[k] - v) <= 0.5)) problems.push(`${lang}: calculation "${cs.name}": ${k} is ${r[k]}, reference ${v}`);
       }
@@ -628,6 +630,29 @@ async () => {
     for (const [k, y] of [[['Toyota', 'Auris', 'H'], 2019], [['Volkswagen', 'GOLF', 'E'], 2020], [['Volkswagen', 'GOLF', 'B'], 2020]]) if (lastYear(findRow(k)) !== y) problems.push(`${lang}: ${k.join(' ')} ends in ${lastYear(findRow(k))}, not ${y}`);
     const wild = CATALOG.filter(x => !(x[6] >= 2500 && x[6] <= 40000)); if (wild.length) problems.push(`${lang}: odd mileage for ${wild.slice(0, 5).map(x => x.slice(0, 3).join(' ') + ' ' + x[6]).join(', ')}`);
     if (!stillSold(findRow(['Toyota', 'Corolla', 'H'])) || stillSold(findRow(['Toyota', 'Auris', 'H']))) problems.push(`${lang}: models still on sale are not recognised`);
+    cars = keep; carOpen.clear(); renderCars(); update();
+  }
+  // 38. Diesel hybrids burn diesel (owner 20.12.2026; until 1.45 they were calculated as petrol hybrids): price, emissions, CO2, tax, servicing,
+  //     names and finder; the car made by the search, the finder, a shared link and an old save is the same; petrol hybrids are untouched
+  {
+    const keep = cars, G = g(), say = m => problems.push(`${lang}: diesel hybrid: ${m}`), dsl = CATALOG.filter(dslRow), near = (a, b) => Math.abs(a - b) < 0.01;
+    if (dsl.filter(r => r[2] === 'H').length < 8 || dsl.filter(r => r[2] === 'P').length < 7 || dsl.some(r => !'HP'.includes(r[2]))) say(`${dsl.length} rows in the catalogue`);
+    for (const r of dsl) { const c = carFromRow(r), R = calc(c, G), t = vehicleTax(c), name = r[0] + ' ' + r[1], d2 = calc(c, {...G, pB:0, eB:0});
+      if (!near(R.energy, d2.energy) || !near(R.drive, d2.drive)) say(`${name} uses petrol`);
+      if (!near(calc(c, {...G, pD:G.pD + 1}).energy - R.energy, R.litres)) say(`${name}: the diesel price does not reach the energy cost`);
+      if (!near(t.prop, (r[2] === 'H' ? 5.5 : 3.6)*Math.ceil(c.mass/100)*3.65) || !(c.mass > 2000)) say(`${name}: propulsion tax ${t.prop}, mass ${c.mass}`);
+      if (r[2] === 'H' && t.g !== Math.round(c.fuel*26.4)) say(`${name}: CO2 ${t.g}`);
+      if (c.serv !== PT_DEF.D.serv || !(c.fuel*c.real*(r[2] === 'P' ? 0.75 : 1) > 4 && c.fuel*c.real*(r[2] === 'P' ? 0.75 : 1) < 7.6)) say(`${name}: servicing ${c.serv}, ${c.fuel} x ${c.real} l`);
+      if (ptLabel(c) !== T('ptd')[r[2]] || !labelOf(r).endsWith(T('ptd')[r[2]])) say(`${name} is called ${ptLabel(c)}`); }
+    const x5 = findRow(['BMW', '520D XDRIVE', 'H']), keys = ['fuel','real','serv','mass','kwh','batt','tax'], pickOf = (c, ks) => JSON.stringify(ks.map(k => c[k]));
+    const ref = carFromRow(x5, 4), same = (c, what) => { if (pickOf(c, keys) !== pickOf(ref, keys) || !burnsD(c)) say(`${what} gives ${pickOf(c, keys)}, not ${pickOf(ref, keys)}`); };
+    same(carFromShare(carToShare(ref, 0), 0, EX_VERSION), 'a shared link'); same(carFromShare('p' + rowKey(x5) + '_A4', 0, 16), 'a link from version 1.44');
+    const old = {...ref, picked:[...x5.slice(0, 12)], fuel:6.1, real:1.23, serv:400, mass:1700}, up = o => { const c = newCar({...migrateCars([o], 16)[0], brand:undefined}); c.picked = findRow(o.picked); return c; };
+    same(up(old), 'an old save'); const own = up({...old, fuel:5, autoFuel:false, serv:300}); if (own.fuel !== 5 || own.serv !== 300) say(`typed figures of an old save change to ${own.fuel} and ${own.serv}`);
+    cars = []; cars.push(newCar({name:'x'})); renderCars(); const inp = $('pick0'); inp.value = labelOf(x5); inp.dispatchEvent(new Event('input', {bubbles:true})); await wait(20);
+    if (!burnsD(cars[0]) || cars[0].serv !== 550 || !$('mass0') || $('pt0').selectedOptions[0].textContent !== T('ptd').H || !$('sums').textContent.includes(T('ptd').H)) say('the card of a picked car is not right');
+    $('pt0').dispatchEvent(new Event('input', {bubbles:true})); $('pt0').value = 'H'; $('pt0').dispatchEvent(new Event('input', {bubbles:true})); await wait(20); if (burnsD(cars[0])) say('a hybrid chosen by hand still burns diesel');
+    const corolla = carFromRow(findRow(['Toyota', 'Corolla', 'H']), 4); if (burnsD(corolla) || vehicleTax(corolla).prop || corolla.serv !== 400 || ptLabel(corolla) !== T('ptl').H) say('the Corolla changed too');
     cars = keep; carOpen.clear(); renderCars(); update();
   }
   return problems;
