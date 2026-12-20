@@ -60,7 +60,7 @@ tools/city_ratio.py   city/highway consumption ratios from UK VCA WLTP phase dat
 tools/update_prices.py  fuel and electricity prices from StatFin (khi/11xx, ehi/13rb) + 15-year ranges (CPI khi/11xs)
 .github/workflows/update-prices.yml  runs update_prices + build on the 5th of each month
 .github/workflows/update-inspection.yml  runs update_inspection + build on 20 May/June/July (Traficom's spring release)
-data/catalog.json     598 models (register 30.9.2026): [brand, model, pt, WLTP l/100km, count, "years", km/yr,
+data/catalog.json     795 models (register 30.9.2026; the last 197 have NEDC figures only): [brand, model, pt, WLTP l/100km, count, "years", km/yr,
                       kWh/100km, kWh n, model real-world factor, its n, [[year, NEDC l/100km]...]]
 data/realworld.json   brand/fleet real-world factors (EEA OBFCM)
 data/prices.json      default prices; the page shows their month
@@ -83,7 +83,7 @@ Build: `python tools/build.py` (rebuilds index.html from data/). Catalogue refre
 Ajoneuvorekisteri.zip (opendata.traficom.fi/Content/Ajoneuvorekisteri.zip, ~206 MB), extract the CSV as
 TieliikenneAvoinData_<date>.csv into a folder with only it and eea_fi_2025*range*.csv (add_electricity takes the first
 eea_fi_* file, so the 2020-2024 range files must not sit beside it), set REGISTER_DATE in build.py to the extract date,
-run `py tools/build.py --sources <folder>`, then `py tools/budget_values.py --write`, `py tools/city_ratio.py --write` and a
+run `py tools/build.py --sources <folder>`, then `py tools/budget_values.py --write`, `py tools/city_ratio.py --write`, `py tools/car_mass.py <register csv>` and a
 plain build; update register counts and dates in the notes (m-ex, m-src). The mileage shortcut chips (11 800 / 14 500 / 20 800)
 are from the 30.6.2026 extract with an undocumented method and were left as they are. With the large source CSVs in
 `sources/` (not committed): `python tools/build.py --sources sources`.
@@ -97,6 +97,12 @@ are from the 30.6.2026 extract with an undocumented method and were left as they
   over the ownership period; own money tied up earns the "return on own money" rate.
 - Real-world consumption: WLTP × EEA OBFCM factor (model, else brand, else fleet).
   Cars of model year ≤ 2017 use their own NEDC figure × (1 + ICCT gap by year).
+- NEDC-only models (1.43, user feedback 20.12.2026: no Toyota Avensis): until then build_catalog() dropped every B/D/H model without a WLTP figure (200 models,
+  303 000 cars). They are now rows with r[3] = null at the END of the catalogue, so that row numbers in share links stay; keep new blocks at the end too. Their years,
+  km/yr and NEDC list use kayttoonottopvm (first use anywhere); the older rows still use ensirekisterointipvm (first registration in Finland), ROADMAP 5.5.
+  Page: nedcOnly(c) makes isNedc() true for all their model years (consumption, gap, tax table 1). ALWAYS_HYBRID moves old Priuses and Insights without a hybrid class
+  from petrol to H. estPrice() falls back to roughV0(pt) = median v0 of the powertrain when MV0 is 0 (text price_rough); the finder still needs an own MV0.
+  Rows named 'NAN' (no model name in the register) are left out of the search. Smoke check 37.
 - Electric: WLTP kWh from the EEA register (2025, or 2020–2022 for discontinued models) × 1.20.
   WLTP consumption is measured at the socket, so it already includes normal charging losses; the `loss` field (10 %)
   is an extra for household-socket charging (ADAC 8/2026: socket ~15 %, wallbox < 7 %), labelled as such on the page.

@@ -87,6 +87,7 @@ Yksinkertaistettu alku julkaistiin 19.12.2026. Tilastosivulla näkyy 90 päivä�
     autot vievät nyt tuloskortille. Samalla viivakuvaajat saivat selitteen, joka puuttui kokonaan.
   - ✅ 1.38: oman auton lisäämisen löytäminen kesti yli 7 minuuttia (nyt ensimmäinen kenttä); tulosten merkitys valkeni vasta noin 10 minuutin kohdalla
     (nyt ensin selkokielellä); hinta ja nykyinen arvo jäivät huomaamatta (oman auton arviot nyt sinisellä). Seurataan seuraavassa testissä.
+  - ✅ 1.43 (palaute 20.12.2026, iPhone): Toyota Avensista ei löytynyt. Luettelosta puuttui 200 mallia, jotka loppuivat ennen WLTP-mittausta; lisätty.
   - Seuraavaksi testaajaksi joku, joka omistaa auton: silloin nähdään, mikä johtuu sivusta ja mikä aiheen vieraudesta.
 - Uusi pikatesti ison muutoksen jälkeen tai jos tilasto huononee. Kun ensimmäinen testi on pidetty, merkitse se tehdyksi tämän kohdan
   otsikkoon samalla merkinnällä kuin arkistossa, niin maanantain muistutus loppuu.
@@ -178,6 +179,18 @@ näyttää sen englanninkielisellä otsikolla. Verkkotunnus on rekisteröity 17.
   autottomaan vaihtoehtoon.
 - Summa on kaikille autoille sama, joten se ei muuta autojen järjestystä. Ehdotus: yksi vapaaehtoinen kenttä Muut kulut -kohtaan, oletus 0 €,
   ja esimerkkihintoja kaupunkien omilta sivuilta.
+
+#### 5.5 Mallien vuodet ja ajomäärät käyttöönottopäivästä · koko M · uusi 20.12.2026
+- **Ongelma:** luettelo laskee auton iän ensimmäisestä rekisteröinnistä Suomessa. Käytettynä tuotu auto näyttää silloin todellista nuoremmalta, joten mallin
+  vuosikilometrit tulevat liian suuriksi ja vuosimallit liian uusiksi. Autoista 18 % on otettu käyttöön vähintään 2 vuotta ennen Suomen rekisteröintiä.
+- **Vaikutus:** vuosikilometrit ovat tyypillisesti noin 7 % liian suuret, paljon tuoduilla malleilla enemmän (BMW 320D 25 700, oikeasti noin 19 500).
+  Virhe näkyy mittarilukeman arviossa ja sitä kautta huoltokuluissa ja Etsi edullisin -haussa. Vuosimalleja on liikaa 179 mallilla.
+- **Ratkaisu:** sama laskutapa kuin versiossa 1.43 lisätyillä 197 mallilla (käyttöönottopäivä). Muuttaa monen mallin tuloksia, joten vertaa ennen julkaisua.
+
+#### 5.6 Luettelon puutteet · koko S–M · uusi 20.12.2026
+- **Dieselhybridit** (noin 10 riviä, esim. Volvo V90 Cross Country, Audi A6 Avant, BMW 520D xDrive) lasketaan bensiinihybrideinä: väärä polttoaineen hinta ja
+  noin 13 % liian suuri kulutus.
+- **Ennen vuotta 2008 loppuneet mallit** (81 mallia, 106 000 autoa, esim. Nissan Almera ja Primera, Volkswagen Bora) puuttuvat. NEDC-arvo on useimmilla.
 
 #### 3.1 Epävarmuus: suuret korjaukset · koko M · osin tehty, vaatii lähteen
 - Tehty: jälleenmyyntiarvon vaihteluväli ja kääntöpisteet, joissa kaikkien autojen arvonalenema muuttuu yhtä paljon.

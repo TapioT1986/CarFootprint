@@ -1,6 +1,9 @@
 {
  "description": "Changes shown in the page's 'What's new' list (newest first). fb = made from user feedback (thumbs, bug reports, comments). No names or feedback text, only what changed. Add a row whenever a change made from feedback is published.",
  "items": [
+  {"date": "2026-12-20", "ver": "1.43", "fb": true,
+   "fi": "Hakuun lisättiin 197 vanhempaa automallia, jotka puuttuivat: esimerkiksi Toyota Avensis, Volvo V70, Nissan Note, Honda CR-V diesel ja Skoda Yeti. Niiden valmistus loppui ennen nykyistä kulutusmittausta, joten kulutus perustuu vanhempaan NEDC-arvoon ja sen tunnettuun virheeseen. Jos mallilla ei ole omaa hinta-arviota, se saa nyt karkean arvion iän mukaan.",
+   "en": "The search now has 197 older car models that were missing, such as the Toyota Avensis, Volvo V70, Nissan Note, Honda CR-V diesel and Skoda Yeti. They ended before today's consumption test, so their consumption is based on the older NEDC figure and its known error. A model without a price estimate of its own now gets a rough one by age."},
   {"date": "2026-12-19", "ver": "1.42", "fb": false,
    "fi": "Korjattu: numerokentän nuolet alkavat nyt näkyvästä arviosta. Aiemmin esimerkiksi akun kunto hyppäsi 89 prosentista suoraan 30:een ja ajoneuvovero nollan lähelle. Hiiren rulla ei enää muuta valitun kentän lukua huomaamatta.",
    "en": "Fixed: the arrows of a number field now start from the estimate shown. Before, battery health for example jumped from 89% straight to 30 and the vehicle tax to near zero. The mouse wheel no longer changes the figure in a selected field unnoticed."},

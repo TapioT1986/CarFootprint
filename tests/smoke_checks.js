@@ -608,5 +608,23 @@ async () => {
     await run(ids, 'other ownership');
     await wait(350); opened.forEach(d => { d.open = false; }); HEAVY.forEach((k, i) => { $(k).open = was[i]; }); $('toEnd').value = toEnd0; NC = ncKeep; cars = keep; await wait(30); carOpen.clear(); renderNc(); renderCars(); update(); save(); scrollTo(0, 0);
   }
+  // 37. Models that ended before WLTP are in the search (user feedback 20.12.2026: no Toyota Avensis): NEDC figures for every model year, NEDC tax
+  //     table, a plausible price also without one of their own, and the rows come last so that older share links keep their row numbers
+  {
+    const keep = cars, find = q => { const e = $('pickown'); e.value = q; e.dispatchEvent(new Event('input', {bubbles:true})); const r = [...$('sgown').querySelectorAll('button')].map(b => b.textContent); closeSugg(e); e.value = ''; return r; };
+    for (const q of ['avensis', 'volvo v70', 'nissan note', 'honda cr-v diesel', 'skoda yeti', 'toyota verso', 'golf plus', 'mazda 6', 'honda insight'])
+      if (!find(q).length) problems.push(`${lang}: no matches for "${q}"`);
+    if (find('mercedes nan').length) problems.push(`${lang}: the search offers cars without a model name`);
+    const late = CATALOG.findIndex(r => 'BDH'.includes(r[2]) && r[3] == null), rest = CATALOG.slice(late);
+    if (late < 500 || rest.some(r => r[3] != null || !'BDH'.includes(r[2]) || !r[11].length || !(r[6] > 0))) problems.push(`${lang}: the NEDC-only models are not a complete block at the end of the catalogue`);
+    const r = findRow(['Toyota', 'Avensis', 'B']);
+    for (const a of [CUR_YEAR - 2012, CUR_YEAR - 2018]) { const c = carFromRow(r, a), n = r[11].find(x => x[0] === CUR_YEAR - a);
+      if (c.fuel !== n[1] || !isNedc(c) || !c.std || !(c.real > 1.3)) problems.push(`${lang}: Avensis ${CUR_YEAR - a} gets ${c.fuel} l and factor ${c.real}`);
+      c.tax = ''; const g1 = Math.round(c.fuel*CO2_L.B), tx = vehicleTax(c); if (Math.abs((tx.base ?? tx) - VTAX.t1[g1]*3.65) > 0.5) problems.push(`${lang}: Avensis ${CUR_YEAR - a} is not taxed by the NEDC table`); }
+    const k = CATALOG.findIndex((x, i) => !MV0[i] && x[2] === 'B' && x[3] == null), old = carFromRow(CATALOG[k], 10);
+    if (!old.priceAuto || !(old.price > 3000 && old.price < 15000)) problems.push(`${lang}: ${old.name}, 10 years, is priced at ${old.price}`);
+    cars = [old]; renderCars(); if (!$('price0').closest('.field').textContent.includes(T('price_rough').slice(3, 15))) problems.push(`${lang}: a rough price is not marked as one`);
+    cars = keep; carOpen.clear(); renderCars(); update();
+  }
   return problems;
 }

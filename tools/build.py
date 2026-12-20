@@ -47,6 +47,8 @@ REGISTER_DATE = 2026.75
 # WLTP CO2 (g/km) per litre of fuel burnt, used to turn the register's CO2
 # figure into a consumption figure.
 CO2_PER_LITRE = {"B": 23.3, "H": 23.3, "D": 26.4}
+# Sold only as full hybrids, but the register has no hybrid class for many of the older cars and they would count as petrol.
+ALWAYS_HYBRID = {("TOYOTA", "PRIUS"), ("HONDA", "INSIGHT")}
 
 # Register fuel/hybrid codes -> our powertrain letters.
 # 04 = electric; hybrid class 01 = plug-in, 02 = full hybrid; else 01/02 = petrol/diesel.
@@ -173,7 +175,7 @@ def build_realworld(root):
 # --- step 2: the model catalogue --------------------------------------------
 
 def build_catalog(sources):
-    """One row per brand + model + powertrain, from the Finnish register."""
+    """One row per brand + model + powertrain, from the Finnish register. Models with NEDC figures only come last."""
     reg = next(iter(sorted(sources.glob("TieliikenneAvoinData_*.csv"))), None)
     if reg is None:
         return None  # checked before importing pandas: sources/ may hold only small extracts
@@ -184,7 +186,7 @@ def build_catalog(sources):
 
     cols = ["ajoneuvoluokka", "ensirekisterointipvm", "kayttovoima", "sahkohybridinluokka",
             "merkkiSelvakielinen", "kaupallinenNimi", "suurinNettoteho", "omamassa",
-            "WLTP_Co2", "NEDC_Co2", "matkamittarilukema"]
+            "WLTP_Co2", "NEDC_Co2", "matkamittarilukema", "kayttoonottopvm"]
     df = pd.read_csv(reg, sep=";", encoding="latin-1", usecols=cols, dtype=str, low_memory=False)
     df = df[df.ajoneuvoluokka == "M1"]  # passenger cars only
 
@@ -213,6 +215,8 @@ def build_catalog(sources):
 
     df["model"] = [model_name(b, n) for b, n in zip(df.brand, df.kaupallinenNimi)]
     df = df[df.model.str.len() > 0]
+    hybrid = [(b.upper(), m.upper()) in ALWAYS_HYBRID for b, m in zip(df.brand, df.model)]
+    df.loc[pd.Series(hybrid, index=df.index) & (df.pt == "B"), "pt"] = "H"
 
     grouped = df.groupby(["brand", "model", "pt"]).agg(
         count=("year", "size"),
@@ -231,7 +235,9 @@ def build_catalog(sources):
         catalog.append([r.brand, r.model, r.pt, litres, int(r.count),
                         f"{r.year_lo}–{r.year_hi}", km_year])
 
-    # An electric or plug-in model with no electricity figure is useless here.
+    # Models that ended before WLTP (Toyota Avensis, Volvo V70 diesel, Nissan Note...) have no WLTP figure at all. They are
+    # handled below with their NEDC figures; until 12/2026 they were dropped here (user feedback: no Avensis in the search).
+    nedc_only = [c for c in catalog if c[2] in "BDH" and c[3] is None and c[1] != "NAN"]
     catalog = [c for c in catalog if c[2] in "EP" or c[3] is not None]
     catalog.sort(key=lambda c: (c[0], c[1], c[2]))
 
@@ -246,7 +252,32 @@ def build_catalog(sources):
     for r in per_year.itertuples():
         litres = round(r.median / CO2_PER_LITRE[r.pt], 1)
         nedc.setdefault((r.brand, r.model, r.pt), []).append([int(r.year), litres])
-    return catalog, nedc
+
+    # NEDC-only models: years, mileage per year and NEDC figures by the year the car was first taken into use anywhere.
+    # ensirekisterointipvm is the first registration in Finland, which makes used imports look too young (a C 220 CDI
+    # "of 2020"). They come last, so that the row numbers in older share links still point to the same models.
+    groups = dict(tuple(df.groupby(["brand", "model", "pt"])))
+    late = []
+    for row in nedc_only:
+        key, cars = tuple(row[:3]), groups[tuple(row[:3])]
+        use = pd.to_numeric(cars.kayttoonottopvm.str[:4], errors="coerce").fillna(cars.year)
+        if row[2] == "H" and (cars.kayttovoima == "02").mean() > 0.5:
+            continue  # diesel hybrid: the page would count it as petrol
+        by_year = []
+        for year, co2 in cars[cars.NEDC_Co2.between(50, 400)].groupby(use).NEDC_Co2:
+            if len(co2) >= MIN_CARS_PER_NEDC_YEAR:
+                by_year.append([int(year), round(co2.median() / CO2_PER_LITRE[row[2]], 1)])
+        if not by_year:
+            continue
+        age = REGISTER_DATE - use
+        km = cars.matkamittarilukema
+        per_year = (km / age)[(age >= 1) & km.between(1000, 1_500_000)].median()
+        late.append(row[:5] + [f"{int(use.quantile(0.05))}–{int(use.quantile(0.95))}",
+                               None if pd.isna(per_year) else int(round(per_year, -2))])
+        nedc[key] = by_year
+    late.sort(key=lambda c: (c[0], c[1], c[2]))
+    print(f"   {len(late)} models with NEDC figures only", file=sys.stderr)
+    return catalog + late, nedc
 
 
 def attach_nedc(catalog, nedc):
