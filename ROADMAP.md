@@ -75,6 +75,8 @@ Yksinkertaistettu alku julkaistiin 19.12.2026. Tilastosivulla näkyy 90 päivä�
 - 1.38: oma auto kysytään heti, ja tulos kerrotaan ensin selkokielellä. 1.39: perustelut avattavina otsikoina ja esimerkkiautot tiiviinä
   kortteina puhelimella. Koko sivu lyheni puhelimella 52 ruudusta noin 12:een, ja tulokset alkavat 3 ruudun päässä.
 - 1.41 (omistajan ehdotus): alapalkki myös tietokoneella, mukana autojen erot ja Jaa vertailu -nappi. Palkkiin ei lisätä muita toimintoja.
+- Käyttäjäpalaute 21.12.2026: sivu vaikutti sekavalta. Oman auton kulut pitäisi näyttää ensin ja eriteltyinä (esim. millä polttoaineen hinnalla), ja vasta sitten
+  hintahaarukka ja mahdollinen säästö. Ehdotus on valmis ja testattu paikallisessa haarassa `oma-auto-kulut`, ja se odottaa omistajan hyväksyntää.
 - Jatko seuraavan pikatestin (4.2) havaintojen mukaan. Ehdolla: samat vuosiluvut ovat sekä selkokielisessä listassa että tuloskorteissa.
 - Reunaehdot: ominaisuuksia ei poisteta ilman tarkkaa harkintaa (omistaja 19.12.2026), eivätkä laskennan tulokset, tallennukset ja vanhat
   jakolinkit muutu. Omistaja näkee ehdotuksen kuvina ennen julkaisua.
