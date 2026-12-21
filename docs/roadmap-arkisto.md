@@ -204,6 +204,15 @@ Katselmus 19.11.2026, verrattu Erkan poista-ai-slop-taitoon. Fontit omalta palve
 - **Bensiiniautot ilman omaa arviota** (72 mallia) saavat saman merkin bensiinimallien mediaanin: tyypillinen virhe 28 %, kaikkien merkkien mediaanilla 37 %.
 - **Vanhat mallit** (käyttäjäpalaute: Nissan Almeraa ei löydy): 69 mallia ja 68 600 autoa, vuodesta 2001 alkaen ensirekisteröidyt autot, joilla on NEDC-arvo.
 
+### Vanhan, halvan auton omistajat · koko M · ✅ tehty 21.12.2026 (versio 1.50, käyttäjäpalaute)
+- **Ongelma:** 25 vuotta vanha Corolla näytti 15 000 kilometrillä kalliimmalta (5 423 €/v) kuin vuoden 2021 Leaf (4 879 €/v), koska oletuksina olivat täyskasko ja korjaamohuolto. Omistajan
+  omilla luvuilla auto maksaa selvästi vähemmän. Epäedullinen oletus on perusteltu ostettavalle autolle, mutta nykyisessä autossa se saa vaihtamisen näyttämään liian kannattavalta.
+- **Oletukset:** kasko auton arvon mukaan (alle 3 000 € vain liikennevakuutus, 3 000–10 000 € osakasko, sitä kalliimpi täyskasko; omistajan päätös) ja nykyisen auton huolto 42–100 % perustasosta
+  arvon mukaan. Kuluerittelyssä voi valita Huollan itse. Sama Corolla maksaa nyt 4 249 €/v eli vähemmän kuin Leaf.
+- **Budjetti ja laina:** esimerkkiautot mahtuvat hintahaarukkaan (5 000 eurolla Prius ja Leaf), ja Ilman lainaa tarkoittaa, ettei lainaa lasketa.
+- **Koko:** auton pituus rekisteristä kortille ja hakuun. Korimalli jäi pois, koska valmistajat merkitsevät sen rekisteriin eri tavoin.
+- **Vaikutus:** täyskaskolla laskettuna kaikkien mallien tulokset ovat samat kuin versiossa 1.49. Vanhat jakolinkit näyttävät entiset luvut.
+
 ## Vaihe 6 – Uudet kysymykset
 
 ### 6.1 "Hae edullisin minun ajollani" · koko M–L · ✅ tehty 20.11.2026 (versio 0.86; suodatin käyttövoiman mukaan, ei vielä korimallia)

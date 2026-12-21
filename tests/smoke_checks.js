@@ -728,5 +728,28 @@ async () => {
     Object.assign(cars[0], {lease:'1', leaseMo:'399'}); renderCars(); update(); if (!near(sum(), calc(cars[0], G()).total, 6)) say(`a leased car: the rows make ${sum()}, not ${calc(cars[0], G()).total}`);
     cars = keep; $('pBens').value = pb; carOpen.clear(); renderCars(); update();
   }
+  // 42. Owners of old, cheap cars (user feedback 21.12.2026): cover by the car's value, thrifty servicing for a cheap current car, examples that fit
+  //     the budget, no loan at all when none is wanted, and the length of the cars; older links and saves keep their figures or typed values
+  {
+    const say = m => problems.push(`${lang}: old cheap car: ${m}`), keep = cars, vals = ['budget', 'own', 'bigger'].map(id => [id, $(id).value]), kind = $('insKind').selectedIndex, near = (a, b, d = 0.6) => Math.abs(a - b) < d;
+    const at = (price, more = {}) => Object.assign(newCar({pt:'B', price, age:10, odo:200000}), more), ins = c => calc(c, g()).ins;
+    $('insKind').selectedIndex = [...$('insKind').options].findIndex(o => o.defaultSelected); if (insKind() !== 'auto') say(`the default cover is ${insKind()}`);
+    for (const [price, sum] of [[2900, 200], [3000, 390], [10000, 390], [10500, 720]]) if (ins(at(price)) !== sum) say(`insurance for a car worth ${price} is ${ins(at(price))}, not ${sum}`);
+    if (ins(at(2000, {kasko: 150})) !== 350 || ins(at(20000, {kasko: 0})) !== 200) say('a typed premium does not hold'); $('insKind').value = 'part'; if (ins(at(2000)) !== 390) say('the choice for all cars does not hold'); $('insKind').value = 'auto';
+    const lv = (price, more) => calc(at(price, {mine:true, ...more}), g()).servLv; if (lv(2000) !== 0.42 || !near(lv(6500), 0.71, 0.01) || lv(12000) !== 1 || calc(at(2000), g()).servLv !== 1 || lv(2000, {serv:300}) !== 1 || lv(2000, {servK:'w'}) !== 1) say(`servicing levels ${[lv(2000), lv(6500), lv(12000)]}`);
+    const old = {...JSON.parse(JSON.stringify(at(15000))), kasko:520}, own = {...old, kasko:0}; if (migrateCars([old], 19)[0].kasko !== '' || migrateCars([own], 19)[0].kasko !== 0 || migrateCars([own], 19, 'none')[0].kasko !== '') say('an old save does not move to the new default');
+    const cheap = carFromRow(findRow(['Toyota', 'Corolla', 'B']), 24); cheap.mine = true; const tok = carToShare(cheap, 0); if (carFromShare(tok, 0, 19).servK !== 'w' || carFromShare(tok, 0, EX_VERSION).servK !== '') say('servicing of the current car in shared links');
+    const set = (b, o) => { $('own').value = o; $('budget').value = b; $('budget').dispatchEvent(new Event('input', {bubbles:true})); };
+    cars = examples(); renderCars(); update(); const n0 = cars.length; payPick = null;
+    for (const b of [5000, 2500, 12000]) { set(b, Math.min(b, 6000)); const over = cars.filter(c => c.exAuto && c.price > b); if (over.length || !cars.length) say(`with ${b} EUR the examples are ${cars.map(c => c.name + ' ' + c.price).join(', ')}`); if (b === 5000 && !cars.some(c => c.pt === 'H')) say('no hybrid example with 5 000 EUR'); }
+    if (cars.length !== n0) say(`${cars.length} examples after the budget came back, not ${n0}`);
+    document.querySelector('[data-pay=cash]').click(); cars = [carFromRow(findRow(['Nissan', 'LEAF', 'E']), 13), at(30000)]; renderCars(); update(); if (cars.some(c => calc(c, g()).loan)) say('a loan although none is wanted'); document.querySelector('[data-pay=part]').click(); if (!cars.some(c => calc(c, g()).loan)) say('no loan with part payment');
+    const cor = a => sizeOf(carFromRow(findRow(['Toyota', 'Corolla', 'B']), CUR_YEAR - a))[1]; if (!(cor(2005) < cor(2015) - 10)) say(`Corolla lengths ${cor(2005)} and ${cor(2015)}`);
+    const golf = findRow(['Volkswagen', 'GOLF', 'B']), astra = findRow(['Opel', 'ASTRA-G-CARAVAN', 'B']); if (CAR_SIZE.filter(Boolean).length < 850 || CAR_SIZE.some(s => s && !(s[0] > 240 && s[0] <= s[1] && s[1] <= s[2] && s[2] < 650)) || sizeTxt(sizeOf(carFromRow(golf, 5))).indexOf('–') < 0) say('car lengths');
+    cars = [Object.assign(carFromRow(astra, 22), {mine:true}), carFromRow(findRow(['Kia', 'Picanto', 'B']), 10)]; renderCars(); update(); if (!$('sz1').textContent.includes(T('sz_short')(sizeOf(cars[0])[1] - sizeOf(cars[1])[1]))) say(`the card says ${$('sz1').textContent}`);
+    $('finder').open = true; $('bigger').value = '1'; const L = sizeOf(cars[0])[1], hits = findCheapest(g(), ''); if (!hits.length || hits.some(o => !(sizeOf(o.c)[2] >= L - SIZE_TOL))) say(`the length limit lets ${hits.length} cars through`); renderFinder(); if (!$('biggerChk').checked || $('biggerChk').disabled) say('the length checkbox');
+    $('bigger').value = ''; if (findCheapest(g(), '').length <= hits.length) say('the length limit has no effect'); cars = [cars[1]]; renderFinder(); if (!$('biggerChk').disabled) say('the length checkbox works without a current car'); $('finder').open = false;
+    vals.forEach(([id, v]) => $(id).value = v); $('insKind').selectedIndex = kind; exGone.clear(); payPick = null; cars = keep; carOpen.clear(); renderCars(); update();
+  }
   return problems;
 }

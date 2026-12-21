@@ -77,6 +77,7 @@ Yksinkertaistettu alku julkaistiin 19.12.2026. Tilastosivulla näkyy 90 päivä�
 - 1.41 (omistajan ehdotus): alapalkki myös tietokoneella, mukana autojen erot ja Jaa vertailu -nappi. Palkkiin ei lisätä muita toimintoja.
 - 1.49 (käyttäjäpalaute 21.12.2026: sivu vaikutti sekavalta): nykyisen auton vuosikulu näkyy heti auton valinnan jälkeen, erittely perusteineen ja omine lukuineen on
   otsikon Kuluerittely takana (omistajan toive), ja vasta sen jälkeen tulevat vaihdon säästö ja hintahaarukka. Seurataan pikatestissä, löytyykö erittely.
+- 1.50 (käyttäjäpalaute 21.12.2026, vanhojen ja halpojen autojen omistajat): kasko ja huolto auton arvon mukaan, esimerkit budjettiin, Ilman lainaa ja auton pituus. Ks. arkisto.
 - Jatko seuraavan pikatestin (4.2) havaintojen mukaan. Ehdolla: samat vuosiluvut ovat sekä selkokielisessä listassa että tuloskorteissa.
 - Reunaehdot: ominaisuuksia ei poisteta ilman tarkkaa harkintaa (omistaja 19.12.2026), eivätkä laskennan tulokset, tallennukset ja vanhat
   jakolinkit muutu. Omistaja näkee ehdotuksen kuvina ennen julkaisua.
@@ -280,7 +281,7 @@ Tehdään, jos käyttäjät kysyvät tai lähde löytyy.
 | Kohta | Mitä puuttuu |
 |---|---|
 | 3.1.1 Historia ja tulevaisuus | Menneiden vuosien ajoneuvoverot (nyt nykyinen taso) |
-| 6.1 Hae edullisin | Suodatin koon tai korimallin mukaan; rekisterissä ei ole tietoa |
+| 6.1 Hae edullisin | Suodatin korimallin tai tavaratilan mukaan: rekisterin korimalli on epäyhtenäinen eikä tavaratilaa ole (pituus on käytössä, versio 1.50) |
 | 6.2 Ilman omaa autoa | Vuokra- ja yhteiskäyttöauton hinnat, usean vyöhykkeen liput, tavallinen pyörä ja kuormapyörä, kaupunkipyörät, kimppakyyti, kotiinkuljetus, pitkän matkan bussit, perheen koko, matkojen pituusjakauma ([selvitys](docs/selvitykset.md#ilman-omaa-autoa-62-ja-621)) |
 | 6.4 Toimintasädehaku | Ennen 2020 rekisteröidyt sähköautot (EEA 2018–2019 tai Yhdysvaltain EPA, molemmat katkolla); oma raja lataushybridin sähköajolle |
 | 7.4 Renkaanvaihdot | Rengashotellin hinta useammasta kuin yhdestä lähteestä |

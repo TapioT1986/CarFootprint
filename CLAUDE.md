@@ -64,6 +64,7 @@ data/catalog.json     874 models (register 30.9.2026; last 69 = models that ende
                       kWh/100km, kWh n, model real-world factor, its n, [[year, NEDC l/100km]...]]
 data/realworld.json   brand/fleet real-world factors (EEA OBFCM)
 data/prices.json      default prices; the page shows their month
+data/car_size.json    length per catalogue row (Traficom register), from tools/car_size.py
 data/list_prices.json   value when new of 10 hybrids from Finnish list prices, with sources; by hand, check about once a year
 data/link_rows.json   row orders of the older share links (frozen, do not edit)
 data/changelog.json   'What's new' list on the page (newest first; fb = from user feedback)
@@ -85,7 +86,7 @@ Build: `python tools/build.py` (rebuilds index.html from data/). Catalogue refre
 Ajoneuvorekisteri.zip (opendata.traficom.fi/Content/Ajoneuvorekisteri.zip, ~206 MB), extract the CSV as
 TieliikenneAvoinData_<date>.csv into a folder with only it and eea_fi_2025*range*.csv (add_electricity takes the first
 eea_fi_* file, so the 2020-2024 range files must not sit beside it), set REGISTER_DATE in build.py to the extract date,
-run `py tools/build.py --sources <folder>`, then `py tools/budget_values.py --write`, `py tools/city_ratio.py --write`, `py tools/car_mass.py <register csv>` and a
+run `py tools/build.py --sources <folder>`, then `py tools/budget_values.py --write`, `py tools/city_ratio.py --write`, `py tools/car_mass.py <register csv>`, `py tools/car_size.py <register csv>` and a
 plain build (look for the warning about models lost from older share links); update register counts and dates in the notes (m-ex, m-src). The mileage shortcut chips (12 600 / 15 300 / 20 800)
 are the medians B / all / D of the same km per year (build.py prints 'typical B' etc.; all = median of every car): update them with a new extract. With the large source CSVs in
 `sources/` (not committed): `python tools/build.py --sources sources`.
@@ -132,6 +133,8 @@ are the medians B / all / D of the same km per year (build.py prints 'typical B'
   WLTP consumption is measured at the socket, so it already includes normal charging losses; the `loss` field (10 %)
   is an extra for household-socket charging (ADAC 8/2026: socket ~15 %, wallbox < 7 %), labelled as such on the page.
 - Example cars follow the maximum price (budget): Golf petrol, Toyota hybrid, most common EV that fits.
+  If none of a slot's candidates fits (e.g. 5 000 EUR), commonCar() takes the most common catalogue model of the powertrain that does, and if there is none the example is left
+  out (petrol always stays); redoExamples() brings it back when the budget allows (exGone). exampleCar() can return null.
   Petrol slot: petrol Golf (register ends at 2020) or Golf eTSI (BUDGET_CARS 7th field = register pt 'H'),
   youngest that fits, petrol Golf on a tie; name gets "(kevythybridi)".
 - Example-car values when new (v0): tools/budget_values.py (xlrd, pure Python) reads the Tax Administration's
@@ -168,11 +171,21 @@ are the medians B / all / D of the same km per year (build.py prints 'typical B'
   splits an old default `other` and leaves a custom one whole with traf = kasko = 0; y-links before v8 with X get the
   same in carFromShare(). EX_VERSION 9: untouched old defaults (traf 200, kasko = OLD_KASKO) move to INS_DEF.
   Share letters Y = traf, Z = kasko.
-- Insurance choice (global `insKind`, last in GIDS so old link letters stay): full / partial / none comprehensive, in
+- Insurance choice (global `insKind`, last in GIDS so old link letters stay): full / partial / none / auto (index 3, the default since 1.50), in
   More settings above Financing with visible sources (ins_src). kaskoDef(pt) = INS_DEF kasko, x 0.37 for partial
   (Taloustaito 26.9.2025: partial 86 vs full 231 EUR/yr, 4 insurers; ratio chosen as the pessimistic option), 0 for none.
-  Changing it moves cars whose kasko equals the previous default (insPrev, set in update()). The cost table shows the
-  chosen cover and a source link (or 'assumption, no source') on every row.
+  The cost table shows the chosen cover and a source link (or 'assumption, no source') on every row.
+  By value (1.50, owner 2026-12-21, limits CHEAP 3 000 and DEAR 10 000 EUR are an assumption; no statistics on cover by age were found): kindOf(c) = none below 3 000,
+  partial up to 10 000, full above, full for leased and company cars. c.kasko is '' (automatic) or the user's own figure; always read it with kaskoOf(c). EX_VERSION 20:
+  an untouched old default becomes '', links before y20 without insKind get full cover, so they show the sender's figures.
+- Servicing level (1.50): servLevel(c, G) multiplies servicing. c.servK 'd' the owner does it (0.21, parts only, assumption) / 'l' thrifty (0.42 = LVL.servLvl.b) / 'w' garage (1), share
+  letter s; '' = for the current car 0.42 up to 3 000 EUR rising evenly to 1 at 10 000 EUR (no step at a limit), 1 for all others, because the condition of a car you buy is not
+  known. The automatic level applies only while serv and servLvl are untouched. Why: a pessimistic default for the current car makes switching look too good. Cases 38-41,
+  smoke check 42 (also examples, no loan and length).
+- Car length (1.50): data/car_size.json from tools/car_size.py (stdlib, register extract; run it with car_mass.py after a catalogue refresh) = 10th percentile, median, 90th
+  percentile in cm, three more for cars registered 2001-2007. sizeOf(c), sizeText(c) on the card (`#sz<i>`), global `bigger` (last in GIDS) = finder limit 'at least as long as my
+  current car' (the 90th percentile of the model against the median of the current one, 5 cm to spare). The register's body type (korityyppi) is NOT usable: VW marks the ID.3 as
+  an estate. No boot volume. Notes m-size.
 - Tipping points (`tipping()`, `#sens`): winnerOf(totals) is the cheapest car; for km, pB/pD/pE (only if some car uses it),
   years and a common depreciation factor, tipSearch() scans 48 steps (years: whole years) from the current value each way
   and bisects the first change; the two nearest (relative distance) are shown, rounded towards the tipping side (finer when
@@ -333,7 +346,7 @@ are the medians B / all / D of the same km per year (build.py prints 'typical B'
   news_fb). Feedback is anonymous and the feedback repo private, so this is the only reply users see: add a row whenever a change
   made from feedback is published (no names, no feedback text). fb_thanks points to it.
 - Limitations (`m-lim`, first notes item FI/EN, owner 2026-12-18: keep it up to date): what the calculator does not cover
-  (passenger cars only, powertrains, Finland only, private person, model averages, no body type, cars as alternatives, no
+  (passenger cars only, powertrains, Finland only, private person, model averages, length but no boot volume or body type, cars as alternatives, no
   separate big repairs). Whenever a release adds or removes such a limit (vans, entrepreneurs, gas cars, households...), update
   the item and its "päivitetty / updated" date in the same push.
 - Search engines: <head> has canonical and schema.org WebApplication JSON-LD; <body> starts with a <noscript> summary
@@ -391,6 +404,7 @@ are the medians B / all / D of the same km per year (build.py prints 'typical B'
 - Payment choice (`[data-pay]`, payState/setPay/renderPay) is derived from `own` vs `budget` (0 = loan, ≥ budget = cash,
   else part) and is not stored: saves and links keep only `own`. Cash follows budget changes (listener before update).
   `own` counts as changed in moreCount() only in the 'part' state.
+  The 'cash' choice reads "Ilman lainaa / No loan" and since 1.50 means it: g().noLoan leaves every car but the current one without a loan, also above the budget or with a charger.
 - Long hints fold: an I18N string with '¦' shows the part before it and puts the rest (sources included) in
   `details.fold` ("Perustelut ja lähteet"; '¦¦' = user guidance, old name "Lisätietoja ja lähteet", fold_i) via fold(); applyLang and the card/cost-table renders call it. Owner's rule: keep
   information and sources on the page, fold them away. Result card shows total, monthly, financing, emissions; energy price

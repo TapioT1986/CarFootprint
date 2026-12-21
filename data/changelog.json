@@ -1,6 +1,15 @@
 {
  "description": "Changes shown in the page's 'What's new' list (newest first). fb = made from user feedback (thumbs, bug reports, comments). No names or feedback text, only what changed. Add a row whenever a change made from feedback is published.",
  "items": [
+  {"date": "2026-12-21", "ver": "1.50", "fb": true,
+   "fi": "Vanhan, halvan auton kulut eivät ole enää yläkanttiin. Kaskon oletus tulee auton arvosta: alle 3 000 € vain liikennevakuutus, 3 000–10 000 € osakasko ja sitä kalliimpi täyskasko. Halvan nykyisen auton huolto lasketaan säästeliäällä tasolla, ja Kuluerittelyssä voi valita Huollan itse.",
+   "en": "The costs of an old, cheap car are no longer overestimated. The default cover follows the car's value: under €3,000 motor liability only, €3,000–10,000 partial cover, above that full cover. Servicing of a cheap current car is calculated at a thrifty level, and the Cost breakdown has the choice I service it."},
+  {"date": "2026-12-21", "ver": "1.50", "fb": true,
+   "fi": "Esimerkkiautot mahtuvat nyt aina hintahaarukkaan, kun sellaisia löytyy: esimerkiksi 5 000 eurolla näkyvät Toyota Prius ja Nissan Leaf. Maksutapa Ilman lainaa ei laske lainaa millekään vertailuautolle.",
+   "en": "The example cars now always fit the price range when such cars exist: with €5,000, for example, you see a Toyota Prius and a Nissan Leaf. The payment choice No loan leaves out the loan for every car you compare."},
+  {"date": "2026-12-21", "ver": "1.50", "fb": true,
+   "fi": "Auton kortti kertoo auton pituuden ja vertaa sitä nykyiseen autoosi. Kohdassa Hae edullisin voi hakea vain autoja, jotka ovat vähintään nykyisen autosi pituisia.",
+   "en": "The car card tells the car's length and compares it with your current car. Find the cheapest can be limited to cars at least as long as your current one."},
   {"date": "2026-12-21", "ver": "1.49", "fb": true,
    "fi": "Nykyisen autosi kulut näkyvät nyt heti, kun olet valinnut autosi. Avaa Kuluerittely, niin näet, mistä summa koostuu: esimerkiksi litrat ja polttoaineen hinta, mitä huoltoon kuuluu ja milloin renkaat oletetaan vaihdettavan. Voit kirjoittaa tilalle omat lukusi. Vasta sen jälkeen tulevat hintahaarukka ja arvio siitä, paljonko vaihtamalla säästäisi.",
    "en": "What your current car costs now shows as soon as you have picked it. Open Cost breakdown to see what the sum is made of: for example the litres and the fuel price, what servicing includes and when tyres are assumed to be replaced. You can enter your own figures instead. The price range and an estimate of what changing cars would save come after that."},

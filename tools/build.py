@@ -874,6 +874,9 @@ def main():
     # A sixth field marks a diesel hybrid, which may share its name with a petrol one.
     mass = {(*r[:3], len(r) > 5): r[3] for r in json.loads((root / "data" / "car_mass.json").read_text(encoding="utf-8"))["rows"]}
     page = page.replace("__CAR_MASS__", json.dumps([mass.get((*r[:3], burns_diesel(r)), 0) for r in catalog], separators=(",", ":")))
+    # Length of the cars per row, cm: [10th percentile, median, 90th percentile], 0 = unknown (tools/car_size.py, Traficom register)
+    size = json.loads((root / "data" / "car_size.json").read_text(encoding="utf-8"))["rows"]
+    page = page.replace("__CAR_SIZE__", json.dumps([size.get(row_name(r), 0) for r in catalog], separators=(",", ":")))
     page = page.replace("__PHIST__", json.dumps(prices.get("history"), separators=(",", ":")))
     # Periodic inspections and model lifetime, fetched by tools/update_inspection.py
     insp = inspection_for_page(catalog, root)

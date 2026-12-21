@@ -95,6 +95,29 @@ def vehicle_tax(car, vtax, cur_year):
     return (base + prop) * 3.65   # cents per day -> euros per year
 
 
+# Comprehensive cover by the car's value (EUR/yr, full cover by powertrain) and the servicing level of the current car (1.50)
+FULL_COVER = {"B": 520, "D": 520, "H": 520, "P": 700, "E": 835}
+CHEAP, DEAR = 3000, 10000
+SERVICE_DEFAULT = {"B": 400, "D": 550, "H": 400, "P": 450, "E": 250}
+
+
+def cover(c):
+    """The typed premium, or by value: under 3 000 none, up to 10 000 partial (37 % of full, to the nearest 5 EUR), then full."""
+    if c["kasko"] != "":
+        return c["kasko"]
+    full = FULL_COVER[c["pt"]]
+    return 0 if c["price"] < CHEAP else round(full * 0.37 / 5) * 5 if c["price"] <= DEAR else full
+
+
+def service_level(c, G):
+    chosen = {"d": 0.21, "l": 0.42, "w": 1.0}.get(c.get("servK", ""))
+    if chosen:
+        return chosen
+    if not c.get("mine") or c.get("lease") or c.get("ben") or G.get("servL", 1) != 1 or c["serv"] != SERVICE_DEFAULT[c["pt"]]:
+        return 1.0
+    return 0.42 + 0.58 * min(1, max(0, (c["price"] - CHEAP) / (DEAR - CHEAP)))
+
+
 def tyre_cost(c, km):
     """Summer + winter set at the rim size; each set covers half the km; replaced when worn out or at max age."""
     rim = c.get("rim", TYRES["default_rim"])
@@ -157,13 +180,13 @@ def compute(case, vtax, cur_year):
         energy *= (km - ben_w) / km if be == "u" else 0
     tax = 0 if "v" in inc else vehicle_tax(c, vtax, cur_year) if c["tax"] in ("", None) else float(c["tax"])
     # price levels from the "Other costs" settings (share of the default; 1 = default)
-    serv = 0 if "s" in ex or "s" in inc else c["serv"] * serv_factor(pt, c["odo"], c["odo"] + km * lease_years) * G.get("servL", 1)
+    serv = 0 if "s" in ex or "s" in inc else c["serv"] * serv_factor(pt, c["odo"], c["odo"] + km * lease_years) * G.get("servL", 1) * service_level(c, G)
     tyres = tyre_cost(c, km) * G.get("tyreL", 1) + G.get("swap", 0)  # swap: tyre changes at a shop
     if c.get("tyreY") not in (None, ""):
         tyres = c["tyreY"]  # the user's own yearly figure
     if "t" in ex or "t" in inc:
         tyres = 0
-    other = tyres + (0 if "o" in ex or be == "f" else c["other"]) + chg + (0 if "i" in inc else c["traf"] + c["kasko"]) + tax + serv
+    other = tyres + (0 if "o" in ex or be == "f" else c["other"]) + chg + (0 if "i" in inc else c["traf"] + cover(c)) + tax + serv
     ben_v = ben_c = 0
     if be:
         y, u = cur_year - round(c["age"]), be == "u"
