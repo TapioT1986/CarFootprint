@@ -60,10 +60,11 @@ tools/city_ratio.py   city/highway consumption ratios from UK VCA WLTP phase dat
 tools/update_prices.py  fuel and electricity prices from StatFin (khi/11xx, ehi/13rb) + 15-year ranges (CPI khi/11xs)
 .github/workflows/update-prices.yml  runs update_prices + build on the 5th of each month
 .github/workflows/update-inspection.yml  runs update_inspection + build on 20 May/June/July (Traficom's spring release)
-data/catalog.json     804 models (register 30.9.2026; the last 8 = rarer fuel of same-named hybrids, the 198 before them have NEDC figures only): [brand, model, pt, WLTP l/100km, count, "years", km/yr,
+data/catalog.json     874 models (register 30.9.2026; last 69 = models that ended before 2008, before them 8 = rarer fuel of same-named hybrids, before them the NEDC-only ones): [brand, model, pt, WLTP l/100km, count, "years", km/yr,
                       kWh/100km, kWh n, model real-world factor, its n, [[year, NEDC l/100km]...]]
 data/realworld.json   brand/fleet real-world factors (EEA OBFCM)
 data/prices.json      default prices; the page shows their month
+data/list_prices.json   value when new of 10 hybrids from Finnish list prices, with sources; by hand, check about once a year
 data/link_rows.json   row orders of the older share links (frozen, do not edit)
 data/changelog.json   'What's new' list on the page (newest first; fb = from user feedback)
 data/version.json     page version number and date (header); raised by build.py --release (0.01) or --patch (0.001)
@@ -103,7 +104,14 @@ are the medians B / all / D of the same km per year (build.py prints 'typical B'
   Page: nedcOnly(c) makes isNedc() true for all their model years (consumption, gap, tax table 1). ALWAYS_HYBRID moves old Priuses and Insights without a hybrid class
   from petrol to H. estPrice() = valueNew(r) x depreciation: MV0, else for H the v0 of the
   same model as P, else B (sisterPt(); 1.47, owner 2026-12-21; P within 15 % of the hybrid's own estimate for 13 of 13 models, B for 20 of 27; EX_VERSION 18 moves automatic prices in saves), else
-  roughV0(r) = median v0 of the powertrain. priceSrc() gives the text (price_rough, _b, _p); the finder still needs an own MV0. 12 hybrids still get the median.
+  roughV0(r) = makeV0(r) for petrol cars (median of the make's petrol models, at least 3; typical error 28 % against 37 % with all makes; the make does not help other
+  powertrains; 1.48) or the median v0 of the powertrain. priceSrc() gives the text (price_rough, _b, _p, _m, price_list); the finder still needs an own MV0.
+- List prices (1.48, owner 2026-12-21): data/list_prices.json = middle of the Finnish list prices for hybrids with fewer than 5 tax decisions, all within 10 % of the 2-4 decisions
+  there are. budget_values.py writes them into v0 and lists the rows in list_price_rows -> LIST_ROWS on the page. SAME_CAR maps S-Cross -> SX4 and the FORD-CNG-TECHNIK Mondeo -> Ford.
+  EX_VERSION 19 recalculates every automatic price in older saves.
+- Models that ended before 2008 (1.48, user feedback: no Nissan Almera): build_catalog() adds from cars registered since OLD_FIRST_YEAR 2001 the B/D/H models that are not
+  otherwise in the catalogue and whose last model year is <= 2017, NEDC figures only, at the very end. Other rows still come from cars registered since 2008 only. Models that
+  ended before 2001 have no CO2 figure and stay out. car_mass.py uses the pre-2008 cars only for rows with fewer than 20 newer ones.
   Rows named 'NAN' (no model name in the register) are left out of the search. Smoke check 37.
 - Diesel hybrids (1.45, owner 2026-12-20): r[12] = 1 on H and P rows that burn diesel (register fuel code 02 or 44, build.DIESEL_CODES; 9 H and 7 P rows). Until then they were
   petrol hybrids. A hybrid row holds only the cars of its majority fuel. Page: burnsD(c) decides fuel price, emission factor, CO2 per litre, EEA 'd' / 'de' factor (no model figure for P:
@@ -111,7 +119,7 @@ are the medians B / all / D of the same km per year (build.py prints 'typical B'
   level. Names: ptLabel / rowPt use T('ptd'); T('pt') stays the list of powertrains in the card's select. EX_VERSION 17 moves old saves. The helper tools (car_mass, city_ratio,
   budget_values: own fuel needs >= 20 decisions, else both) use build.burns_diesel(row). New catalogue rows: diesel ones after the other NEDC-only rows. Cases 35-36, smoke check 38.
 - Rarer fuel of a hybrid (1.46, owner 2026-12-21: petrol V60 Cross Country was missing): brand + model + powertrain no longer identifies a hybrid row. The main row has
-  the more common fuel; the other fuel (>= MIN_CARS_OTHER_FUEL 30 cars) has a row in the block at the very END of the catalogue, with r[12] = 1 (diesel) or 0 (petrol, main
+  the more common fuel; the other fuel (>= MIN_CARS_OTHER_FUEL 30 cars) has a row in a block of its own near the end of the catalogue, with r[12] = 1 (diesel) or 0 (petrol, main
   row is diesel). build.py keeps catalogue, NEDC lists and fuel flags as parallel lists; car_mass.json rows have a 6th field 1 for diesel hybrids. Page: findRow(p) compares
   p[12] and falls back to the main row (older saves, 3-field picks), so pass the row itself (pick:r), never [r[0], r[1], r[2]].
   roughV0() leaves out every row with r[12], so extra rows do not move the rough prices. Smoke check 39.

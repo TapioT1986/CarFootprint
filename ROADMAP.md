@@ -185,10 +185,8 @@ näyttää sen englanninkielisellä otsikolla. Verkkotunnus on rekisteröity 17.
 - ✅ Samannimisen hybridin harvinaisempi polttoaine on luettelossa, kun autoja on vähintään 30 (versio 1.46, ks. arkisto). Puuttumaan jäi vain Peugeot 3008
   HYbrid4 -diesel 2012–2016 (66 autoa, liian vähän vuotta kohti NEDC-lukuun) ja yhdeksän mallia, joissa autoja on alle 30.
 - ✅ Vanhat jakolinkit avaavat oikeat autot, ja uudet linkit eivät riipu luettelon järjestyksestä (versio 1.47, ks. arkisto).
-- **Karkea hinta:** 18 hybridimallia sai arvion saman mallin ladattavasta tai bensiiniversiosta (versio 1.47, ks. arkisto). Vielä 12 mallia käyttää kaikkien hybridien
-  mediaania 43 400 €, joka on niistä pienille liian suuri: Dacia Bigster, Ford Mondeo, Honda Insight, Hyundai Bayon, Lexus LBX, Mitsubishi ASX, Nissan Juke ja X-Trail,
-  Renault Arkana, Captur ja Symbioz sekä Suzuki S-Cross. Niille tarvitaan maahantuojien hinnastot.
-- **Ennen vuotta 2008 loppuneet mallit** (81 mallia, 106 000 autoa, esim. Nissan Almera ja Primera, Volkswagen Bora) puuttuvat. NEDC-arvo on useimmilla.
+- ✅ Kaikilla hybrideillä on nyt oma tai saman mallin hinta-arvio (versiot 1.47 ja 1.48, ks. arkisto). Listahinnat (`data/list_prices.json`) tarkistetaan käsin kerran vuodessa.
+- ✅ Ennen vuotta 2008 loppuneet mallit, kuten Nissan Almera, ovat luettelossa vuodesta 2001 alkaen (versio 1.48, ks. arkisto). Sitä vanhemmilta puuttuu CO₂-lukema.
 
 #### 3.1 Epävarmuus: suuret korjaukset · koko M · osin tehty, vaatii lähteen
 - Tehty: jälleenmyyntiarvon vaihteluväli ja kääntöpisteet, joissa kaikkien autojen arvonalenema muuttuu yhtä paljon.
@@ -308,6 +306,7 @@ Alkuperäiset tekstit [arkistossa](docs/roadmap-arkisto.md). Muutokset versiosta
 | 5.6 (osa) Dieselhybridit dieselillä | 1.45 |
 | 5.6 (osa) Samannimisten hybridien molemmat polttoaineet | 1.46 |
 | 5.6 (osa) Hybridien karkeat hinnat ja vanhat jakolinkit | 1.47 |
+| 5.6 (osa) Listahinnat ja ennen vuotta 2008 loppuneet mallit | 1.48 |
 | 6.1 Hae edullisin | 0.86 |
 | 6.2 ja 6.2.1 Ilman omaa autoa, joukkoliikenne ja ehdotus | 0.89, 1.34 |
 | 6.4 Haku toimintasäteen mukaan | 1.22 |

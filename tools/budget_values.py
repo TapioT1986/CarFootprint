@@ -22,7 +22,8 @@ picking any model on the page can fill in an estimated price: same make, powertr
 hybrids, under 6 % = plug-in hybrid; "Diesel ja sähkö" for the catalogue's diesel hybrids), and the Tax
 Administration's model name equal to the catalogue name, else sharing its first word (the model family:
 "ID.3 PRO 150 KW" -> "ID.3"). At least 5 decisions, or no estimate. A hybrid with fewer than 20 decisions of its
-own fuel takes petrol and diesel hybrids together (Volvo V60 plug-in, Mercedes C 180).
+own fuel takes petrol and diesel hybrids together (Volvo V60 plug-in, Mercedes C 180). Hybrids that still have none take the
+middle of the importer's list prices (data/list_prices.json, by hand); their rows are listed in "list_price_rows".
 """
 import datetime as dt
 import json
@@ -113,6 +114,9 @@ def norm_name(t):
 
 MIXED = ("Bensiini ja sähkö", "Diesel ja sähkö")  # hybrids: petrol, diesel
 MIN_OWN_FUEL = 20  # decisions; a hybrid with fewer of its own fuel takes both fuels
+# catalogue name -> the Tax Administration's name for the same car (S-Cross is the SX4 S-Cross; Mondeo hybrids are registered under a
+# subsidiary's name)
+SAME_CAR = {("SUZUKI", "S-CROSS"): ("SUZUKI", "SX4"), ("FORD-CNG-TECHNIK", "MONDEO"): ("FORD", "MONDEO")}
 
 
 def fuel_ok(r, pt, mixed=MIXED):
@@ -131,7 +135,7 @@ def fuel_ok(r, pt, mixed=MIXED):
 
 
 def model_values(rows):
-    """v0 and number of decisions for every catalogue row (0 = no estimate)."""
+    """v0 and number of decisions for every catalogue row (0 = no estimate), and the rows whose v0 is a list price."""
     sys.path.insert(0, str(ROOT / "tools"))
     from build import EEA_BRAND_ALIASES, burns_diesel, norm  # noqa: E402
     catalog = json.loads((ROOT / "data" / "catalog.json").read_text(encoding="utf-8"))
@@ -139,11 +143,13 @@ def model_values(rows):
     for r in rows:
         if r["value"] > 0 and r["age"] >= 0:
             by_make.setdefault(norm(r["make"]), []).append(r)
-    v0s, ns = [], []
+    lists = {(r["brand"], r["model"], r["pt"]): round((r["low"] + r["high"]) / 200) * 100
+             for r in json.loads((ROOT / "data" / "list_prices.json").read_text(encoding="utf-8"))["rows"]}
+    v0s, ns, from_list = [], [], []
     for c in catalog:
-        make = norm(c[0])
+        make, model = SAME_CAR.get((norm(c[0]), norm(c[1])), (norm(c[0]), norm(c[1])))
         make = EEA_BRAND_ALIASES.get(make, make)
-        name = norm_name(norm(c[1]))
+        name = norm_name(model)
         if name.startswith(make + " ") or (name.startswith(make) and name[len(make):].isdigit()):
             name = name[len(make):].strip() or name  # "MAZDA6" -> "6"
         nospace = name.replace(" ", "")
@@ -165,9 +171,12 @@ def model_values(rows):
             v0s.append(round(statistics.median(r["value"] / dep_factor(r["age"]) for r in sel) / 100) * 100)
             ns.append(len(sel))
         else:
-            v0s.append(0)
+            v0 = lists.get(tuple(c[:3]), 0) if not burns_diesel(c) else 0
+            if v0:
+                from_list.append(len(v0s))
+            v0s.append(v0)
             ns.append(0)
-    return catalog, v0s, ns
+    return catalog, v0s, ns, from_list
 
 
 def main():
@@ -204,14 +213,14 @@ def main():
                           "a discontinued model's last model year (e-Golf 2020, Auris 2019) is kept as a cross-check.")
         path.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
         print(f"\nwrote {path.relative_to(ROOT)}")
-    catalog, v0s, ns = model_values(rows)
-    print(f"\nestimated v0 for {sum(1 for v in v0s if v)} of {len(catalog)} catalogue models")
+    catalog, v0s, ns, from_list = model_values(rows)
+    print(f"\nestimated v0 for {sum(1 for v in v0s if v)} of {len(catalog)} catalogue models, {len(from_list)} of them from list prices")
     if "--write" in sys.argv:
         mv = ROOT / "data" / "model_values.json"
         mv.write_text(json.dumps({
-            "description": "Estimated value when new (v0, EUR) for each row of data/catalog.json, same order; 0 = fewer than 5 matching tax decisions.",
+            "description": "Estimated value when new (v0, EUR) for each row of data/catalog.json, same order; 0 = fewer than 5 matching tax decisions. list_price_rows = rows whose v0 comes from data/list_prices.json.",
             "source": data["source"], "method": "tools/budget_values.py model_values(); see its docstring.",
-            "v0": v0s, "decisions": ns}, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
+            "v0": v0s, "decisions": ns, "list_price_rows": from_list}, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
         print(f"wrote {mv.relative_to(ROOT)}")
     return 0
 

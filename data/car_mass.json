@@ -461,6 +461,18 @@
   ["Hyundai", "Tucson", "H", 2200, 57, 1],
   ["Kia", "CEED", "H", 1960, 90, 1],
   ["Kia", "Sportage", "H", 2210, 50, 1],
-  ["Volvo", "V60", "H", 2290, 178, 1]
+  ["Volvo", "V60", "H", 2290, 178, 1],
+  ["Chrysler", "300C", "D", 2360, 262],
+  ["Mercedes-Benz", "B 200 CDI", "D", 2025, 288],
+  ["Mercedes-Benz", "CLS 320 CDI", "D", 2280, 265],
+  ["Mercedes-Benz", "E 200", "D", 2135, 21],
+  ["Mercedes-Benz", "E 320 CDI 4MATIC", "D", 2555, 232],
+  ["Mercedes-Benz", "S 320 CDI", "D", 2550, 287],
+  ["Peugeot", "307", "D", 1950, 157],
+  ["Saab", "9-5", "D", 2190, 265],
+  ["Skoda", "Roomster", "D", 1777, 272],
+  ["Toyota", "Hiace", "D", 3000, 299],
+  ["Volkswagen", "BORA", "D", 1830, 457],
+  ["Volkswagen", "Caddy Life", "D", 2335, 270]
  ]
 }

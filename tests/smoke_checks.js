@@ -614,10 +614,10 @@ async () => {
   //     table, a plausible price also without one of their own, and the rows come last so that older share links keep their row numbers
   {
     const keep = cars, find = q => { const e = $('pickown'); e.value = q; e.dispatchEvent(new Event('input', {bubbles:true})); const r = [...$('sgown').querySelectorAll('button')].map(b => b.textContent); closeSugg(e); e.value = ''; return r; };
-    for (const q of ['avensis', 'volvo v70', 'nissan note', 'honda cr-v diesel', 'skoda yeti', 'toyota verso', 'golf plus', 'mazda 6', 'honda insight'])
+    for (const q of ['avensis', 'volvo v70', 'nissan note', 'honda cr-v diesel', 'skoda yeti', 'toyota verso', 'golf plus', 'mazda 6', 'honda insight', 'nissan almera', 'almera 2003', 'nissan primera', 'vw bora'.slice(3), 'xsara picasso'])
       if (!find(q).length) problems.push(`${lang}: no matches for "${q}"`);
     if (find('mercedes nan').length) problems.push(`${lang}: the search offers cars without a model name`);
-    const late = CATALOG.findIndex(r => 'BDH'.includes(r[2]) && r[3] == null), rest = CATALOG.slice(late, CATALOG.length - CATALOG.filter(r => findRow(r.slice(0, 3)) !== r).length);
+    const late = CATALOG.findIndex(r => 'BDH'.includes(r[2]) && r[3] == null), rest = CATALOG.slice(late).filter(r => findRow(r.slice(0, 3)) === r);
     if (late < 500 || rest.some(r => r[3] != null || !'BDH'.includes(r[2]) || !r[11].length || !(r[6] > 0))) problems.push(`${lang}: the NEDC-only models are not a complete block at the end of the catalogue`);
     const r = findRow(['Toyota', 'Avensis', 'B']);
     for (const a of [CUR_YEAR - 2012, CUR_YEAR - 2018]) { const c = carFromRow(r, a), n = r[11].find(x => x[0] === CUR_YEAR - a);
@@ -644,9 +644,9 @@ async () => {
       if (r[2] === 'H' && t.g !== Math.round(c.fuel*26.4)) say(`${name}: CO2 ${t.g}`);
       if (c.serv !== PT_DEF.D.serv || !(c.fuel*c.real*(r[2] === 'P' ? 0.75 : 1) > 4 && c.fuel*c.real*(r[2] === 'P' ? 0.75 : 1) < 7.6)) say(`${name}: servicing ${c.serv}, ${c.fuel} x ${c.real} l`);
       if (ptLabel(c) !== T('ptd')[r[2]] || !labelOf(r).endsWith(T('ptd')[r[2]])) say(`${name} is called ${ptLabel(c)}`); }
-    const x5 = findRow(['BMW', '520D XDRIVE', 'H']), keys = ['fuel','real','serv','mass','kwh','batt','tax'], pickOf = (c, ks) => JSON.stringify(ks.map(k => c[k]));
+    const x5 = findRow(['BMW', '520D XDRIVE', 'H']), keys = ['fuel','real','serv','mass','kwh','batt','tax'], was = r => LINK_ROWS[1] ? LINK_ROWS[1].indexOf(CATALOG.indexOf(r)) : CATALOG.indexOf(r), pickOf = (c, ks) => JSON.stringify(ks.map(k => c[k]));
     const ref = carFromRow(x5, 4), same = (c, what) => { if (pickOf(c, keys) !== pickOf(ref, keys) || !burnsD(c)) say(`${what} gives ${pickOf(c, keys)}, not ${pickOf(ref, keys)}`); };
-    same(carFromShare(carToShare(ref, 0), 0, EX_VERSION), 'a shared link'); same(carFromShare('p' + CATALOG.indexOf(x5).toString(36) + oldChk(x5.slice(0, 3).join('|')) + '_A4', 0, 16), 'a link from version 1.44');
+    same(carFromShare(carToShare(ref, 0), 0, EX_VERSION), 'a shared link'); same(carFromShare('p' + was(x5).toString(36) + oldChk(x5.slice(0, 3).join('|')) + '_A4', 0, 16), 'a link from version 1.44');
     const old = {...ref, picked:[...x5.slice(0, 12)], fuel:6.1, real:1.23, serv:400, mass:1700}, up = o => { const c = newCar({...migrateCars([o], 16)[0], brand:undefined}); c.picked = findRow(o.picked); return c; };
     same(up(old), 'an old save'); const own = up({...old, fuel:5, autoFuel:false, serv:300}); if (own.fuel !== 5 || own.serv !== 300) say(`typed figures of an old save change to ${own.fuel} and ${own.serv}`);
     cars = []; cars.push(newCar({name:'x'})); renderCars(); const inp = $('pick0'); inp.value = labelOf(x5); inp.dispatchEvent(new Event('input', {bubbles:true})); await wait(20);
@@ -655,17 +655,17 @@ async () => {
     const corolla = carFromRow(findRow(['Toyota', 'Corolla', 'H']), 4); if (burnsD(corolla) || vehicleTax(corolla).prop || corolla.serv !== 400 || ptLabel(corolla) !== T('ptl').H) say('the Corolla changed too');
     cars = keep; carOpen.clear(); renderCars(); update();
   }
-  // 39. A hybrid sold with both fuels has a row for each (owner 21.12.2026: the petrol V60 Cross Country was missing). The rarer ones are the last
-  //     rows of the catalogue; the search, a shared link and a save must each lead to the right fuel, and old links and saves to the main row
+  // 39. A hybrid sold with both fuels has a row for each (owner 21.12.2026: the petrol V60 Cross Country was missing). The rarer ones are a block
+  //     of their own near the end of the catalogue; the search, a shared link and a save must each lead to the right fuel, and old links and saves to the main row
   {
-    const keep = cars, G = g(), say = m => problems.push(`${lang}: same-named hybrid: ${m}`), rare = CATALOG.filter(r => findRow(r.slice(0, 3)) !== r), n0 = CATALOG.length - rare.length;
+    const keep = cars, G = g(), say = m => problems.push(`${lang}: same-named hybrid: ${m}`), was = r => LINK_ROWS[1] ? LINK_ROWS[1].indexOf(CATALOG.indexOf(r)) : CATALOG.indexOf(r), rare = CATALOG.filter(r => findRow(r.slice(0, 3)) !== r), n0 = CATALOG.indexOf(rare[0]);
     if (rare.length < 8 || rare.some((r, i) => CATALOG[n0 + i] !== r) || byLabel.size !== CATALOG.length) say(`${rare.length} rows, ${byLabel.size} names for ${CATALOG.length} rows`);
     for (const r of rare) { const m = CATALOG.find(x => x[0] === r[0] && x[1] === r[1] && x[2] === r[2]), name = labelOf(r), c = carFromRow(r, 4), R = calc(c, G), d = dslRow(r);
       if (m === r || dslRow(m) === d || !(r[4] >= 30) || r[4] > m[4]) say(`${name} is not the rarer fuel`);
       if (rowId(m) === rowId(r) || findRow(r.slice(0, 3)) !== m) say(`${name}: the main row is not told apart`);
       if (c.picked !== r || burnsD(c) !== d || !(calc(c, {...G, pB:G.pB + 1}).energy > R.energy) === !d || !!vehicleTax(c).prop !== d) say(`${name} is calculated with the wrong fuel`);
       if (!(c.price > 5000) || !(c.fuel*c.real > 4.5 && c.fuel*c.real < 9.5)) say(`${name}: ${c.price} EUR, ${c.fuel} x ${c.real} l`);
-      const shared = carFromShare(carToShare(c, 0), 0, EX_VERSION), v146 = carFromShare('p' + CATALOG.indexOf(r).toString(36) + oldChk(r.slice(0, 3).join('|') + '|2'), 0, 17), saved = findRow(JSON.parse(JSON.stringify(c)).picked);
+      const shared = carFromShare(carToShare(c, 0), 0, EX_VERSION), v146 = carFromShare('p' + was(r).toString(36) + oldChk(r.slice(0, 3).join('|') + '|2'), 0, 17), saved = findRow(JSON.parse(JSON.stringify(c)).picked);
       if (shared.picked !== r || Math.abs(calc(shared, G).total - R.total) > 0.01) say(`${name}: a shared link opens ${labelOf(shared.picked)}`);
       if (saved !== r) say(`${name}: a save opens ${labelOf(saved)}`); if (!v146 || v146.picked !== r) say(`${name}: a link from version 1.46 opens another car`); }
     const v60 = labelOf(CATALOG.find(r => r[1] === 'V60 CROSS COUNTRY' && r[12] === 0)); cars = [newCar({name:'x'})]; renderCars(); let inp = $('pick0');
@@ -692,9 +692,13 @@ async () => {
     for (const [b, m, p, src] of [['Suzuki', 'Swift', 'B', 'price_rough_b'], ['Kia', 'CEED', 'P', 'price_rough_p'], ['Volkswagen', 'Tiguan', 'P', 'price_rough_p'], ['Fiat', '500', 'B', 'price_rough_b'], ['Hyundai', 'Ioniq', 'P', 'price_rough_p'], ['Toyota', 'Corolla', 'H', 'price_est']]) {
       const h = row(b, m, 'H'), s = row(b, m, p), c = carFromRow(h, 4); if (src !== 'price_est' && at(h)) continue; // has got an estimate of its own since
       if (c.price !== Math.floor(at(s)*depFactor(4)/100)*100 || priceSrc(h) !== T(src)) say(`${b} ${m} hybrid costs ${c.price}, ${priceSrc(h)}`); }
+    // hybrids with a list price (data/list_prices.json); petrol cars without an estimate take the typical value of their make (1.48)
+    const juke = row('Nissan', 'JUKE', 'H'), alm = row('Nissan', 'Almera', 'B'), nis = CATALOG.filter(r => r[0] === 'Nissan' && r[2] === 'B' && at(r)).map(at);
+    if (LIST_ROWS.size < 5 || [...LIST_ROWS].some(i => !MV0[i] || priceSrc(CATALOG[i]) !== T('price_list')) || at(juke) < 27000 || at(juke) > 36000) say(`the Juke hybrid costs ${at(juke)} new, ${priceSrc(juke)}`);
+    if (!at(alm) && (!nis.includes(valueNew(alm)) || priceSrc(alm) !== T('price_rough_m'))) say(`the Almera costs ${valueNew(alm)} new, ${priceSrc(alm)}`);
     const none = CATALOG.filter(r => r[2] === 'H' && !at(r) && !sisterPt(r)); if (none.some(r => priceSrc(r) !== T('price_rough') || valueNew(r) !== roughV0(r))) say('the rough price of the other hybrids changed');
     const sw = row('Suzuki', 'Swift', 'H'), old = {...carFromRow(sw, 4), price: 27000}, up = o => migrateCars([o], 17)[0].price;
-    if (!at(sw) && (up(old) !== estPrice(sw, 4) || up({...old, priceAuto: false}) !== 27000 || migrateCars([old], 18)[0].price !== 27000)) say(`an old save of the Swift costs ${up(old)}`);
+    if (!at(sw) && (up(old) !== estPrice(sw, 4) || up({...old, priceAuto: false}) !== 27000 || migrateCars([old], EX_VERSION)[0].price !== 27000)) say(`an old save of the Swift costs ${up(old)}`);
     if (!at(sw)) { cars = [carFromRow(sw, 4)]; renderCars(); if (!$('price0').closest('.field').textContent.includes(T('price_rough_b').slice(3, 40))) say('the card does not tell where the rough price comes from'); }
     cars = keep; carOpen.clear(); renderCars(); update();
   }

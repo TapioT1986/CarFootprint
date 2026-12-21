@@ -1,6 +1,12 @@
 {
  "description": "Changes shown in the page's 'What's new' list (newest first). fb = made from user feedback (thumbs, bug reports, comments). No names or feedback text, only what changed. Add a row whenever a change made from feedback is published.",
  "items": [
+  {"date": "2026-12-21", "ver": "1.48", "fb": true,
+   "fi": "Nissan Almera ja 68 muuta vanhaa mallia löytyvät nyt hausta, esimerkiksi Nissan Primera, Volkswagen Bora ja Citroen Xsara. Mukana ovat vuosina 2001–2007 myydyt mallit, joille on virallinen kulutuslukema.",
+   "en": "The Nissan Almera and 68 other older models are now in the search, such as the Nissan Primera, Volkswagen Bora and Citroen Xsara. They are models sold in 2001–2007 that have an official consumption figure."},
+  {"date": "2026-12-21", "ver": "1.48", "fb": false,
+   "fi": "Tarkempia hinta-arvioita: 12 hybridin, kuten Nissan Juken, Renault Capturin ja Dacia Bigsterin, arvo tulee nyt uusien autojen listahinnoista tai verotuspäätöksistä. Bensiiniautot, joilta oma arvio puuttuu, saavat saman merkin keskitason eivätkä enää kaikkien merkkien keskitasoa.",
+   "en": "Better price estimates: the value of 12 hybrids, such as the Nissan Juke, Renault Captur and Dacia Bigster, now comes from list prices of new cars or from tax decisions. Petrol cars without an estimate of their own get the typical value of their make instead of that of all makes."},
   {"date": "2026-12-21", "ver": "1.47", "fb": false,
    "fi": "Vanhat jakolinkit korjattu: osa ennen 17.12.2026 tehdyistä linkeistä avasi väärän auton. Nyt kaikki vanhat linkit avaavat oikeat autot, eikä malliluettelon päivitys enää sotke uusia linkkejä. Lisäksi 18 hybridimallin karkea hinta-arvio on korjattu, esimerkiksi Suzuki Swiftin, Kia Ceedin, Fiat 500:n ja Ford Fiestan: pienten hybridien arvio oli selvästi liian suuri, joten niiden vuosikulu laskee jopa neljänneksen.",
    "en": "Older share links fixed: some links made before 17 December 2026 opened the wrong car. All older links now open the right cars, and updates to the model list no longer affect new links. The rough price estimate of 18 hybrid models is also corrected, such as the Suzuki Swift, Kia Ceed, Fiat 500 and Ford Fiesta: small hybrids were clearly overpriced, so their yearly cost falls by up to a quarter."},

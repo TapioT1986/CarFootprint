@@ -198,6 +198,12 @@ Katselmus 19.11.2026, verrattu Erkan poista-ai-slop-taitoon. Fontit omalta palve
   588:sta väärän auton. Vanhat rivijärjestykset ovat nyt tiedostossa data/link_rows.json, ja kaikki 588 mallia avautuvat oikein. Uuden linkin tunniste tehdään mallin nimestä.
   Poikkeus: Volkswagen Tiguanin dieselin linkki, joka tehtiin 17.12. iltapäivällä, avaa Volvo EX30:n, koska tunnisteet ovat samat.
 
+### 5.6 (osa) Listahinnat ja ennen vuotta 2008 loppuneet mallit · koko S–M · ✅ tehty 21.12.2026 (versio 1.48)
+- **Listahinnat:** 10 hybridin arvo uutena on Suomen listahintojen keskikohta lähteineen. Seitsemästä niistä on 2–4 verotuspäätöstä, ja listahinta osuu niihin 10 %:n sisään.
+  Ford Mondeo -hybridi ja Suzuki S-Cross saivat arvon verotuspäätöksistä, joissa niillä on toinen nimi. Vuosikulu laski 11 mallilla (enimmillään 15 %) ja nousi yhdellä (Nissan X-Trail 6 %).
+- **Bensiiniautot ilman omaa arviota** (72 mallia) saavat saman merkin bensiinimallien mediaanin: tyypillinen virhe 28 %, kaikkien merkkien mediaanilla 37 %.
+- **Vanhat mallit** (käyttäjäpalaute: Nissan Almeraa ei löydy): 69 mallia ja 68 600 autoa, vuodesta 2001 alkaen ensirekisteröidyt autot, joilla on NEDC-arvo.
+
 ## Vaihe 6 – Uudet kysymykset
 
 ### 6.1 "Hae edullisin minun ajollani" · koko M–L · ✅ tehty 20.11.2026 (versio 0.86; suodatin käyttövoiman mukaan, ei vielä korimallia)

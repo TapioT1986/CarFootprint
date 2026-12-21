@@ -43,6 +43,8 @@ MIN_CARS_PER_NEDC_YEAR = 30   # a model's NEDC figure for one year needs this ma
 MIN_ODOMETERS = 30            # with fewer odometer readings a model gets the median km per year of its powertrain
 LAST_NEDC_YEAR = 2017         # WLTP applied to all new registrations from September 2018
 FIRST_YEAR, LAST_YEAR = 2008, 2026
+# Models that ended before FIRST_YEAR (Nissan Almera) come from cars registered since this year, when most have an NEDC figure.
+OLD_FIRST_YEAR = 2001
 # Date of the Traficom register extract as a year fraction (30.9.2026 = 2026.75). The age at the last inspection and so the
 # km per year follow from it, so it must match the extract.
 REGISTER_DATE = 2026.75
@@ -50,7 +52,7 @@ REGISTER_DATE = 2026.75
 # figure into a consumption figure.
 CO2_PER_LITRE = {"B": 23.3, "H": 23.3, "D": 26.4}
 # Sold only as full hybrids, but the register has no hybrid class for many of the older cars and they would count as petrol.
-ALWAYS_HYBRID = {("TOYOTA", "PRIUS"), ("HONDA", "INSIGHT")}
+ALWAYS_HYBRID = {("TOYOTA", "PRIUS"), ("HONDA", "INSIGHT"), ("LEXUS", "RX400H")}
 # Register fuel codes whose fuel is diesel: diesel, and electricity + diesel. The hybrid class does not tell the fuel, so until
 # 1.45 diesel hybrids (BMW 520d, Audi A6 TDI, Mercedes E 300 de, Volvo V60 plug-in) were calculated as petrol hybrids.
 DIESEL_CODES = {"02", "44"}
@@ -213,7 +215,7 @@ def build_catalog(sources):
         df[c] = pd.to_numeric(df[c].str.replace(",", "."), errors="coerce")
     df["year"] = pd.to_numeric(df.ensirekisterointipvm.str[-4:], errors="coerce")
     df["pt"] = [powertrain(f, h) for f, h in zip(df.kayttovoima, df.sahkohybridinluokka)]
-    df = df[df.pt.notna() & df.year.between(FIRST_YEAR, LAST_YEAR)]
+    df = df[df.pt.notna() & df.year.between(OLD_FIRST_YEAR, LAST_YEAR)]
 
     # Model year = the year the car was first taken into use anywhere (kayttoonottopvm). ensirekisterointipvm is the first
     # registration in Finland: until 12/2026 the age was counted from it, so used imports (18 % of cars) looked too young.
@@ -255,6 +257,7 @@ def build_catalog(sources):
     name = ["brand", "model", "pt"]
     key = name + ["diesel"]
     df["diesel"] = df.pt.isin(["H", "P"]) & df.kayttovoima.isin(DIESEL_CODES)
+    everyone, df = df, df[df.year >= FIRST_YEAR]  # models that ended before FIRST_YEAR are added last from 'everyone'
     size = df.groupby(name).size()
     main_diesel = df.groupby(name).diesel.mean() > 0.5
 
@@ -263,14 +266,15 @@ def build_catalog(sources):
         n = years.value_counts()
         return int(max(n[n >= max(5, 0.01 * len(years))].index, default=years.median()))
 
-    grouped = df.groupby(key).agg(
+    columns = dict(
         count=("year", "size"),
         year_lo=("use", lambda s: int(s.quantile(0.05))),
         year_hi=("use", last_model_year),
         wltp=("WLTP_Co2", "median"),
         km_per_year=("km_per_year", "median"),
         readings=("km_per_year", "count"),
-    ).reset_index()
+    )
+    grouped = df.groupby(key).agg(**columns).reset_index()
     # typical mileage by powertrain, diesel hybrids on their own ("HD", "PD")
     typical_km = df.groupby(df.pt.where(~df.diesel, df.pt + "D")).km_per_year.median()
     names = list(zip(grouped.brand, grouped.model, grouped.pt))
@@ -304,6 +308,23 @@ def build_catalog(sources):
     per_year = old.groupby(key + ["use"]).NEDC_Co2.agg(["median", "size"]).reset_index()
     per_year = per_year[per_year["size"] >= MIN_CARS_PER_NEDC_YEAR]
     nedc = {}
+
+    # Models that ended before 2008, or soon after, and are not in the catalogue yet, from cars registered since 2001. Their figures
+    # are NEDC ones only, so a model still sold after the NEDC years is left out.
+    listed = {k[:3] for k, _ in catalog + nedc_only + other_fuel}
+    old = everyone[everyone.pt.isin(["B", "D", "H"]) & ~everyone.diesel & (everyone.model != "NAN")]
+    old = old[[k not in listed for k in zip(old.brand, old.model, old.pt)]]
+    old = old[old.groupby(name).year.transform("size") >= MIN_CARS_PER_MODEL]
+    ended = [((r.brand, r.model, r.pt, False),
+              [r.brand, r.model, r.pt, None, int(r.count), f"{max(r.year_lo, OLD_FIRST_YEAR)}–{r.year_hi}",
+               int(round(r.km_per_year if r.readings >= MIN_ODOMETERS else typical_km[r.pt], -2))])
+             for r in old.groupby(key).agg(**columns).reset_index().itertuples() if r.year_hi <= LAST_NEDC_YEAR]
+    keys = {k for k, _ in ended}
+    late |= keys
+    per_year = per_year[[k not in keys for k in zip(per_year.brand, per_year.model, per_year.pt, per_year.diesel)]]
+    ended_years = old[old.NEDC_Co2.between(50, 400) & (old.use >= OLD_FIRST_YEAR)].groupby(key + ["use"]).NEDC_Co2.agg(["median", "size"]).reset_index()
+    per_year = pd.concat([per_year, ended_years[ended_years["size"] >= MIN_CARS_PER_NEDC_YEAR]])
+
     for r in per_year.itertuples():
         k = (r.brand, r.model, r.pt, bool(r.diesel))
         if r.use <= LAST_NEDC_YEAR or k in late:
@@ -318,9 +339,11 @@ def build_catalog(sources):
     print(f"   {len(nedc_only)} models with NEDC figures only", file=sys.stderr)
     for pt, v in typical_km.items():
         print(f"   typical {pt}: {v:.0f} km a year", file=sys.stderr)
-    everything = catalog + nedc_only + other_fuel
-    first_other = len(everything) - len(other_fuel)
-    fuel = [1 if k[3] else 0 if i >= first_other else None for i, (k, _) in enumerate(everything)]
+    ended = sorted((k, c) for k, c in ended if k in nedc)
+    print(f"   {len(ended)} models that ended before {FIRST_YEAR}, {sum(c[4] for _, c in ended)} cars", file=sys.stderr)
+    everything = catalog + nedc_only + other_fuel + ended
+    others = {k for k, _ in other_fuel}
+    fuel = [1 if k[3] else 0 if k in others else None for k, _ in everything]
     return [c for _, c in everything], [sorted(nedc.get(k, [])) for k, _ in everything], fuel
 
 
@@ -886,9 +909,11 @@ def main():
     page = page.replace("__CITY_M__", json.dumps(cr_model, separators=(",", ":")))
     # Estimated value when new for every catalogue row (tools/budget_values.py), for prices when a model is picked
     mvp = root / "data" / "model_values.json"
-    mv0 = json.loads(mvp.read_text(encoding="utf-8"))["v0"] if mvp.exists() else []
+    values = json.loads(mvp.read_text(encoding="utf-8")) if mvp.exists() else {}
+    mv0 = values.get("v0", [])
     if len(mv0) != len(catalog):
         mv0 = [0] * len(catalog)  # catalogue changed: rerun tools/budget_values.py --write
+    page = page.replace("__LIST_ROWS__", json.dumps(values.get("list_price_rows", []) if any(mv0) else [], separators=(",", ":")))
     page = page.replace("__MODEL_V0__", json.dumps(mv0, separators=(",", ":")))
     print(f"   WLTP electric range for {sum(1 for x in evr if x)} of "
           f"{sum(1 for r in catalog if r[2] in 'EP')} electric and plug-in models", file=sys.stderr)

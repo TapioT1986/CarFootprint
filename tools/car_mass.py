@@ -36,7 +36,7 @@ def main():
     root = pathlib.Path(__file__).resolve().parent.parent
     cat = json.loads((root / "data" / "catalog.json").read_text(encoding="utf-8"))
     rows = cat["models"] if isinstance(cat, dict) else cat
-    want = {(*r[:3], build.burns_diesel(r)): [] for r in rows if r[2] in "DEP" or build.burns_diesel(r)}
+    want = {(*r[:3], build.burns_diesel(r)): ([], []) for r in rows if r[2] in "DEP" or build.burns_diesel(r)}
     with path.open(encoding="latin-1", newline="") as f:
         rd = csv.reader(f, delimiter=";")
         h = {n: i for i, n in enumerate(next(rd))}
@@ -48,13 +48,15 @@ def main():
             pt = build.powertrain(r[c[2]], r[c[3]])
             if pt not in ("D", "E", "P", "H") or not r[c[1]][-4:].isdigit():
                 continue
-            if not build.FIRST_YEAR <= int(r[c[1]][-4:]) <= build.LAST_YEAR:
+            year = int(r[c[1]][-4:])
+            if not build.OLD_FIRST_YEAR <= year <= build.LAST_YEAR:
                 continue
             brand = re.sub(r",\s*VW$", "", r[c[4]]).strip()
             key = (brand, model_name(brand, r[c[5]]), pt, pt in "HP" and r[c[2]] in build.DIESEL_CODES)
             m = r[c[6]] or r[c[7]]
             if key in want and m.isdigit() and 800 <= int(m) <= 5000:
-                want[key].append(int(m))
+                want[key][year < build.FIRST_YEAR].append(int(m))
+    want = {k: new if len(new) >= MIN_CARS else new + old for k, (new, old) in want.items()}  # older cars only for models that had ended
     out = [[*k[:3], int(statistics.median(v)), len(v)] + [1] * k[3] for k, v in want.items() if len(v) >= MIN_CARS]
     data = {"source": "Traficom, open data of registered vehicles, extract " + re.search(r"\d{4}-\d\d-\d\d", path.name)[0],
             "url": "https://tieto.traficom.fi/fi/tietotraficom/avoin-data/ajoneuvojen-avoin-data", "unit": "kg, median total mass; number of cars; 1 = diesel hybrid",
