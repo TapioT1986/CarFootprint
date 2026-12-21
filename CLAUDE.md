@@ -64,6 +64,7 @@ data/catalog.json     804 models (register 30.9.2026; the last 8 = rarer fuel of
                       kWh/100km, kWh n, model real-world factor, its n, [[year, NEDC l/100km]...]]
 data/realworld.json   brand/fleet real-world factors (EEA OBFCM)
 data/prices.json      default prices; the page shows their month
+data/link_rows.json   row orders of the older share links (frozen, do not edit)
 data/changelog.json   'What's new' list on the page (newest first; fb = from user feedback)
 data/version.json     page version number and date (header); raised by build.py --release (0.01) or --patch (0.001)
 data/depreciation.json  depreciation by age from Tax Administration values, with method
@@ -84,7 +85,7 @@ Ajoneuvorekisteri.zip (opendata.traficom.fi/Content/Ajoneuvorekisteri.zip, ~206 
 TieliikenneAvoinData_<date>.csv into a folder with only it and eea_fi_2025*range*.csv (add_electricity takes the first
 eea_fi_* file, so the 2020-2024 range files must not sit beside it), set REGISTER_DATE in build.py to the extract date,
 run `py tools/build.py --sources <folder>`, then `py tools/budget_values.py --write`, `py tools/city_ratio.py --write`, `py tools/car_mass.py <register csv>` and a
-plain build; update register counts and dates in the notes (m-ex, m-src). The mileage shortcut chips (12 600 / 15 300 / 20 800)
+plain build (look for the warning about models lost from older share links); update register counts and dates in the notes (m-ex, m-src). The mileage shortcut chips (12 600 / 15 300 / 20 800)
 are the medians B / all / D of the same km per year (build.py prints 'typical B' etc.; all = median of every car): update them with a new extract. With the large source CSVs in
 `sources/` (not committed): `python tools/build.py --sources sources`.
 
@@ -98,9 +99,11 @@ are the medians B / all / D of the same km per year (build.py prints 'typical B'
 - Real-world consumption: WLTP × EEA OBFCM factor (model, else brand, else fleet).
   Cars of model year ≤ 2017 use their own NEDC figure × (1 + ICCT gap by year).
 - NEDC-only models (1.43, user feedback 20.12.2026: no Toyota Avensis): until then build_catalog() dropped every B/D/H model without a WLTP figure (200 models,
-  303 000 cars). They are now rows with r[3] = null at the END of the catalogue, so that row numbers in share links stay; keep new blocks at the end too.
+  303 000 cars). They are now rows with r[3] = null at the END of the catalogue, so that row numbers in share links stayed (since 1.47 links do not depend on the order).
   Page: nedcOnly(c) makes isNedc() true for all their model years (consumption, gap, tax table 1). ALWAYS_HYBRID moves old Priuses and Insights without a hybrid class
-  from petrol to H. estPrice() falls back to roughV0(pt) = median v0 of the powertrain when MV0 is 0 (text price_rough); the finder still needs an own MV0.
+  from petrol to H. estPrice() = valueNew(r) x depreciation: MV0, else for H the v0 of the
+  same model as P, else B (sisterPt(); 1.47, owner 2026-12-21; P within 15 % of the hybrid's own estimate for 13 of 13 models, B for 20 of 27; EX_VERSION 18 moves automatic prices in saves), else
+  roughV0(r) = median v0 of the powertrain. priceSrc() gives the text (price_rough, _b, _p); the finder still needs an own MV0. 12 hybrids still get the median.
   Rows named 'NAN' (no model name in the register) are left out of the search. Smoke check 37.
 - Diesel hybrids (1.45, owner 2026-12-20): r[12] = 1 on H and P rows that burn diesel (register fuel code 02 or 44, build.DIESEL_CODES; 9 H and 7 P rows). Until then they were
   petrol hybrids. A hybrid row holds only the cars of its majority fuel. Page: burnsD(c) decides fuel price, emission factor, CO2 per litre, EEA 'd' / 'de' factor (no model figure for P:
@@ -110,8 +113,8 @@ are the medians B / all / D of the same km per year (build.py prints 'typical B'
 - Rarer fuel of a hybrid (1.46, owner 2026-12-21: petrol V60 Cross Country was missing): brand + model + powertrain no longer identifies a hybrid row. The main row has
   the more common fuel; the other fuel (>= MIN_CARS_OTHER_FUEL 30 cars) has a row in the block at the very END of the catalogue, with r[12] = 1 (diesel) or 0 (petrol, main
   row is diesel). build.py keeps catalogue, NEDC lists and fuel flags as parallel lists; car_mass.json rows have a 6th field 1 for diesel hybrids. Page: findRow(p) compares
-  p[12] and falls back to the main row (older saves, 3-field picks), so pass the row itself (pick:r), never [r[0], r[1], r[2]]; OTHER_FUEL = the rarer rows, with their own
-  link checksum. roughV0() leaves out every row with r[12], so extra rows do not move the rough prices. Smoke check 39.
+  p[12] and falls back to the main row (older saves, 3-field picks), so pass the row itself (pick:r), never [r[0], r[1], r[2]].
+  roughV0() leaves out every row with r[12], so extra rows do not move the rough prices. Smoke check 39.
 - Model years and km/yr in the catalogue (1.44, owner 2026-12-20): year = kayttoonottopvm (first use anywhere; until then ensirekisterointipvm = first registration
   in Finland, which made used imports look new). Range = 5th percentile to the last year with >= 1 % of the cars (and 5). km/yr = odometer / age when it was read:
   last inspection (4, 6, 8, 10 years, then yearly) or import; under-4-year-olds without an import have a reading in 3-5 % of cases only (mostly taxis, 45 000 km/yr) and are
@@ -262,8 +265,11 @@ are the medians B / all / D of the same km per year (build.py prints 'typical B'
   HTML default (`defaultInputs()`) before applying saved settings. Keep it that way.
 - Shared links: `#s=y<EX_VERSION>~<globals>~<car>~<car>...` (readable, no compression). Globals: changed GIDS only,
   letter = GIDS index + value, `_`-separated. Car: base `eB/eE/eH` (untouched example, rebuilt from budget), `xB..`
-  (edited example), `p<row base36><2-char checksum>` (register model), `nB..` (own car), then only fields that differ
+  (edited example), `q<5-char id>` (register model, 1.47: rowId() = hash of build.row_name() 'BRAND|MODEL|pt[|D]', independent of the row order; build.py stops if two
+  rows share a name, smoke check 40 if two share an id), `nB..` (own car), then only fields that differ
   from that base (SHARE_F letters; `U` = consumption edited). Derived fields are recalculated, never stored.
+  Links until 1.46 have `p<row base36><2-char checksum>`: rowFromOldKey() reads the row through LINK_ROWS = data/link_rows.json (frozen row orders of before 17.12.2026 and
+  of 1.46; never edit) and never guesses by checksum. Do not rename or drop catalogue models without checking build.py's warning about lost links.
   A new user-editable car field needs a SHARE_F letter. Old 'z'/'j' links (base64url JSON, migrateCars()) must keep
   opening: tests/old_share_links.json + smoke_checks.js check it; tests/share_states.js builds test states.
   Opening a link backs up the opener's save to `carfootprint.v1.prev` and offers a restore button.

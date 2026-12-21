@@ -62,6 +62,12 @@ def burns_diesel(row):
     return len(row) > 12 and row[12] == 1
 
 
+def row_name(row):
+    """What identifies a catalogue row whatever its place: 'BRAND|MODEL|powertrain', with '|D' for a diesel hybrid. The page makes
+    the id of a shared car from the same text (rowName())."""
+    return "|".join(row[:3]).upper() + ("|D" if burns_diesel(row) else "")
+
+
 # Register fuel/hybrid codes -> our powertrain letters.
 # 04 = electric; hybrid class 01 = plug-in, 02 = full hybrid; else 01/02 = petrol/diesel.
 def powertrain(fuel_code, hybrid_class):
@@ -718,6 +724,25 @@ def ev_years_for_page(catalog, root):
     return out
 
 
+# --- older share links --------------------------------------------------------
+
+def link_rows_for_page(catalog, root):
+    """Where the rows of older share links are now: per list of data/link_rows.json, its row numbers -> today's (-1 = gone), or 0
+    when the order is the same. Until 1.46 a link named a car by its row number, and the catalogue of 17.12.2026 moved the rows."""
+    now = {row_name(r): i for i, r in enumerate(catalog)}
+    if len(now) != len(catalog):
+        sys.exit("two catalogue rows have the same name: share links could not tell them apart")
+    out = []
+    for part in json.loads((root / "data" / "link_rows.json").read_text(encoding="utf-8"))["lists"]:
+        rows = [now.get(name, -1) for name in part["rows"]]
+        gone = [name for name, i in zip(part["rows"], rows) if i < 0]
+        if gone:
+            print(f"   WARNING: {len(gone)} models of older share links are no longer in the catalogue, so those links lose the car: "
+                  + ", ".join(gone[:10]), file=sys.stderr)
+        out.append(0 if rows == list(range(len(rows))) else rows)
+    return out
+
+
 # --- page version -------------------------------------------------------------
 
 def page_version(root, release=False, patch=False):
@@ -870,6 +895,7 @@ def main():
     page = page.replace("__EVRANGE__", json.dumps(evr, separators=(",", ":")))
     evy = ev_years_for_page(catalog, root)
     print(f"   yearly range and consumption for {sum(1 for x in evy if x)} of them", file=sys.stderr)
+    page = page.replace("__LINK_ROWS__", json.dumps(link_rows_for_page(catalog, root), separators=(",", ":")))
     page = page.replace("__EVYEARS__", json.dumps(evy, separators=(",", ":")))
     # 'What's new' list (data/changelog.json): changes, marked when made from user feedback
     clp = root / "data" / "changelog.json"

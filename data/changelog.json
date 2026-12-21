@@ -1,6 +1,9 @@
 {
  "description": "Changes shown in the page's 'What's new' list (newest first). fb = made from user feedback (thumbs, bug reports, comments). No names or feedback text, only what changed. Add a row whenever a change made from feedback is published.",
  "items": [
+  {"date": "2026-12-21", "ver": "1.47", "fb": false,
+   "fi": "Vanhat jakolinkit korjattu: osa ennen 17.12.2026 tehdyistä linkeistä avasi väärän auton. Nyt kaikki vanhat linkit avaavat oikeat autot, eikä malliluettelon päivitys enää sotke uusia linkkejä. Lisäksi 18 hybridimallin karkea hinta-arvio on korjattu, esimerkiksi Suzuki Swiftin, Kia Ceedin, Fiat 500:n ja Ford Fiestan: pienten hybridien arvio oli selvästi liian suuri, joten niiden vuosikulu laskee jopa neljänneksen.",
+   "en": "Older share links fixed: some links made before 17 December 2026 opened the wrong car. All older links now open the right cars, and updates to the model list no longer affect new links. The rough price estimate of 18 hybrid models is also corrected, such as the Suzuki Swift, Kia Ceed, Fiat 500 and Ford Fiesta: small hybrids were clearly overpriced, so their yearly cost falls by up to a quarter."},
   {"date": "2026-12-21", "ver": "1.46", "fb": false,
    "fi": "Uusia hybridejä haussa: kun samannimistä hybridiä on sekä bensiinillä että dieselillä, molemmat löytyvät nyt. Aiemmin listalla oli vain yleisempi. Uusia ovat bensiinikäyttöiset Volvo V60 Cross Country ja V90 sekä dieselkäyttöiset Volvo V60, Audi A4, Hyundai Tucson, Kia Ceed ja Kia Sportage. Muiden autojen tulokset eivät muuttuneet.",
    "en": "More hybrids in the search: when a hybrid of the same name exists with both petrol and diesel, both can now be found. Until now only the more common one was listed. New are the petrol Volvo V60 Cross Country and V90, and the diesel Volvo V60, Audi A4, Hyundai Tucson, Kia Ceed and Kia Sportage. Results for other cars did not change."},

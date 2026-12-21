@@ -184,10 +184,10 @@ näyttää sen englanninkielisellä otsikolla. Verkkotunnus on rekisteröity 17.
 - ✅ Dieselhybridit lasketaan dieselillä (versio 1.45, ks. arkisto).
 - ✅ Samannimisen hybridin harvinaisempi polttoaine on luettelossa, kun autoja on vähintään 30 (versio 1.46, ks. arkisto). Puuttumaan jäi vain Peugeot 3008
   HYbrid4 -diesel 2012–2016 (66 autoa, liian vähän vuotta kohti NEDC-lukuun) ja yhdeksän mallia, joissa autoja on alle 30.
-- **Karkea hinta on pienillä hybrideillä liian suuri:** 30 hybridimallilla ei ole omaa hinta-arviota, joten arvo uutena on kaikkien hybridien mediaani 43 400 €,
-  myös esimerkiksi Suzuki Swiftillä, Fiat 500:lla, Ford Fiestalla ja Kia Ceedillä. Ehdotus: käytetään saman mallin bensiiniversion arvoa, jos sellainen on.
-- **Jakolinkit luettelon päivityksessä:** linkin tunniste on rivinumero ja kahden merkin tarkiste. Kun rivit siirtyvät, tarkiste ei riitä: ennen 17.12.2026 tehdyistä
-  linkeistä 119 mallia 588:sta avaa nyt väärän auton. Korjataan ennen seuraavaa rekisteripäivitystä (pidempi tarkiste ja vanhojen rivien luettelo).
+- ✅ Vanhat jakolinkit avaavat oikeat autot, ja uudet linkit eivät riipu luettelon järjestyksestä (versio 1.47, ks. arkisto).
+- **Karkea hinta:** 18 hybridimallia sai arvion saman mallin ladattavasta tai bensiiniversiosta (versio 1.47, ks. arkisto). Vielä 12 mallia käyttää kaikkien hybridien
+  mediaania 43 400 €, joka on niistä pienille liian suuri: Dacia Bigster, Ford Mondeo, Honda Insight, Hyundai Bayon, Lexus LBX, Mitsubishi ASX, Nissan Juke ja X-Trail,
+  Renault Arkana, Captur ja Symbioz sekä Suzuki S-Cross. Niille tarvitaan maahantuojien hinnastot.
 - **Ennen vuotta 2008 loppuneet mallit** (81 mallia, 106 000 autoa, esim. Nissan Almera ja Primera, Volkswagen Bora) puuttuvat. NEDC-arvo on useimmilla.
 
 #### 3.1 Epävarmuus: suuret korjaukset · koko M · osin tehty, vaatii lähteen
@@ -307,6 +307,7 @@ Alkuperäiset tekstit [arkistossa](docs/roadmap-arkisto.md). Muutokset versiosta
 | 5.5 Mallien vuodet ja ajomäärät käyttöönottopäivästä | 1.44 |
 | 5.6 (osa) Dieselhybridit dieselillä | 1.45 |
 | 5.6 (osa) Samannimisten hybridien molemmat polttoaineet | 1.46 |
+| 5.6 (osa) Hybridien karkeat hinnat ja vanhat jakolinkit | 1.47 |
 | 6.1 Hae edullisin | 0.86 |
 | 6.2 ja 6.2.1 Ilman omaa autoa, joukkoliikenne ja ehdotus | 0.89, 1.34 |
 | 6.4 Haku toimintasäteen mukaan | 1.22 |

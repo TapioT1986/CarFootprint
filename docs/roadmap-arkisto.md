@@ -190,6 +190,14 @@ Katselmus 19.11.2026, verrattu Erkan poista-ai-slop-taitoon. Fontit omalta palve
   (228 autoa) ja V90 (49) sekä dieselkäyttöiset Volvo V60 (178), Audi A4 Avant (99) ja Limousine (44), Kia Ceed (90) ja Sportage (50) sekä Hyundai Tucson (57).
 - **Vaikutus:** muiden 796 rivin luvut, jakolinkit ja tallennukset pysyivät ennallaan.
 
+### 5.6 (osa) Hybridien karkeat hinnat ja vanhat jakolinkit · koko S · ✅ tehty 21.12.2026 (versio 1.47)
+- **Hinnat:** 30 hybridimallilla ei ollut omaa hinta-arviota, joten arvo uutena oli kaikkien hybridien mediaani 43 400 €, myös Suzuki Swiftillä ja Fiat 500:lla. Nyt käytetään
+  saman mallin ladattavan version arvoa tai sen puuttuessa bensiiniversion (18 mallia). Malleilla, joiden hybridillä on oma arvio, ladattavan version arvo osui 15 %:n sisään
+  13 mallilla 13:sta ja bensiiniversion 20 mallilla 27:stä. Vuosikulu laski 16 mallilla (enimmillään noin 25 %) ja nousi kahdella (Volkswagen Tiguan 2 %, Volvo S60 10 %).
+- **Jakolinkit:** linkin tunniste oli rivinumero ja kahden merkin tarkiste. Kun luettelo päivittyi 17.12.2026, rivit siirtyivät, ja vanhat linkit avasivat 119 mallilla
+  588:sta väärän auton. Vanhat rivijärjestykset ovat nyt tiedostossa data/link_rows.json, ja kaikki 588 mallia avautuvat oikein. Uuden linkin tunniste tehdään mallin nimestä.
+  Poikkeus: Volkswagen Tiguanin dieselin linkki, joka tehtiin 17.12. iltapäivällä, avaa Volvo EX30:n, koska tunnisteet ovat samat.
+
 ## Vaihe 6 – Uudet kysymykset
 
 ### 6.1 "Hae edullisin minun ajollani" · koko M–L · ✅ tehty 20.11.2026 (versio 0.86; suodatin käyttövoiman mukaan, ei vielä korimallia)
