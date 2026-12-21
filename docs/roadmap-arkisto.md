@@ -184,6 +184,12 @@ Katselmus 19.11.2026, verrattu Erkan poista-ai-slop-taitoon. Fontit omalta palve
 - **Vaikutus:** todellinen kulutus pieneni tavallisilla dieselhybrideillä 5–26 %, mutta vuosikulu nousi (mediaani 8 %), koska käyttövoimavero puuttui kokonaan (460–520 €/v) tai
   oli ladattavilla liian pieni (90–110 €/v, oikein 330–430 €/v). Bensiinihybridien hinta-arviot muuttuivat enintään noin 4 %, koska dieselhybridien hinnat eivät enää sekoitu niihin.
 
+### 5.6 (osa) Samannimisten hybridien molemmat polttoaineet · koko S · ✅ tehty 21.12.2026 (versio 1.46)
+- **Ongelma:** kun samannimisessä hybridissä on sekä bensiini- että dieselautoja, luettelossa oli vain yleisempi polttoaine.
+- **Ratkaisu:** harvinaisempi polttoaine saa oman rivin luettelon loppuun, kun autoja on vähintään 30. Uusia rivejä on 8: bensiinikäyttöiset Volvo V60 Cross Country
+  (228 autoa) ja V90 (49) sekä dieselkäyttöiset Volvo V60 (178), Audi A4 Avant (99) ja Limousine (44), Kia Ceed (90) ja Sportage (50) sekä Hyundai Tucson (57).
+- **Vaikutus:** muiden 796 rivin luvut, jakolinkit ja tallennukset pysyivät ennallaan.
+
 ## Vaihe 6 – Uudet kysymykset
 
 ### 6.1 "Hae edullisin minun ajollani" · koko M–L · ✅ tehty 20.11.2026 (versio 0.86; suodatin käyttövoiman mukaan, ei vielä korimallia)

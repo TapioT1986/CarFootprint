@@ -133,7 +133,7 @@ def fuel_ok(r, pt, mixed=MIXED):
 def model_values(rows):
     """v0 and number of decisions for every catalogue row (0 = no estimate)."""
     sys.path.insert(0, str(ROOT / "tools"))
-    from build import EEA_BRAND_ALIASES, norm  # noqa: E402
+    from build import EEA_BRAND_ALIASES, burns_diesel, norm  # noqa: E402
     catalog = json.loads((ROOT / "data" / "catalog.json").read_text(encoding="utf-8"))
     by_make = {}
     for r in rows:
@@ -158,7 +158,7 @@ def model_values(rows):
             family = [r for r in cand if norm_name(r["model"]).split(" ")[0] in fams]
             return exact if len(exact) >= 5 else family if len(family) >= 5 else []
 
-        sel = decisions_for(MIXED[1:] if len(c) > 12 else MIXED[:1])  # r[12] marks a diesel hybrid
+        sel = decisions_for(MIXED[1:] if burns_diesel(c) else MIXED[:1])
         if c[2] in "HP" and len(sel) < MIN_OWN_FUEL:
             sel = decisions_for(MIXED)
         if sel:

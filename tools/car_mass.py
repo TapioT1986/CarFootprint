@@ -36,8 +36,7 @@ def main():
     root = pathlib.Path(__file__).resolve().parent.parent
     cat = json.loads((root / "data" / "catalog.json").read_text(encoding="utf-8"))
     rows = cat["models"] if isinstance(cat, dict) else cat
-    diesel = {(r[0], r[1], r[2]) for r in rows if len(r) > 12}  # hybrids that burn diesel
-    want = {(r[0], r[1], r[2]): [] for r in rows if r[2] in "DEP" or (r[0], r[1], r[2]) in diesel}
+    want = {(*r[:3], build.burns_diesel(r)): [] for r in rows if r[2] in "DEP" or build.burns_diesel(r)}
     with path.open(encoding="latin-1", newline="") as f:
         rd = csv.reader(f, delimiter=";")
         h = {n: i for i, n in enumerate(next(rd))}
@@ -52,18 +51,17 @@ def main():
             if not build.FIRST_YEAR <= int(r[c[1]][-4:]) <= build.LAST_YEAR:
                 continue
             brand = re.sub(r",\s*VW$", "", r[c[4]]).strip()
-            key = (brand, model_name(brand, r[c[5]]), pt)
+            key = (brand, model_name(brand, r[c[5]]), pt, pt in "HP" and r[c[2]] in build.DIESEL_CODES)
             m = r[c[6]] or r[c[7]]
-            if pt in "HP" and (r[c[2]] in build.DIESEL_CODES) != (key in diesel):
-                continue
             if key in want and m.isdigit() and 800 <= int(m) <= 5000:
                 want[key].append(int(m))
-    out = [[*k, int(statistics.median(v)), len(v)] for k, v in want.items() if len(v) >= MIN_CARS]
+    out = [[*k[:3], int(statistics.median(v)), len(v)] + [1] * k[3] for k, v in want.items() if len(v) >= MIN_CARS]
     data = {"source": "Traficom, open data of registered vehicles, extract " + re.search(r"\d{4}-\d\d-\d\d", path.name)[0],
-            "url": "https://tieto.traficom.fi/fi/tietotraficom/avoin-data/ajoneuvojen-avoin-data", "unit": "kg, median total mass",
+            "url": "https://tieto.traficom.fi/fi/tietotraficom/avoin-data/ajoneuvojen-avoin-data", "unit": "kg, median total mass; number of cars; 1 = diesel hybrid",
             "rows": out}
     txt = json.dumps(data, ensure_ascii=False, indent=1)
-    txt = re.sub(r"\[\s+(\"[^\n]*\"),\s+(\"[^\n]*\"),\s+(\"[^\n]*\"),\s+(\d+),\s+(\d+)\s+\]", r"[\1, \2, \3, \4, \5]", txt)
+    txt = re.sub(r"\[\s+(\"[^\n]*\"),\s+(\"[^\n]*\"),\s+(\"[^\n]*\"),\s+(\d+),\s+(\d+)(,\s+1)?\s+\]",
+                 lambda m: f"[{m[1]}, {m[2]}, {m[3]}, {m[4]}, {m[5]}{', 1' if m[6] else ''}]", txt)
     (root / "data" / "car_mass.json").write_text(txt + "\n", encoding="utf-8", newline="\n")
     print(f"{len(out)} of {len(want)} rows")
     for pt in "DEPH":

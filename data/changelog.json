@@ -1,6 +1,9 @@
 {
  "description": "Changes shown in the page's 'What's new' list (newest first). fb = made from user feedback (thumbs, bug reports, comments). No names or feedback text, only what changed. Add a row whenever a change made from feedback is published.",
  "items": [
+  {"date": "2026-12-21", "ver": "1.46", "fb": false,
+   "fi": "Uusia hybridejä haussa: kun samannimistä hybridiä on sekä bensiinillä että dieselillä, molemmat löytyvät nyt. Aiemmin listalla oli vain yleisempi. Uusia ovat bensiinikäyttöiset Volvo V60 Cross Country ja V90 sekä dieselkäyttöiset Volvo V60, Audi A4, Hyundai Tucson, Kia Ceed ja Kia Sportage. Muiden autojen tulokset eivät muuttuneet.",
+   "en": "More hybrids in the search: when a hybrid of the same name exists with both petrol and diesel, both can now be found. Until now only the more common one was listed. New are the petrol Volvo V60 Cross Country and V90, and the diesel Volvo V60, Audi A4, Hyundai Tucson, Kia Ceed and Kia Sportage. Results for other cars did not change."},
   {"date": "2026-12-20", "ver": "1.45", "fb": false,
    "fi": "Dieselhybridit lasketaan nyt dieselillä. Aiemmin 15 mallia, kuten BMW 520d, Audi A6 Avant, Volvo V90 Cross Country ja Mercedes E 300 de, laskettiin bensiinihybrideinä. Polttoaineen hinta, kulutus, päästöt ja käyttövoimavero on korjattu, ja vuosikulu nousee näillä malleilla tyypillisesti noin 8 %. Haussa niiden nimi on nyt Dieselhybridi tai Ladattava dieselhybridi.",
    "en": "Diesel hybrids are now calculated with diesel. Until now 15 models, such as the BMW 520d, Audi A6 Avant, Volvo V90 Cross Country and Mercedes E 300 de, were calculated as petrol hybrids. Fuel price, consumption, emissions and propulsion tax are corrected, and the yearly cost of these models typically rises by about 8%. The search now calls them Diesel hybrid or Diesel plug-in hybrid."},

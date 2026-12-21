@@ -60,7 +60,7 @@ tools/city_ratio.py   city/highway consumption ratios from UK VCA WLTP phase dat
 tools/update_prices.py  fuel and electricity prices from StatFin (khi/11xx, ehi/13rb) + 15-year ranges (CPI khi/11xs)
 .github/workflows/update-prices.yml  runs update_prices + build on the 5th of each month
 .github/workflows/update-inspection.yml  runs update_inspection + build on 20 May/June/July (Traficom's spring release)
-data/catalog.json     796 models (register 30.9.2026; the last 198 have NEDC figures only): [brand, model, pt, WLTP l/100km, count, "years", km/yr,
+data/catalog.json     804 models (register 30.9.2026; the last 8 = rarer fuel of same-named hybrids, the 198 before them have NEDC figures only): [brand, model, pt, WLTP l/100km, count, "years", km/yr,
                       kWh/100km, kWh n, model real-world factor, its n, [[year, NEDC l/100km]...]]
 data/realworld.json   brand/fleet real-world factors (EEA OBFCM)
 data/prices.json      default prices; the page shows their month
@@ -106,7 +106,12 @@ are the medians B / all / D of the same km per year (build.py prints 'typical B'
   petrol hybrids. A hybrid row holds only the cars of its majority fuel. Page: burnsD(c) decides fuel price, emission factor, CO2 per litre, EEA 'd' / 'de' factor (no model figure for P:
   RW.fleet.DE 5.72 l), city ratio and propulsion tax (H = D rate, P = VTAX 'PD' 3.6 c); never test c.pt === 'D' for the fuel. defOf(pt, r) = PT_DEF with the diesel servicing
   level. Names: ptLabel / rowPt use T('ptd'); T('pt') stays the list of powertrains in the card's select. EX_VERSION 17 moves old saves. The helper tools (car_mass, city_ratio,
-  budget_values: own fuel needs >= 20 decisions, else both) read len(row) > 12. New catalogue rows: diesel ones after the other NEDC-only rows. Cases 35-36, smoke check 38.
+  budget_values: own fuel needs >= 20 decisions, else both) use build.burns_diesel(row). New catalogue rows: diesel ones after the other NEDC-only rows. Cases 35-36, smoke check 38.
+- Rarer fuel of a hybrid (1.46, owner 2026-12-21: petrol V60 Cross Country was missing): brand + model + powertrain no longer identifies a hybrid row. The main row has
+  the more common fuel; the other fuel (>= MIN_CARS_OTHER_FUEL 30 cars) has a row in the block at the very END of the catalogue, with r[12] = 1 (diesel) or 0 (petrol, main
+  row is diesel). build.py keeps catalogue, NEDC lists and fuel flags as parallel lists; car_mass.json rows have a 6th field 1 for diesel hybrids. Page: findRow(p) compares
+  p[12] and falls back to the main row (older saves, 3-field picks), so pass the row itself (pick:r), never [r[0], r[1], r[2]]; OTHER_FUEL = the rarer rows, with their own
+  link checksum. roughV0() leaves out every row with r[12], so extra rows do not move the rough prices. Smoke check 39.
 - Model years and km/yr in the catalogue (1.44, owner 2026-12-20): year = kayttoonottopvm (first use anywhere; until then ensirekisterointipvm = first registration
   in Finland, which made used imports look new). Range = 5th percentile to the last year with >= 1 % of the cars (and 5). km/yr = odometer / age when it was read:
   last inspection (4, 6, 8, 10 years, then yearly) or import; under-4-year-olds without an import have a reading in 3-5 % of cases only (mostly taxis, 45 000 km/yr) and are
@@ -519,7 +524,7 @@ are the medians B / all / D of the same km per year (build.py prints 'typical B'
   (15 px on phones), dark --muted #aeb9c3. Rotation keeps the reading place: the block at the top of the screen and the
   fraction within it are remembered on scroll and restored when innerWidth changes (anchor IIFE before buildToc).
 - Calculation tests: tests/calc_reference.py is a separate Python implementation of the method; tests/calc_cases.json holds
-  8 cases with explicit inputs and its expected figures. CI runs the reference check, and smoke_checks.js (check 12)
+  36 cases with explicit inputs and its expected figures. CI runs the reference check, and smoke_checks.js (check 12)
   compares the page's calc() with them (0.5 EUR). When the method changes on purpose, change calc_reference.py the same
   way and run `py tests/calc_reference.py --write`; `--explain` prints case 1 step by step.
 - tests/smoke.py runs on GitHub after every push (.github/workflows/test.yml): build check + tests/smoke_checks.js

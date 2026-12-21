@@ -182,8 +182,12 @@ näyttää sen englanninkielisellä otsikolla. Verkkotunnus on rekisteröity 17.
 
 #### 5.6 Luettelon puutteet · koko S–M · uusi 20.12.2026
 - ✅ Dieselhybridit lasketaan dieselillä (versio 1.45, ks. arkisto).
-- **Harvinaisempi polttoaine jää pois:** jos samannimisessä hybridissä on sekä bensiini- että dieselautoja, luettelossa on vain yleisempi. Suurimmat puuttuvat:
-  bensiinikäyttöinen Volvo V60 Cross Country (228 autoa) ja dieselkäyttöinen V60 (178). Kumpikin alittaa 300 auton rajan.
+- ✅ Samannimisen hybridin harvinaisempi polttoaine on luettelossa, kun autoja on vähintään 30 (versio 1.46, ks. arkisto). Puuttumaan jäi vain Peugeot 3008
+  HYbrid4 -diesel 2012–2016 (66 autoa, liian vähän vuotta kohti NEDC-lukuun) ja yhdeksän mallia, joissa autoja on alle 30.
+- **Karkea hinta on pienillä hybrideillä liian suuri:** 30 hybridimallilla ei ole omaa hinta-arviota, joten arvo uutena on kaikkien hybridien mediaani 43 400 €,
+  myös esimerkiksi Suzuki Swiftillä, Fiat 500:lla, Ford Fiestalla ja Kia Ceedillä. Ehdotus: käytetään saman mallin bensiiniversion arvoa, jos sellainen on.
+- **Jakolinkit luettelon päivityksessä:** linkin tunniste on rivinumero ja kahden merkin tarkiste. Kun rivit siirtyvät, tarkiste ei riitä: ennen 17.12.2026 tehdyistä
+  linkeistä 119 mallia 588:sta avaa nyt väärän auton. Korjataan ennen seuraavaa rekisteripäivitystä (pidempi tarkiste ja vanhojen rivien luettelo).
 - **Ennen vuotta 2008 loppuneet mallit** (81 mallia, 106 000 autoa, esim. Nissan Almera ja Primera, Volkswagen Bora) puuttuvat. NEDC-arvo on useimmilla.
 
 #### 3.1 Epävarmuus: suuret korjaukset · koko M · osin tehty, vaatii lähteen
@@ -302,6 +306,7 @@ Alkuperäiset tekstit [arkistossa](docs/roadmap-arkisto.md). Muutokset versiosta
 | 5 Akun koko malleittain, renkaat ja muut kulut lähteistä, kokonaismassa rekisteristä | 0.74, 0.77, 1.35 |
 | 5.5 Mallien vuodet ja ajomäärät käyttöönottopäivästä | 1.44 |
 | 5.6 (osa) Dieselhybridit dieselillä | 1.45 |
+| 5.6 (osa) Samannimisten hybridien molemmat polttoaineet | 1.46 |
 | 6.1 Hae edullisin | 0.86 |
 | 6.2 ja 6.2.1 Ilman omaa autoa, joukkoliikenne ja ehdotus | 0.89, 1.34 |
 | 6.4 Haku toimintasäteen mukaan | 1.22 |

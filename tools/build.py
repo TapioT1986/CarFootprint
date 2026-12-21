@@ -37,6 +37,7 @@ import unicodedata
 # --- tuning -----------------------------------------------------------------
 
 MIN_CARS_PER_MODEL = 300      # drop models too rare to be worth listing
+MIN_CARS_OTHER_FUEL = 30      # the rarer fuel of a hybrid already in the list (petrol V60 Cross Country) needs only this many
 MIN_CARS_PER_BRAND_FUEL = 1000  # drop brand averages built on too few cars
 MIN_CARS_PER_NEDC_YEAR = 30   # a model's NEDC figure for one year needs this many cars
 MIN_ODOMETERS = 30            # with fewer odometer readings a model gets the median km per year of its powertrain
@@ -53,6 +54,13 @@ ALWAYS_HYBRID = {("TOYOTA", "PRIUS"), ("HONDA", "INSIGHT")}
 # Register fuel codes whose fuel is diesel: diesel, and electricity + diesel. The hybrid class does not tell the fuel, so until
 # 1.45 diesel hybrids (BMW 520d, Audi A6 TDI, Mercedes E 300 de, Volvo V60 plug-in) were calculated as petrol hybrids.
 DIESEL_CODES = {"02", "44"}
+
+
+def burns_diesel(row):
+    """True for the catalogue rows of diesel hybrids. The 13th field is 1 = diesel hybrid, 0 = petrol version of a hybrid whose
+    main row is a diesel one; other rows do not have it."""
+    return len(row) > 12 and row[12] == 1
+
 
 # Register fuel/hybrid codes -> our powertrain letters.
 # 04 = electric; hybrid class 01 = plug-in, 02 = full hybrid; else 01/02 = petrol/diesel.
@@ -236,22 +244,20 @@ def build_catalog(sources):
     hybrid = [(b.upper(), m.upper()) in ALWAYS_HYBRID for b, m in zip(df.brand, df.model)]
     df.loc[pd.Series(hybrid, index=df.index) & (df.pt == "B"), "pt"] = "H"
 
-    # A hybrid row (H, P) is either petrol or diesel: the fuel of most of its cars decides, and the others are left out, so that
-    # the row's consumption, years and mileage come from one fuel only. The size limit still counts all of them.
-    key = ["brand", "model", "pt"]
-    size = df.groupby(key).size()
-    df["diesel"] = df.kayttovoima.isin(DIESEL_CODES)
-    is_hybrid = df.pt.isin(["H", "P"])
-    mostly_diesel = df.groupby(key).diesel.transform("mean") > 0.5
-    df = df[~is_hybrid | (df.diesel == mostly_diesel)]
-    diesel = set(df[df.pt.isin(["H", "P"]) & df.diesel].groupby(key).size().index)
+    # A hybrid row (H, P) is either petrol or diesel, so that its consumption, years and mileage come from one fuel only. The
+    # main row has the fuel of most of the cars (the size limit counts both); the rarer fuel gets a row of its own (1.46).
+    name = ["brand", "model", "pt"]
+    key = name + ["diesel"]
+    df["diesel"] = df.pt.isin(["H", "P"]) & df.kayttovoima.isin(DIESEL_CODES)
+    size = df.groupby(name).size()
+    main_diesel = df.groupby(name).diesel.mean() > 0.5
 
     def last_model_year(years):
         """The last year with at least 1 % of the model's cars (and 5 cars): drops strays, keeps a model still on sale."""
         n = years.value_counts()
         return int(max(n[n >= max(5, 0.01 * len(years))].index, default=years.median()))
 
-    grouped = df.groupby(["brand", "model", "pt"]).agg(
+    grouped = df.groupby(key).agg(
         count=("year", "size"),
         year_lo=("use", lambda s: int(s.quantile(0.05))),
         year_hi=("use", last_model_year),
@@ -260,57 +266,62 @@ def build_catalog(sources):
         readings=("km_per_year", "count"),
     ).reset_index()
     # typical mileage by powertrain, diesel hybrids on their own ("HD", "PD")
-    typical_km = df.groupby(df.pt.where(~(df.pt.isin(["H", "P"]) & df.diesel), df.pt + "D")).km_per_year.median()
-    grouped = grouped[[size[k] >= MIN_CARS_PER_MODEL for k in zip(grouped.brand, grouped.model, grouped.pt)]]
+    typical_km = df.groupby(df.pt.where(~df.diesel, df.pt + "D")).km_per_year.median()
+    names = list(zip(grouped.brand, grouped.model, grouped.pt))
+    grouped["main"] = [d == main_diesel[k] for d, k in zip(grouped.diesel, names)]
+    grouped = grouped[[size[k] >= MIN_CARS_PER_MODEL and (m or n >= MIN_CARS_OTHER_FUEL)
+                       for k, m, n in zip(names, grouped.main, grouped["count"])]]
     grouped = grouped.sort_values("count", ascending=False)
 
-    catalog = []
+    # (key, row) pairs: the rows of the models and those of the rarer fuel of a hybrid
+    catalog, other_fuel = [], []
     for r in grouped.itertuples():
-        burns_diesel = (r.brand, r.model, r.pt) in diesel
-        factor = None if r.pt == "P" else CO2_PER_LITRE.get("D" if burns_diesel else r.pt)
+        factor = None if r.pt == "P" else CO2_PER_LITRE.get("D" if r.diesel else r.pt)
         litres = round(r.wltp / factor, 1) if factor and pd.notna(r.wltp) else None
-        km_year = int(round(r.km_per_year if r.readings >= MIN_ODOMETERS else typical_km[r.pt + "D" * burns_diesel], -2))
-        catalog.append([r.brand, r.model, r.pt, litres, int(r.count),
-                        f"{r.year_lo}–{r.year_hi}", km_year])
+        km_year = int(round(r.km_per_year if r.readings >= MIN_ODOMETERS else typical_km[r.pt + "D" * bool(r.diesel)], -2))
+        (catalog if r.main else other_fuel).append((
+            (r.brand, r.model, r.pt, bool(r.diesel)),
+            [r.brand, r.model, r.pt, litres, int(r.count), f"{r.year_lo}–{r.year_hi}", km_year]))
 
     # Models that ended before WLTP (Toyota Avensis, Volvo V70 diesel, Nissan Note...) have no WLTP figure at all. They are
     # handled below with their NEDC figures; until 12/2026 they were dropped here (user feedback: no Avensis in the search).
-    nedc_only = [c for c in catalog if c[2] in "BDH" and c[3] is None and c[1] != "NAN"]
-    catalog = [c for c in catalog if c[2] in "EP" or c[3] is not None]
-    catalog.sort(key=lambda c: (c[0], c[1], c[2]))
+    nedc_only = [(k, c) for k, c in catalog if c[2] in "BDH" and c[3] is None and c[1] != "NAN"]
+    catalog = [(k, c) for k, c in catalog if c[2] in "EP" or c[3] is not None]
+    catalog.sort(key=lambda x: x[0])
 
     # Cars first registered up to 2017 were type-approved with the older NEDC
     # test, whose figures are much further from real-world consumption than
     # WLTP's. Keep their own NEDC figure per model and year, so the page can
     # use it with an NEDC-specific correction instead of the WLTP one.
-    late = {tuple(c[:3]) for c in nedc_only}
+    late = {k for k, c in nedc_only + other_fuel if c[3] is None}
     old = df[df.pt.isin(["B", "D", "H"]) & df.NEDC_Co2.between(50, 400)]
-    per_year = old.groupby(["brand", "model", "pt", "use"]).NEDC_Co2.agg(["median", "size"]).reset_index()
+    per_year = old.groupby(key + ["use"]).NEDC_Co2.agg(["median", "size"]).reset_index()
     per_year = per_year[per_year["size"] >= MIN_CARS_PER_NEDC_YEAR]
     nedc = {}
     for r in per_year.itertuples():
-        if r.use <= LAST_NEDC_YEAR or (r.brand, r.model, r.pt) in late:
-            litres = round(r.median / CO2_PER_LITRE["D" if (r.brand, r.model, r.pt) in diesel else r.pt], 1)
-            nedc.setdefault((r.brand, r.model, r.pt), []).append([int(r.use), litres])
+        k = (r.brand, r.model, r.pt, bool(r.diesel))
+        if r.use <= LAST_NEDC_YEAR or k in late:
+            nedc.setdefault(k, []).append([int(r.use), round(r.median / CO2_PER_LITRE["D" if r.diesel else r.pt], 1)])
 
-    # NEDC-only models come last, so that the row numbers in older share links still point to the same models; diesel
-    # hybrids (added in 1.45) after the others for the same reason.
-    nedc_only = [c for c in nedc_only if tuple(c[:3]) in nedc]
-    nedc_only.sort(key=lambda c: (tuple(c[:3]) in diesel, c[0], c[1], c[2]))
+    # NEDC-only models come last, so that the row numbers in older share links still point to the same models; for the same
+    # reason diesel hybrids (added in 1.45) come after the others and the rarer fuels of hybrids (1.46) after everything else.
+    nedc_only = [(k, c) for k, c in nedc_only if k in nedc]
+    nedc_only.sort(key=lambda x: (x[0][3], x[0]))
+    other_fuel = [(k, c) for k, c in other_fuel if c[2] == "P" or c[3] is not None or k in nedc]
+    other_fuel.sort(key=lambda x: x[0])
     print(f"   {len(nedc_only)} models with NEDC figures only", file=sys.stderr)
     for pt, v in typical_km.items():
         print(f"   typical {pt}: {v:.0f} km a year", file=sys.stderr)
-    return catalog + nedc_only, nedc, diesel
+    everything = catalog + nedc_only + other_fuel
+    first_other = len(everything) - len(other_fuel)
+    fuel = [1 if k[3] else 0 if i >= first_other else None for i, (k, _) in enumerate(everything)]
+    return [c for _, c in everything], [sorted(nedc.get(k, [])) for k, _ in everything], fuel
 
 
-def attach_nedc(catalog, nedc):
-    """Append each row's [[year, NEDC l/100 km], ...] list (empty when none)."""
-    return [r + [sorted(nedc.get((r[0], r[1], r[2]), []))] for r in catalog]
-
-
-def mark_diesel(catalog, diesel):
-    """Append 1 to the hybrid rows (H, P) that burn diesel: r[12] on the page. Other rows stay one field shorter."""
-    return [r + [1] if tuple(r[:3]) in diesel else r for r in catalog]
+def attach_nedc_and_fuel(catalog, nedc, fuel):
+    """Append each row's [[year, NEDC l/100 km], ...] list (empty when none) and, for hybrid rows whose fuel must be told,
+    r[12]: 1 = diesel, 0 = petrol (see burns_diesel()). Other rows stay one field shorter."""
+    return [r + [n] + ([] if f is None else [f]) for r, n, f in zip(catalog, nedc, fuel, strict=True)]
 
 
 def add_electricity(catalog, sources):
@@ -395,7 +406,7 @@ FACTOR_RANGE = (0.85, 2.0)      # a factor outside this means we matched the wro
 PT_TO_EEA = {"B": "p", "H": "p", "D": "d"}
 
 
-def attach_model_realworld(catalog, root, diesel=()):
+def attach_model_realworld(catalog, root, row_fuel):
     """Append each model's measured consumption to its catalogue row.
 
     data/eea_obfcm_2024_models.csv holds litres per 100 km measured from the
@@ -437,16 +448,16 @@ def attach_model_realworld(catalog, root, diesel=()):
         return None
 
     out, exact = [], 0
-    for r in catalog:
+    for r, f in zip(catalog, row_fuel, strict=True):
         brand, model, pt, wltp = norm(EEA_BRAND_ALIASES.get(norm(r[0]), r[0])), norm(r[1]), r[2], r[3]
         value, n = None, 0
-        burns_diesel = tuple(r[:3]) in diesel  # a hybrid's fuel must match: the V60 plug-in of 2012-2018 is a diesel, the later one not
+        dsl = f == 1  # a hybrid's fuel must match: the V60 plug-in of 2012-2018 is a diesel, the later one not
         if pt == "P":
-            hit = look_up(brand, model, ("de",) if burns_diesel else ("pe",))
+            hit = look_up(brand, model, ("de",) if dsl else ("pe",))
             if hit:
                 n, value = hit[0], round(hit[1], 2)
         elif pt in PT_TO_EEA:
-            hit = look_up(brand, model, ("d" if burns_diesel else PT_TO_EEA[pt],))
+            hit = look_up(brand, model, ("d" if dsl else PT_TO_EEA[pt],))
             if hit and wltp:
                 factor = hit[1] / wltp
                 if FACTOR_RANGE[0] <= factor <= FACTOR_RANGE[1]:
@@ -764,24 +775,21 @@ def main():
     catalog = None
     built = build_catalog(sources) if sources.is_dir() else None
     if built is not None:
-        catalog, nedc, diesel = built
+        catalog, nedc, fuel = built
         catalog, ev_default, phev_default = add_electricity(catalog, sources)
         realworld["evMedian"], realworld["phevMedian"] = ev_default, phev_default
         catalog, filled = fill_old_electricity(catalog, root)
-        catalog = attach_model_realworld(catalog, root, diesel)
-        catalog = mark_diesel(attach_nedc(catalog, nedc), diesel)
+        catalog = attach_nedc_and_fuel(attach_model_realworld(catalog, root, fuel), nedc, fuel)
     else:
         print("   no source CSVs found, keeping data/catalog.json", file=sys.stderr)
         catalog = json.loads((root / "data" / "catalog.json").read_text(encoding="utf-8"))
-        nedc = {(r[0], r[1], r[2]): r[11] for r in catalog if len(r) > 11}
-        diesel = {tuple(r[:3]) for r in catalog if len(r) > 12 and r[12]}
+        nedc, fuel = [r[11] for r in catalog], [r[12] if len(r) > 12 else None for r in catalog]
         catalog, filled = fill_old_electricity([r[:9] for r in catalog], root)
-        catalog = attach_model_realworld(catalog, root, diesel)
-        catalog = mark_diesel(attach_nedc(catalog, nedc), diesel)
+        catalog = attach_nedc_and_fuel(attach_model_realworld(catalog, root, fuel), nedc, fuel)
         old = json.loads((root / "data" / "realworld.json").read_text(encoding="utf-8"))
         realworld["evMedian"], realworld["phevMedian"] = old["evMedian"], old["phevMedian"]
     print(f"   electricity from the 2020-2022 register for {filled} older models", file=sys.stderr)
-    print(f"   {sum(1 for r in catalog if len(r) > 12)} diesel hybrids and diesel plug-in hybrids", file=sys.stderr)
+    print(f"   {sum(map(burns_diesel, catalog))} diesel hybrids and diesel plug-in hybrids", file=sys.stderr)
     print(f"   NEDC figures for {sum(1 for r in catalog if r[11])} models", file=sys.stderr)
 
     # Explicit UTF-8 and LF, so a build on Windows gives the same files as on Linux.
@@ -815,8 +823,9 @@ def main():
         {"read": tr["read"], "regions": [r[:3] for r in tr["regions"]], "train": tr["train"]["eur_km"],
          "ebike": tr["ebike"]["eur_year"], "em": tr["em_g_km"]}, ensure_ascii=False, separators=(",", ":")))
     # Median total mass per catalogue row for the propulsion tax (tools/car_mass.py, Traficom register), 0 = unknown
-    mass = {tuple(r[:3]): r[3] for r in json.loads((root / "data" / "car_mass.json").read_text(encoding="utf-8"))["rows"]}
-    page = page.replace("__CAR_MASS__", json.dumps([mass.get(tuple(r[:3]), 0) for r in catalog], separators=(",", ":")))
+    # A sixth field marks a diesel hybrid, which may share its name with a petrol one.
+    mass = {(*r[:3], len(r) > 5): r[3] for r in json.loads((root / "data" / "car_mass.json").read_text(encoding="utf-8"))["rows"]}
+    page = page.replace("__CAR_MASS__", json.dumps([mass.get((*r[:3], burns_diesel(r)), 0) for r in catalog], separators=(",", ":")))
     page = page.replace("__PHIST__", json.dumps(prices.get("history"), separators=(",", ":")))
     # Periodic inspections and model lifetime, fetched by tools/update_inspection.py
     insp = inspection_for_page(catalog, root)

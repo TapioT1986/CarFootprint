@@ -30,7 +30,7 @@ import sys
 import zipfile
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from build import EEA_BRAND_ALIASES, norm  # noqa: E402
+from build import EEA_BRAND_ALIASES, burns_diesel, norm  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DIST = {"Low": 3.095, "Medium": 4.756, "High": 7.162, "Extra High": 8.254}
@@ -124,7 +124,7 @@ def main():
         name = norm(c[1])
         if name.startswith(make + " "):
             name = name[len(make) + 1:]
-        v = by_model.get((make, first_word(name, make), c[2], len(c) > 12), [])
+        v = by_model.get((make, first_word(name, make), c[2], burns_diesel(c)), [])
         if len(v) >= MIN_VERSIONS:
             model.append(round(statistics.median(v), 2))
             n.append(len(v))

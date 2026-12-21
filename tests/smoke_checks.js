@@ -617,7 +617,7 @@ async () => {
     for (const q of ['avensis', 'volvo v70', 'nissan note', 'honda cr-v diesel', 'skoda yeti', 'toyota verso', 'golf plus', 'mazda 6', 'honda insight'])
       if (!find(q).length) problems.push(`${lang}: no matches for "${q}"`);
     if (find('mercedes nan').length) problems.push(`${lang}: the search offers cars without a model name`);
-    const late = CATALOG.findIndex(r => 'BDH'.includes(r[2]) && r[3] == null), rest = CATALOG.slice(late);
+    const late = CATALOG.findIndex(r => 'BDH'.includes(r[2]) && r[3] == null), rest = CATALOG.slice(late, CATALOG.length - OTHER_FUEL.size);
     if (late < 500 || rest.some(r => r[3] != null || !'BDH'.includes(r[2]) || !r[11].length || !(r[6] > 0))) problems.push(`${lang}: the NEDC-only models are not a complete block at the end of the catalogue`);
     const r = findRow(['Toyota', 'Avensis', 'B']);
     for (const a of [CUR_YEAR - 2012, CUR_YEAR - 2018]) { const c = carFromRow(r, a), n = r[11].find(x => x[0] === CUR_YEAR - a);
@@ -640,7 +640,7 @@ async () => {
     for (const r of dsl) { const c = carFromRow(r), R = calc(c, G), t = vehicleTax(c), name = r[0] + ' ' + r[1], d2 = calc(c, {...G, pB:0, eB:0});
       if (!near(R.energy, d2.energy) || !near(R.drive, d2.drive)) say(`${name} uses petrol`);
       if (!near(calc(c, {...G, pD:G.pD + 1}).energy - R.energy, R.litres)) say(`${name}: the diesel price does not reach the energy cost`);
-      if (!near(t.prop, (r[2] === 'H' ? 5.5 : 3.6)*Math.ceil(c.mass/100)*3.65) || !(c.mass > 2000)) say(`${name}: propulsion tax ${t.prop}, mass ${c.mass}`);
+      if (!near(t.prop, (r[2] === 'H' ? 5.5 : 3.6)*Math.ceil(c.mass/100)*3.65) || !(c.mass > 1900)) say(`${name}: propulsion tax ${t.prop}, mass ${c.mass}`);
       if (r[2] === 'H' && t.g !== Math.round(c.fuel*26.4)) say(`${name}: CO2 ${t.g}`);
       if (c.serv !== PT_DEF.D.serv || !(c.fuel*c.real*(r[2] === 'P' ? 0.75 : 1) > 4 && c.fuel*c.real*(r[2] === 'P' ? 0.75 : 1) < 7.6)) say(`${name}: servicing ${c.serv}, ${c.fuel} x ${c.real} l`);
       if (ptLabel(c) !== T('ptd')[r[2]] || !labelOf(r).endsWith(T('ptd')[r[2]])) say(`${name} is called ${ptLabel(c)}`); }
@@ -653,6 +653,25 @@ async () => {
     if (!burnsD(cars[0]) || cars[0].serv !== 550 || !$('mass0') || $('pt0').selectedOptions[0].textContent !== T('ptd').H || !$('sums').textContent.includes(T('ptd').H)) say('the card of a picked car is not right');
     $('pt0').dispatchEvent(new Event('input', {bubbles:true})); $('pt0').value = 'H'; $('pt0').dispatchEvent(new Event('input', {bubbles:true})); await wait(20); if (burnsD(cars[0])) say('a hybrid chosen by hand still burns diesel');
     const corolla = carFromRow(findRow(['Toyota', 'Corolla', 'H']), 4); if (burnsD(corolla) || vehicleTax(corolla).prop || corolla.serv !== 400 || ptLabel(corolla) !== T('ptl').H) say('the Corolla changed too');
+    cars = keep; carOpen.clear(); renderCars(); update();
+  }
+  // 39. A hybrid sold with both fuels has a row for each (owner 21.12.2026: the petrol V60 Cross Country was missing). The rarer ones are the last
+  //     rows of the catalogue; the search, a shared link and a save must each lead to the right fuel, and old links and saves to the main row
+  {
+    const keep = cars, G = g(), say = m => problems.push(`${lang}: same-named hybrid: ${m}`), rare = [...OTHER_FUEL], n0 = CATALOG.length - rare.length;
+    if (rare.length < 8 || rare.some((r, i) => CATALOG[n0 + i] !== r) || byLabel.size !== CATALOG.length) say(`${rare.length} rows, ${byLabel.size} names for ${CATALOG.length} rows`);
+    for (const r of rare) { const m = CATALOG.find(x => x[0] === r[0] && x[1] === r[1] && x[2] === r[2]), name = labelOf(r), c = carFromRow(r, 4), R = calc(c, G), d = dslRow(r);
+      if (m === r || dslRow(m) === d || !(r[4] >= 30) || r[4] > m[4]) say(`${name} is not the rarer fuel`);
+      if (rowChk(m) === rowChk(r) || findRow(r.slice(0, 3)) !== m) say(`${name}: the main row is not told apart`);
+      if (c.picked !== r || burnsD(c) !== d || !(calc(c, {...G, pB:G.pB + 1}).energy > R.energy) === !d || !!vehicleTax(c).prop !== d) say(`${name} is calculated with the wrong fuel`);
+      if (!(c.price > 5000) || !(c.fuel*c.real > 4.5 && c.fuel*c.real < 9.5)) say(`${name}: ${c.price} EUR, ${c.fuel} x ${c.real} l`);
+      const shared = carFromShare(carToShare(c, 0), 0, EX_VERSION), moved = rowFromKey('zz' + rowChk(r)), saved = findRow(JSON.parse(JSON.stringify(c)).picked);
+      if (shared.picked !== r || Math.abs(calc(shared, G).total - R.total) > 0.01) say(`${name}: a shared link opens ${labelOf(shared.picked)}`);
+      if (saved !== r) say(`${name}: a save opens ${labelOf(saved)}`); if (!moved || rowChk(moved) !== rowChk(r)) say(`${name}: a link after a catalogue change opens nothing`); }
+    const v60 = labelOf(CATALOG.find(r => r[1] === 'V60 CROSS COUNTRY' && r[12] === 0)); cars = [newCar({name:'x'})]; renderCars(); let inp = $('pick0');
+    inp.value = 'v60 cross'; inp.dispatchEvent(new Event('input', {bubbles:true})); const hits = [...$('sg0').querySelectorAll('button')].map(b => b.textContent);
+    if (!hits.includes(v60) || !hits.some(t => t.endsWith(T('ptd').H))) say(`the search offers ${hits.join(', ')}`);
+    choose(inp, v60); await wait(20); if (burnsD(cars[0]) || cars[0].picked[12] !== 0 || $('mass0') || $('sums').textContent.includes(T('ptd').H)) say('the card of the petrol V60 Cross Country is not right');
     cars = keep; carOpen.clear(); renderCars(); update();
   }
   return problems;
