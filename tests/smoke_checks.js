@@ -554,7 +554,7 @@ async () => {
     if (guide.querySelectorAll('.gsteps li').length !== 5) problems.push(`${lang}: the guide has ${guide.querySelectorAll('.gsteps li').length} steps`);
     guide.querySelectorAll('a.why').forEach(a => { if (!document.getElementById(a.getAttribute('href').slice(1))) problems.push(`${lang}: guide link ${a.getAttribute('href')} leads nowhere`); });
     const rest = document.body.cloneNode(true); rest.querySelector('#s-guide').remove(); rest.querySelectorAll('script, style, noscript').forEach(x => x.remove());
-    guide.querySelectorAll('i.ui').forEach(x => { if (!rest.textContent.includes(x.textContent)) problems.push(`${lang}: the guide mentions "${x.textContent}", which is not on the page`); });
+    guide.querySelectorAll('i.ui').forEach(x => { if (!rest.textContent.includes(x.textContent) && x.textContent !== T('my').det) problems.push(`${lang}: the guide mentions "${x.textContent}", which is not on the page`); });
     const words = guide.textContent.trim().split(/\s+/).length; if (words > (lang === 'fi' ? 400 : 550)) problems.push(`${lang}: the guide has grown to ${words} words`);
     guide.querySelectorAll('details').forEach(d => d.open = true); fits('with the guide open'); guide.querySelectorAll('details').forEach(d => d.open = false);
     guide.open = false; document.querySelector('#plain a.why').click();
@@ -701,6 +701,32 @@ async () => {
     if (!at(sw) && (up(old) !== estPrice(sw, 4) || up({...old, priceAuto: false}) !== 27000 || migrateCars([old], EX_VERSION)[0].price !== 27000)) say(`an old save of the Swift costs ${up(old)}`);
     if (!at(sw)) { cars = [carFromRow(sw, 4)]; renderCars(); if (!$('price0').closest('.field').textContent.includes(T('price_rough_b').slice(3, 40))) say('the card does not tell where the rough price comes from'); }
     cars = keep; carOpen.clear(); renderCars(); update();
+  }
+  // 41. The current car's costs come first (user feedback 21.12.2026): hidden without a current car, before the price range, the breakdown in a closed fold; the rows add
+  //     up to the total and tell their basis, own figures replace the estimates (and can be cleared), survive a link, and do not move the focus
+  {
+    const say = m => problems.push(`${lang}: current car's costs: ${m}`), keep = cars, pb = $('pBens').value, box = $('myCost'), G = () => g(), n = t => +t.replace(/[^0-9−-]/g, '').replace('−', '-');
+    cars = examples(); renderCars(); update(); if (!box.hidden || !$('swapBox').hidden) say('shown without a current car');
+    setOwnCar(findRow(['Nissan', 'Almera', 'B'])); const c = cars.find(x => x.mine), R = () => calc(c, G()), near = (a, b, d = 0.6) => Math.abs(a - b) < d;
+    if (box.hidden || !(box.compareDocumentPosition($('budget')) & 4) || $('swapBox').hidden) say('not shown between the mileage and the price range');
+    if ($('myDet').open || !$('myTot').getClientRects().length || $('myDet').contains($('myTot')) || $('myDet').querySelector('summary').textContent !== T('my').det) say('the sum must show and the breakdown be closed at first');
+    $('myDet').open = true;
+    const rows = () => [...box.querySelectorAll('.myrow')], sum = () => rows().reduce((s, d) => s + n(d.querySelector('.mv').textContent), 0), shown = () => n($('myTot').querySelector('b').textContent);
+    const adds = what => { if (!near(sum(), R().total, 6) || !near(shown(), R().total, 1)) say(`${what}: the rows make ${sum()}, the total is ${shown()} and ${R().total}`); if (/NaN|undefined|null/.test(box.textContent + $('swapBox').textContent)) say(`${what}: ${box.textContent.match(/.{20}(NaN|undefined|null).{10}/)}`); };
+    adds('Almera'); const fuelRow = box.querySelector('[data-row=fuel]').textContent; if (!fuelRow.includes(fmt(G().pB, 2)) || !fuelRow.includes(fmt(R().litres))) say('the fuel row does not tell the litres and the price');
+    if (box.scrollWidth > box.clientWidth + 1) say('wider than its box');
+    const type = (id, v) => { const d = $(id).closest('details'); d.open = true; $(id).focus(); $(id).value = v; $(id).dispatchEvent(new Event('input', {bubbles:true})); if (document.activeElement !== $(id)) say(`${id} loses the focus`); };
+    const base = R(), tax = base.tax; type('myServ', '600'); if (!near(R().serv, 600)) say(`servicing 600 gives ${R().serv}`); type('myTyre', '120'); if (R().tyres !== 120) say(`tyres 120 give ${R().tyres}`);
+    box.querySelector('[data-mykind=none]').click(); if (R().ins !== INS_DEF.B[0]) say(`liability only costs ${R().ins}`); type('myIns', '310'); if (!near(R().ins, 310)) say(`insurance 310 gives ${R().ins}`);
+    type('myCons', '7'); if (!near(R().litres, 7*G().km/100) || R().tax !== tax) say(`consumption 7 gives ${R().litres} l and tax ${R().tax}`); type('myPrice', '2'); if (G().pB !== 2 || !near(R().energy, R().litres*2)) say(`fuel at 2 EUR/l costs ${R().energy}`);
+    adds('own figures'); const s = carFromShare(carToShare(c, cars.indexOf(c)), 0, EX_VERSION), saved = newCar({...JSON.parse(JSON.stringify(c)), brand:undefined}); saved.picked = findRow(c.picked);
+    for (const [x, what] of [[s, 'a shared link'], [saved, 'a save']]) if (!near(calc(x, G()).total, R().total, 1)) say(`${what} gives ${calc(x, G()).total}, not ${R().total}`);
+    for (const id of ['myServ', 'myTyre', 'myIns', 'myCons']) type(id, ''); type('myPrice', pb); if (!near(R().total, base.total, 0.1)) say(`cleared figures give ${R().total}, not ${base.total}`);
+    document.activeElement.blur(); const o = cars.filter(x => x !== c).map(x => calc(x, G()).total), best = Math.min(...o); if (!$('swapSave').textContent.includes(fmt(best)) || !$('swapSave').textContent.includes(fmt(Math.abs(Math.round(best) - Math.round(R().total))))) say(`the saving is told as ${$('swapSave').textContent}`);
+    for (const k of [['Volkswagen', 'GOLF', 'E'], ['Volvo', 'V60 CROSS COUNTRY', 'H'], ['Mercedes-Benz', 'E 300 DE', 'P'], ['Skoda', 'Octavia', 'D']]) { cars = [Object.assign(carFromRow(findRow(k), 5), {mine:true}), keep[0]]; renderCars(); update(); const r = calc(cars[0], G());
+      if (!near(sum(), r.total, 6)) say(`${k.join(' ')}: the rows make ${sum()}, not ${r.total}`); if (/NaN|undefined|null/.test(box.textContent)) say(`${k.join(' ')}: ${box.textContent.match(/.{20}(NaN|undefined|null).{10}/)}`); }
+    Object.assign(cars[0], {lease:'1', leaseMo:'399'}); renderCars(); update(); if (!near(sum(), calc(cars[0], G()).total, 6)) say(`a leased car: the rows make ${sum()}, not ${calc(cars[0], G()).total}`);
+    cars = keep; $('pBens').value = pb; carOpen.clear(); renderCars(); update();
   }
   return problems;
 }

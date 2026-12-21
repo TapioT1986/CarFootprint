@@ -1,6 +1,9 @@
 {
  "description": "Changes shown in the page's 'What's new' list (newest first). fb = made from user feedback (thumbs, bug reports, comments). No names or feedback text, only what changed. Add a row whenever a change made from feedback is published.",
  "items": [
+  {"date": "2026-12-21", "ver": "1.49", "fb": true,
+   "fi": "Nykyisen autosi kulut näkyvät nyt heti, kun olet valinnut autosi. Avaa Kuluerittely, niin näet, mistä summa koostuu: esimerkiksi litrat ja polttoaineen hinta, mitä huoltoon kuuluu ja milloin renkaat oletetaan vaihdettavan. Voit kirjoittaa tilalle omat lukusi. Vasta sen jälkeen tulevat hintahaarukka ja arvio siitä, paljonko vaihtamalla säästäisi.",
+   "en": "What your current car costs now shows as soon as you have picked it. Open Cost breakdown to see what the sum is made of: for example the litres and the fuel price, what servicing includes and when tyres are assumed to be replaced. You can enter your own figures instead. The price range and an estimate of what changing cars would save come after that."},
   {"date": "2026-12-21", "ver": "1.48", "fb": true,
    "fi": "Nissan Almera ja 68 muuta vanhaa mallia löytyvät nyt hausta, esimerkiksi Nissan Primera, Volkswagen Bora ja Citroen Xsara. Mukana ovat vuosina 2001–2007 myydyt mallit, joille on virallinen kulutuslukema.",
    "en": "The Nissan Almera and 68 other older models are now in the search, such as the Nissan Primera, Volkswagen Bora and Citroen Xsara. They are models sold in 2001–2007 that have an official consumption figure."},

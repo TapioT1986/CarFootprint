@@ -296,6 +296,31 @@ details.carmore[data-fold="x"]>.q{display:block}
 .ownbox{margin:0 0 16px;display:flex;flex-direction:column;gap:5px}
 .ownbox .hint .btn{margin:8px 0 0;display:block}
 .exlead{margin:-4px 0 12px;font-weight:600}
+.mybill{margin:18px 0 0;border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:10px;padding:12px 14px 6px}
+.mybill h3,.swaph{font-size:19px;margin:0}
+.mybill .mytot{margin:6px 0 4px;font-size:16px}
+.mybill .mytot b{font-size:26px;font-variant-numeric:tabular-nums}
+.mybill p{margin:0 0 8px;font-size:14px}
+.mybill .sect{margin:4px 0 6px}
+.mybill .sect>summary{min-height:44px}
+.mybill .sect[open]>summary{margin-bottom:4px}
+.mybill .myrow{border-top:1px solid var(--line)}
+.mybill .myrow summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:0 8px;align-items:center;min-height:48px;padding:6px 0}
+.mybill .myrow summary::-webkit-details-marker{display:none}
+.mybill .myrow summary::before{content:'';width:7px;height:7px;border-right:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:rotate(-45deg)}
+.mybill .myrow[open]>summary::before{transform:rotate(45deg)}
+.mybill .mn b{display:block;font-size:15px}
+.mybill .mn span{font-size:13.5px;color:var(--muted);overflow-wrap:anywhere}
+.mybill .mv{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600;font-size:15px}
+.mybill .mb{padding:0 0 12px 20px;font-size:14px}
+.mybill .mb p{margin:0 0 8px}
+.mybill .mi{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 8px;margin:0 0 10px}
+.mybill .mi label,.mybill .mi .errmsg{grid-column:1/-1}
+.mybill .mi .unit{margin:0}
+.mybill .chips{margin:0 0 10px}
+.swaph{margin:22px 0 0}
+.swaps{margin:6px 0 0;font-size:14px}
+.swaps .btn{margin-top:8px}
 .plain{margin:0 0 16px}
 .pllist{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .pllist button{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:baseline;text-align:left;font:inherit;color:inherit;cursor:pointer;
@@ -624,6 +649,10 @@ details.info a{color:var(--accent)}
           </div>
           <div class="hint" data-i="km_hint"></div>
         </div>
+        <!-- Nykyisen auton kulut ensin, vasta sitten hintahaarukka ja vaihtoehdot (käyttäjäpalaute 21.12.2026). Näkyy, kun oma auto on valittu.
+             Summa on heti näkyvissä, erittely otsikon Kuluerittely takana (omistaja 21.12.2026: yksinkertaistamisen periaate). -->
+        <section class="mybill" id="myCost" aria-labelledby="myH" hidden></section>
+        <div id="swapBox" hidden><h3 class="swaph" id="swapH"></h3><p class="swaps" id="swapSave"></p></div>
         <div class="fields" style="margin-top:14px">
           <!-- Hintahaarukka: alaraja (minPrice) ja enimmäishinta (budget) kirjoittaen tai kaksipäisellä liukusäätimellä -->
           <div class="field full rng" data-rngbox="price"><span class="label" data-i="rng_price_l"></span><div class="rngin"><input type="number" id="minPrice" data-rng="price" data-end="lo" min="0" max="1000000" step="1000" value="" placeholder="0" data-i-label="rng_price_lo"><span aria-hidden="true">–</span><input type="number" id="budget" data-rng="price" data-end="hi" min="0" step="500" value="12000" data-i-label="budget_l"><span class="unit" data-i="rng_price_u"></span></div><div class="dual"><div class="trk"><div class="fill"></div></div><input type="range" data-rng="price" data-end="lo" min="0" max="100000" step="1000" value="0" data-i-label="rng_price_lo"><input type="range" data-rng="price" data-end="hi" min="0" max="100000" step="1000" value="12000" data-i-label="budget_l"></div><span class="unit rngout"></span></div>
@@ -1087,7 +1116,7 @@ fi: {
   g_h:'Näin käytät laskuria',
   g_steps:`<li><b>Lisää oma autosi.</b> Kirjoita kenttään <i class="ui">Oma autosi</i> merkki ja malli, ja halutessasi vuosimalli, esimerkiksi "octavia 2014". Valitse auto listasta. Jos sinulla ei ole autoa, jätä kenttä tyhjäksi.</li>
 <li><b>Kirjoita, paljonko ajat vuodessa.</b> Vähennä nykyisestä mittarilukemasta vuoden takainen lukema, esimerkiksi huoltokirjasta. Jos et tiedä, käytä kentän alla olevia pikavalintoja.</li>
-<li><b>Tarkista auton arvo, ikä ja kilometrit.</b> Arvo on hinta, jonka saisit, jos myisit auton nyt. Laskuri täyttää arviot, mutta omat lukusi ovat tarkempia.</li>
+<li><b>Katso, mitä nykyinen autosi maksaa.</b> Avaa <i class="ui">Kuluerittely</i>, niin näet, mistä summa koostuu. Napauta riviä ja kirjoita oma lukusi, jos tiedät sen. Tarkista myös auton arvo: hinta, jonka saisit, jos myisit auton nyt.</li>
 <li><b>Valitse autot, joihin vertaat.</b> Kirjoita esimerkkiauton tilalle malli, jota harkitset. Voit myös avata kohdan <i class="ui">Hae edullisin minun ajollani</i>, niin laskuri etsii halvimmat puolestasi.</li>
 <li><b>Katso tulos.</b> Kohdassa <i class="ui">Tulos</i> autot ovat halvimmasta kalleimpaan. Napauta autoa, niin näet sen tarkemmat luvut. Puhelimella tulokset näkyvät koko ajan myös ruudun alareunassa.</li>`,
   g_topics:`<li id="g-sum"><details class="nd"><summary>Mitä tuloksen summa tarkoittaa?</summary><p>Summa on auton kulut vuodessa yhteensä: polttoaine tai sähkö, vakuutukset, vero, huolto, renkaat, lainan kulut ja <b>arvon lasku</b>. Arvon lasku on raha, jonka menetät, kun auto on myytäessä halvempi kuin ostettaessa. Siitä ei tule laskua, joten summa on yleensä suurempi kuin miltä autoilu arjessa tuntuu. Tuloskortin luku <i class="ui">tililtä lähtee</i> kertoo, paljonko maksat kuukaudessa keskimäärin. <a class="why" href="#m-month">perustelut</a></p></details></li>
@@ -1102,6 +1131,23 @@ fi: {
   ex_sum:(p,y,k)=>`${p} € · vuosimalli ${y} · ${k} km`, ex_lead:'Esimerkkiautot ovat vain alku: vaihda tilalle autot, joita itse harkitset.',
   pl_h:'Paljonko autot maksavat vuodessa?', pl_lead:(km,y,l)=>`Kun ajat ${km} km vuodessa${y ? ` ja pidät auton ${y} vuotta` : ''}. Summassa ovat ${l ? 'arvon lasku tai leasingmaksut' : 'arvon lasku'}, lainan kulut, polttoaine tai sähkö, vakuutukset, vero, huolto ja renkaat.`,
   pl_best:'Halvin', pl_more:d=>`${d} € enemmän kuin halvin`, pl_mine:'Nykyinen autosi', pl_vs:(d,more)=>d ? `${d} € ${more ? 'enemmän' : 'vähemmän'} kuin nykyinen autosi` : 'saman verran kuin nykyinen autosi', pl_yr:'€ vuodessa', pl_mo:'€/kk', pl_go:'näytä tarkemmin',
+  // Nykyisen auton kulut eriteltyinä vaiheessa 1 (käyttäjäpalaute 21.12.2026)
+  my:{h:'Nykyisen autosi kulut', det:'Kuluerittely', tot:(y,m)=>`<b>${y} €</b> vuodessa <span class="unit">(${m} €/kk)</span>`,
+    cash:(c,o)=>`Tililtäsi lähtee noin <b>${c} €</b> vuodessa. Loput ${o} € on auton arvon alenemista ja autoon sidotun rahan tuottoa, joista ei tule laskua.`,
+    cashL:c=>`Tililtäsi lähtee noin <b>${c} €</b> vuodessa, kun lainaerät ovat mukana.`, cashB:c=>`Tililtäsi lähtee noin <b>${c} €</b> vuodessa.`,
+    lead:'Luvut ovat arvioita. Napauta riviä, niin näet perusteen ja voit vaihtaa tilalle oman lukusi.', yr:'€/v', yours:'oma luku',
+    fuel:'Polttoaine', el:'Sähkö', fuelel:'Polttoaine ja sähkö', fuel_b:(l,p)=>`${l} l × ${p} €/l`, el_b:(k,p)=>`${k} kWh × ${p} €/kWh`,
+    fuel_t:(km,x,src)=>`Laskettu ${km} kilometrille vuodessa, kulutus ${x}. Hinta: ${src}.`, l100:'l/100 km', k100:'kWh/100 km', kwhavg:'keskihinta',
+    price_in:'Polttoaineen hinta, €/l', pel_in:'Kotisähkön hinta, €/kWh', cons_in:'Autosi todellinen kulutus, l/100 km',
+    serv:'Huolto ja korjaukset', serv_b:'huollot, kuluvat osat ja viat', serv_t:(a,b)=>`Määräaikaishuollot, kuluvat osat (kuten jarrut) ja vikojen korjaukset keskimäärin, kun mittarissa on ${a}–${b} km. Ei sisällä renkaita. Arvio on karkea keskiarvo: luotettavan auton hyvä vuosi maksaa vähemmän ja iso remontti enemmän.`, serv_in:'Maksan huollosta ja korjauksista',
+    tyre:'Renkaat', tyre_b:(r,y)=>`${r ? r+'″, ' : ''}uusi sarja noin ${y} v välein`, tyre_t:(r,k,y)=>`Kesä- ja talvisarja${r ? ' '+r+'″ vanteille' : ''}. Kummallakin ajetaan puolet vuodesta, ja sarja vaihdetaan uuteen, kun sillä on ajettu ${k} km tai se on ollut käytössä ${y} vuotta. Jos ajat renkaat lähemmäs lakirajaa tai ostat halvempia, kulu on pienempi.`, tyre_in:'Maksan renkaista keskimäärin',
+    ins:'Vakuutus', ins_b:{full:'oletus: liikenne + täyskasko', part:'liikenne + osakasko', none:'vain liikennevakuutus', own:'oma luku'}, ins_t:'Vertailujen keskihinta. Vaihda tämä, jos autossasi ei ole kaskoa: valitse vakuutus, joka autossasi on, tai kirjoita oma vuosimaksusi.', ins_in:'Maksan vakuutuksista', k:{full:'Täyskasko', part:'Osakasko', none:'Vain liikenne'},
+    tax:'Ajoneuvovero', tax_b:'päästön mukaan', tax_bp:'perus- ja käyttövoimavero', tax_t:(g,b,p)=>`Perusvero ${b} € (CO₂ ${g} g/km)${p ? `, käyttövoimavero ${p} €` : ''}.`, tax_o:'Oma lukusi auton tiedoista.',
+    misc:'Muut kulut', misc_b:'pesut ja auton hoito', misc_t:'Oletus pesuille ja auton hoidolle. Pysäköinti, sakot ja katsastus eivät ole mukana. Voit muuttaa summaa auton kohdassa Tarkenna.',
+    dep:'Arvon aleneminen', dep_b:(a,b,n)=>`${a} € → ${b} €, ${n} v`, dep_end:n=>`ajetaan loppuun ${n} vuodessa`, dep_t:'Tästä ei tule laskua, vaan se näkyy vasta, kun myyt tai vaihdat auton. Mitä vanhempi auto, sitä vähemmän sen arvo enää laskee. Tarkista auton nykyinen arvo, jos arvio on väärä.', dep_go:'Tarkista auton arvo',
+    cap:'Raha kiinni autossa', cap_l:'Lainan kulut ja sidottu raha', cap_t:p=>`Jos myisit auton ja panisit rahat talletukseen, saisit niille ${p} % koron. Mahdolliset lainan korot ja kulut ovat tässä mukana.`,
+    lease:'Leasing', ben:'Työsuhdeauto', less:'Verohyöty tai korvaus työajosta',
+    swap_h:'Jos vaihtaisit auton', save:(n,v,d)=>`Vertailun edullisin vaihtoehto on <b>${n}</b>: ${v} € vuodessa. Säästäisit noin <b>${d} €</b> vuodessa nykyiseen verrattuna.`, nosave:(n,v,d)=>`Nykyinen autosi on vertailun edullisin. Edullisin vaihtoehto <b>${n}</b> maksaisi ${v} € vuodessa eli ${d} € enemmän.`, go:'Katso vertailu'},
   drive_h:'Oma auto ja ajosi', km_label:'Vuotuinen ajomäärä', km_unit:'km / vuosi',
   chipB:'Bensa-auto 12 600', chipAll:'Kaikki 15 300', chipD:'Diesel 20 800',
   km_hint:'Yli 100 000 km:n ajomäärän voi kirjoittaa kenttään (enintään 300 000 km). <a class="why" href="#m-km">perustelut</a>',
@@ -1427,7 +1473,7 @@ en: {
   g_h:'How to use the calculator',
   g_steps:`<li><b>Add your own car.</b> Type the make and model in <i class="ui">Your own car</i>, and the model year if you like, for example "octavia 2014". Pick the car from the list. If you have no car, leave the field empty.</li>
 <li><b>Enter how much you drive in a year.</b> Subtract the odometer reading of a year ago, for example from the service book, from today's reading. If you do not know, use the shortcuts under the field.</li>
-<li><b>Check the car's value, age and mileage.</b> The value is what you would get if you sold the car now. The calculator fills in estimates, but your own figures are more accurate.</li>
+<li><b>See what your current car costs.</b> Open <i class="ui">Cost breakdown</i> to see what the sum is made of. Tap a row and enter your own figure if you know it. Check the car's value too: the price you would get if you sold it now.</li>
 <li><b>Choose the cars to compare with.</b> Type a model you are considering in place of an example car. You can also open <i class="ui">Find the cheapest for my driving</i> to let the calculator find the cheapest ones for you.</li>
 <li><b>See the result.</b> Under <i class="ui">Result</i> the cars run from cheapest to dearest. Tap a car for its detailed figures. On a phone the results also stay at the bottom of the screen.</li>`,
   g_topics:`<li id="g-sum"><details class="nd"><summary>What does the sum in the result mean?</summary><p>The sum is the car's total cost for a year: fuel or electricity, insurance, tax, servicing, tyres, loan costs and <b>loss of value</b>. Loss of value is the money you lose because the car is worth less when you sell it than when you bought it. Nobody bills you for it, so the sum is usually higher than driving feels like day to day. The figure <i class="ui">paid out</i> on the result card tells what you pay per month on average. <a class="why" href="#m-month">reasoning</a></p></details></li>
@@ -1442,6 +1488,22 @@ en: {
   ex_sum:(p,y,k)=>`€${p} · model year ${y} · ${k} km`, ex_lead:'The example cars are only a starting point: swap in the cars you are considering.',
   pl_h:'What do the cars cost per year?', pl_lead:(km,y,l)=>`When you drive ${km} km a year${y ? ` and keep the car for ${y} years` : ''}. The sum covers ${l ? 'loss of value or lease payments' : 'loss of value'}, loan costs, fuel or electricity, insurance, tax, servicing and tyres.`,
   pl_best:'Cheapest', pl_more:d=>`€${d} more than the cheapest`, pl_mine:'Your current car', pl_vs:(d,more)=>d ? `€${d} ${more ? 'more' : 'less'} than your current car` : 'the same as your current car', pl_yr:'€ a year', pl_mo:'€/month', pl_go:'show details',
+  my:{h:'What your current car costs', det:'Cost breakdown', tot:(y,m)=>`<b>€${y}</b> a year <span class="unit">(€${m}/mo)</span>`,
+    cash:(c,o)=>`About <b>€${c}</b> a year leaves your account. The other €${o} is the car losing value and the return on the money tied up in it, which never come as a bill.`,
+    cashL:c=>`About <b>€${c}</b> a year leaves your account, loan payments included.`, cashB:c=>`About <b>€${c}</b> a year leaves your account.`,
+    lead:'The figures are estimates. Tap a row to see the basis and to enter your own figure.', yr:'€/yr', yours:'your figure',
+    fuel:'Fuel', el:'Electricity', fuelel:'Fuel and electricity', fuel_b:(l,p)=>`${l} l × €${p}/l`, el_b:(k,p)=>`${k} kWh × €${p}/kWh`,
+    fuel_t:(km,x,src)=>`For ${km} km a year, consumption ${x}. Price: ${src}.`, l100:'l/100 km', k100:'kWh/100 km', kwhavg:'average price',
+    price_in:'Fuel price, €/l', pel_in:'Home electricity price, €/kWh', cons_in:'Your car\'s real consumption, l/100 km',
+    serv:'Servicing and repairs', serv_b:'services, wearing parts and faults', serv_t:(a,b)=>`Scheduled services, wearing parts (such as brakes) and repairs on average, with ${a}–${b} km on the clock. Tyres are not included. It is a rough average: a good year with a reliable car costs less and a big repair more.`, serv_in:'I pay for servicing and repairs',
+    tyre:'Tyres', tyre_b:(r,y)=>`${r ? r+'″, ' : ''}a new set about every ${y} years`, tyre_t:(r,k,y)=>`A summer and a winter set${r ? ' for '+r+'″ wheels' : ''}. Each covers half of the year\'s driving and is replaced after ${k} km or ${y} years in use. If you drive your tyres closer to the legal limit or buy cheaper ones, the cost is lower.`, tyre_in:'I pay for tyres on average',
+    ins:'Insurance', ins_b:{full:'default: liability + full cover', part:'liability + partial cover', none:'liability only', own:'your figure'}, ins_t:'Average price in comparisons. Change this if your car has no comprehensive cover: choose the insurance your car has, or enter your own yearly premium.', ins_in:'I pay for insurance', k:{full:'Full cover', part:'Partial cover', none:'Liability only'},
+    tax:'Vehicle tax', tax_b:'by emissions', tax_bp:'base and propulsion tax', tax_t:(g,b,p)=>`Base tax €${b} (CO₂ ${g} g/km)${p ? `, propulsion tax €${p}` : ''}.`, tax_o:'Your own figure from the car\'s details.',
+    misc:'Other costs', misc_b:'washing and car care', misc_t:'A default for washing and car care. Parking, fines and inspections are not included. You can change the sum in the car\'s Fine-tune section.',
+    dep:'Loss of value', dep_b:(a,b,n)=>`€${a} → €${b}, ${n} yr`, dep_end:n=>`driven until scrapped in ${n} years`, dep_t:'This never comes as a bill: it shows only when you sell or trade in the car. The older the car, the less value it still loses. Check the car\'s current value if the estimate is wrong.', dep_go:'Check the car\'s value',
+    cap:'Money tied up in the car', cap_l:'Loan costs and tied-up money', cap_t:p=>`If you sold the car and put the money in a deposit, it would earn ${p}% interest. Any loan interest and fees are included here.`,
+    lease:'Leasing', ben:'Company car', less:'Tax benefit or allowance for work driving',
+    swap_h:'If you changed cars', save:(n,v,d)=>`The cheapest option in the comparison is <b>${n}</b>: €${v} a year. You would save about <b>€${d}</b> a year compared with your current car.`, nosave:(n,v,d)=>`Your current car is the cheapest in the comparison. The cheapest alternative, <b>${n}</b>, would cost €${v} a year, €${d} more.`, go:'See the comparison'},
   drive_h:'Your car and driving', km_label:'Annual mileage', km_unit:'km / year',
   chipB:'Petrol car 12,600', chipAll:'All cars 15,300', chipD:'Diesel 20,800',
   km_hint:'A mileage over 100,000 km can be typed in the field (up to 300,000 km). <a class="why" href="#m-km">reasoning</a>',
@@ -1931,12 +1993,12 @@ const fmt = (n,d=0) => (isFinite(n)?n:0).toLocaleString(T('locale'),{maximumFrac
 const num = (v,def=0) => { const x = parseFloat(String(v).replace(',','.')); return isFinite(x)?x:def; };
 // Syötteiden järkevyysrajat: arvo rajojen ulkopuolella (tai tyhjä pakollinen kenttä) näytetään kentän virheenä,
 // eikä sitä käytetä laskennassa (laskenta käyttää edellistä kelvollista arvoa). Avain = auton kenttä (data-k) tai id.
-const LIM = {hYear:[2009,CUR_YEAR], hPrice:[1,1e6], hOdo:[0,2e6], hServ:[0,1e6], hLoan:[0,1e6], chg:[0,5000], price:[0,1e6], age:[0,60], odo:[0,2e6], dep:[0,100], fuel:[0.5,50], kwh:[5,60], share:[0,100],
+const LIM = {myServ:[0,20000], myTyre:[0,20000], myIns:[0,20000], myCons:[1,50], hYear:[2009,CUR_YEAR], hPrice:[1,1e6], hOdo:[0,2e6], hServ:[0,1e6], hLoan:[0,1e6], chg:[0,5000], price:[0,1e6], age:[0,60], odo:[0,2e6], dep:[0,100], fuel:[0.5,50], kwh:[5,60], share:[0,100],
   traf:[0,5000], kasko:[0,10000], other:[0,20000], serv:[0,20000], tax:[0,10000], real:[0.5,3], make:[0,100],
   batt:[0,300], rim:[0,22], soh:[30,100], debt:[0,1e6], debtYears:[0,15], endYears:[1,40], listP:[1,1e6], benCut:[0,10000], leaseMo:[1,5000], leaseUp:[0,1e5], leaseTerm:[1,120], leaseKm:[0,300000], leaseOver:[0,5], life:[1,60], mass:[500,5000],
   km:[1000,300000], city:[0,100], tyreLvl:[30,150], servLvl:[30,200], years:[1,20], budget:[0,1e6], monthly:[0,1e5], own:[0,1e6], loanRate:[0,40], loanFee:[0,100],
   loanYears:[1,10], ownRate:[0,20], maxAge:[0,30], maxAge2:[0,30], maxOdo:[0,1e6], maxOdo2:[0,1e6], minRange:[0,1000], minPrice:[0,1e6], minPrice2:[0,1e6], budget2:[0,1e6], pubShare:[0,100], pPub:[0,2], minAge:[0,30], minAge2:[0,30], workKm:[0,300000], taxRate:[0,60], minOdo:[0,1e6], minOdo2:[0,1e6], pBens:[0,10], pDies:[0,10], pEl:[0,2], loss:[0,100], eBens:[0,10], eDies:[0,10]};
-const LIM_OPT = new Set(['hYear','hPrice','hOdo','hServ','hLoan','minRange','listP','leaseMo','endYears','dep','tax','soh','debtYears','monthly','maxAge','maxAge2','maxOdo','maxOdo2','minPrice','minPrice2','minAge','minAge2','minOdo','minOdo2','workKm']); // tyhjä = automaattinen tai ei käytössä
+const LIM_OPT = new Set(['myServ','myTyre','myIns','myCons','hYear','hPrice','hOdo','hServ','hLoan','minRange','listP','leaseMo','endYears','dep','tax','soh','debtYears','monthly','maxAge','maxAge2','maxOdo','maxOdo2','minPrice','minPrice2','minAge','minAge2','minOdo','minOdo2','workKm']); // tyhjä = automaattinen tai ei käytössä
 const limKey = el => el.dataset.bent!==undefined ? 'taxRate' : el.dataset.k || el.id;
 function fieldOk(el){
   const key = limKey(el), lim = LIM[key], t = String(el.value).trim();
@@ -2026,7 +2088,7 @@ function newCar(o={}){
   c.own = o.own ?? {}; c.priceAuto = o.priceAuto ?? false; c.ownName = o.ownName ?? false; c.mine = o.mine ?? false;
   if (o.evY) c.evY = o.evY;
   if (o.hist) c.hist = o.hist; // ostotiedot historiavertailuun
-  Object.assign(c, {lease:o.lease??'', leaseMo:o.leaseMo??'', leaseUp:o.leaseUp??0, leaseTerm:o.leaseTerm??LEASE.term, leaseKm:o.leaseKm??LEASE.km, leaseOver:o.leaseOver??LEASE.over, leaseInc:o.leaseInc??LEASE.inc, leaseOpt:o.leaseOpt??'', listP:o.listP??'', ben:o.ben??'', benCut:o.benCut??0});
+  Object.assign(c, {lease:o.lease??'', leaseMo:o.leaseMo??'', leaseUp:o.leaseUp??0, leaseTerm:o.leaseTerm??LEASE.term, leaseKm:o.leaseKm??LEASE.km, leaseOver:o.leaseOver??LEASE.over, leaseInc:o.leaseInc??LEASE.inc, leaseOpt:o.leaseOpt??'', listP:o.listP??'', tyreY:o.tyreY??'', ben:o.ben??'', benCut:o.benCut??0});
   if (o.pick){ const r = findRow(o.pick); if (r){ c.picked = r; fromRow(c, r); if (o.batt===undefined) c.batt = battDef(r, c.pt, c.evY); if (o.mass===undefined) c.mass = massDef(r); } }
   else if (o.brand) applyRW(c, o.brand, o.kwhReg);
   else if (o.std===undefined && o.real===undefined) refreshStd(c);
@@ -2491,7 +2553,7 @@ function calc(c, G, km){
   const vt = vehicleTax(c), autoTax = c.tax===''||c.tax==null||!isFinite(num(c.tax,NaN));
   const tax = inc('v') ? 0 : autoTax ? vt.total : num(c.tax);
   const servF = servFactor(c.pt, Math.max(0,num(c.odo,0)), Math.max(0,num(c.odo,0)) + km*(le ? le.yrs : n)), serv = ex.includes('s') || inc('s') ? 0 : num(c.serv,0)*servF*(G.servL ?? 1);
-  const tyres = ex.includes('t') || inc('t') ? 0 : tyreCost(c, km)*(G.tyreL ?? 1) + (G.swap||0); // renkaat (vannekoon ja hintatason mukaan)
+  const tyres = ex.includes('t') || inc('t') ? 0 : isFinite(parseFloat(c.tyreY)) ? num(c.tyreY,0) : tyreCost(c, km)*(G.tyreL ?? 1) + (G.swap||0); // renkaat (vannekoon ja hintatason mukaan)
   const tyre = ex.includes('o') || (be && !be.use) ? 0 : num(c.other,0);   // muut kulut (pesu ym.)
   const ins = inc('i') ? 0 : num(c.traf,0) + num(c.kasko,0); // liikennevakuutus + kasko
   const other = tyres + tyre + chg + ins + tax + serv;
@@ -2793,6 +2855,65 @@ function plainResult(R, G){
   $('plain').innerHTML = `<h3>${T('pl_h')}</h3><p class="lead">${T('pl_lead')(fmt(G.km), G.perCar ? 0 : G.years, R.some(r => r.le))} <a class="why" href="#g-sum">${T('pl_what')}</a></p><ol class="pllist">` + order.map((i, k) => { const c = cars[i], n = note(i);
     return `<li><button type="button" data-dock="${i}" style="--cc:${COLORS[i]}"><span class="pn"><span class="dot"></span><b>${esc(c.name)}</b> <span class="ptn">${ptLabel(c)}</span></span><span class="pv"><b>${fmt(R[i].total)}</b> ${T('pl_yr')}<span class="pm">${fmt(R[i].total/12)} ${T('pl_mo')}</span></span><span class="pd">${k === 0 && cars.length > 1 ? `<span class="badge win">${T('pl_best')}</span> ` : ''}${n}</span></button></li>`; }).join('') + '</ol>';
 }
+// Nykyisen auton kulut vaiheessa 1: jokainen kulu omalla rivillään perusteineen, ja rivin voi avata ja vaihtaa oman luvun. Avatut rivit ja
+// kirjoitettava kenttä säilyvät päivityksissä: rivit rakennetaan uudelleen vain, kun auto, kieli tai rivien joukko vaihtuu.
+let myKey = '';
+const myKind = c => num(c.traf, NaN) !== INS_DEF[c.pt][0] ? 'own' : ['full','part','none'].find(k => num(c.kasko, NaN) === kaskoDef(c.pt, k)) || 'own';
+const myCons = (c, G) => c.fuel*c.real*cityMix(G.city, cityRatio(c, true)); // todellinen kulutus l/100 km
+function myCost(R, G){
+  const i = cars.findIndex(c => c.mine), box = $('myCost'); box.hidden = $('swapBox').hidden = i < 0;
+  if (i < 0){ box.innerHTML = myKey = ''; return; }
+  const c = cars[i], r = R[i], M = T('my'), dsl = burnsD(c), fuel = c.pt!=='E', el = c.pt==='E' || c.pt==='P', ex = G.excl || '', kind = myKind(c), rim = num(c.rim, TYRES.default_rim);
+  const field = (id, label, unit, step) => `<div class="mi field"><label class="label" for="${id}">${label}</label><input type="number" id="${id}" data-my min="0" step="${step}" inputmode="decimal"><span class="unit">${unit}</span></div>`;
+  const every = Math.min(TYRES.max_age_years, 2*TYRES.life_km/Math.max(1, G.km)/(c.pt==='E' ? TYRES.ev_factor : 1)), cons = [fuel ? `${fmt(c.pt==='P' ? r.litres/G.km*100 : myCons(c, G),1)} ${M.l100}` : '', el ? `${fmt(r.kwh/G.km*100,1)} ${M.k100}` : ''].filter(Boolean).join(' + ');
+  const elP = r.kwh > 0 ? (r.kwhHome*G.pE + r.kwhPub*(G.pP||0))/r.kwh : G.pE;
+  // [tunnus, nimi, summa, lyhyt peruste, selitys, kentät]
+  const rows = [
+    ['fuel', M[fuel && el ? 'fuelel' : el ? 'el' : 'fuel'], r.energy, [fuel ? M.fuel_b(fmt(r.litres), fmt(dsl ? G.pD : G.pB, 2)) : '', el ? M.el_b(fmt(r.kwh), fmt(elP, 2)) : ''].filter(Boolean).join(' + '), M.fuel_t(fmt(G.km), cons, priceText(c, G)) + why('real'),
+      (fuel ? field('myPrice', M.price_in, '€/l', 0.01) : '') + (el ? field('myEl', M.pel_in, '€/kWh', 0.01) : '') + (fuel && !el ? field('myCons', M.cons_in, M.l100, 0.1) : '')],
+    ['serv', M.serv, r.serv, M.serv_b, M.serv_t(fmt(num(c.odo,0)), fmt(r.endOdo)) + why('serv'), field('myServ', M.serv_in, M.yr, 50)],
+    ['tyre', M.tyre, r.tyres, c.tyreY !== '' ? M.yours : M.tyre_b(rim, fmt(every, every < 3 ? 1 : 0)), M.tyre_t(rim, fmt(TYRES.life_km/(c.pt==='E' ? TYRES.ev_factor : 1)), TYRES.max_age_years) + why('tyre'), field('myTyre', M.tyre_in, M.yr, 10)],
+    ['ins', M.ins, r.ins, M.ins_b[kind], M.ins_t + why('ins'), `<div class="chips">${['none','part','full'].map(k => `<button class="chip" type="button" data-mykind="${k}">${M.k[k]}</button>`).join('')}</div>` + field('myIns', M.ins_in, M.yr, 10)],
+    ['tax', M.tax, r.tax, r.autoTax ? M[r.vt.prop ? 'tax_bp' : 'tax_b'] : M.yours, (r.autoTax ? M.tax_t(fmt(r.vt.g), fmt(r.vt.base), r.vt.prop ? fmt(r.vt.prop) : '') : M.tax_o) + why('tax'), ''],
+    ['misc', M.misc, r.tyre, M.misc_b, M.misc_t + why('tyre'), ''],
+    ['lease', M.lease, r.lease, '', why('lease'), ''], ['ben', M.ben, r.benC, '', why('ben'), ''],
+    ['dep', M.dep, r.dep, G.toEnd ? M.dep_end(r.n) : M.dep_b(fmt(c.price), fmt(r.resid), r.n), M.dep_t + why('dep'), `<button class="btn sm" type="button" data-mycar>${M.dep_go}</button>`],
+    ['cap', M[r.loan > 0 ? 'cap_l' : 'cap'], r.cap, '', M.cap_t(fmt(G.rate*100, 2)) + why('fin'), ''],
+    ['less', M.less, -(r.taxSave + r.allow), '', why('work'), '']
+  ].filter(x => Math.abs(x[2]) >= 0.5 || (['fuel','serv','tyre','ins'].includes(x[0]) && !r.le && !r.be && !(x[0]==='serv' && ex.includes('s')) && !(x[0]==='tyre' && ex.includes('t'))));
+  const key = [document.documentElement.lang, c.name, c.pt, ...rows.map(x => x[0])].join('|'), sum = v => `${fmt(Math.abs(v))} €`.replace(/^/, v < 0 ? '−' : '');
+  if (key !== myKey){ const was = new Set([...box.querySelectorAll('.myrow[open]')].map(d => d.dataset.row)), wide = !!$('myDet') && $('myDet').open; myKey = key;
+    box.innerHTML = `<h3 id="myH">${M.h}</h3><p class="mytot" id="myTot"></p><details class="sect" id="myDet"${wide ? ' open' : ''}><summary>${M.det}</summary><p id="myCash"></p><p class="hint">${M.lead}</p>` + rows.map(x => `<details class="myrow" data-row="${x[0]}"${was.has(x[0]) ? ' open' : ''}><summary><span class="mn"><b>${x[1]}</b><span></span></span><span class="mv"></span></summary><div class="mb"><p></p>${x[5]}</div></details>`).join('') + '</details>'; }
+  $('myTot').innerHTML = M.tot(fmt(r.total), fmt(r.total/12));
+  { const cash = r.cash*12, rest = r.total - cash; $('myCash').innerHTML = r.pay > 0 ? M.cashL(fmt(cash)) : rest >= 0.5 ? M.cash(fmt(cash), fmt(rest)) : M.cashB(fmt(cash)); }
+  rows.forEach(x => { const d = box.querySelector(`[data-row="${x[0]}"]`); d.querySelector('.mn span').textContent = x[3]; d.querySelector('.mv').textContent = sum(x[2]); if (!d.contains(document.activeElement)) d.querySelector('.mb p').innerHTML = x[4]; });
+  // kentät: oma luku näkyy arvona, laskurin arvio taustatekstinä
+  const put = (id, v, auto) => { const e = $(id); if (!e) return; if (auto !== undefined) setAuto(id, auto); if (e !== document.activeElement) e.value = v; };
+  put('myPrice', dsl ? $('pDies').value : $('pBens').value); put('myEl', $('pEl').value);
+  put('myCons', c.autoFuel===false ? +myCons(c, G).toFixed(1) : '', +myCons(c, G).toFixed(1));
+  put('myServ', num(c.serv, NaN) !== defOf(c.pt, c.picked).serv ? Math.round(r.serv) : '', Math.round(r.serv));
+  put('myTyre', c.tyreY, Math.round(r.tyres)); put('myIns', kind==='own' ? Math.round(r.ins) : '', Math.round(r.ins));
+  box.querySelectorAll('[data-mykind]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mykind === kind)));
+  // vaihdon hyöty: vertailun edullisin muu auto nykyiseen verrattuna
+  const o = cars.map((x, k) => k).filter(k => k !== i).sort((a, b) => R[a].total - R[b].total)[0]; $('swapH').textContent = M.swap_h;
+  $('swapSave').innerHTML = o === undefined ? '' : M[R[o].total < r.total ? 'save' : 'nosave'](esc(cars[o].name) + ' (' + ptLabel(cars[o]).toLowerCase() + ')', fmt(R[o].total), fmt(Math.abs(Math.round(R[o].total) - Math.round(r.total)))) + ` <button class="btn sm" type="button" data-toresult>${M.go}</button>`;
+}
+function myEdit(el){
+  const c = cars.find(c => c.mine); if (!c || !el.id) return; markField(el); if (!fieldOk(el)) return;
+  const v = num(el.value, NaN), G = g(), has = el.value.trim() !== '' && isFinite(v), r = calc(c, G);
+  if (el.id==='myPrice' || el.id==='myEl'){ if (!has || v <= 0) return; const t = $(el.id==='myEl' ? 'pEl' : burnsD(c) ? 'pDies' : 'pBens'); t.value = el.value; t.dispatchEvent(new Event('input', {bubbles:true})); return; }
+  if (el.id==='myServ') c.serv = has ? +(v/(r.servF*(G.servL || 1))).toFixed(2) : defOf(c.pt, c.picked).serv;
+  else if (el.id==='myTyre') c.tyreY = has ? String(v) : '';
+  else if (el.id==='myIns'){ const full = num(c.traf,0) + num(c.kasko,0); if (!has){ c.traf = INS_DEF[c.pt][0]; c.kasko = kaskoDef(c.pt); } else { c.traf = full > 0 ? Math.round(v*num(c.traf,0)/full) : v; c.kasko = v - c.traf; } }
+  else if (el.id==='myCons'){ if (has){ c.real = +(v/(c.fuel*cityMix(G.city, cityRatio(c, true)))).toFixed(4); c.autoFuel = false; } else { c.autoFuel = true; refreshStd(c); } }
+  update(); save();
+}
+$('myCost').addEventListener('input', e => { if (e.target.dataset.my !== undefined) myEdit(e.target); });
+$('myCost').addEventListener('change', () => { renderCars(); update(); }); // auton kortin kentät samaan tahtiin
+$('myCost').addEventListener('click', e => { const b = e.target.closest('[data-mykind]'), c = cars.find(c => c.mine); if (!c) return;
+  if (b){ c.traf = INS_DEF[c.pt][0]; c.kasko = kaskoDef(c.pt, b.dataset.mykind); renderCars(); update(); save(); }
+  else if (e.target.closest('[data-mycar]')) toCar(cars.indexOf(c)); });
+$('swapBox').addEventListener('click', e => { if (e.target.closest('[data-toresult]')) $('resultsH').scrollIntoView({block:'start'}); });
 // Käyttövoima sanana tuloksiin: nimi ei aina kerro sitä (esim. Opel Corsa on sekä bensiini- että sähköauto; käyttäjätesti 19.12.2026)
 const ptLabel = c => c.pt!=='D' && burnsD(c) ? T('ptd')[c.pt] : T('ptl')[c.pt==='H' && /kevythybridi|mild hybrid/i.test(c.name) ? 'M' : c.pt];
 // Viivakuvaajien selite: väri, auto ja käyttövoima
@@ -3253,7 +3374,7 @@ function update(){
       <div class="badges">${c.mine?`<span class="badge mineb">${T('mine_on')}</span>`:''}${!c.mine&&!r.le&&!r.be&&G.budget>0&&c.price>G.budget?`<span class="badge warn">${T('over')}</span>`:''}${G.monthly>0&&Math.round(r.cash)>G.monthly?`<span class="badge warn">${T('over_mo')}</span>`:''}${cars.length>1&&r.total===minCost?`<span class="badge win">${T('cheapest')}</span>`:''}${cars.length>1&&r.em===minEm?`<span class="badge win">${T('cleanest')}</span>`:''}</div>
       <details class="sumd"><summary>${T('sumd')}</summary><div class="sub">${r.be ? T('be_parts')(fmt(r.benC), fmt(r.energy), fmt(r.other+r.cap)) : r.le ? T('parts_l')(fmt(r.lease), fmt(r.cap), fmt(r.energy), fmt(r.other)) : T('parts')(fmt(r.dep), fmt(r.cap), fmt(r.energy), fmt(r.other))}</div><div class="sub">${T('all_km')(fmt(r.total/G.km,2))}</div><div class="sub">${T('en_km')(fmt(r.energy/G.km,2))} · ${priceText(c, G)}</div>${rng[i]?`<div class="sub">${T('rng')(fmt(rng[i][0]), fmt(rng[i][1]))}</div>`:''}${rsr[i]?`<div class="sub">${T('rs_rng')(fmt(Math.round(rsr[i][0]/10)*10), fmt(Math.round(rsr[i][1]/10)*10))}</div>`:''}</details>
     </div>`;}).join('');
-  plainResult(R, G); renderOwn();
+  plainResult(R, G); renderOwn(); myCost(R, G);
   const dock = $('dockCars'), dockWas = [...dock.querySelectorAll('.dv')].map(e => e.textContent), dRef = mineR ? mineR.total : minCost;
   // ero halvimpaan tai nykyiseen autoon samassa yksikössä ja samoin pyöristettynä kuin palkin luvut
   const dUnit = v => uView()==='m' ? Math.round(v/12) : uView()==='k' ? Math.round(v/G.km*1000)/1000 : Math.round(v);
@@ -3660,9 +3781,9 @@ else cars = examples();
 //   p3kb7  sama versioon 1.46 asti (rivinumero + tarkiste)
 //  Johdettuja kenttiä (todellinen kulutus, NEDC-tiedot, lähdeselitteet) ei tallenneta: ne lasketaan uudelleen.
 // Vanhat linkit 'z' (pakattu JSON) ja 'j' (JSON) avautuvat edelleen.
-const SHARE_KEYS = ['name','pt','price','age','odo','dep','fuel','kwh','share','other','rim','traf','kasko','serv','tax','mass','make','batt','soh','debt','debtYears','endYears','life','real','autoFuel','std','rw','lease','leaseMo','leaseUp','leaseTerm','leaseKm','leaseOver','leaseInc','leaseOpt','listP','ben','benCut'];
-const SHARE_F = {N:'name',P:'price',A:'age',O:'odo',D:'dep',K:'kwh',S:'share',X:'other',I:'chg',Q:'rim',Y:'traf',Z:'kasko',V:'serv',T:'tax',M:'mass',W:'make',B:'batt',H:'soh',G:'debt',J:'debtYears',E:'endYears',L:'life',F:'fuel',R:'real',l:'lease',m:'leaseMo',u:'leaseUp',t:'leaseTerm',k:'leaseKm',o:'leaseOver',i:'leaseInc',p:'leaseOpt',n:'listP',b:'ben',c:'benCut'};
-const SHARE_STR = ['name','dep','tax','soh','debtYears','endYears','lease','leaseMo','leaseInc','leaseOpt','listP','ben'];
+const SHARE_KEYS = ['name','pt','price','age','odo','dep','fuel','kwh','share','other','rim','traf','kasko','serv','tax','mass','make','batt','soh','debt','debtYears','endYears','life','real','autoFuel','std','rw','lease','leaseMo','leaseUp','leaseTerm','leaseKm','leaseOver','leaseInc','leaseOpt','listP','ben','benCut','tyreY'];
+const SHARE_F = {N:'name',P:'price',A:'age',O:'odo',D:'dep',K:'kwh',S:'share',X:'other',I:'chg',Q:'rim',Y:'traf',Z:'kasko',V:'serv',T:'tax',M:'mass',W:'make',B:'batt',H:'soh',G:'debt',J:'debtYears',E:'endYears',L:'life',F:'fuel',R:'real',l:'lease',m:'leaseMo',u:'leaseUp',t:'leaseTerm',k:'leaseKm',o:'leaseOver',i:'leaseInc',p:'leaseOpt',n:'listP',b:'ben',c:'benCut',r:'tyreY'};
+const SHARE_STR = ['name','dep','tax','soh','debtYears','endYears','lease','leaseMo','leaseInc','leaseOpt','listP','ben','tyreY'];
 const escS = t => encodeURIComponent(t).replace(/[!'()*_~]/g, ch => '%'+ch.charCodeAt(0).toString(16).toUpperCase()).replace(/\.$/,'%2E');
 const decS = t => { try { return decodeURIComponent(t); } catch(e){ return t; } };
 const numS = v => String(+(+v).toFixed(4));

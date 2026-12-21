@@ -347,6 +347,12 @@ are the medians B / all / D of the same km per year (build.py prints 'typical B'
   is H in the petrol slot), never a car the user picked (then o1_full). Own-car estimates get `.req`; loan fields come after value, age and km.
   `#plain` (plainResult()) = plain-language result at the top of step 3, before the charts: an agreed exception to the chart rule. `#exLead` shows while an
   untouched example is left. Any [data-dock] opens that car's result card. Smoke check 31.
+- The current car's costs first (1.49, user feedback 21.12.2026; the owner saw pictures and asked for the fold): `#myCost` in step 1 between the mileage and the price
+  range, only with a current car: total visible, breakdown in the closed `#myDet` (rows .myrow, each with its basis on the row, explanation and own figures inside).
+  myCost(R, G) rebuilds the rows only when the car, language or set of rows changes (myKey), otherwise it updates texts, so a field being typed in keeps the focus.
+  myEdit(): myServ -> c.serv (divided by the mileage factor), myTyre -> c.tyreY (yearly EUR, '' = estimate, share letter r; used as such, without tyreLvl and swap),
+  myIns -> c.traf + c.kasko in the old proportion, myCons -> c.real (never c.fuel, which decides the CO2 tax), myPrice / myEl -> the global price field. Chips [data-mykind]
+  change the cover of this car only. `#swapBox` tells the saving against the cheapest other car. Case 37, smoke check 41.
 - `button` elements with display:flex need an explicit align-items: older Chrome defaults to flex-start, and long text then overflows (1.371).
   The CI browser is older than the owner's; when it fails, read the problems without signing in from check-runs/<job id>/annotations.
 - Phone layout (≤ 900 px): `#dock` is a fixed summary bar filled in update(), one button per car ([data-dock] -> its result card, highlighted), hidden (class `off`) by an

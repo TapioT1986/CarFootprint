@@ -158,7 +158,11 @@ def compute(case, vtax, cur_year):
     tax = 0 if "v" in inc else vehicle_tax(c, vtax, cur_year) if c["tax"] in ("", None) else float(c["tax"])
     # price levels from the "Other costs" settings (share of the default; 1 = default)
     serv = 0 if "s" in ex or "s" in inc else c["serv"] * serv_factor(pt, c["odo"], c["odo"] + km * lease_years) * G.get("servL", 1)
-    tyres = 0 if "t" in ex or "t" in inc else tyre_cost(c, km) * G.get("tyreL", 1) + G.get("swap", 0)  # swap: tyre changes at a shop
+    tyres = tyre_cost(c, km) * G.get("tyreL", 1) + G.get("swap", 0)  # swap: tyre changes at a shop
+    if c.get("tyreY") not in (None, ""):
+        tyres = c["tyreY"]  # the user's own yearly figure
+    if "t" in ex or "t" in inc:
+        tyres = 0
     other = tyres + (0 if "o" in ex or be == "f" else c["other"]) + chg + (0 if "i" in inc else c["traf"] + c["kasko"]) + tax + serv
     ben_v = ben_c = 0
     if be:
