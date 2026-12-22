@@ -65,6 +65,7 @@ data/catalog.json     874 models (register 30.9.2026; last 69 = models that ende
 data/realworld.json   brand/fleet real-world factors (EEA OBFCM)
 data/prices.json      default prices; the page shows their month
 data/car_size.json    length per catalogue row (Traficom register), from tools/car_size.py
+data/car_engines.json official consumption by engine for the 392 rows where it matters, from tools/car_engines.py
 data/list_prices.json   value when new of 10 hybrids from Finnish list prices, with sources; by hand, check about once a year
 data/link_rows.json   row orders of the older share links (frozen, do not edit)
 data/changelog.json   'What's new' list on the page (newest first; fb = from user feedback)
@@ -86,7 +87,7 @@ Build: `python tools/build.py` (rebuilds index.html from data/). Catalogue refre
 Ajoneuvorekisteri.zip (opendata.traficom.fi/Content/Ajoneuvorekisteri.zip, ~206 MB), extract the CSV as
 TieliikenneAvoinData_<date>.csv into a folder with only it and eea_fi_2025*range*.csv (add_electricity takes the first
 eea_fi_* file, so the 2020-2024 range files must not sit beside it), set REGISTER_DATE in build.py to the extract date,
-run `py tools/build.py --sources <folder>`, then `py tools/budget_values.py --write`, `py tools/city_ratio.py --write`, `py tools/car_mass.py <register csv>`, `py tools/car_size.py <register csv>` and a
+run `py tools/build.py --sources <folder>`, then `py tools/budget_values.py --write`, `py tools/city_ratio.py --write`, `py tools/car_mass.py <register csv>`, `py tools/car_size.py <register csv>`, `py tools/car_engines.py <register csv>` and a
 plain build (look for the warning about models lost from older share links); update register counts and dates in the notes (m-ex, m-src). The mileage shortcut chips (12 600 / 15 300 / 20 800)
 are the medians B / all / D of the same km per year (build.py prints 'typical B' etc.; all = median of every car): update them with a new extract. With the large source CSVs in
 `sources/` (not committed): `python tools/build.py --sources sources`.
@@ -182,6 +183,12 @@ are the medians B / all / D of the same km per year (build.py prints 'typical B'
   letter s; '' = for the current car 0.42 up to 3 000 EUR rising evenly to 1 at 10 000 EUR (no step at a limit), 1 for all others, because the condition of a car you buy is not
   known. The automatic level applies only while serv and servLvl are untouched. Why: a pessimistic default for the current car makes switching look too good. Cases 38-41,
   smoke check 42 (also examples, no loan and length).
+- Engine choice (1.51, user feedback 21.-22.12.2026, owner 'Lisää'): a row's consumption is the median of all its engines (Almera 2002 6.9 l; 1.5 = 6.9, 1.8 = 7.9).
+  tools/car_engines.py -> ENGINES[row] = [[size, kW or 0, NEDC series or 0, WLTP or 0]]; one size is split by power only when the figures differ > 5 %; only rows where some
+  model year has a choice with > 5 % effect. c.eng ('' = all engines, '1.8' or '1.6-85'; share letter e; cleared by a new model or powertrain). fromRow() puts the engine's official
+  figure for the model year into c.fuel (tax and CO2 follow) and keeps the model's real-world factor (NEDC: ICCT gap); no price, servicing or insurance effect. engFill() keeps the
+  select (Fine-tune, `#eng<i>`) in step with the age without redrawing; engLink() = button from the consumption line and the current car's fuel row, not on untouched examples or
+  with a typed consumption (setEng() keeps the typed one). ptLabel() adds the size. No EX_VERSION change: without a choice nothing changes. Notes m-eng, smoke check 43.
 - Car length (1.50): data/car_size.json from tools/car_size.py (stdlib, register extract; run it with car_mass.py after a catalogue refresh) = 10th percentile, median, 90th
   percentile in cm, three more for cars registered 2001-2007. sizeOf(c), sizeText(c) on the card (`#sz<i>`), global `bigger` (last in GIDS) = finder limit 'at least as long as my
   current car' (the 90th percentile of the model against the median of the current one, 5 cm to spare). The register's body type (korityyppi) is NOT usable: VW marks the ID.3 as
@@ -346,7 +353,7 @@ are the medians B / all / D of the same km per year (build.py prints 'typical B'
   news_fb). Feedback is anonymous and the feedback repo private, so this is the only reply users see: add a row whenever a change
   made from feedback is published (no names, no feedback text). fb_thanks points to it.
 - Limitations (`m-lim`, first notes item FI/EN, owner 2026-12-18: keep it up to date): what the calculator does not cover
-  (passenger cars only, powertrains, Finland only, private person, model averages, length but no boot volume or body type, cars as alternatives, no
+  (passenger cars only, powertrains, Finland only, private person, model averages (engine choosable for some), length but no boot volume or body type, cars as alternatives, no
   separate big repairs). Whenever a release adds or removes such a limit (vans, entrepreneurs, gas cars, households...), update
   the item and its "päivitetty / updated" date in the same push.
 - Search engines: <head> has canonical and schema.org WebApplication JSON-LD; <body> starts with a <noscript> summary

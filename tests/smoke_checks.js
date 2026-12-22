@@ -751,5 +751,38 @@ async () => {
     $('bigger').value = ''; if (findCheapest(g(), '').length <= hits.length) say('the length limit has no effect'); cars = [cars[1]]; renderFinder(); if (!$('biggerChk').disabled) say('the length checkbox works without a current car'); $('finder').open = false;
     vals.forEach(([id, v]) => $(id).value = v); $('insKind').selectedIndex = kind; exGone.clear(); payPick = null; cars = keep; carOpen.clear(); renderCars(); update();
   }
+  // 43. Engine choice (user feedback 21-22.12.2026, Almera 1.5 and 1.8): optional, on the card of models where it matters; the official figure of the
+  //     engine for the car's model year, tax and emissions follow, a typed consumption stays, links and saves keep it, and nothing changes without it
+  {
+    const say = m => problems.push(`${lang}: engine: ${m}`), keep = cars, near = (a, b, d = 0.01) => Math.abs(a - b) < d, alm = findRow(['Nissan', 'Almera', 'B']);
+    const c = Object.assign(carFromRow(alm, CUR_YEAR - 2002), {mine:true}); cars = [c, keep[0]]; carOpen.clear(); renderCars(); update();
+    const total = () => calc(c, g()).total, tax = () => calc(c, g()).tax, base = [c.fuel, c.real, total(), tax()], pick = v => { $('eng0').value = v; $('eng0').dispatchEvent(new Event('input', {bubbles:true})); };
+    if (base[0] !== 6.9 || $('engf0').hidden || [...$('eng0').options].map(o => o.value).join() !== ',1.5,1.8') say(`Almera 2002: ${base[0]} l, choices ${[...$('eng0').options].map(o => o.value)}`);
+    const go = $('q0').querySelector('[data-engo]'); if (!go) say('no way to the choice from the consumption line'); else { go.click(); if (!$('cm0').open || document.activeElement !== $('eng0')) say('the button does not open the choice'); }
+    $('myDet').open = true; if (!$('myCost').querySelector('[data-row=fuel] [data-engo]')) say('no way to the choice from the cost breakdown');
+    const card = $('cars').children[0]; pick('1.8'); const big = total();
+    if (c.fuel !== 7.9 || !near(c.real, 1 + nedcGap(2002)) || !(big > base[2] + 50) || !(tax() > base[3]) || +$('fuel0').value !== 7.9) say(`1.8 l gives ${c.fuel} x ${c.real}, ${big} against ${base[2]}, tax ${tax()} against ${base[3]}`);
+    if (!ptLabel(c).includes(`${fmt(1.8, 1)} l`) || !$('q0').textContent.includes(fmt(1.8, 1)) || $('cars').children[0] !== card) say('the chosen engine does not show, or the card was drawn again');
+    const tok = carToShare(c, 0), s = carFromShare(tok, 0, EX_VERSION), sv = newCar({...JSON.parse(JSON.stringify(c)), brand:undefined}); sv.picked = findRow(c.picked);
+    if (!/_e1\.8(_|$)/.test(tok) || /_[FRU]/.test(tok)) say(`the link is ${tok}`); for (const [x, w] of [[s, 'a link'], [sv, 'a save']]) if (!near(calc(x, g()).total, big) || x.eng !== '1.8') say(`${w} gives ${calc(x, g()).total}, not ${big}`);
+    if (carFromShare(tok.replace('e1.8', 'e9.9'), 0, EX_VERSION).fuel !== 6.9) say('an unknown engine in a link'); if (calc(migrateCars([JSON.parse(JSON.stringify(c))], EX_VERSION)[0], g()).total !== big) say('a save after migration');
+    c.age = CUR_YEAR - 2006; refreshStd(c); if (c.fuel !== 7.9 || !near(c.real, 1 + nedcGap(2006))) say(`1.8 l of 2006 is ${c.fuel} x ${c.real}`); c.age = CUR_YEAR - 2002; refreshStd(c);
+    c.real = +(7/c.fuel).toFixed(4); c.autoFuel = false; pick('1.5'); if (c.fuel !== 6.9 || !near(c.fuel*c.real, 7) || !near(tax(), base[3])) say(`a typed 7 l becomes ${c.fuel*c.real}`); { const o = carFromShare(carToShare(c, 0), 0, EX_VERSION); if (!near(o.fuel*o.real, 7) || o.eng !== '1.5' || o.autoFuel !== false) say('a typed consumption with an engine in a link'); }
+    c.autoFuel = true; refreshStd(c); pick(''); if (c.fuel !== base[0] || c.real !== base[1] || total() !== base[2]) say(`without a choice the total is ${total()}, not ${base[2]}`); if (carToShare(c, 0).includes('_e')) say('an empty choice in the link');
+    { const G5 = findRow(['Volkswagen', 'GOLF', 'B']), at = (y, eng) => { const x = {...carFromRow(G5, CUR_YEAR - y), eng}; x.age = CUR_YEAR - y; fromRow(x, G5); return x; }, a = at(2008, '1.4'), b = at(2014, '1.4');
+      const end = ENGINES[CATALOG.indexOf(G5)].find(e => e[2] && e[2][0] < 2009), last = end && at(2012, engKey(end)); // myynti loppui ennen auton vuosimallia: viimeisen vuoden luku ja kerroin
+      if (!(a.fuel > b.fuel + 1)) say(`Golf 1.4 is ${a.fuel} l in 2008 and ${b.fuel} l in 2014`); if (!last || !near(last.real, 1 + nedcGap(end[2][0])) || last.std.year !== end[2][0]) say(`an engine that ended before the model year: ${JSON.stringify(last && [last.fuel, last.real, last.std])}`);
+      const w = at(2022, '1.5'); if (isNedc(w) || w.fuel < 5 || w.real === 1 || !w.rw) say(`Golf 1.5 of 2022 is ${w.fuel} x ${w.real}`); }
+    // every model: the choices are sane, each name leads back to its own engine, and each model offers them in some year
+    if (ENGINES.length !== CATALOG.length || ENGINES.filter(Boolean).length < 350) say(`${ENGINES.filter(Boolean).length} models with engines`);
+    CATALOG.forEach((r, k) => { const list = ENGINES[k]; if (!list) return; const x = {...carFromRow(r, 0)}, [a, b] = String(r[5]).split('–').map(Number); let shown = 0;
+      if (new Set(list.map(engKey)).size !== list.length || list.some(e => engOf({...x, eng:engKey(e)}) !== e)) say(`${r[0]} ${r[1]}: two engines with one name`);
+      for (let y = a; y <= Math.max(b||a, stillSold(r) ? CUR_YEAR : 0); y++){ x.age = CUR_YEAR - y; const q = engChoices(x); if (!q) continue; shown++; if (q.opts.some(o => !(o.f && o.f[0] > 2 && o.f[0] < 25)) || !(q.all > 2)) say(`${r[0]} ${r[1]} ${y}: ${JSON.stringify(q.opts)}`); }
+      if (!shown) say(`${r[0]} ${r[1]} never offers its engines`); });
+    { const ex = carFromRow(findRow(['Volkswagen', 'GOLF', 'B']), 8); cars = [c, ex]; ex.exAuto = true; renderCars(); update(); const q = () => $('q1').querySelector('[data-engo]'), a = q(); ex.exAuto = false; renderCars(); update(); if (a || !q()) say('the button belongs to cars the user picked, not to untouched examples'); }
+    c.eng = '1.8'; refreshStd(c); renderCars(); $('pick0').value = [...byLabel].find(([, r]) => r === findRow(['Nissan', 'Micra', 'B']))[0]; $('pick0').dispatchEvent(new Event('input', {bubbles:true})); if (cars[0].eng !== '' || cars[0].fuel > 7.5) say('another model keeps the old engine');
+    cars = [carFromRow(findRow(['Nissan', 'LEAF', 'E']), 5)]; renderCars(); update(); if ($('eng0') || $('q0').querySelector('[data-engo]')) say('an electric car offers engines'); if (/undefined|NaN/.test($('cars').textContent)) say('undefined on the card');
+    cars = keep; carOpen.clear(); renderCars(); update();
+  }
   return problems;
 }

@@ -190,6 +190,7 @@ näyttää sen englanninkielisellä otsikolla. Verkkotunnus on rekisteröity 17.
 - ✅ Vanhat jakolinkit avaavat oikeat autot, ja uudet linkit eivät riipu luettelon järjestyksestä (versio 1.47, ks. arkisto).
 - ✅ Kaikilla hybrideillä on nyt oma tai saman mallin hinta-arvio (versiot 1.47 ja 1.48, ks. arkisto). Listahinnat (`data/list_prices.json`) tarkistetaan käsin kerran vuodessa.
 - ✅ Ennen vuotta 2008 loppuneet mallit, kuten Nissan Almera, ovat luettelossa vuodesta 2001 alkaen (versio 1.48, ks. arkisto). Sitä vanhemmilta puuttuu CO₂-lukema.
+- ✅ Moottorin voi valita malleissa, joissa sillä on selvästi väliä kulutukseen (versio 1.51, ks. arkisto).
 
 #### 3.1 Epävarmuus: suuret korjaukset · koko M · osin tehty, vaatii lähteen
 - Tehty: jälleenmyyntiarvon vaihteluväli ja kääntöpisteet, joissa kaikkien autojen arvonalenema muuttuu yhtä paljon.
@@ -310,6 +311,7 @@ Alkuperäiset tekstit [arkistossa](docs/roadmap-arkisto.md). Muutokset versiosta
 | 5.6 (osa) Samannimisten hybridien molemmat polttoaineet | 1.46 |
 | 5.6 (osa) Hybridien karkeat hinnat ja vanhat jakolinkit | 1.47 |
 | 5.6 (osa) Listahinnat ja ennen vuotta 2008 loppuneet mallit | 1.48 |
+| 5.6 (osa) Moottorin valinta | 1.51 |
 | 6.1 Hae edullisin | 0.86 |
 | 6.2 ja 6.2.1 Ilman omaa autoa, joukkoliikenne ja ehdotus | 0.89, 1.34 |
 | 6.4 Haku toimintasäteen mukaan | 1.22 |

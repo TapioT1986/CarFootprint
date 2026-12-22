@@ -204,6 +204,14 @@ Katselmus 19.11.2026, verrattu Erkan poista-ai-slop-taitoon. Fontit omalta palve
 - **Bensiiniautot ilman omaa arviota** (72 mallia) saavat saman merkin bensiinimallien mediaanin: tyypillinen virhe 28 %, kaikkien merkkien mediaanilla 37 %.
 - **Vanhat mallit** (käyttäjäpalaute: Nissan Almeraa ei löydy): 69 mallia ja 68 600 autoa, vuodesta 2001 alkaen ensirekisteröidyt autot, joilla on NEDC-arvo.
 
+### 5.6 (osa) Moottorin valinta · koko M · ✅ tehty 22.12.2026 (versio 1.51, käyttäjäpalaute)
+- **Ongelma:** saman mallin kaikki moottorit ovat luettelossa samalla rivillä, joten kulutus on niiden mediaani. Almeran 1,8-litraisen arvio oli noin litran liian pieni.
+  Ennen WLTP-aikaa hyväksytyissä autoissa rivin luku poikkeaa auton omasta virallisesta luvusta keskimäärin 3,9 %, moottorikoon mukaan laskettuna 2,3 %.
+- **Ratkaisu:** vapaaehtoinen valikko auton kortille 392 malliin, joissa moottori muuttaa kulutusta yli 5 % jonain vuonna. Luvut ovat Traficomin rekisteristä vuosimalleittain. Samankokoiset
+  moottorit erotellaan tehon mukaan vain, jos niiden kulutus eroaa yli 5 %.
+- **Rajoitus:** ero todelliseen ajoon on mallin keskiarvo, koska moottorikohtaista mittausta ei ole. Hinta, huolto ja vakuutus eivät muutu.
+- **Vaikutus:** ilman valintaa kaikkien 874 mallin tulokset ovat samat kuin versiossa 1.50, ja vanhat linkit avautuvat ennallaan.
+
 ### Vanhan, halvan auton omistajat · koko M · ✅ tehty 21.12.2026 (versio 1.50, käyttäjäpalaute)
 - **Ongelma:** 25 vuotta vanha Corolla näytti 15 000 kilometrillä kalliimmalta (5 423 €/v) kuin vuoden 2021 Leaf (4 879 €/v), koska oletuksina olivat täyskasko ja korjaamohuolto. Omistajan
   omilla luvuilla auto maksaa selvästi vähemmän. Epäedullinen oletus on perusteltu ostettavalle autolle, mutta nykyisessä autossa se saa vaihtamisen näyttämään liian kannattavalta.

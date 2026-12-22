@@ -1,6 +1,9 @@
 {
  "description": "Changes shown in the page's 'What's new' list (newest first). fb = made from user feedback (thumbs, bug reports, comments). No names or feedback text, only what changed. Add a row whenever a change made from feedback is published.",
  "items": [
+  {"date": "2026-12-22", "ver": "1.51", "fb": true,
+   "fi": "Auton moottorin voi valita, kun sillä on selvästi väliä kulutukseen (392 mallia). Esimerkiksi vuoden 2002 Nissan Almera kuluttaa virallisesti 1,5-litraisena 6,9 ja 1,8-litraisena 7,9 l/100 km. Valikko on auton kortin kohdassa Tarkenna, ja sinne pääsee myös painikkeesta Valitse moottori. Ilman valintaa tulos ei muutu.",
+   "en": "You can choose the car's engine when it clearly matters for consumption (392 models). The official consumption of a 2002 Nissan Almera, for example, is 6.9 l/100 km with the 1.5-litre engine and 7.9 with the 1.8. The choice is on the car card under Fine-tune, and the button Choose the engine takes you there. Without a choice the result does not change."},
   {"date": "2026-12-21", "ver": "1.50", "fb": true,
    "fi": "Vanhan, halvan auton kulut eivät ole enää yläkanttiin. Kaskon oletus tulee auton arvosta: alle 3 000 € vain liikennevakuutus, 3 000–10 000 € osakasko ja sitä kalliimpi täyskasko. Halvan nykyisen auton huolto lasketaan säästeliäällä tasolla, ja Kuluerittelyssä voi valita Huollan itse.",
    "en": "The costs of an old, cheap car are no longer overestimated. The default cover follows the car's value: under €3,000 motor liability only, €3,000–10,000 partial cover, above that full cover. Servicing of a cheap current car is calculated at a thrifty level, and the Cost breakdown has the choice I service it."},

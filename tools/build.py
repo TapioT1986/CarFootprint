@@ -877,6 +877,14 @@ def main():
     # Length of the cars per row, cm: [10th percentile, median, 90th percentile], 0 = unknown (tools/car_size.py, Traficom register)
     size = json.loads((root / "data" / "car_size.json").read_text(encoding="utf-8"))["rows"]
     page = page.replace("__CAR_SIZE__", json.dumps([size.get(row_name(r), 0) for r in catalog], separators=(",", ":")))
+    # Official consumption by engine for the rows where it matters, 0 = no choice (tools/car_engines.py, Traficom register)
+    engines = json.loads((root / "data" / "car_engines.json").read_text(encoding="utf-8"))["rows"]
+    lost = set(engines) - {row_name(r) for r in catalog}
+    if lost:
+        print(f"   engine data for rows that are not in the catalogue, rerun tools/car_engines.py: {sorted(lost)[:5]}", file=sys.stderr)
+    page = page.replace("__ENGINES__", json.dumps([[[*e[:2], *e[3:]] for e in engines[row_name(r)]] if row_name(r) in engines else 0
+                                                   for r in catalog], separators=(",", ":")))
+    page = page.replace("__ENG_N__", str(len(engines)))
     page = page.replace("__PHIST__", json.dumps(prices.get("history"), separators=(",", ":")))
     # Periodic inspections and model lifetime, fetched by tools/update_inspection.py
     insp = inspection_for_page(catalog, root)
