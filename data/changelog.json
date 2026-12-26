@@ -1,6 +1,12 @@
 {
  "description": "Changes shown in the page's 'What's new' list (newest first). fb = made from user feedback (thumbs, bug reports, comments). No names or feedback text, only what changed. Add a row whenever a change made from feedback is published.",
  "items": [
+  {"date": "2026-12-26", "ver": "1.52", "fb": true,
+   "fi": "Ladattavan hybridin kulut voi nyt laskea omilla luvuilla: kirjoita Kuluerittelyyn auton näytön keskikulutukset, bensiini ja sähkö, tai säädä sähköajon osuutta liukusäätimellä. Nykyisen autosi oletus on 45 % sähköajoa (ennen 25 %), koska yksityisautoilla ajetaan sähköllä selvästi enemmän kuin työsuhdeautoilla. Myös oman sähköauton kulutuksen voi kirjoittaa Kuluerittelyyn.",
+   "en": "The costs of a plug-in hybrid can now be calculated with your own figures: enter the averages from the car's display, petrol and electricity, in the Cost breakdown, or set the share of electric driving with a slider. The default for your current car is 45% electric driving (25% before), because private cars run on electricity clearly more than company cars. You can also enter the consumption of your own electric car in the Cost breakdown."},
+  {"date": "2026-12-26", "ver": "1.52", "fb": true,
+   "fi": "Kun olet valinnut oman autosi, esimerkkiautot ovat sen kaltaisia: suunnilleen yhtä vanhoja, isoja ja uutena yhtä kalliita. Autojen yläpuolelta voi vaihtaa takaisin enimmäishinnan mukaan valittuihin.",
+   "en": "Once you have picked your own car, the example cars are similar to it: about as old, as big and as expensive when new. Above the cars you can switch back to examples chosen by the maximum price."},
   {"date": "2026-12-22", "ver": "1.51", "fb": true,
    "fi": "Auton moottorin voi valita, kun sillä on selvästi väliä kulutukseen (392 mallia). Esimerkiksi vuoden 2002 Nissan Almera kuluttaa virallisesti 1,5-litraisena 6,9 ja 1,8-litraisena 7,9 l/100 km. Valikko on auton kortin kohdassa Tarkenna, ja sinne pääsee myös painikkeesta Valitse moottori. Ilman valintaa tulos ei muutu.",
    "en": "You can choose the car's engine when it clearly matters for consumption (392 models). The official consumption of a 2002 Nissan Almera, for example, is 6.9 l/100 km with the 1.5-litre engine and 7.9 with the 1.8. The choice is on the car card under Fine-tune, and the button Choose the engine takes you there. Without a choice the result does not change."},

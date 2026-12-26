@@ -489,7 +489,7 @@ async () => {
     cars = examples(); renderCars(); update(); const names = cars.map(c => c.name);
     if ($('exLead').hidden) problems.push(`${lang}: no reminder that the cars are examples`);
     pick(yaris); await wait(30);
-    if (!cars[0].mine || cars[0].picked !== yaris || cars.length !== 3 || cars[1].name !== names[1] || cars[2].name !== names[2]) problems.push(`${lang}: own car gives ${JSON.stringify(cars.map(c => [c.name, c.mine]))}`);
+    if (!cars[0].mine || cars[0].picked !== yaris || cars.length !== 3 || names.length !== 3 || cars[1].ex?.slot !== 'E' || cars[2].ex?.slot !== 'H' || !cars.slice(1).every(c => c.exAuto && c.ex.sim)) problems.push(`${lang}: own car gives ${JSON.stringify(cars.map(c => [c.name, c.mine]))}`);
     if (!$('ownHint').textContent.includes(cars[0].name) || !$('ownGo')) problems.push(`${lang}: choosing the own car is not confirmed`);
     pick(tesla); await wait(30);
     if (cars.length !== 3 || cars.filter(c => c.mine).length !== 1 || cars[0].picked !== tesla) problems.push(`${lang}: changing the own car gives ${JSON.stringify(cars.map(c => [c.name, c.mine]))}`);
@@ -783,6 +783,61 @@ async () => {
     c.eng = '1.8'; refreshStd(c); renderCars(); $('pick0').value = [...byLabel].find(([, r]) => r === findRow(['Nissan', 'Micra', 'B']))[0]; $('pick0').dispatchEvent(new Event('input', {bubbles:true})); if (cars[0].eng !== '' || cars[0].fuel > 7.5) say('another model keeps the old engine');
     cars = [carFromRow(findRow(['Nissan', 'LEAF', 'E']), 5)]; renderCars(); update(); if ($('eng0') || $('q0').querySelector('[data-engo]')) say('an electric car offers engines'); if (/undefined|NaN/.test($('cars').textContent)) say('undefined on the card');
     cars = keep; carOpen.clear(); renderCars(); update();
+  }
+  // 44. Plug-in hybrid (user feedback 26.12.2026): the averages of the car's own display can be typed in the cost breakdown and on the card, a slider sets the
+  //     electric share, the current car starts at 45 % and other cars at 25 %, and links, saves, other ages and the finder keep the figures
+  {
+    const say = m => problems.push(`${lang}: plug-in: ${m}`), keep = cars, near = (a, b, d = 0.01) => Math.abs(a - b) < d, row = findRow(['Mitsubishi', 'Outlander', 'P']), city = $('city').value;
+    const type = (id, v) => { const e = $(id); e.focus(); e.value = v; e.dispatchEvent(new Event('input', {bubbles:true})); }, G = () => g(), per = (c, k) => calc(c, G())[k]/G().km*100, l = c => per(c, 'litres'), k = c => per(c, 'kwh')/(1 + G().loss);
+    const other = carFromRow(row, 5), base = l(other); if (other.share !== 25 || !near(base, other.rw.avg, 0.06)) say(`another car: ${other.share} %, ${base} l, measured ${other.rw.avg}`);
+    cars = examples(); carOpen.clear(); renderCars(); update(); setOwnCar(row); const c = cars[0];
+    if (c.share !== 45 || !near(l(c), base*55/75) || !near(k(c), k(other)*45/25)) say(`own car: ${c.share} %, ${l(c)} l, ${k(c)} kWh`);
+    if ($('cc0').textContent) say(`the default counts as a change: ${$('cc0').textContent}`); if (!$('evs0').textContent.includes('45')) say('the share does not show in the heading');
+    if ($('phl0').value || !near(+$('phl0').placeholder, l(c), 0.051) || !near(+$('phkMy').placeholder, k(c), 0.051) || +$('phs0').value !== 45) say('the estimates are not shown');
+    $('myDet').open = true; const box = $('phlMy'); type('phlMy', '3'); if (!near(l(c), 3) || !(c.share > 60) || $('phlMy') !== box) say(`3 l alone: ${l(c)} l, ${c.share} %`);
+    type('phkMy', '1'); type('phkMy', '11'); if (!near(l(c), 3) || !near(k(c), 11)) say(`3 l and 11 kWh give ${l(c)} and ${k(c)}`); if (+$('phl0').value !== 3 || +$('phk0').value !== 11 || !near(+$('phs0').value, c.share, 2.6)) say('the card does not follow');
+    const cost = calc(c, G()).energy; if (!near(cost, G().km/100*(3*G().pB + 11*(1 + G().loss)*G().pE), 0.5)) say(`energy ${cost} EUR`); if (!$('q0').textContent.includes(T('q_own'))) say('the figure is not called your own');
+    { const tok = carToShare(c, 0), s = carFromShare(tok, 0, EX_VERSION), sv = newCar({...JSON.parse(JSON.stringify(c)), brand:undefined}); sv.picked = row; for (const [x, w] of [[s, 'a link'], [sv, 'a save'], [migrateCars([JSON.parse(JSON.stringify(c))], EX_VERSION)[0], 'a migrated save']]) if (!near(calc(x, G()).energy, cost, 0.1)) say(`${w} gives ${calc(x, G()).energy}, not ${cost}: ${tok}`); if (avgOwn(s) !== 'lk' || avgOwn(sv) !== 'lk') say('typed figures look like estimates after opening'); }
+    type('age0', '2'); if (!near(l(c), 3) || !near(k(c), 11)) say(`another age changes typed figures to ${l(c)} and ${k(c)}`); type('age0', '5');
+    { const sh = c.share; type('phs0', '80'); if (c.share !== 80 || c.avg !== '' || $('phl0').value || !(l(c) < 3) || !(sh < 80)) say(`the slider gives ${c.share} %, ${l(c)} l`); type('phs0', '0'); if (k(c) !== 0) say('0 % still uses electricity'); type('phs0', '100'); if (l(c) !== 0) say('100 % still uses fuel'); }
+    type('phk0', '9'); type('phl0', '12'); if (!near(l(c), 12) || !near(k(c), 9)) say(`12 l and 9 kWh give ${l(c)} and ${k(c)}`); type('phk0', ''); if (!near(l(c), 12) || c.share !== 0) say(`12 l alone: ${l(c)} l, ${c.share} %`);
+    type('phl0', '0'); type('phk0', '0'); if (!isFinite(calc(c, G()).total)) say('zero breaks the result'); type('phk0', ''); type('phl0', ''); if (c.share !== 45 || c.real !== 1 || c.autoFuel === false || !near(l(c), base*55/75)) say(`emptied fields leave ${c.share} %, x ${c.real}`);
+    type('phl0', '99'); if ($('phl0').getAttribute('aria-invalid') !== 'true' || !near(l(c), base*55/75)) say('99 l is accepted'); type('phl0', '');
+    type('phl0', '4'); $('city').value = '100'; update(); if (near(l(c), 4)) say('town driving has no effect on a typed figure'); type('phl0', '4'); if (!near(l(c), 4)) say(`4 l in town gives ${l(c)}`); $('city').value = city; type('phl0', '');
+    document.querySelector('[data-mine="0"]').click(); if (c.share !== 25) say(`unmarked car: ${c.share} %`); document.querySelector('[data-mine="0"]').click(); if (c.share !== 45) say(`marked again: ${c.share} %`);
+    type('phs0', '60'); document.querySelector('[data-mine="0"]').click(); if (c.share !== 60) say('marking changes a share the user set');
+    const old = (share, more = {}) => migrateCars([{pt:'P', picked:[...row], mine:true, share, age:5, ...more}], 20)[0].share; if (old(25) !== 45 || old(30) !== 30 || old(25, {autoFuel:false}) !== 25 || old(25, {mine:false}) !== 25 || migrateCars([{pt:'P', picked:[...row], mine:true, share:25}], 21)[0].share !== 25) say('shares of an older save');
+    if (carFromShare(`q${rowId(row)}_A5_C`, 0, 20).share !== 25) say('an older link does not keep its share');
+    cars = [Object.assign(carFromRow(findRow(['Nissan', 'LEAF', 'E']), 5), {mine:true})]; renderCars(); update(); $('myDet').open = true; const e = cars[0]; type('myConsE', '16'); const w = calc(e, G()); if (!near(w.kwhPub + w.kwhHome/(1 + G().loss), G().km*0.16, 0.5)) say(`own electric car: ${w.kwhPub} + ${w.kwhHome} kWh`);
+    type('myConsE', ''); if (e.real !== PT_DEF.E.real || e.autoFuel === false) say('the electric car does not return to the estimate');
+    { const D = findRow(['Mercedes-Benz', 'E 300 DE', 'P']) || CATALOG.find(r => r[2] === 'P' && dslRow(r)); cars = [Object.assign(carFromRow(D, 4), {mine:true})]; renderCars(); update(); if (!$('phlMy').closest('.field').textContent.includes(T('ph_d'))) say('a diesel plug-in asks for petrol'); }
+    if (findCheapest(g(), 'P').some(o => o.c.share !== 25)) say('the finder uses the share of the current car'); if (/undefined|NaN/.test($('cars').textContent + $('myCost').textContent)) say('undefined on the page');
+    cars = keep; $('exMode').value = ''; exGone.clear(); carOpen.clear(); renderCars(); update();
+  }
+  // 45. Example cars like the current car (user feedback 26.12.2026): same age, price class and length for every common car; older than 15 years by the maximum
+  //     price; a price edit in step 1 switches, one in the finder does not; links carry the cars, older links and saves keep or gain them as planned
+  {
+    const say = m => problems.push(`${lang}: similar examples: ${m}`), keep = cars, bud = $('budget').value, ids = () => cars.map(c => `${c.name}/${c.price}/${c.age}`).join(), len = c => (sizeOf(c)||[])[1], fire2 = (id, v) => { const e = $(id); e.focus(); e.value = v; e.dispatchEvent(new Event('input', {bubbles:true})); };
+    const outl = findRow(['Mitsubishi', 'Outlander', 'P']), start = () => { exGone.clear(); $('exMode').value = ''; $('budget').value = bud; cars = examples(); carOpen.clear(); renderCars(); update(); };
+    start(); const plain = ids(); if (cars.some(c => c.ex.sim) || !$('exBox').hidden) say('without a current car the examples do not follow the maximum price');
+    const find0 = JSON.stringify(findCheapest(g(), '').map(o => [o.r[0], o.r[1], o.c.age, Math.round(o.t.total)]));
+    setOwnCar(outl); const card = $('cars').children[0], f = $('age0'); fire2('age0', '5');
+    if ($('cars').children[0] !== card || document.activeElement !== f) say('typing the age redraws the current car'); if ($('exBox').hidden || $('exSeg').hidden || !$('exNote').textContent.includes('Outlander')) say('the choice does not show');
+    if (cars.length !== 3 || cars.slice(1).some(c => !c.ex.sim || c.age !== 5 || Math.abs(len(c) - len(cars[0])) > 30)) say(`Outlander: ${ids()}`); if (!$('cars').children[1].textContent.includes(String(CUR_YEAR - 5))) say('the example card is not redrawn');
+    { const now = ids(), code = await encodeShare(shareState()); applyShared(await decodeShare(code)); renderCars(); update(); if (ids() !== now || !cars.slice(1).every(c => c.exAuto && c.ex.sim) || $('exMode').value) say(`the link ${code} opens ${ids()}`); if (!/~sB\w{5}5~sE\w{5}5$/.test(code)) say(`the link is ${code}`);
+      const o = decodeURIComponent(code).replace(/^y\d+/, 'y20').replace(/~s([BE])\w{6}/g, '~e$1'); applyShared(await decodeShare(o)); renderCars(); update(); if ($('exMode').value !== 'b' || cars.slice(1).some(c => c.ex.sim)) say(`an older link opens ${ids()}`); }
+    start(); setOwnCar(outl); fire2('age0', '5'); const sim = ids(); fire2('budget2', '20000'); if (ids() !== sim || $('exMode').value) say('the price range of the finder changes the examples'); fire2('budget2', bud);
+    fire2('budget', '9000'); if ($('exMode').value !== 'b' || cars.slice(1).some(c => c.ex.sim || c.price > 9000)) say(`the maximum price gives ${ids()}`); fire2('budget', bud); document.querySelector('[data-exm=""]').click(); if (ids() !== sim) say(`back to similar cars: ${ids()}`);
+    document.querySelector('[data-exm="b"]').click(); if (cars.slice(1).some(c => c.ex.sim) || !plain.includes(cars[1].name)) say(`by price: ${ids()}`); document.querySelector('[data-exm=""]').click();
+    fire2('age0', '25'); if (cars.slice(1).some(c => c.ex.sim) || !$('exSeg').hidden || $('exBox').hidden) say('a very old car'); fire2('age0', '5'); if (ids() !== sim) say('the age back');
+    $('newOnly').value = '1'; reapplyAge(false); if (cars.slice(1).some(c => c.age !== 0 || !stillSold(c.picked))) say(`new cars only: ${ids()}`); $('newOnly').value = ''; reapplyAge(false); if (ids() !== sim) say('after new cars only');
+    $('cars').querySelector('[data-del="0"]').click(); if (cars.some(c => c.ex.sim)) say('the examples stay after the current car is removed');
+    { let n = 0, none = 0; CATALOG.forEach((r, k) => { if ((r[4]||0) < 1000 || !MV0[k] || r[1] === 'NAN') return; const [a, b] = String(r[5]).split('–').map(Number), y = Math.min(REG_YEAR, Math.max(a, Math.round((a + (b||a))/2))), age = CUR_YEAR - y; if (age > SIM_MAX_AGE) return; const o = Object.assign(carFromRow(r, age), {mine:true}); cars = [o];
+        for (const sl of SLOTS){ const e = simExample(sl, o); n++; if (!e){ none++; continue; } if (e.picked === r || e.pt !== sl || Math.abs(e.age - age) > 3 || e.age < 0 || !(e.price > 0) || Math.abs(MV0[CATALOG.indexOf(e.picked)]/MV0[k] - 1) > 0.45 || (len(o) && Math.abs(len(e) - len(o)) > 45) || burnsD(e)) say(`${r[0]} ${r[1]} ${y}: ${e.name} ${e.price}`); } });
+      if (n < 600 || none/n > 0.35) say(`${none} of ${n} examples not found`); }
+    { const own = {pt:'P', picked:[...outl], mine:true, share:25, age:5, price:20000, own:{age:true}}; const c = migrateCars([own], 20)[0]; if (!c.mine || c.share !== 45) say('an older save'); }
+    start(); if (ids() !== plain || JSON.stringify(findCheapest(g(), '').map(o => [o.r[0], o.r[1], o.c.age, Math.round(o.t.total)])) !== find0) say('the start view or the finder is not the same afterwards');
+    $('budget').value = bud; cars = keep; exGone.clear(); carOpen.clear(); renderCars(); update(); if (document.activeElement) document.activeElement.blur(); scrollTo(0, 0);
   }
   return problems;
 }

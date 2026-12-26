@@ -133,7 +133,7 @@ are the medians B / all / D of the same km per year (build.py prints 'typical B'
 - Electric: WLTP kWh from the EEA register (2025, or 2020–2022 for discontinued models) × 1.20.
   WLTP consumption is measured at the socket, so it already includes normal charging losses; the `loss` field (10 %)
   is an extra for household-socket charging (ADAC 8/2026: socket ~15 %, wallbox < 7 %), labelled as such on the page.
-- Example cars follow the maximum price (budget): Golf petrol, Toyota hybrid, most common EV that fits.
+- Without a current car the example cars follow the maximum price (budget): Golf petrol, Toyota hybrid, most common EV that fits.
   If none of a slot's candidates fits (e.g. 5 000 EUR), commonCar() takes the most common catalogue model of the powertrain that does, and if there is none the example is left
   out (petrol always stays); redoExamples() brings it back when the budget allows (exGone). exampleCar() can return null.
   Petrol slot: petrol Golf (register ends at 2020) or Golf eTSI (BUDGET_CARS 7th field = register pt 'H'),
@@ -189,6 +189,18 @@ are the medians B / all / D of the same km per year (build.py prints 'typical B'
   figure for the model year into c.fuel (tax and CO2 follow) and keeps the model's real-world factor (NEDC: ICCT gap); no price, servicing or insurance effect. engFill() keeps the
   select (Fine-tune, `#eng<i>`) in step with the age without redrawing; engLink() = button from the consumption line and the current car's fuel row, not on untouched examples or
   with a typed consumption (setEng() keeps the typed one). ptLabel() adds the size. No EX_VERSION change: without a choice nothing changes. Notes m-eng, smoke check 43.
+- Plug-in averages and electric share (1.52, user feedback 26.12.2026, owner: + slider): c.share defaults to PHEV_SHARE 25 for other cars and PHEV_MINE 45 for the current car (ICCT 6/2022,
+  private cars 45-49 %); mineShare() moves an untouched default when a car is marked or unmarked, EX_VERSION 21 moves saves, links keep the sender's share (S token). phBox() = slider
+  [data-ph=s] + averages [data-ph=l/k] over all km as on the car's display, on the card (fold e, whose heading shows the share) and in the fuel row of the cost breakdown; phSync() fills both.
+  setAvg() never stores the typed figures: it sets c.share and c.real (own driving against the model's estimate, the same factor for both energies) so that calc() gives exactly them;
+  c.fuel / c.kwh (when on fuel / when on electricity) stay and are fields under Fine-tune > More. c.avg = 'l', 'k' or 'lk' tells which are typed (after a link: avgOwn() = both when U).
+  The display leaves out the charging loss, so it is added. #myConsE = the same for an own electric car. Notes m-phev, smoke check 44.
+- Examples like the current car (1.52, user feedback 26.12.2026): with a current car of at most SIM_MAX_AGE 15 years exFor(slot) = simExample(): most common model of the slot's powertrain
+  within SIM_TIERS [value when new, length, age] of it, FULL_H makes only in the H slot, age / mileage / new-only limits win; none found -> exampleCar() by maximum price. Global `exMode`
+  (hidden, last in GIDS): '' similar, 'b' maximum price; [data-exm] above the cards; a price edit in step 1 sets 'b' (toBudget()), one in the finder does not (rngFind). c.ex.sim = 1, link
+  base 's' + slot + row id + age. followOwn() redraws only the example cards while the own age is typed. Links before y21 with a current car open with 'b'; saves before 21 get similar
+  examples unless the price range was changed. examples() (start, reset) is always by maximum price. The number of cars stays 3, so the finder can still add one. The finder itself was not
+  touched (owner: change it only with care). Notes m-ex, smoke check 45.
 - Car length (1.50): data/car_size.json from tools/car_size.py (stdlib, register extract; run it with car_mass.py after a catalogue refresh) = 10th percentile, median, 90th
   percentile in cm, three more for cars registered 2001-2007. sizeOf(c), sizeText(c) on the card (`#sz<i>`), global `bigger` (last in GIDS) = finder limit 'at least as long as my
   current car' (the 90th percentile of the model against the median of the current one, 5 cm to spare). The register's body type (korityyppi) is NOT usable: VW marks the ID.3 as
@@ -293,7 +305,7 @@ are the medians B / all / D of the same km per year (build.py prints 'typical B'
   HTML default (`defaultInputs()`) before applying saved settings. Keep it that way.
 - Shared links: `#s=y<EX_VERSION>~<globals>~<car>~<car>...` (readable, no compression). Globals: changed GIDS only,
   letter = GIDS index + value, `_`-separated. Car: base `eB/eE/eH` (untouched example, rebuilt from budget), `xB..`
-  (edited example), `q<5-char id>` (register model, 1.47: rowId() = hash of build.row_name() 'BRAND|MODEL|pt[|D]', independent of the row order; build.py stops if two
+  (edited example), `sB..` (1.52, untouched example like the current car), `q<5-char id>` (register model, 1.47: rowId() = hash of build.row_name() 'BRAND|MODEL|pt[|D]', independent of the row order; build.py stops if two
   rows share a name, smoke check 40 if two share an id), `nB..` (own car), then only fields that differ
   from that base (SHARE_F letters; `U` = consumption edited). Derived fields are recalculated, never stored.
   Links until 1.46 have `p<row base36><2-char checksum>`: rowFromOldKey() reads the row through LINK_ROWS = data/link_rows.json (frozen row orders of before 17.12.2026 and
@@ -565,7 +577,7 @@ are the medians B / all / D of the same km per year (build.py prints 'typical B'
   (15 px on phones), dark --muted #aeb9c3. Rotation keeps the reading place: the block at the top of the screen and the
   fraction within it are remembered on scroll and restored when innerWidth changes (anchor IIFE before buildToc).
 - Calculation tests: tests/calc_reference.py is a separate Python implementation of the method; tests/calc_cases.json holds
-  36 cases with explicit inputs and its expected figures. CI runs the reference check, and smoke_checks.js (check 12)
+  41 cases with explicit inputs and its expected figures. CI runs the reference check, and smoke_checks.js (check 12)
   compares the page's calc() with them (0.5 EUR). When the method changes on purpose, change calc_reference.py the same
   way and run `py tests/calc_reference.py --write`; `--explain` prints case 1 step by step.
 - tests/smoke.py runs on GitHub after every push (.github/workflows/test.yml): build check + tests/smoke_checks.js
