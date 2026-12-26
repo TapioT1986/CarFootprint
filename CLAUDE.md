@@ -189,8 +189,10 @@ are the medians B / all / D of the same km per year (build.py prints 'typical B'
   figure for the model year into c.fuel (tax and CO2 follow) and keeps the model's real-world factor (NEDC: ICCT gap); no price, servicing or insurance effect. engFill() keeps the
   select (Fine-tune, `#eng<i>`) in step with the age without redrawing; engLink() = button from the consumption line and the current car's fuel row, not on untouched examples or
   with a typed consumption (setEng() keeps the typed one). ptLabel() adds the size. No EX_VERSION change: without a choice nothing changes. Notes m-eng, smoke check 43.
-- Plug-in averages and electric share (1.52, user feedback 26.12.2026, owner: + slider): c.share defaults to PHEV_SHARE 25 for other cars and PHEV_MINE 45 for the current car (ICCT 6/2022,
-  private cars 45-49 %); mineShare() moves an untouched default when a car is marked or unmarked, EX_VERSION 21 moves saves, links keep the sender's share (S token). phBox() = slider
+- Plug-in averages and electric share (1.52, user feedback 26.12.2026, owner: + slider): c.share defaults to PHEV_SHARE 38 for every plug-in
+  (measured in Finland 2021-2023, Traficom 5.1.2026; owner: the same for all, because the same driver is compared); c.fuel = EEA average / (1 - PHEV_EEA 30 %, the EU share in the same source).
+  45 % (ICCT 6/2022, private cars) was considered and dropped: newer data of 0.9-1.8 M cars give 27-31 % in the EU. Until 1.51 both were 25 %: EX_VERSION 21
+  moves saves, links before y21 keep the old share and c.fuel. phBox() = slider
   [data-ph=s] + averages [data-ph=l/k] over all km as on the car's display, on the card (fold e, whose heading shows the share) and in the fuel row of the cost breakdown; phSync() fills both.
   setAvg() never stores the typed figures: it sets c.share and c.real (own driving against the model's estimate, the same factor for both energies) so that calc() gives exactly them;
   c.fuel / c.kwh (when on fuel / when on electricity) stay and are fields under Fine-tune > More. c.avg = 'l', 'k' or 'lk' tells which are typed (after a link: avgOwn() = both when U).

@@ -215,11 +215,11 @@ Katselmus 19.11.2026, verrattu Erkan poista-ai-slop-taitoon. Fontit omalta palve
 ### Lataushybridin omat kulutukset ja esimerkit oman auton mukaan · koko M · ✅ tehty 26.12.2026 (versio 1.52, käyttäjäpalaute)
 - **Ongelma 1:** ladattavan hybridin omaa keskikulutusta ei voinut kirjoittaa Kuluerittelyyn, ja kortin kentät tarkoittivat kulutusta pelkällä polttoaineella ja pelkällä sähköllä.
   Auton näytön luvuilla (3,0 l ja 9 kWh/100 km) energia maksoi laskurissa 806 €/v, vaikka oikea summa on noin 1 250 €. Oletus oli 2 178 €, koska sähköajoa oletettiin vain 25 %.
-- **Ratkaisu 1:** kentät auton näytön keskikulutuksille, sähköajon liukusäädin Kuluerittelyyn ja auton kortille sekä nykyisen auton oletukseksi 45 % (ICCT 6/2022, yksityisautot).
-  Muiden autojen oletus on edelleen 25 %. Myös oman sähköauton kulutuksen voi kirjoittaa Kuluerittelyyn.
+- **Ratkaisu 1:** kentät auton näytön keskikulutuksille, sähköajon liukusäädin Kuluerittelyyn ja auton kortille sekä kaikkien lataushybridien oletukseksi 38 % (Suomessa mitattu osuus,
+  Traficom 5.1.2026), jotta samaa kuljettajaa verrataan samalla osuudella. Myös oman sähköauton kulutuksen voi kirjoittaa Kuluerittelyyn.
 - **Ongelma 2:** esimerkkiautot valittiin aina enimmäishinnan (12 000 €) mukaan, joten vuoden 2021 Outlanderia verrattiin vuoden 2018 Golfiin ja vuoden 2021 Leafiin.
 - **Ratkaisu 2:** kun oma auto on valittu, esimerkit ovat samanikäisiä sekä samaa hinta- ja kokoluokkaa. Enimmäishinnan mukaan voi yhä valita, ja yli 15-vuotiailla autoilla se on ainoa tapa.
-- **Vaikutus:** ilman omaa autoa kaikkien 874 mallin tulokset, esimerkit ja Hae edullisin -haku ovat samat kuin versiossa 1.51, ja vanhat linkit avautuvat ennallaan.
+- **Vaikutus:** lataushybridien vuosikulu pienenee, koska oletus muuttui. Muiden mallien tulokset ja alkunäkymän esimerkit ovat samat kuin versiossa 1.51, ja vanhat linkit avautuvat ennallaan.
 
 ### Vanhan, halvan auton omistajat · koko M · ✅ tehty 21.12.2026 (versio 1.50, käyttäjäpalaute)
 - **Ongelma:** 25 vuotta vanha Corolla näytti 15 000 kilometrillä kalliimmalta (5 423 €/v) kuin vuoden 2021 Leaf (4 879 €/v), koska oletuksina olivat täyskasko ja korjaamohuolto. Omistajan
