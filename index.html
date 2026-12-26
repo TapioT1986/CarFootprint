@@ -287,9 +287,10 @@ details.carmore[data-fold="x"]>.q{display:block}
 .chart.wide{grid-column:1/-1}
 .charts.befirst{margin:0 0 16px}
 .yrseg{max-width:420px;margin:8px 0}
-.emseg{max-width:300px;grid-template-columns:repeat(2,minmax(0,1fr));margin:4px 0 6px}
+/* .seg.x: kahden napin rivit; pelkkä .x häviäisi myöhemmälle .seg-säännölle (kolme saraketta) */
+.seg.emseg{max-width:300px;grid-template-columns:repeat(2,minmax(0,1fr));margin:4px 0 6px}
 .useg{max-width:360px;margin:16px 0 10px}
-.fmseg{max-width:440px;grid-template-columns:repeat(2,minmax(0,1fr));margin:4px 0 12px}
+.seg.fmseg{max-width:440px;grid-template-columns:repeat(2,minmax(0,1fr));margin:4px 0 12px}
 .yrsub{font-weight:600;font-size:14px;margin:10px 0 2px}
 .chart h3{font-size:19px}
 .chart p.lead{margin:2px 0 10px;color:var(--muted);font-size:13.5px;max-width:70ch}
@@ -298,7 +299,7 @@ details.carmore[data-fold="x"]>.q{display:block}
 .exlead{margin:-4px 0 12px;font-weight:600}
 .exbox{margin:0 0 14px}
 .exbox [hidden]{display:none}
-.exbox .seg{margin:6px 0;grid-template-columns:repeat(2,minmax(0,1fr))}
+.exbox .seg.fmseg{margin:6px 0}
 .exbox p{margin:0}
 .phbox{margin:0 0 10px}
 .phbox p.hint{margin:8px 0}
@@ -974,11 +975,11 @@ details.info a{color:var(--accent)}
 </div>
 
 <script>
-const BUILD = '1ae0b635c00a'; // sivun versio (build.py), uuden version tunnistamiseen
+const BUILD = '54ea268cdeea'; // sivun versio (build.py), uuden version tunnistamiseen
 // --- automaattinen virheilmoitus ---
 // FEEDBACK_URL tyhjä = palaute ja virheilmoitukset pois. Vastaanottaja tools/feedback-worker/worker.js.
 const FEEDBACK_URL = 'https://carfootprint-palaute.carfootprint.workers.dev/';
-const PAGE_VER = '1.52';
+const PAGE_VER = '1.521';
 // Selain ja käyttöjärjestelmä karkeasti (nimi + pääversio) sekä ikkunan leveys, ei koko user agent -tekstiä
 function envInfo(){
   const u = navigator.userAgent, m = re => (re.exec(u) || [])[1];
@@ -1122,7 +1123,7 @@ fi: {
   bug_open:'Ilmoita virheestä tai oudosta luvusta', bug_kind_l:'Aihe', bug_k_bug:'Jokin ei toimi', bug_k_num:'Luku näyttää väärältä', bug_k_idea:'Idea tai toive',
   bug_text_l:'Mitä teit ja mitä tapahtui? Mitä odotit?', bug_tech:'Mukaan liitetään: ', bug_sent:'Kiitos! Ilmoitus on perillä, ja tekijä katsoo sen.', bug_empty:'Kirjoita muutama sana siitä, mitä tapahtui.',
   feedback:'Palaute ja virheilmoitukset: <a href="https://github.com/TapioT1986/CarFootprint/issues/new" target="_blank" rel="noopener">kirjoita GitHubiin</a> (vaatii ilmaisen GitHub-tunnuksen).',
-  meta:'Beta 1.52 – päivitetty 26.12.2026.',
+  meta:'Beta 1.521 – päivitetty 26.12.2026.',
   req_hint:'Riittää, että täytät <b>sinisellä</b> merkityt: ajomäärän ja automallin. Kaikki muu on valmiina.', est:'arvio',
   step_cars:'Vertailtavat autot', step_res:'Tulos', car_more:'Tarkenna: käyttövoima, kulutus, kulut ja päästöt',
   dm_h:'Lisää: kaupunkiajo, iän ja kilometrien rajat', acq_h:'Leasing tai työsuhdeauto', acq_lease:'Yksityisleasing', acq_ben:'Työsuhdeauto',
@@ -1488,7 +1489,7 @@ en: {
   bug_open:'Report a bug or an odd number', bug_kind_l:'Topic', bug_k_bug:'Something does not work', bug_k_num:'A number looks wrong', bug_k_idea:'Idea or wish',
   bug_text_l:'What did you do and what happened? What did you expect?', bug_tech:'Attached: ', bug_sent:'Thank you! The report has arrived and the author will look at it.', bug_empty:'Write a few words about what happened.',
   feedback:'Feedback and bug reports: <a href="https://github.com/TapioT1986/CarFootprint/issues/new" target="_blank" rel="noopener">write on GitHub</a> (needs a free GitHub account).',
-  meta:'Beta 1.52 – updated 26 December 2026. Prices, taxes and the model list are for Finland.',
+  meta:'Beta 1.521 – updated 26 December 2026. Prices, taxes and the model list are for Finland.',
   req_hint:'You only need to fill in the fields marked in <b>blue</b>: annual mileage and the car model. Everything else is ready.', est:'estimate',
   step_cars:'Cars to compare', step_res:'Result', car_more:'Fine-tune: powertrain, consumption, costs and emissions',
   dm_h:'More: city driving, age and mileage limits', acq_h:'Leasing or company car', acq_lease:'Private leasing', acq_ben:'Company car',

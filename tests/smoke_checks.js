@@ -838,5 +838,8 @@ async () => {
     start(); if (ids() !== plain || JSON.stringify(findCheapest(g(), '').map(o => [o.r[0], o.r[1], o.c.age, Math.round(o.t.total)])) !== find0) say('the start view or the finder is not the same afterwards');
     $('budget').value = bud; cars = keep; exGone.clear(); carOpen.clear(); renderCars(); update(); if (document.activeElement) document.activeElement.blur(); scrollTo(0, 0);
   }
+  // 46. Button rows have as many columns as buttons (an empty third box in Find the cheapest until 1.52)
+  document.querySelectorAll('.seg').forEach(s => { const v = getComputedStyle(s).gridTemplateColumns, r = /^repeat\((\d+)/.exec(v), n = r ? +r[1] : v.split(' ').length;
+    if (n !== s.children.length) problems.push(`${lang}: a button row has ${s.children.length} buttons in ${n} columns: ${s.textContent.trim().slice(0, 60)}`); });
   return problems;
 }

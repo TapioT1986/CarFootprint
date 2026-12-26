@@ -287,9 +287,10 @@ details.carmore[data-fold="x"]>.q{display:block}
 .chart.wide{grid-column:1/-1}
 .charts.befirst{margin:0 0 16px}
 .yrseg{max-width:420px;margin:8px 0}
-.emseg{max-width:300px;grid-template-columns:repeat(2,minmax(0,1fr));margin:4px 0 6px}
+/* .seg.x: kahden napin rivit; pelkkä .x häviäisi myöhemmälle .seg-säännölle (kolme saraketta) */
+.seg.emseg{max-width:300px;grid-template-columns:repeat(2,minmax(0,1fr));margin:4px 0 6px}
 .useg{max-width:360px;margin:16px 0 10px}
-.fmseg{max-width:440px;grid-template-columns:repeat(2,minmax(0,1fr));margin:4px 0 12px}
+.seg.fmseg{max-width:440px;grid-template-columns:repeat(2,minmax(0,1fr));margin:4px 0 12px}
 .yrsub{font-weight:600;font-size:14px;margin:10px 0 2px}
 .chart h3{font-size:19px}
 .chart p.lead{margin:2px 0 10px;color:var(--muted);font-size:13.5px;max-width:70ch}
@@ -298,7 +299,7 @@ details.carmore[data-fold="x"]>.q{display:block}
 .exlead{margin:-4px 0 12px;font-weight:600}
 .exbox{margin:0 0 14px}
 .exbox [hidden]{display:none}
-.exbox .seg{margin:6px 0;grid-template-columns:repeat(2,minmax(0,1fr))}
+.exbox .seg.fmseg{margin:6px 0}
 .exbox p{margin:0}
 .phbox{margin:0 0 10px}
 .phbox p.hint{margin:8px 0}
