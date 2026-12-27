@@ -841,5 +841,36 @@ async () => {
   // 46. Button rows have as many columns as buttons (an empty third box in Find the cheapest until 1.52)
   document.querySelectorAll('.seg').forEach(s => { const v = getComputedStyle(s).gridTemplateColumns, r = /^repeat\((\d+)/.exec(v), n = r ? +r[1] : v.split(' ').length;
     if (n !== s.children.length) problems.push(`${lang}: a button row has ${s.children.length} buttons in ${n} columns: ${s.textContent.trim().slice(0, 60)}`); });
+  // 47. Loan terms right under the payment choice (user feedback 27.12.2026): copies of the fields in Financing, hidden without a loan; a field being typed in
+  //     neither disappears nor jumps, a wrong figure is not used, and the value of the current car is mentioned
+  {
+    const say = m => problems.push(`${lang}: loan terms: ${m}`), keep = cars, ids = ['own', 'loanRate', 'loanYears', 'budget'], was = ids.map(id => $(id).value), box = $('payLoan'), pay = k => document.querySelector(`[data-pay=${k}]`).click();
+    const type = (id, v) => { $(id).focus(); fire($(id), v); }, loanOf = () => calc(cars[0], g()).loan, off = async () => { document.activeElement.blur(); await wait(30); }, seen = id => $(id).offsetParent !== null;
+    await off(); $('budget').value = '20000'; cars = [carFromRow(findRow(['Nissan', 'LEAF', 'E']), 3)]; cars[0].price = 20000; cars[0].chg = 0; carOpen.clear(); renderCars(); pay('part');
+    if (!['own2', 'loanRate2', 'loanYears2'].every(seen) || $('own2').value !== $('own').value || $('loanRate2').value !== $('loanRate').value || $('loanYears2').value !== $('loanYears').value) say('partly on loan does not show the three fields');
+    pay('loan'); if (seen('own2') || !seen('loanRate2') || loanOf() !== 20000) say('fully on loan'); pay('cash'); if (!box.hidden || loanOf()) say('no loan still shows the fields'); pay('part');
+    const cap0 = calc(cars[0], g()).cap; type('loanRate2', '12'); if ($('loanRate').value !== '12' || !(calc(cars[0], g()).cap > cap0)) say('the interest does not reach the calculation');
+    type('loanYears2', '8'); if ($('loanYears').value !== '8') say('the loan term'); type('own2', ''); if (!seen('own2') || $('own').value === '') say('an empty amount is used');
+    type('own2', '0'); if (!seen('own2') || loanOf() !== 20000) say('the field disappears while 0 is typed'); type('own2', '25000'); if (!seen('own2')) say('the field disappears above the maximum price');
+    type('own2', '8000'); if ($('own').value !== '8000' || loanOf() !== 12000 || document.activeElement !== $('own2')) say(`8 000 typed gives own ${$('own').value} and loan ${loanOf()}`);
+    type('own2', '99999999'); if ($('own').value !== '8000' || $('own2').getAttribute('aria-invalid') !== 'true') say('a wrong figure is accepted'); await off(); if ($('own2').value !== '8000' || $('own2').getAttribute('aria-invalid') === 'true') say('the wrong figure stays');
+    fire($('loanYears'), '4'); if ($('loanYears2').value !== '4') say('the copy does not follow Financing'); type('own2', '0'); await off(); if (seen('own2') || document.querySelector('[data-pay=loan]').getAttribute('aria-checked') !== 'true') say('0 does not end as fully on loan'); pay('part');
+    fits('with the loan terms open'); setOwnCar(findRow(['Volvo', 'V60', 'P'])); cars[0].price = 15000; cars[0].debt = 0; update(); if (!$('payNote').textContent.includes(fmt(15000))) say('the value of the current car is not mentioned');
+    cars[0].debt = 18000; update(); if (!$('payNote').textContent.includes(fmt(3000))) say('a loan larger than the value of the car is not mentioned');
+    $('myDet').open = true; { const r = document.querySelector('[data-row=cap]'); if (!r) say('no row for the money tied up'); else { r.open = true; r.querySelector('[data-mycar]').click(); if (document.activeElement !== $('debt0')) say('the button does not lead to the loan of the car'); } }
+    document.querySelector('#payNote a').click(); if (!$('mp-fin').open || !$('more').open) say('the link does not open Financing'); $('mp-fin').querySelector('.whyback')?.click(); $('mp-fin').open = $('more').open = false;
+    ids.forEach((id, k) => { $(id).value = was[k]; }); $('budget').dispatchEvent(new Event('input', {bubbles:true})); cars = keep; carOpen.clear(); renderCars(); update(); await off(); scrollTo(0, 0);
+  }
+  // 48. Example prices of insurance (user feedback 27.12.2026): information only, by powertrain in the cost breakdown of the current car, all of them in More settings
+  {
+    const say = m => problems.push(`${lang}: insurance examples: ${m}`), keep = cars, rows = b => b.querySelectorAll('tbody tr:not(.gr)').length, all = INS_EX.flatMap(x => x.rows);
+    all.forEach(r => { if (!(r[3] <= r[2] && r[2] <= r[4] && r[3] > 300 && r[4] < 4000 && 'BDHPE'.includes(r[1]))) say(`odd row ${r}`); });
+    if (all.length !== 25 || rows($('insEx')) !== all.length) say(`${rows($('insEx'))} rows in More settings`); if ($('insEx').querySelector('details').open) say('open by default');
+    [['Volvo', 'V60', 'P', 7], ['Nissan', 'LEAF', 'E', 12], ['Volvo', 'V60', 'D', 12], ['Toyota', 'Corolla', 'H', 12]].forEach(([b, m, pt, n]) => { cars = examples(); const r = findRow([b, m, pt]) || CATALOG.find(r => r[2] === pt); setOwnCar(r); const x = $('myDet').querySelector('[data-row=ins] .insex');
+      if (!x || x.open || rows(x) !== n) say(`${pt}: ${x ? rows(x) : 'no'} rows`); else if (!x.textContent.includes(fmt(INS_DEF[pt][0] + INS_DEF[pt][1]))) say(`${pt}: the default is not told`); });
+    $('myDet').open = true; const row = $('myDet').querySelector('[data-row=ins]'); row.open = true; row.querySelector('.insex').open = true; fits('with the insurance examples open');
+    row.querySelector('.insex a.why').click(); if (!$('insEx').querySelector('details').open || !$('mp-ins').open || !$('more').open) say('the link does not open all examples'); fits('with all insurance examples open');
+    $('insEx').querySelector('.whyback')?.click(); $('insEx').querySelector('details').open = $('mp-ins').open = $('more').open = false; cars = keep; exGone.clear(); carOpen.clear(); renderCars(); update(); if (document.activeElement) document.activeElement.blur(); scrollTo(0, 0);
+  }
   return problems;
 }

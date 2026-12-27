@@ -67,6 +67,7 @@ data/prices.json      default prices; the page shows their month
 data/car_size.json    length per catalogue row (Traficom register), from tools/car_size.py
 data/car_engines.json official consumption by engine for the 392 rows where it matters, from tools/car_engines.py
 data/list_prices.json   value when new of 10 hybrids from Finnish list prices, with sources; by hand, check about once a year
+data/insurance_examples.json  example insurance prices per car model and driver's age (three articles, by hand, check about once a year)
 data/link_rows.json   row orders of the older share links (frozen, do not edit)
 data/changelog.json   'What's new' list on the page (newest first; fb = from user feedback)
 data/version.json     page version number and date (header); raised by build.py --release (0.01) or --patch (0.001)
@@ -172,6 +173,10 @@ are the medians B / all / D of the same km per year (build.py prints 'typical B'
   splits an old default `other` and leaves a custom one whole with traf = kasko = 0; y-links before v8 with X get the
   same in carFromShare(). EX_VERSION 9: untouched old defaults (traf 200, kasko = OLD_KASKO) move to INS_DEF.
   Share letters Y = traf, Z = kasko.
+- Example prices of insurance (1.53, user feedback 27.12.2026): INS_EX from data/insurance_examples.json = mean, lowest and highest yearly price (liability + widest cover) of
+  22 cars and three driver's ages. insExHtml(pt) = a fold on the insurance row of `#myDet` (own powertrain; B, D and H together) and, with '', all of them in `#insEx` (More
+  settings, Insurance). Information only: INS_DEF stays, because the newest comparison is Taloustaito's; Moottori's new cars cost almost twice as much with lower bonuses and
+  every extra. The page says that the default may be too low without full bonus. Smoke check 48.
 - Insurance choice (global `insKind`, last in GIDS so old link letters stay): full / partial / none / auto (index 3, the default since 1.50), in
   More settings above Financing with visible sources (ins_src). kaskoDef(pt) = INS_DEF kasko, x 0.37 for partial
   (Taloustaito 26.9.2025: partial 86 vs full 231 EUR/yr, 4 insurers; ratio chosen as the pessimistic option), 0 for none.
@@ -426,6 +431,9 @@ are the medians B / all / D of the same km per year (build.py prints 'typical B'
   else part) and is not stored: saves and links keep only `own`. Cash follows budget changes (listener before update).
   `own` counts as changed in moreCount() only in the 'part' state.
   The 'cash' choice reads "Ilman lainaa / No loan" and since 1.50 means it: g().noLoan leaves every car but the current one without a loan, also above the budget or with a charger.
+  Loan terms (1.53, user feedback 27.12.2026): `#payLoan` under the choice holds copies [data-pl] (own2, loanRate2, loanYears2; not in GIDS) of own, loanRate and loanYears in
+  Financing; hidden with 'cash', own2 only in 'part'. renderPay(G) keeps them in step but never hides or rewrites a field while the focus is in the box. #payNote names the value
+  of the current car taken off the loan (G.trade) and links to #mp-fin (`a.why` works for any id, not only notes). Smoke check 47.
 - Long hints fold: an I18N string with '¦' shows the part before it and puts the rest (sources included) in
   `details.fold` ("Perustelut ja lähteet"; '¦¦' = user guidance, old name "Lisätietoja ja lähteet", fold_i) via fold(); applyLang and the card/cost-table renders call it. Owner's rule: keep
   information and sources on the page, fold them away. Result card shows total, monthly, financing, emissions; energy price

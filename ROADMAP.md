@@ -206,12 +206,13 @@ Yhdistetty 19.12.2026 entiseen kohtaan 8.2.
 - Laskurin kerroin 1,20 kattaa jo osan talvesta, joten lisäys voisi laskea saman asian kahdesti.
 - Lataushybridi käynnistää talvella moottorin lämmitystä varten: sähköajon osuus talvella on oma avoin kysymyksensä (palaute 18.12.2026).
 
-#### 7.5 Vakuutus kuljettajan iän ja bonuksen mukaan · koko M · vaatii lähteen
+#### 7.5 Vakuutus kuljettajan iän ja bonuksen mukaan · koko M · osa tehty, bonuksille vaatii lähteen
 - Oletukset ovat 57–59-vuotiaalle täysillä bonuksilla (Taloustaito). Nuori kuljettaja maksaa enemmän.
-- Yle 21.10.2024: kolmen suuren yhtiön laskelmat 20-, 30- ja 40-vuotiaalle (uusi Corolla, Hämeenlinna, laaja kasko); 20-vuotias maksaa
-  "useita satoja euroja" enemmän kuin 30-vuotias, täydet bonukset 5–8 vuodessa. Luvut ovat kuvassa, jota ei saatu luettua:
-  https://yle.fi/a/74-20118095
-- Etsittävä vertailu, jossa sama auto eri ikäisille tai bonuksille, tai yhtiöiden julkiset bonusasteikot.
+- Tehty 27.12.2026 (1.53): esimerkkihinnat sivulla (`data/insurance_examples.json`): Taloustaito 24.9.2026, Moottori 27.11.2024 (50-vuotias,
+  bonukset 64–70 %, kaikki lisäturvat: lähes kaksi kertaa oletus) ja Yle 21.10.2024 (uusi Corolla: 20-vuotias keskimäärin 1 433, 30-vuotias 801 ja
+  40-vuotias 780 €/v). Ne ovat vain tiedoksi, laskenta ei muuttunut.
+- Vielä avoinna: valinta, joka muuttaa oletusta iän tai bonuksen mukaan. Ylen luvut ovat yhdestä autosta. Bonuksille tarvitaan vertailu, jossa
+  sama auto on hinnoiteltu eri bonuksilla, tai yhtiöiden julkiset bonusasteikot.
 
 #### 8.3 Sähkön päästöt tulevaisuudessa · koko M · vaatii lähteen
 - Laskuri käyttää nykyistä 42 g/kWh koko omistusajan. Autokalkulaattorissa päästöt laskevat vuosittain valitun skenaarion mukaan.
@@ -350,7 +351,7 @@ kotilaturi, talvitestit) ja lakiseuranta 15.2., 15.5., 15.8. ja 15.11. Varmistuk
 | Kerran vuodessa, syksy | Renkaiden hinnat ja hintatasot; **uudet, edullisemmat rengaskaupat** | `data/tyres.json` (`cross_check`, `levels.compare`), ohje yllä |
 | **Vähintään kerran vuodessa, tammikuu** (omistaja 18.12.2026) | Leasingvaihtoehdot: tarjoajat, ehdot ja hinnat | `data/leasing.json` käsin tarjoajien sivuilta: päivitä `read`, `valid` ja tarjoukset. Useimmat tarjoukset päättyvät 31.12.2026. Koontiskripti varoittaa yli vuoden vanhoista tiedoista, ja sivu merkitsee päättyneet tarjoukset itse |
 | Kerran vuodessa | VCA:n WLTP-vaiheet | `tools/city_ratio.py` |
-| Kerran vuodessa | Vakuutusvertailut, maahantuojien hinnastot, Suomen Pankin korot | Käsin, lähdelinkit päivitetään |
+| Kerran vuodessa | Vakuutusvertailut (oletus ja `data/insurance_examples.json`), maahantuojien hinnastot, Suomen Pankin korot | Käsin, lähdelinkit päivitetään |
 | Kerran vuodessa, syksy | Julkisen latauksen osuus ja hinta; renkaanvaihdon hinta | Traficomin markkinakatsaus (`pubShare`, `pPub`), Vianorin hinnat (`SWAP`) |
 | Rekisterin päivittyessä | Mallien kokonaismassat | `tools/car_mass.py <rekisteri.csv>` |
 | Kerran vuodessa, tammikuu | Joukkoliikenteen liput, junan hinta ja sähköpyörä | `data/transit.json` käsin: liikennöitsijöiden hinnastot, VR:n tilinpäätös, Traficomin rataliikenne |

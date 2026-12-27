@@ -911,6 +911,9 @@ def main():
     page = page.replace("__RESALE__", json.dumps(rs or {}, separators=(",", ":")))
     # Tyre cost model: prices by rim size, lifetime, EV wear (data/tyres.json)
     page = page.replace("__TYRES__", (root / "data" / "tyres.json").read_text(encoding="utf-8").strip())
+    # Example prices of motor insurance, information only (data/insurance_examples.json), read by hand from the articles
+    ins_ex = json.loads((root / "data" / "insurance_examples.json").read_text(encoding="utf-8"))["groups"]
+    page = page.replace("__INS_EX__", json.dumps([{k: g[k] for k in ("id", "url", "rows")} for g in ins_ex], ensure_ascii=False, separators=(",", ":")))
     # Private leasing options and example offers (data/leasing.json), checked by hand at least once a year
     leasing = json.loads((root / "data" / "leasing.json").read_text(encoding="utf-8"))
     import datetime as _dt

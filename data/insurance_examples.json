@@ -1,0 +1,58 @@
+{
+ "description": "Example prices of motor insurance shown on the page (information only, the defaults come from INS_DEF in the template). Each row: car or age of the policyholder, powertrain, then the mean, lowest and highest yearly price of the insurers in EUR, motor liability + the widest comprehensive cover. Read by hand from the articles; check for newer comparisons about once a year.",
+ "read": "2026-12-27",
+ "groups": [
+  {
+   "id": "tt",
+   "date": "2026-09-24",
+   "insurers": 4,
+   "url": "https://www.taloustaito.fi/vapaalla/2026/taloustaito-vertaili-huimat-erot-autovakuutusten-hinnoissa/",
+   "note": "Taloustaito: cars of model year 2023, policyholder 59, full bonus, municipality near Helsinki, deductible 200 EUR, at most 15 000 km/yr; If, Pohjola, LähiTapiola, Fennia.",
+   "rows": [
+    ["Škoda Octavia Combi 1.5 TSI", "B", 610, 583, 642],
+    ["Volkswagen Passat Variant 1.5", "B", 630, 559, 708],
+    ["Ford Focus 1.0 EcoBoost Hybrid", "B", 660, 620, 709],
+    ["Toyota Corolla 1.8 Hybrid", "H", 692, 607, 761],
+    ["Ford Kuga PHEV", "P", 848, 801, 937],
+    ["Kia Sportage PHEV", "P", 890, 801, 980],
+    ["Volvo XC60 T6", "P", 925, 786, 1002],
+    ["BMW X1 25e", "P", 933, 780, 1065],
+    ["Volkswagen ID.4 Pure", "E", 914, 811, 1051],
+    ["Polestar 2 Standard Range", "E", 936, 820, 1022],
+    ["Škoda Enyaq 80X", "E", 1045, 913, 1104],
+    ["Tesla Model Y Long Range", "E", 1254, 1084, 1543]
+   ]
+  },
+  {
+   "id": "mo",
+   "date": "2024-11-27",
+   "insurers": 5,
+   "url": "https://moottori.fi/uutinen/vakuutusvertailu-nykyautot-turvallisempia-ajaa-mutta-kalliimpia-vakuuttaa/",
+   "note": "Moottori: new cars of 2024, policyholder 50, Espoo, bonus 64 % (liability) and 70 % (comprehensive), widest cover with every extra, deductible 200 EUR (If 500 EUR), 15 000 km/yr; Fennia, LähiTapiola, Turva, POP Vakuutus, If. Read from the picture in the article.",
+   "rows": [
+    ["Peugeot 2008 PureTech 130", "B", 1131, 880, 1366],
+    ["Hyundai Kona 1.6 Hybrid", "H", 1274, 913, 1654],
+    ["Škoda Octavia 2.0 TSI 4x4", "B", 1332, 978, 1807],
+    ["Toyota Corolla Cross 2.0 Hybrid", "H", 1416, 1029, 1771],
+    ["BMW 420i", "B", 1568, 1178, 1862],
+    ["Peugeot e-2008", "E", 1695, 1260, 2256],
+    ["Hyundai Kona Electric", "E", 1832, 1218, 2434],
+    ["Škoda Enyaq 85x", "E", 1878, 1253, 2542],
+    ["Toyota bZ4X", "E", 1907, 1357, 2513],
+    ["BMW i4 eDrive40", "E", 2372, 1467, 3171]
+   ]
+  },
+  {
+   "id": "yle",
+   "date": "2024-10-21",
+   "insurers": 3,
+   "url": "https://yle.fi/a/74-20118095",
+   "note": "Yle: new Toyota Corolla 1.8 Hybrid 2024 for policyholders of 20, 30 and 40 years, Hämeenlinna, widest cover without paid extras; Pohjola, If, LähiTapiola. Figures from the Infogram chart of the article.",
+   "rows": [
+    [20, "H", 1433, 1098, 1870],
+    [30, "H", 801, 588, 1081],
+    [40, "H", 780, 536, 1082]
+   ]
+  }
+ ]
+}
